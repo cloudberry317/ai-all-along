@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI All Along — 首頁設計樣稿一覽</title>
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #171B26;
+      --muted: #5C6475;
+      --border: #E2E6EE;
+      --accent: #2463A8;
+      --accent-soft: #EBF3FB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F1218;
+        --surface: #171C26;
+        --ink: #EBF0F7;
+        --muted: #93A0B4;
+        --border: #262E3D;
+        --accent: #68A8F0;
+        --accent-soft: #1B2C42;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 32px 24px 64px;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 68ch;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .viewport-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vp-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    iframe {
+      width: 100%;
+      height: 780px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      transition: width 0.2s ease;
+    }
+    iframe.mobile {
+      width: 390px;
+      height: 800px;
+      border-radius: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AI All Along — 首頁設計樣稿</h1>
+    <p class="intro">三個簡約方向的靜態樣稿（皆為假資料）。每個樣稿內建「系統預設＋手動切換」深淺色模式與繁中／英文切換，電腦版與手機版有各自專屬排版。</p>
+
+    <div class="cards" id="cards">
+      <div class="card active" data-src="./direction-1-daylight.html">
+        <div>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#F6F9FC"></span>
+            <span class="swatch" style="background:#2463A8"></span>
+            <span class="swatch" style="background:#0E151F"></span>
+          </div>
+          <h2>方向一：晨光伴讀（Morning Light）</h2>
+          <p>以「每天早上的五分鐘安靜閱讀」為靈感，用霧藍與晴空色搭配細緻光帶，左側專注閱讀每日精選、右側一眼看排行與工具，手機版採用 PWA 底部導覽列。</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn primary" data-preview="./direction-1-daylight.html">在下方預覽</button>
+          <a class="btn" href="./direction-1-daylight.html" target="_blank">開新分頁</a>
+        </div>
+      </div>
+
+      <div class="card" data-src="./direction-2-thread.html">
+        <div>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#F3F5F2"></span>
+            <span class="swatch" style="background:#2B6D50"></span>
+            <span class="swatch" style="background:#101613"></span>
+          </div>
+          <h2>方向二：綠意軌跡（Quiet Thread）</h2>
+          <p>把「一路走來」化作左側一條安靜的苔綠細線串起今日新聞，搭配低飽和度鼠尾草綠與可展開的公司清單，手機版提供橫向滑動摘要卡與懸浮膠囊切換。</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn primary" data-preview="./direction-2-thread.html">在下方預覽</button>
+          <a class="btn" href="./direction-2-thread.html" target="_blank">開新分頁</a>
+        </div>
+      </div>
+
+      <div class="card" data-src="./direction-3-bento.html">
+        <div>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#F3F4F9"></span>
+            <span class="swatch" style="background:#4652CC"></span>
+            <span class="swatch" style="background:#0D0F19"></span>
+          </div>
+          <h2>方向三：星圖矩陣（Indigo Bento）</h2>
+          <p>用沉穩靛藍與左側導覽列打造有主次之分的儀表板格線，電腦版免點切換就能一次看到三家公司工具與視覺化分數條，手機版則改為頂部分段切換與精簡總覽。</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn primary" data-preview="./direction-3-bento.html">在下方預覽</button>
+          <a class="btn" href="./direction-3-bento.html" target="_blank">開新分頁</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-bar">
+      <strong id="preview-title">預覽中：方向一：晨光伴讀</strong>
+      <div class="viewport-switch">
+        <button type="button" class="vp-btn active" id="vp-desktop">電腦版</button>
+        <button type="button" class="vp-btn" id="vp-mobile">手機版 (390px)</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <iframe id="frame" src="./direction-1-daylight.html" title="樣稿預覽"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const frame = document.getElementById("frame");
+    const titleEl = document.getElementById("preview-title");
+    const titles = {
+      "./direction-1-daylight.html": "預覽中：方向一：晨光伴讀（Morning Light）",
+      "./direction-2-thread.html": "預覽中：方向二：綠意軌跡（Quiet Thread）",
+      "./direction-3-bento.html": "預覽中：方向三：星圖矩陣（Indigo Bento）"
+    };
+
+    document.querySelectorAll("[data-preview]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.preview;
+        frame.src = src;
+        titleEl.textContent = titles[src];
+        document.querySelectorAll(".card").forEach(c => {
+          c.classList.toggle("active", c.dataset.src === src);
+        });
+      });
+    });
+
+    document.getElementById("vp-desktop").addEventListener("click", () => {
+      frame.classList.remove("mobile");
+      document.getElementById("vp-desktop").classList.add("active");
+      document.getElementById("vp-mobile").classList.remove("active");
+    });
+    document.getElementById("vp-mobile").addEventListener("click", () => {
+      frame.classList.add("mobile");
+      document.getElementById("vp-mobile").classList.add("active");
+      document.getElementById("vp-desktop").classList.remove("active");
+    });
+  </script>
+</body>
+</html>

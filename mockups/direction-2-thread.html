@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI All Along — Direction 2: Quiet Thread</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F2;
+      --surface: #FFFFFF;
+      --surface-tint: #ECF2EE;
+      --ink: #18231C;
+      --ink-secondary: #49574E;
+      --ink-muted: #6C7B72;
+      --accent: #2B6D50;
+      --accent-soft: #E3F0E9;
+      --thread: #C8DDD2;
+      --border: #DFE7E2;
+      --up: #1C7C54;
+      --up-bg: #E3F3EB;
+      --down: #B53B3B;
+      --down-bg: #FBECEC;
+      --new-fg: #2B6D50;
+      --new-bg: #E3F0E9;
+      --font-sans: "DM Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #101613;
+        --surface: #17201B;
+        --surface-tint: #1D2923;
+        --ink: #E7EFEA;
+        --ink-secondary: #B4C3BA;
+        --ink-muted: #829489;
+        --accent: #6CC29B;
+        --accent-soft: #1D3329;
+        --thread: #2A4336;
+        --border: #25332C;
+        --up: #5CD49E;
+        --up-bg: #163427;
+        --down: #F28282;
+        --down-bg: #392023;
+        --new-fg: #6CC29B;
+        --new-bg: #1D3329;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #101613;
+      --surface: #17201B;
+      --surface-tint: #1D2923;
+      --ink: #E7EFEA;
+      --ink-secondary: #B4C3BA;
+      --ink-muted: #829489;
+      --accent: #6CC29B;
+      --accent-soft: #1D3329;
+      --thread: #2A4336;
+      --border: #25332C;
+      --up: #5CD49E;
+      --up-bg: #163427;
+      --down: #F28282;
+      --down-bg: #392023;
+      --new-fg: #6CC29B;
+      --new-bg: #1D3329;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .header {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .brand-dot-line i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .brand-dot-line span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 8px 28px 80px;
+    }
+
+    /* Welcome hint (from spec: first-visit gentle tip) */
+    .welcome-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .welcome-tip.hidden { display: none; }
+    .welcome-dismiss {
+      flex-shrink: 0;
+      border: none;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Greeting row */
+    .hero-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-date {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+    .hero-meta {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Mobile Snap Carousel (Hidden on Desktop) */
+    .mobile-snap-strip {
+      display: none;
+    }
+
+    /* 12-column Desktop Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* Vertical Sage Thread for Daily Brief */
+    .thread-list {
+      position: relative;
+      padding-left: 28px;
+    }
+    .thread-list::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 18px;
+      width: 2px;
+      background: var(--thread);
+      border-radius: 2px;
+    }
+    .thread-item {
+      position: relative;
+      padding-bottom: 30px;
+    }
+    .thread-item:last-child { padding-bottom: 0; }
+    .thread-node {
+      position: absolute;
+      left: -26px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2.5px solid var(--accent);
+    }
+    .thread-item:first-child .thread-node {
+      background: var(--accent);
+    }
+
+    .item-source {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .item-title {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      max-width: 60ch;
+    }
+    .item-summary {
+      margin: 0 0 12px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.72;
+      max-width: 60ch;
+    }
+    .item-why {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-width: 60ch;
+    }
+    .item-why-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .item-why-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .item-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+    }
+    .item-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Right Companion Column */
+    .companion-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .calm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .card-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Ranking rows */
+    .rank-table {
+      display: flex;
+      flex-direction: column;
+    }
+    .rank-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rank-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .rank-item:first-child { padding-top: 2px; }
+    .r-idx {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .rank-item:first-child .r-idx { color: var(--accent); }
+    .r-name { font-weight: 600; font-size: 14px; }
+    .r-comp { font-size: 12px; color: var(--ink-muted); }
+    .r-score {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .r-delta {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 42px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .r-delta.up { color: var(--up); background: var(--up-bg); }
+    .r-delta.down { color: var(--down); background: var(--down-bg); }
+    .r-delta.same { color: var(--ink-muted); background: var(--surface-tint); }
+    .r-delta.new { color: var(--new-fg); background: var(--new-bg); }
+
+    /* Accordion Company Directory */
+    .company-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .acc-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .acc-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+    }
+    .acc-chevron {
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: transform 0.15s ease;
+    }
+    .acc-group.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .acc-group.open .acc-body { display: block; }
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 12px 0 6px;
+    }
+    .entry {
+      padding: 6px 0;
+    }
+    .entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .entry-rank {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .entry-desc {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Floating Pill Dock (Mobile Only) */
+    .floating-dock {
+      display: none;
+    }
+
+    @media (max-width: 959px) {
+      .nav-links { display: none; }
+      .header { padding: 14px 16px 10px; }
+      .container { padding: 4px 16px calc(96px + env(safe-area-inset-bottom)); }
+      .hero-title { font-size: 23px; }
+      .welcome-tip { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+      .main-grid { display: block; }
+
+      /* Mobile view switcher */
+      body[data-view="overview"] .companion-col { display: none; }
+      body[data-view="ranking"] .hero-strip,
+      body[data-view="ranking"] #brief-zone,
+      body[data-view="ranking"] .mobile-snap-strip,
+      body[data-view="ranking"] #card-tools { display: none; }
+      body[data-view="tools"] .hero-strip,
+      body[data-view="tools"] #brief-zone,
+      body[data-view="tools"] .mobile-snap-strip,
+      body[data-view="tools"] #card-ranking { display: none; }
+
+      /* Mobile Horizontal Snap Carousel for instant 3-block glance */
+      .mobile-snap-strip {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        margin-bottom: 24px;
+        scrollbar-width: none;
+      }
+      .mobile-snap-strip::-webkit-scrollbar { display: none; }
+      .snap-card {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .snap-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .snap-title { font-size: 14px; font-weight: 700; }
+      .snap-action {
+        border: none;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .snap-mini-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .snap-mini-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+      .item-why { grid-template-columns: 1fr; gap: 3px; }
+
+      /* Floating Pill Navigation Dock */
+      .floating-dock {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        z-index: 50;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(16, 22, 19, 0.12);
+      }
+      .dock-btn {
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 14px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .dock-btn.active {
+        background: var(--accent);
+        color: #FFFFFF;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body data-view="overview">
+  <header class="header">
+    <a href="#top" class="brand">
+      <span class="brand-dot-line" aria-hidden="true"><i></i><span></span><i></i></span>
+      <span data-i18n="siteName">AI All Along</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主要導覽">
+      <a href="#brief-zone" class="active" data-i18n="nav.brief">每日精選</a>
+      <a href="#card-ranking" data-i18n="nav.ranking">模型排行</a>
+      <a href="#card-tools" data-i18n="nav.tools">工具介紹</a>
+      <a href="#archive" data-i18n="nav.archive">封存</a>
+      <a href="#about" data-i18n="nav.about">關於</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="pill-btn" id="btn-lang">EN</button>
+      <button type="button" class="pill-btn" id="btn-theme" aria-label="切換深淺色模式">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+        <span id="theme-label">系統</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <div class="welcome-tip" id="welcome-tip">
+      <span id="welcome-text"></span>
+      <button type="button" class="welcome-dismiss" id="welcome-dismiss"></button>
+    </div>
+
+    <div class="hero-strip">
+      <div>
+        <div class="hero-date" id="hero-date"></div>
+        <h1 class="hero-title" id="hero-title"></h1>
+      </div>
+      <div class="hero-meta" id="hero-readtime"></div>
+    </div>
+
+    <!-- Mobile Horizontal Snap Cards (Top 3 Ranking + Tool Highlight) -->
+    <div class="mobile-snap-strip" id="mobile-snap-strip"></div>
+
+    <div class="main-grid">
+      <section id="brief-zone" aria-label="每日精選">
+        <div class="thread-list" id="thread-list"></div>
+      </section>
+
+      <aside class="companion-col">
+        <section class="calm-card" id="card-ranking" aria-labelledby="ranking-title">
+          <div class="card-top">
+            <h2 class="card-title" id="ranking-title"></h2>
+            <span class="card-meta" id="ranking-meta"></span>
+          </div>
+          <p class="card-sub" id="ranking-sub"></p>
+          <div class="rank-table" id="rank-table"></div>
+        </section>
+
+        <section class="calm-card" id="card-tools" aria-labelledby="tools-title">
+          <div class="card-top">
+            <h2 class="card-title" id="tools-title"></h2>
+            <span class="card-meta" id="tools-meta"></span>
+          </div>
+          <p class="card-sub" id="tools-sub"></p>
+          <div class="company-accordion" id="company-accordion"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="floating-dock" aria-label="行動版切換">
+    <button type="button" class="dock-btn active" data-view-btn="overview" data-i18n="nav.brief">每日精選</button>
+    <button type="button" class="dock-btn" data-view-btn="ranking" data-i18n="nav.ranking">模型排行</button>
+    <button type="button" class="dock-btn" data-view-btn="tools" data-i18n="nav.tools">工具介紹</button>
+  </nav>
+
+  <script src="./mock-data.js"></script>
+  <script>
+    let lang = "zh";
+    let themeMode = "auto";
+    let openCompanyId = "anthropic";
+
+    function fmtDelta(r) {
+      if (r.status === "new") return { cls: "new", text: "NEW" };
+      if (r.status === "up") return { cls: "up", text: "▲ " + r.delta };
+      if (r.status === "down") return { cls: "down", text: "▼ " + Math.abs(r.delta) };
+      return { cls: "same", text: "—" };
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const d = window.MOCK_DATA[lang];
+      const iconEl = document.getElementById("theme-icon");
+      const labelEl = document.getElementById("theme-label");
+      if (themeMode === "auto") {
+        root.removeAttribute("data-theme");
+        iconEl.textContent = "◐";
+        labelEl.textContent = d.controls.themeAuto;
+      } else if (themeMode === "light") {
+        root.setAttribute("data-theme", "light");
+        iconEl.textContent = "☀";
+        labelEl.textContent = d.controls.themeLight;
+      } else {
+        root.setAttribute("data-theme", "dark");
+        iconEl.textContent = "☾";
+        labelEl.textContent = d.controls.themeDark;
+      }
+    }
+
+    function render() {
+      const d = window.MOCK_DATA[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        let val = d;
+        el.dataset.i18n.split(".").forEach(k => val = val[k]);
+        el.textContent = val;
+      });
+      document.getElementById("btn-lang").textContent = d.controls.langLabel;
+      applyTheme();
+
+      document.getElementById("welcome-text").textContent = d.welcomeHint;
+      document.getElementById("welcome-dismiss").textContent = d.welcomeAction;
+
+      document.getElementById("hero-date").textContent = d.date;
+      document.getElementById("hero-title").textContent = d.sections.briefTitle;
+      document.getElementById("hero-readtime").textContent = d.readTime;
+
+      // Mobile snap carousel
+      document.getElementById("mobile-snap-strip").innerHTML = `
+        <div class="snap-card">
+          <div class="snap-head">
+            <span class="snap-title">${d.sections.rankingTitle}</span>
+            <button type="button" class="snap-action" data-jump-view="ranking">${d.sections.rankingFull}</button>
+          </div>
+          ${d.rankings.slice(0, 3).map(r => {
+            const dl = fmtDelta(r);
+            return `<div class="snap-mini-row"><span><strong>#${r.rank}</strong> ${r.name}</span><span class="r-delta ${dl.cls}">${dl.text}</span></div>`;
+          }).join("")}
+        </div>
+        <div class="snap-card">
+          <div class="snap-head">
+            <span class="snap-title">${d.sections.toolsTitle}</span>
+            <button type="button" class="snap-action" data-jump-view="tools">${d.sections.toolsFull}</button>
+          </div>
+          ${d.companies.map(c => `
+            <div class="snap-mini-row"><span><strong>${c.name}</strong></span><span style="color:var(--ink-muted);font-size:12px;">${c.tools[0].name}</span></div>
+          `).join("")}
+        </div>
+      `;
+      document.querySelectorAll("[data-jump-view]").forEach(b => {
+        b.addEventListener("click", () => setMobileView(b.dataset.jumpView));
+      });
+
+      // Thread Daily Brief
+      document.getElementById("thread-list").innerHTML = d.news.map(n => `
+        <article class="thread-item">
+          <span class="thread-node" aria-hidden="true"></span>
+          <div class="item-source">${n.source}</div>
+          <h2 class="item-title">${n.title}</h2>
+          <p class="item-summary">${n.summary}</p>
+          <div class="item-why">
+            <span class="item-why-tag">${d.sections.whyLabel}</span>
+            <p class="item-why-body">${n.why}</p>
+          </div>
+          <a class="item-link" href="${n.url}">${d.sections.sourceLink}</a>
+        </article>
+      `).join("");
+
+      // Ranking Card
+      document.getElementById("ranking-title").textContent = d.sections.rankingTitle;
+      document.getElementById("ranking-meta").textContent = d.weeklyUpdated;
+      document.getElementById("ranking-sub").textContent = d.sections.rankingSub;
+      document.getElementById("rank-table").innerHTML = d.rankings.map(r => {
+        const dl = fmtDelta(r);
+        return `
+          <div class="rank-item">
+            <div class="r-idx">${r.rank}</div>
+            <div>
+              <div class="r-name">${r.name}</div>
+              <div class="r-comp">${r.company}</div>
+            </div>
+            <div class="r-score">${r.score}</div>
+            <div class="r-delta ${dl.cls}">${dl.text}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Tool Directory Accordion
+      document.getElementById("tools-title").textContent = d.sections.toolsTitle;
+      document.getElementById("tools-meta").textContent = d.weeklyUpdated;
+      document.getElementById("tools-sub").textContent = d.sections.toolsSub;
+      document.getElementById("company-accordion").innerHTML = d.companies.map(c => {
+        const isOpen = c.id === openCompanyId;
+        return `
+          <div class="acc-group ${isOpen ? "open" : ""}">
+            <button type="button" class="acc-trigger" aria-expanded="${isOpen}" data-acc="${c.id}">
+              <span>${c.name}</span>
+              <span class="acc-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="acc-body">
+              <div class="sub-heading">${d.sections.modelsLabel}</div>
+              ${c.models.map(m => `
+                <div class="entry">
+                  <div class="entry-head">
+                    <span>${m.name}</span>
+                    <span class="entry-rank">${d.sections.rankPrefix}${m.rank}</span>
+                  </div>
+                  <p class="entry-desc">${m.desc}</p>
+                </div>
+              `).join("")}
+              <div class="sub-heading">${d.sections.toolsLabel}</div>
+              ${c.tools.map(t => `
+                <div class="entry">
+                  <div class="entry-head"><span>${t.name}</span></div>
+                  <p class="entry-desc">${t.desc}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-acc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openCompanyId = openCompanyId === btn.dataset.acc ? "" : btn.dataset.acc;
+          render();
+        });
+      });
+    }
+
+    function setMobileView(v) {
+      document.body.dataset.view = v;
+      document.querySelectorAll("[data-view-btn]").forEach(b => {
+        b.classList.toggle("active", b.dataset.viewBtn === v);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("welcome-dismiss").addEventListener("click", () => {
+      document.getElementById("welcome-tip").classList.add("hidden");
+    });
+
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      render();
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const order = ["auto", "light", "dark"];
+      themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+      applyTheme();
+    });
+
+    document.querySelectorAll("[data-view-btn]").forEach(b => {
+      b.addEventListener("click", () => setMobileView(b.dataset.viewBtn));
+    });
+
+    render();
+  </script>
+</body>
+</html>
