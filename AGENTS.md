@@ -28,6 +28,24 @@
 7. **和擁有者溝通用繁體中文**，用不懂技術的人也看得懂的說法。
 8. **照分工做事**（見 docs/workflow.md「分工」）：spec、GLOSSARY、ADR 和規則檔只由 Claude Code 修改；網站畫面由 Antigravity 做；背後的自動化由 Claude Code 做。不是自己負責的部分，先提出再動手。
 
+## 省額度
+
+AI 工具的免費額度有限，做事時照這些規則：
+
+1. **工作切小**：一個 issue / PR 只做一件小而明確的事。
+2. **只讀需要的檔案**：不要一開始就掃整個 repo；先讀本檔，再打開和這件工作有關的檔案。
+3. **審查只看改動**：用 `gh pr diff` 看 PR 的改動，加上必讀規則檔，不重讀整個 repo。
+4. **依難度選模型**：issue 標上 `easy` 或 `hard` 標籤（作者開 issue 時標）。
+
+| 工作 | Claude Code | Antigravity |
+| --- | --- | --- |
+| 審查 PR | `reviewer` 子代理（Sonnet） | `reviewer` agent（Flash） |
+| `easy`：錯字、文字、小調整 | `small-task` 子代理（Haiku） | `small-task` agent（Flash） |
+| `hard`：設計、新功能、架構 | 主對話，用最強的模型 | 主對話，用 Pro 等級的模型 |
+
+子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
+沒有標難度的工作，先當成 `hard`。
+
 ## 文件與名詞
 
 - 新名詞或名詞改變：更新 `GLOSSARY.md`（必須留在 repo 根目錄）。

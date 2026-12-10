@@ -24,6 +24,17 @@
 - spec 只由 Claude Code 修改，避免兩邊各寫各的。Antigravity 發現 spec 有問題時，先提出（PR 留言或告訴擁有者），不直接改。
 - 分工是起點，不是死規定；做了幾個 PR 覺得不順，擁有者可以調整。
 
+## 模型與額度
+
+為了省免費額度，依工作難度用不同的模型（細節見 AGENTS.md「省額度」）：
+
+- 工作用 GitHub issue 記錄，開 issue 時標 `easy` 或 `hard`。
+- 審查與 `easy` 的工作交給 repo 裡設定好的子代理，自動用較省的模型：
+  - Claude Code：`.claude/agents/reviewer.md`（Sonnet）、`.claude/agents/small-task.md`（Haiku）。
+  - Antigravity：`.agents/agents/reviewer.md`、`.agents/agents/small-task.md`（都是 Flash）。
+- `hard` 的工作在主對話做，由擁有者在介面上選最強的模型。
+- Antigravity 的定時審查（Automations）請選 `reviewer` agent，或在建立時選 Flash 模型，因為它每 3 小時就會跑一次。
+
 ## 程式碼審查流程
 
 1. **開工**：擁有者提出需求（在 Claude 專案、Claude Code 或 Antigravity 裡都可以）。
