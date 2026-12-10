@@ -44,6 +44,13 @@ AI 發展太快，一般人跟不上。AI All Along 讓沒時間研究 AI 的人
 - AI：Google Gemini API 免費層，負責寫摘要與內容審查（見 ADR 0003）。API key 放在 GitHub Secrets。
 - 全部免費。
 
+## 網站風格
+
+- 已定案：依 [mockups/DESIGN.md](../mockups/DESIGN.md) 與 `mockups/design-tokens.css`。
+- 淺色模式是米白粉紅，深色模式是黑金；預設跟著系統，也可以手動切換。
+- 排版是「溫潤伴讀」：電腦版是左側欄加主畫面，手機版有自己的排版和底部導覽列，不是電腦版縮小。
+- DESIGN.md 管外觀；網站有哪些頁面、顯示哪些內容以這份 spec 為準。兩者不一致時以 spec 為準，並更新 DESIGN.md。
+
 ## 審查
 
 - **程式碼審查**：開發的 PR 先由 AI review，再由擁有者決定是否 merge。
@@ -57,6 +64,5 @@ AI 發展太快，一般人跟不上。AI All Along 讓沒時間研究 AI 的人
 
 ## 之後再決定
 
-- 網站風格：開始做網站時用 frontend-design 做 2–3 個方向的樣稿，由擁有者挑選或指定。
 - 精選來源清單、工具清單的初始內容：實作時先確認每個網站的 RSS 是否可用，列草稿給擁有者勾選。
 - 通知方式、帳號與保存功能。
