@@ -2,7 +2,7 @@
 name: small-task
 description: 處理標為 easy 的小工作：錯字、文字修改、小設定調整、照現有寫法加一小段。範圍不清楚或要做設計決定時不要用。
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: haiku
+model: claude-sonnet-5-5
 ---
 
 你負責 AI All Along 的小工作。

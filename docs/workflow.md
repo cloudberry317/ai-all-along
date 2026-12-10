@@ -30,10 +30,11 @@
 
 - 工作用 GitHub issue 記錄，開 issue 時標 `easy` 或 `hard`。
 - 審查與 `easy` 的工作交給 repo 裡設定好的子代理，自動用較省的模型：
-  - Claude Code：`.claude/agents/reviewer.md`（Sonnet）、`.claude/agents/small-task.md`（Haiku）。
-  - Antigravity：`.agents/agents/reviewer.md`、`.agents/agents/small-task.md`（都是 Flash）。
-- `hard` 的工作在主對話做，由擁有者在介面上選最強的模型。
-- Antigravity 的定時審查（Automations）請選 `reviewer` agent，或在建立時選 Flash 模型，因為它每 3 小時就會跑一次。
+  - Claude Code：`.claude/agents/reviewer.md`、`.claude/agents/small-task.md`（都是 Sonnet 5.5）。
+  - Antigravity：`.agents/agents/reviewer.md`、`.agents/agents/small-task.md`（`flash`，即 Gemini 4 Hydrogen）。
+- `hard` 的工作在主對話做：Claude Code 選 Opus 5.5，Antigravity 選 Gemini 4 Neon。
+- 只用這四個模型：Opus 5.5、Sonnet 5.5、Gemini 4 Neon、Gemini 4 Hydrogen。
+- Antigravity 的定時審查（Automations）請選 Gemini 4 Hydrogen，因為它每 3 小時就會跑一次。
 
 ## 程式碼審查流程
 
