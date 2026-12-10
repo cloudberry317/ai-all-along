@@ -55,6 +55,9 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           PRS: ${{ steps.prs.outputs.list }}
         run: |
+          status=0
           for pr in $PRS; do
-            bash scripts/ci/auto_merge.sh "$pr" || true
+            # 條件不符時腳本會正常結束；真正的錯誤（例如沒有 merge 權限）讓這一步失敗，方便發現。
+            bash scripts/ci/auto_merge.sh "$pr" || status=1
           done
+          exit $status

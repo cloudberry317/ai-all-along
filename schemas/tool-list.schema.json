@@ -62,7 +62,8 @@
               "type": "object",
               "required": [
                 "id",
-                "name"
+                "name",
+                "url"
               ],
               "additionalProperties": false,
               "properties": {

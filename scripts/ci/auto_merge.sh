@@ -26,7 +26,7 @@ if jq -e '.labels[].name | select(. == "manual-merge" or . == "needs-owner")' <<
   log "has manual-merge or needs-owner label"; exit 0
 fi
 
-files=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" --jq '.[].filename')
+files=$(gh api "repos/$REPO/pulls/$pr/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)')
 if [ "$(jq -r .changed_files <<<"$info")" -gt 100 ]; then log "too many files"; exit 0; fi
 if grep -Eq "$PROTECTED_RE" <<<"$files"; then
   log "touches protected paths:"; grep -E "$PROTECTED_RE" <<<"$files"; exit 0
