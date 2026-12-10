@@ -1,0 +1,57 @@
+# AGENTS.md
+
+所有在這個 repo 工作的 AI 工具（Claude Code、Antigravity 等）都要遵守的規則。
+這是規則的主檔；其他工具專用的檔案（例如 CLAUDE.md）只引用這份，不重複內容。
+
+## 專案
+
+**AI All Along**（小寫：`ai-all-along`）：一個自動更新的靜態網站，讓沒時間研究 AI 的人每天花約 5 分鐘跟上 AI 的發展。
+擁有者是 Cloudberry，平常用繁體中文溝通。
+
+## 開工前必讀
+
+| 檔案 | 內容 |
+| --- | --- |
+| [docs/spec.md](docs/spec.md) | 產品規格：要做什麼、不做什麼 |
+| [GLOSSARY.md](GLOSSARY.md) | 名詞定義。程式、文件、UI 文字都用這裡的名詞，避開 _Avoid_ 列出的詞 |
+| [docs/adr/](docs/adr/) | 重大技術決定與原因 |
+| [docs/workflow.md](docs/workflow.md) | 誰寫 code、誰審查、分支與 PR 規則 |
+
+## 硬性規則
+
+1. **全部免費**：不可以加入需要付費的服務、套件或 API。用免費方案時，在 PR 說明額度限制。
+2. **不改 spec 就不改方向**：需求和 spec 或 ADR 衝突時，先問擁有者；決定後更新 spec 或新增 ADR，再寫 code。
+3. **不直接 push 到 `main`**，也不可以自己 merge PR。開 PR，交給另一個 AI 工具審查，由擁有者 merge（見 docs/workflow.md）。
+4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
+5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
+6. **一個 PR 只做一件事**，PR 說明寫清楚做了什麼、為什麼、怎麼驗證。
+7. **和擁有者溝通用繁體中文**，用不懂技術的人也看得懂的說法。
+
+## 文件與名詞
+
+- 新名詞或名詞改變：更新 `GLOSSARY.md`（必須留在 repo 根目錄）。
+- 重大、難以回頭的決定：在 `docs/adr/` 新增 ADR，編號接續。
+- 格式依 `domain-modeling` skill。
+
+## Skills
+
+這個 repo 附有共用 skills，兩份內容相同：
+
+- Claude Code：`.claude/skills/`
+- Antigravity：`.agents/skills/`
+
+修改 skill 時兩邊都要改，來源與授權記錄在各自資料夾的 `README.md`。
+
+| Skill | 用途 |
+| --- | --- |
+| `grill-with-docs` | 和擁有者逐題釐清需求，並更新 spec / GLOSSARY / ADR |
+| `grilling`、`domain-modeling` | `grill-with-docs` 需要的子 skill |
+| `frontend-design` | 設計網站 UI |
+
+## 審查者守則
+
+擔任審查者時（見 docs/workflow.md）：
+
+- 只審別的工具寫的 PR，不審自己寫的。
+- 檢查：符合 spec 與 ADR、正確性與 bug、secret 外洩、是否仍免費、名詞是否和 GLOSSARY 一致。
+- 以 PR 留言給出意見，結尾寫 `✅ 可以 merge` 或 `❌ 需要修改`。
