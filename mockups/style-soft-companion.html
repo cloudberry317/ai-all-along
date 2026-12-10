@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI All Along — 溫潤伴讀（Soft Companion）</title>
+  <style>
+    :root {
+      /* Warm Humanist Minimalism — Light */
+      --canvas: #FCFBF9;
+      --sidebar-bg: #F4F2EE;
+      --tint: #EFECE6;
+      --ink: #1F1E1C;
+      --ink-secondary: #56524C;
+      --ink-muted: #8A847B;
+      --hairline: rgba(31, 30, 28, 0.08);
+      --accent: #2B628F;
+      --accent-soft: #E8F0F6;
+      --up: #1F7A54;
+      --down: #B8423B;
+      --r-sm: 8px;
+      --r-md: 11px;
+      --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #151413;
+        --sidebar-bg: #1C1B19;
+        --tint: #252320;
+        --ink: #F2F0EC;
+        --ink-secondary: #B4AFA7;
+        --ink-muted: #7F7A72;
+        --hairline: rgba(242, 240, 236, 0.08);
+        --accent: #7AB4E0;
+        --accent-soft: rgba(122, 180, 224, 0.14);
+        --up: #4CC992;
+        --down: #EB7871;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --canvas: #151413;
+      --sidebar-bg: #1C1B19;
+      --tint: #252320;
+      --ink: #F2F0EC;
+      --ink-secondary: #B4AFA7;
+      --ink-muted: #7F7A72;
+      --hairline: rgba(242, 240, 236, 0.08);
+      --accent: #7AB4E0;
+      --accent-soft: rgba(122, 180, 224, 0.14);
+      --up: #4CC992;
+      --down: #EB7871;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Antigravity Preview Control Bar */
+    .pv-bar {
+      background: var(--sidebar-bg);
+      border-bottom: 1px solid var(--hairline);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .pv-pills { display: inline-flex; gap: 6px; }
+    .pv-btn {
+      border: none;
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      border-radius: var(--r-sm);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pv-btn.active { background: var(--accent); color: #FFF; }
+
+    /* Desktop Shell: Warm Linen Sidebar + Open Warm-White Canvas (NO floating cards) */
+    .shell {
+      display: grid;
+      grid-template-columns: 214px minmax(0, 1fr);
+      min-height: calc(100vh - 40px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 40px;
+      height: calc(100vh - 40px);
+      background: var(--sidebar-bg);
+      padding: 28px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      padding: 0 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .brand-tagline {
+      margin: 8px 0 0;
+      padding: 0 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .side-nav {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .side-nav a svg { width: 16px; height: 16px; opacity: 0.72; flex-shrink: 0; }
+    .side-nav a:hover { background: var(--tint); color: var(--ink); }
+    .side-nav a.active {
+      background: var(--canvas);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .side-nav a.active svg { color: var(--accent); opacity: 1; }
+
+    .side-bottom {
+      padding: 0 6px;
+    }
+    .side-progress {
+      margin-bottom: 18px;
+    }
+    .side-prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+    .side-prog-num { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .side-prog-track {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--hairline);
+      overflow: hidden;
+    }
+    .side-prog-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .side-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      gap: 8px;
+    }
+    .side-ctrl-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
+    }
+    .side-ctrl-btn:hover { background: var(--tint); color: var(--ink); }
+
+    .mobile-header, .mobile-progress-bar, .mobile-glance, .mobile-bottom-nav { display: none; }
+
+    /* Open Warm-White Canvas (Zero floating cards!) */
+    .main-canvas {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 44px 72px;
+    }
+
+    .canvas-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+    .canvas-date { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .canvas-read { font-size: 13px; color: var(--accent); font-weight: 500; }
+
+    /* Spacious 2-Column Reading + Companion Split */
+    .upper-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.88fr);
+      gap: 52px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+    @media (max-width: 820px) {
+      body:not(.sim-mobile) .main-canvas { padding: 24px 24px 56px; }
+      body:not(.sim-mobile) .upper-split { grid-template-columns: 1fr; gap: 36px; }
+      body:not(.sim-mobile) .company-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sec-meta { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Gentle Equal-Weight Daily Brief */
+    .news-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+    .news-item:first-child { padding-top: 0; }
+    .news-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .news-source { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 5px; }
+    .news-headline { margin: 0 0 8px; font-size: 17.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; max-width: 58ch; }
+    .news-summary { margin: 0 0 13px; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.75; max-width: 58ch; }
+    .news-why {
+      margin: 0 0 11px;
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      background: var(--sidebar-bg);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 58ch;
+    }
+    .news-why strong { color: var(--accent); font-weight: 600; margin-right: 6px; }
+    .news-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 1px;
+    }
+    .news-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Calm Model Ranking (Direct on canvas, soft highlight only on #1) */
+    .rank-list { display: flex; flex-direction: column; gap: 4px; }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto auto;
+      align-items: baseline;
+      gap: 10px;
+      padding: 11px 10px;
+      border-radius: var(--r-sm);
+    }
+    .rank-row:first-child {
+      background: var(--accent-soft);
+    }
+    .r-num { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+    .rank-row:first-child .r-num { color: var(--accent); }
+    .r-model { font-weight: 600; font-size: 14px; line-height: 1.35; }
+    .r-comp { font-size: 12px; color: var(--ink-muted); margin-top: 1px; }
+    .r-score { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-secondary); }
+    .r-delta { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+    .r-delta.up { color: var(--up); }
+    .r-delta.down { color: var(--down); }
+    .r-delta.same { color: var(--ink-muted); font-weight: 400; }
+    .r-delta.new { color: var(--accent); }
+
+    /* Open Tool Directory Section */
+    .tools-section {
+      padding-top: 36px;
+      border-top: 1px solid var(--hairline);
+    }
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+    .company-name {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .dir-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 16px 0 8px;
+    }
+    .dir-label:first-of-type { margin-top: 0; }
+    .dir-entry { margin-bottom: 12px; }
+    .dir-entry:last-child { margin-bottom: 0; }
+    .dir-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .dir-rank { font-size: 12px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .dir-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.58; }
+
+    /* Mobile Mode (390px Soft Companion PWA) */
+    body.sim-mobile { background: var(--sidebar-bg); }
+    body.sim-mobile .device-frame {
+      max-width: 390px;
+      margin: 18px auto 32px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(31, 30, 28, 0.12);
+    }
+    body.sim-mobile .shell { display: block; min-height: auto; }
+    body.sim-mobile .sidebar { display: none; }
+    body.sim-mobile .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: color-mix(in srgb, var(--canvas) 94%, transparent);
+      backdrop-filter: blur(12px);
+    }
+    body.sim-mobile .mobile-progress-bar { display: block; height: 2.5px; background: var(--hairline); }
+    body.sim-mobile .main-canvas { padding: 16px 18px 24px; }
+    body.sim-mobile .canvas-header { margin-bottom: 16px; padding-bottom: 12px; }
+    body.sim-mobile .mobile-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    body.sim-mobile .upper-split { display: block; margin-bottom: 0; }
+    body.sim-mobile .tools-section { padding-top: 0; border-top: none; }
+    body.sim-mobile .company-grid { grid-template-columns: 1fr; gap: 24px; }
+
+    body.sim-mobile[data-mob-tab="brief"] #zone-ranking, body.sim-mobile[data-mob-tab="brief"] #zone-tools { display: none; }
+    body.sim-mobile[data-mob-tab="ranking"] #zone-brief, body.sim-mobile[data-mob-tab="ranking"] #zone-tools, body.sim-mobile[data-mob-tab="ranking"] .mobile-glance, body.sim-mobile[data-mob-tab="ranking"] .canvas-header { display: none; }
+    body.sim-mobile[data-mob-tab="tools"] #zone-brief, body.sim-mobile[data-mob-tab="tools"] #zone-ranking, body.sim-mobile[data-mob-tab="tools"] .mobile-glance, body.sim-mobile[data-mob-tab="tools"] .canvas-header { display: none; }
+
+    body.sim-mobile .mobile-bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: color-mix(in srgb, var(--sidebar-bg) 95%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--hairline);
+      padding: 6px 8px 8px;
+    }
+
+    .mob-ctrls { display: flex; gap: 10px; }
+    .mob-btn { border: none; background: transparent; color: var(--ink-secondary); font-size: 12.5px; font-weight: 600; padding: 3px 6px; border-radius: var(--r-sm); }
+    .mobile-progress-fill { height: 100%; width: 25%; background: var(--accent); transition: width 0.25s ease; }
+    .glance-box {
+      border: none;
+      background: var(--sidebar-bg);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .glance-kicker { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .glance-main { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .glance-sub { font-size: 11.5px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .mob-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: var(--r-sm);
+    }
+    .mob-tab-btn.active { color: var(--accent); }
+    .mob-tab-btn svg { width: 19px; height: 19px; }
+  </style>
+</head>
+<body data-mob-tab="brief">
+  <div class="pv-bar">
+    <span><strong>溫潤伴讀（Soft Companion）</strong>— 日系留白 × Things 3 溫柔精緻感・無生硬撞色、無 AI 圓角大卡片</span>
+    <div class="pv-pills">
+      <button type="button" class="pv-btn active" id="pv-desk">電腦版</button>
+      <button type="button" class="pv-btn" id="pv-mob">手機版 (390px)</button>
+    </div>
+  </div>
+
+  <div class="device-frame">
+    <header class="mobile-header">
+      <a href="#top" class="brand"><span class="brand-dot"></span><span data-i18n="siteName">AI All Along</span></a>
+      <div class="mob-ctrls">
+        <button type="button" class="mob-btn" id="mob-lang">EN</button>
+        <button type="button" class="mob-btn" id="mob-theme">系統</button>
+      </div>
+    </header>
+    <div class="mobile-progress-bar"><div class="mobile-progress-fill" id="mob-progress-fill"></div></div>
+
+    <div class="shell" id="top">
+      <aside class="sidebar">
+        <div>
+          <a href="#top" class="brand"><span class="brand-dot"></span><span data-i18n="siteName">AI All Along</span></a>
+          <p class="brand-tagline" id="side-tagline"></p>
+
+          <nav class="side-nav" aria-label="主要導覽">
+            <a href="#zone-brief" class="active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              <span data-i18n="nav.brief">每日精選</span>
+            </a>
+            <a href="#zone-ranking">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              <span data-i18n="nav.ranking">模型排行</span>
+            </a>
+            <a href="#zone-tools">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span data-i18n="nav.tools">工具介紹</span>
+            </a>
+            <a href="#archive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
+              <span data-i18n="nav.archive">封存</span>
+            </a>
+            <a href="#about">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span data-i18n="nav.about">關於</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="side-bottom">
+          <div class="side-progress">
+            <div class="side-prog-head">
+              <span id="side-prog-label">今日閱讀</span>
+              <span class="side-prog-num" id="side-prog-count">1 / 4</span>
+            </div>
+            <div class="side-prog-track"><div class="side-prog-fill" id="side-prog-fill"></div></div>
+          </div>
+
+          <div class="side-controls">
+            <button type="button" class="side-ctrl-btn" id="desk-lang">EN</button>
+            <button type="button" class="side-ctrl-btn" id="desk-theme">◐ 系統</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-canvas">
+        <div class="canvas-header">
+          <span class="canvas-date" id="canvas-date"></span>
+          <span class="canvas-read" id="canvas-readtime"></span>
+        </div>
+
+        <div class="mobile-glance" id="mobile-glance"></div>
+
+        <div class="upper-split">
+          <section id="zone-brief">
+            <div class="sec-head">
+              <h1 class="sec-title" id="brief-title"></h1>
+              <span class="sec-meta" id="brief-sub"></span>
+            </div>
+            <div id="brief-list"></div>
+          </section>
+
+          <section id="zone-ranking">
+            <div class="sec-head">
+              <h2 class="sec-title" id="ranking-title"></h2>
+              <span class="sec-meta" id="ranking-meta"></span>
+            </div>
+            <div class="rank-list" id="ranking-list"></div>
+          </section>
+        </div>
+
+        <section class="tools-section" id="zone-tools">
+          <div class="sec-head">
+            <h2 class="sec-title" id="tools-title"></h2>
+            <span class="sec-meta" id="tools-meta"></span>
+          </div>
+          <div class="company-grid" id="company-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" aria-label="行動版導覽">
+      <button type="button" class="mob-tab-btn active" data-mob-btn="brief">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span data-i18n="nav.brief">每日精選</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-mob-btn="ranking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span data-i18n="nav.ranking">模型排行</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-mob-btn="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="nav.tools">工具介紹</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-mob-btn="archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
+        <span data-i18n="nav.archive">封存</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const MOCK_DATA = {
+      zh: {
+        siteName: "AI All Along", tagline: "每天 5 分鐘，輕鬆跟上 AI 發展", date: "2026 年 12 月 10 日 星期四", readTime: "約 4 分鐘讀完", weeklyUpdated: "每週更新 12/07",
+        nav: { brief: "每日精選", ranking: "模型排行", tools: "工具介紹", archive: "封存", about: "關於" },
+        sections: { briefTitle: "每日精選", briefSub: "今日 4 則", whyLabel: "為什麼重要", sourceLink: "原文連結", rankingTitle: "模型排行", toolsTitle: "工具介紹", modelsLabel: "模型", toolsLabel: "工具", rankPrefix: "排行 #" },
+        controls: { langLabel: "EN", themeAuto: "系統", themeLight: "淺色", themeDark: "深色" },
+        news: [
+          { source: "Anthropic Blog", title: "Anthropic 推出新一代語音對話，聽起來更像真人聊天", summary: "Anthropic 更新了 Claude 的語音模式，大幅降低說話時的停頓延遲，並能辨識使用者的語氣變化。現在你可以在通勤或散步時直接用口說整理筆記、練習英文，中途打斷它也能自然接話。", why: "AI 不再只能靠打字互動，口語對話已經流暢到可以融入日常瑣事。", url: "#src1" },
+          { source: "Google Blog", title: "Google 將深度研究整合進 Gmail 與雲端文件", summary: "Google 宣布 Gemini 的深度研究現在可以直接讀取你授權的 Gmail 信件與雲端文件，自動彙整專案進度或旅遊行程，並標出每一段的資料來源。", why: "對一般上班族來說，不用學新操作、在原本的工作畫面裡就能直接省下整理時間。", url: "#src2" },
+          { source: "OpenAI News", title: "OpenAI 開放免費用戶使用精準的區域圖片編修", summary: "OpenAI 讓 ChatGPT 免費版本也能直接框選照片裡的特定區域進行修改，例如移除背景路人或修正海報上的錯字，用口語描述就能完成。", why: "日常做簡報、修照片的門檻再次降低，不花錢也能用到實用的視覺輔助。", url: "#src3" },
+          { source: "The Verge", title: "歐盟啟用 AI 透明標示指引，要求清楚標註合成影音", summary: "歐盟公布新的實作指引，要求主要社群平台與 AI 開發者為 AI 生成的影片和人聲加上明確標記，讓一般民眾更容易分辨真實與合成內容。", why: "隨著 AI 影音越來越逼真，清楚的標示是每個人防範假訊息的基本防線。", url: "#src4" }
+        ],
+        rankings: [
+          { rank: 1, name: "Claude Opus 4.5", company: "Claude（Anthropic）", score: 1418, delta: 1, status: "up" },
+          { rank: 2, name: "Gemini 2.5 Pro", company: "Gemini（Google）", score: 1412, delta: -1, status: "down" },
+          { rank: 3, name: "GPT-5", company: "ChatGPT（OpenAI）", score: 1405, delta: 0, status: "same" },
+          { rank: 4, name: "Claude Sonnet 4.5", company: "Claude（Anthropic）", score: 1389, delta: 2, status: "up" },
+          { rank: 5, name: "Gemini 2.5 Flash", company: "Gemini（Google）", score: 1374, delta: null, status: "new" }
+        ],
+        companies: [
+          { id: "anthropic", name: "Claude（Anthropic）", models: [{ name: "Claude Opus 4.5", rank: 1, desc: "擅長複雜思考、長文寫作與細緻分析的旗艦模型。" }, { name: "Claude Sonnet 4.5", rank: 4, desc: "速度與品質均衡，日常問答與整理資料的好選擇。" }], tools: [{ name: "Claude Code", desc: "協助寫程式與修改專案的命令列工具，能理解整個資料夾的脈絡。" }, { name: "Claude Projects", desc: "把相關檔案集中在同一個工作區，讓每次對話都記得背景。" }] },
+          { id: "google", name: "Gemini（Google）", models: [{ name: "Gemini 2.5 Pro", rank: 2, desc: "擅長閱讀超長文件、影片與多媒體資料的通用模型。" }, { name: "Gemini 2.5 Flash", rank: 5, desc: "回應極快的輕量模型，適合快速摘要與日常查詢。" }], tools: [{ name: "Antigravity", desc: "協助規劃、設計與測試網站畫面的開發工具。" }, { name: "NotebookLM", desc: "上傳 PDF 或網頁後，自動整理筆記並生成雙人對談語音。" }] },
+          { id: "openai", name: "ChatGPT（OpenAI）", models: [{ name: "GPT-5", rank: 3, desc: "功能全面的主力模型，能自動依問題難度調整思考深度。" }], tools: [{ name: "ChatGPT Canvas", desc: "左右分割的共同編輯畫面，方便邊對話邊直接修改文字段落。" }, { name: "Deep Research", desc: "自動上網查閱大量資料，彙整成附有來源的整理報告。" }] }
+        ]
+      },
+      en: {
+        siteName: "AI All Along", tagline: "Keep up with AI in 5 quiet minutes a day", date: "Thu, Dec 10, 2026", readTime: "~4 min read", weeklyUpdated: "Updated Dec 7",
+        nav: { brief: "Daily Brief", ranking: "Model Ranking", tools: "Tool Directory", archive: "Archive", about: "About" },
+        sections: { briefTitle: "Daily Brief", briefSub: "4 items today", whyLabel: "Why it matters", sourceLink: "Original source", rankingTitle: "Model Ranking", toolsTitle: "Tool Directory", modelsLabel: "Models", toolsLabel: "Tools", rankPrefix: "Rank #" },
+        controls: { langLabel: "繁中", themeAuto: "System", themeLight: "Light", themeDark: "Dark" },
+        news: [
+          { source: "Anthropic Blog", title: "Anthropic launches a more natural voice mode for everyday chat", summary: "Anthropic updated Claude's voice mode with much lower pause delay and better awareness of tone, letting you talk through notes naturally while walking.", why: "AI is moving beyond typing—spoken conversation is now smooth enough for everyday errands.", url: "#src1" },
+          { source: "Google Blog", title: "Google brings Deep Research directly into Gmail and Docs", summary: "Gemini Deep Research can now draw from Gmail threads and Docs you choose to share, producing cited summaries automatically.", why: "Saves real time inside tools people already use without learning a new workflow.", url: "#src2" },
+          { source: "OpenAI News", title: "OpenAI opens precise area image editing to free users", summary: "Free ChatGPT users can now highlight part of a photo to edit—such as removing clutter or fixing poster typos—using plain language.", why: "Everyday visual tasks like cleaning up slides or photos just became easier for free.", url: "#src3" },
+          { source: "The Verge", title: "EU activates AI transparency guidelines for synthetic media", summary: "New EU guidelines require major platforms and AI makers to clearly label synthetic video and voice clips by Q1.", why: "Clear labeling is a baseline safeguard as synthetic media becomes harder to spot.", url: "#src4" }
+        ],
+        rankings: [
+          { rank: 1, name: "Claude Opus 4.5", company: "Claude (Anthropic)", score: 1418, delta: 1, status: "up" },
+          { rank: 2, name: "Gemini 2.5 Pro", company: "Gemini (Google)", score: 1412, delta: -1, status: "down" },
+          { rank: 3, name: "GPT-5", company: "ChatGPT (OpenAI)", score: 1405, delta: 0, status: "same" },
+          { rank: 4, name: "Claude Sonnet 4.5", company: "Claude (Anthropic)", score: 1389, delta: 2, status: "up" },
+          { rank: 5, name: "Gemini 2.5 Flash", company: "Gemini (Google)", score: 1374, delta: null, status: "new" }
+        ],
+        companies: [
+          { id: "anthropic", name: "Claude (Anthropic)", models: [{ name: "Claude Opus 4.5", rank: 1, desc: "Flagship model for deep reasoning and careful analysis." }, { name: "Claude Sonnet 4.5", rank: 4, desc: "Balanced speed and quality for daily questions." }], tools: [{ name: "Claude Code", desc: "Command-line coding tool that understands your project folder." }, { name: "Claude Projects", desc: "Keeps related files in one workspace for shared context." }] },
+          { id: "google", name: "Gemini (Google)", models: [{ name: "Gemini 2.5 Pro", rank: 2, desc: "Versatile model strong at long documents and video." }, { name: "Gemini 2.5 Flash", rank: 5, desc: "Fast, lightweight model for quick daily lookups." }], tools: [{ name: "Antigravity", desc: "Development tool for planning, building, and testing web interfaces." }, { name: "NotebookLM", desc: "Turns PDFs or web pages into organized notes and audio." }] },
+          { id: "openai", name: "ChatGPT (OpenAI)", models: [{ name: "GPT-5", rank: 3, desc: "All-around flagship model with adaptive reasoning depth." }], tools: [{ name: "ChatGPT Canvas", desc: "Split-screen editor for revising drafts side by side." }, { name: "Deep Research", desc: "Reads across the web to compile a source-cited report." }] }
+        ]
+      }
+    };
+
+    let lang = "zh", themeMode = "auto", activeNewsIdx = 0;
+    const fmtDelta = r => r.status === "new" ? { cls: "new", text: "NEW" } : r.status === "up" ? { cls: "up", text: "+" + r.delta } : r.status === "down" ? { cls: "down", text: String(r.delta) } : { cls: "same", text: "—" };
+
+    function applyTheme() {
+      const root = document.documentElement, d = MOCK_DATA[lang];
+      let icon = "◐", label = d.controls.themeAuto;
+      if (themeMode === "auto") root.removeAttribute("data-theme");
+      else if (themeMode === "light") { root.setAttribute("data-theme", "light"); icon = "☀"; label = d.controls.themeLight; }
+      else { root.setAttribute("data-theme", "dark"); icon = "☾"; label = d.controls.themeDark; }
+      document.getElementById("desk-theme").textContent = icon + " " + label;
+      document.getElementById("mob-theme").textContent = label;
+    }
+
+    function updateProgress(idx) {
+      const total = MOCK_DATA[lang].news.length;
+      activeNewsIdx = Math.max(0, Math.min(total - 1, idx));
+      const pct = Math.round(((activeNewsIdx + 1) / total) * 100);
+      document.getElementById("side-prog-fill").style.width = pct + "%";
+      document.getElementById("mob-progress-fill").style.width = pct + "%";
+      document.getElementById("side-prog-count").textContent = (activeNewsIdx + 1) + " / " + total;
+    }
+
+    function render() {
+      const d = MOCK_DATA[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => { let v = d; el.dataset.i18n.split(".").forEach(k => v = v[k]); el.textContent = v; });
+      document.getElementById("side-tagline").textContent = d.tagline;
+      document.getElementById("side-prog-label").textContent = lang === "zh" ? "今日閱讀" : "Today";
+      document.getElementById("desk-lang").textContent = d.controls.langLabel;
+      document.getElementById("mob-lang").textContent = d.controls.langLabel;
+      applyTheme();
+
+      document.getElementById("canvas-date").textContent = d.date;
+      document.getElementById("canvas-readtime").textContent = d.readTime;
+
+      const topM = d.rankings[0], topD = fmtDelta(topM), featC = d.companies[0];
+      document.getElementById("mobile-glance").innerHTML = `
+        <button type="button" class="glance-box" data-jump="ranking"><span class="glance-kicker">${d.sections.rankingTitle} #1</span><span class="glance-main">${topM.name}</span><span class="glance-sub">${topM.score} (${topD.text})</span></button>
+        <button type="button" class="glance-box" data-jump="tools"><span class="glance-kicker">${d.sections.toolsTitle}</span><span class="glance-main">${featC.tools[0].name}</span><span class="glance-sub">${featC.name}</span></button>
+      `;
+      document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => setMobTab(b.dataset.jump));
+
+      document.getElementById("brief-title").textContent = d.sections.briefTitle;
+      document.getElementById("brief-sub").textContent = d.sections.briefSub;
+      document.getElementById("brief-list").innerHTML = d.news.map((n, i) => `
+        <article class="news-item" data-idx="${i}">
+          <div class="news-source">${n.source}</div>
+          <h2 class="news-headline">${n.title}</h2>
+          <p class="news-summary">${n.summary}</p>
+          <p class="news-why"><strong>${d.sections.whyLabel}</strong>${n.why}</p>
+          <a class="news-link" href="${n.url}">${d.sections.sourceLink}</a>
+        </article>
+      `).join("");
+      document.querySelectorAll(".news-item").forEach(el => el.onclick = () => updateProgress(Number(el.dataset.idx)));
+
+      document.getElementById("ranking-title").textContent = d.sections.rankingTitle;
+      document.getElementById("ranking-meta").textContent = d.weeklyUpdated;
+      document.getElementById("ranking-list").innerHTML = d.rankings.map(r => {
+        const dl = fmtDelta(r);
+        return `
+          <div class="rank-row">
+            <div class="r-num">${r.rank}</div>
+            <div><div class="r-model">${r.name}</div><div class="r-comp">${r.company}</div></div>
+            <div class="r-score">${r.score}</div>
+            <div class="r-delta ${dl.cls}">${dl.text}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("tools-title").textContent = d.sections.toolsTitle;
+      document.getElementById("tools-meta").textContent = d.weeklyUpdated;
+      document.getElementById("company-grid").innerHTML = d.companies.map(c => `
+        <div class="company-col">
+          <h3 class="company-name">${c.name}</h3>
+          <div class="dir-label">${d.sections.modelsLabel}</div>
+          ${c.models.map(m => `<div class="dir-entry"><div class="dir-head"><span>${m.name}</span><span class="dir-rank">${d.sections.rankPrefix}${m.rank}</span></div><p class="dir-desc">${m.desc}</p></div>`).join("")}
+          <div class="dir-label">${d.sections.toolsLabel}</div>
+          ${c.tools.map(t => `<div class="dir-entry"><div class="dir-head"><span>${t.name}</span></div><p class="dir-desc">${t.desc}</p></div>`).join("")}
+        </div>
+      `).join("");
+      updateProgress(activeNewsIdx);
+    }
+
+    function setMobTab(tab) {
+      if (tab === "archive") return;
+      document.body.dataset.mobTab = tab;
+      document.querySelectorAll("[data-mob-btn]").forEach(b => b.classList.toggle("active", b.dataset.mobBtn === tab));
+    }
+
+    const toggleLang = () => { lang = lang === "zh" ? "en" : "zh"; render(); };
+    const toggleTheme = () => { const o = ["auto", "light", "dark"]; themeMode = o[(o.indexOf(themeMode) + 1) % 3]; applyTheme(); };
+    document.getElementById("desk-lang").onclick = toggleLang;
+    document.getElementById("mob-lang").onclick = toggleLang;
+    document.getElementById("desk-theme").onclick = toggleTheme;
+    document.getElementById("mob-theme").onclick = toggleTheme;
+    document.querySelectorAll("[data-mob-btn]").forEach(b => b.onclick = () => setMobTab(b.dataset.mobBtn));
+    document.getElementById("pv-desk").onclick = () => { document.body.classList.remove("sim-mobile"); document.getElementById("pv-desk").classList.add("active"); document.getElementById("pv-mob").classList.remove("active"); };
+    document.getElementById("pv-mob").onclick = () => { document.body.classList.add("sim-mobile"); document.getElementById("pv-mob").classList.add("active"); document.getElementById("pv-desk").classList.remove("active"); };
+    render();
+  </script>
+</body>
+</html>
