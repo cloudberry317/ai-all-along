@@ -1,0 +1,30 @@
+name: PR checks
+
+# 每個 PR 都跑：資料格式檢查（schemas/）和 Python 測試（tests/）。
+# 自動 merge 要求這個檢查（job 名稱 checks）通過。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements-dev.txt
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: Validate data and config files
+        run: python scripts/ci/validate_data.py
+      - name: Run tests
+        run: |
+          if [ -d tests ]; then python -m pytest -q; else echo "no tests yet"; fi

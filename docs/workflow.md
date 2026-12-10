@@ -1,13 +1,13 @@
 # 開發工作流程 (Workflow)
 
-> 這份文件定義誰寫 code、誰審查、分支與 PR 的規則，以及什麼時候可以 merge。
+> 這份文件定義誰寫 code、誰審查、分支與 PR 的規則、什麼時候可以 merge（含自動 merge），以及第一版的排程。
 > 產品內容見 [spec.md](spec.md)，名詞見 [GLOSSARY.md](../GLOSSARY.md)，重大決定見 [adr/](adr/)。
 
 ## 角色
 
 | 角色 | 由誰擔任 | 負責 |
 | --- | --- | --- |
-| **擁有者** | Cloudberry | 決定要做什麼、回答問題、最後決定是否 merge。只有擁有者可以 merge 到 `main`。 |
+| **擁有者** | Cloudberry | 決定要做什麼、回答問題、勾選清單；手動 merge 改到重要檔案的 PR（見「自動 merge」）。 |
 | **作者 (Author)** | Claude Code 或 Antigravity | 開分支、寫 code 和文件、開 PR。 |
 | **審查者 (Reviewer)** | 另一個 AI 工具 | 對 PR 做 **程式碼審查**，留下審查意見。 |
 | **內容產生器** | GitHub Actions + Gemini | 每天 / 每週產生網站內容（不經 PR，見下方「自動內容」）。 |
@@ -44,15 +44,27 @@
    - Claude Code 寫的 PR → Antigravity 審。
    - Antigravity 寫的 PR → Claude Code 審。
    - 審查重點：是否符合 spec 與 ADR、有沒有 bug、有沒有洩漏 secret、是否仍然免費、名詞是否和 GLOSSARY 一致。
-   - 審查結果以 PR 留言呈現，結尾寫明結論：`✅ 可以 merge` 或 `❌ 需要修改`。
+   - 審查結果以 PR 留言呈現，留言裡要有一行署名 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號），
+     最後一行寫明結論：`✅ 可以 merge` 或 `❌ 需要修改`。兩個工具共用擁有者的 GitHub 帳號，靠署名分辨是誰審的。
 5. **作者修改**：依審查意見修正後再請審查者看一次。
-6. **擁有者 merge**：看過審查結論後，由擁有者在 GitHub（或 GitHub Desktop）按下 merge。AI 工具不可以自己 merge。
+6. **merge**：
+   - 符合下面「自動 merge」條件的 PR，由 GitHub Actions 的 `Auto merge` 流程自動 merge。
+   - 其他 PR 由擁有者在 GitHub（或 GitHub Desktop）按下 merge。
+   - AI 工具本身不可以按 merge，也不可以呼叫 merge 的 API。
+7. **被打 ❌**：作者下一輪修改後再請審查。最多來回 2 次；第 3 次審查仍是 ❌，作者在 PR 加上 `needs-owner` 標籤並停下來，等擁有者決定。
 
-### 可以 merge 的條件
+### 自動 merge
 
-- 審查者結論是 `✅ 可以 merge`。
-- GitHub 上的檢查（Actions）都通過。
-- 擁有者看過並同意。
+由 `.github/workflows/auto-merge.yml`（邏輯在 `scripts/ci/auto_merge.sh`）在審查留言、檢查完成時自動判斷。四個條件全部成立才 merge（見 ADR 0006）：
+
+1. 最新一則審查結論是 `✅ 可以 merge`，署名的審查者和作者不是同一個工具（作者看分支開頭 `claude/`、`antigravity/`）。
+2. 自動檢查（`PR checks`）和其他檢查全部通過。
+3. 審查之後沒有再推新的 commit。
+4. PR 沒有 `manual-merge` 或 `needs-owner` 標籤，也沒有改到下列路徑：
+   `.github/`、`scripts/ci/`、`docs/spec.md`、`docs/adr/`、`docs/workflow.md`、`GLOSSARY.md`、`AGENTS.md`、`CLAUDE.md`、`.claude/`、`.agents/`、`config/`、`mockups/`。
+
+不符合第 4 點的 PR 一律由擁有者手動 merge；作者開 PR 時就加上 `manual-merge` 標籤，方便擁有者找。
+**工具提議** 的 PR 會改到 `config/`，所以一定是擁有者決定。
 
 ## 分支與 PR 規則
 
@@ -74,6 +86,54 @@
   經 **內容審查** 通過後，直接 commit 到 `main` 並自動上線，不開 PR、不需要人工確認。
 - **工具提議** 例外：AI 每週找到的新工具以 PR 提出，走上面的程式碼審查流程，由擁有者決定是否加入 **工具清單**。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
+
+## 第一版的排程
+
+第一版的 issue 都標 `v1`，負責的工具標 `claude-code` 或 `antigravity`。兩個工具各自定時跑「一輪」（台灣時間）：
+
+| 工具 | 時間 | 設定在哪 |
+| --- | --- | --- |
+| Claude Code | 每天 09:00、14:00、20:00 | Claude 的排程任務 |
+| Antigravity | 每天 09:30、14:30、20:30 | Antigravity 的 Automations |
+
+### 每一輪做什麼（依序）
+
+0. 先檢查：沒有可以審的 PR、要修的 PR、可以領的 issue，就直接結束，不做別的。
+1. **審查** 另一個工具開的、還沒有審查結論（或作者在上次審查後有新 commit）的 PR。
+2. **修改** 自己被打 ❌ 的 PR（最多來回 2 次，見上面）。
+3. **領新 issue**，一輪最多 2 張，必須全部符合：
+   - 有 `v1` 和自己工具的標籤，沒有人在做（沒有對應的 open PR）。
+   - issue 寫的「相依」都已關閉。
+   - 沒有 `needs-owner` 標籤（等擁有者勾選或決定中）。
+   - 「會改的檔案」不和自己其他 open PR 重疊。
+   - 領的順序：issue 編號小的先。
+   開 PR 時在說明寫 `Closes #<issue 編號>`，並照 issue 加上 `easy`／`hard` 和需要時的 `manual-merge` 標籤。
+
+### 每天上限
+
+AI 看不到自己剩多少額度，所以用 GitHub 上看得到的數量當上限，每個工具各自算（台灣時間的一天）：
+
+- 最多開 **4** 個新 PR。
+- 最多寫 **6** 則審查結論。
+
+到了上限，這一輪就只做「修改被打 ❌ 的 PR」或直接結束。擁有者覺得額度用太快，可以調低上限或關掉排程。
+
+### 擁有者
+
+- 每天看一兩次：標 `manual-merge` 的 PR 要不要 merge、標 `needs-owner` 的 issue 或 PR 要做什麼決定。
+- 前幾天看一下兩邊的用量頁面。
+
+### 第一版怎麼結束
+
+四件事都做到，第一版就完成：
+
+1. 所有標 `v1` 的 issue 都已關閉。
+2. 網站在 `cloudberry317.github.io/ai-all-along` 打得開，手機能加到主畫面。
+3. 每日精選連續 3 天自動更新成功。
+4. 每週更新（模型排行、工具介紹、專業術語）成功跑過一次。
+
+完成後 Claude Code 通知擁有者，並刪掉 Claude Code 的開發排程；擁有者關掉 Antigravity 的 Automations。
+網站內容的每日、每週自動更新繼續跑（那是網站本身），失敗時 GitHub 會寄信給擁有者。之後要加功能，另開 issue。
 
 ## 共用的 Skills
 
