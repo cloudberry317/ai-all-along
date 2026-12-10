@@ -1,0 +1,57 @@
+/* AI All Along — Locked Design Tokens
+ * Light Mode: 米白粉紅 (Warm Cream & Dusty Rose)
+ * Dark Mode:  黑金 (Obsidian & Champagne Gold)
+ * Layout:     溫潤伴讀 (Soft Companion)
+ */
+
+:root {
+  /* Light Mode: 米白粉紅 */
+  --canvas: #F3EAE0;
+  --sidebar-bg: #E9DDD2;
+  --tint: #DFD0C3;
+  --ink: #261D20;
+  --ink-secondary: #5B4C50;
+  --ink-muted: #8A7A7F;
+  --hairline: rgba(38, 29, 32, 0.10);
+  --accent: #B84D69;
+  --accent-soft: #EDD6DC;
+  --up: #257354;
+  --down: #B64242;
+
+  /* Geometry & Typography */
+  --r-sm: 8px;
+  --r-md: 11px;
+  --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Dark Mode: 黑金 */
+    --canvas: #0F0E0D;
+    --sidebar-bg: #161513;
+    --tint: #22201C;
+    --ink: #F5F1E8;
+    --ink-secondary: #B9B1A3;
+    --ink-muted: #827A6E;
+    --hairline: rgba(212, 175, 106, 0.14);
+    --accent: #D4AF6A;
+    --accent-soft: rgba(212, 175, 106, 0.13);
+    --up: #58C492;
+    --down: #E87A72;
+  }
+}
+
+:root[data-theme="dark"] {
+  /* Dark Mode: 黑金 */
+  --canvas: #0F0E0D;
+  --sidebar-bg: #161513;
+  --tint: #22201C;
+  --ink: #F5F1E8;
+  --ink-secondary: #B9B1A3;
+  --ink-muted: #827A6E;
+  --hairline: rgba(212, 175, 106, 0.14);
+  --accent: #D4AF6A;
+  --accent-soft: rgba(212, 175, 106, 0.13);
+  --up: #58C492;
+  --down: #E87A72;
+}

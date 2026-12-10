@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI All Along — Direction 1: Morning Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F9FC;
+      --surface: #FFFFFF;
+      --surface-subtle: #EDF3F9;
+      --ink: #17212E;
+      --ink-secondary: #48586B;
+      --ink-muted: #6E7F93;
+      --accent: #2463A8;
+      --accent-soft: #E8F1FB;
+      --accent-line: #5B95D6;
+      --border: #E2EAF2;
+      --up: #157F52;
+      --up-bg: #E6F6EE;
+      --down: #B83232;
+      --down-bg: #FCEAEA;
+      --new-fg: #2463A8;
+      --new-bg: #E8F1FB;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0E151F;
+        --surface: #151F2D;
+        --surface-subtle: #1B283A;
+        --ink: #EAF0F7;
+        --ink-secondary: #B6C4D5;
+        --ink-muted: #7F93AA;
+        --accent: #68A8F0;
+        --accent-soft: #1B2E47;
+        --accent-line: #4C8CD4;
+        --border: #233247;
+        --up: #4AD395;
+        --up-bg: #123327;
+        --down: #F47A7A;
+        --down-bg: #3A1D22;
+        --new-fg: #7CB7F8;
+        --new-bg: #1B2E47;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0E151F;
+      --surface: #151F2D;
+      --surface-subtle: #1B283A;
+      --ink: #EAF0F7;
+      --ink-secondary: #B6C4D5;
+      --ink-muted: #7F93AA;
+      --accent: #68A8F0;
+      --accent-soft: #1B2E47;
+      --accent-line: #4C8CD4;
+      --border: #233247;
+      --up: #4AD395;
+      --up-bg: #123327;
+      --down: #F47A7A;
+      --down-bg: #3A1D22;
+      --new-fg: #7CB7F8;
+      --new-bg: #1B2E47;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Subtle top horizon ribbon (conceptual nod to continuity) */
+    .horizon-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-line) 55%, transparent 100%);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .desktop-nav a {
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .desktop-nav a:hover, .desktop-nav a.active {
+      color: var(--ink);
+    }
+    .desktop-nav a.active {
+      border-bottom-color: var(--accent);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    /* Main Desktop Dashboard Grid */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 28px 72px;
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Mobile-only quick glance strip (hidden on desktop) */
+    .mobile-glance {
+      display: none;
+    }
+
+    /* Daily Brief Column */
+    .brief-header {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brief-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .read-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .brief-title {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+    .brief-sub {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .news-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .news-item:first-child { padding-top: 4px; }
+    .news-item:last-child { border-bottom: none; }
+
+    .news-source {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .news-headline {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      max-width: 64ch;
+    }
+    .news-summary {
+      margin: 0 0 14px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.72;
+      max-width: 64ch;
+    }
+    .news-why {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      max-width: 64ch;
+    }
+    .news-why-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .news-why-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .news-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .news-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Right Sticky Rail */
+    .side-rail {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .rail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .panel-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .panel-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Model Ranking Table */
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+    .rank-num {
+      font-weight: 700;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .rank-row:first-child .rank-num {
+      color: var(--accent);
+    }
+    .rank-info {
+      min-width: 0;
+    }
+    .rank-name {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-company {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rank-score {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .delta {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 44px;
+      text-align: center;
+    }
+    .delta.up { color: var(--up); background: var(--up-bg); }
+    .delta.down { color: var(--down); background: var(--down-bg); }
+    .delta.same { color: var(--ink-muted); background: var(--surface-subtle); }
+    .delta.new { color: var(--new-fg); background: var(--new-bg); }
+
+    /* Tool Directory Panel */
+    .company-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .company-tab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .company-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .dir-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 12px 0 8px;
+    }
+    .dir-group-label:first-child { margin-top: 0; }
+    .dir-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      margin-bottom: 8px;
+    }
+    .dir-item:last-child { margin-bottom: 0; }
+    .dir-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .dir-item-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .rank-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .dir-item-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .panel-footer-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Mobile Bottom Tab Bar (Hidden on Desktop) */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Mobile Layout: Distinct PWA Experience */
+    @media (max-width: 959px) {
+      .desktop-nav { display: none; }
+      .topbar-inner { padding: 12px 16px; }
+      .page-shell {
+        padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
+      }
+      .dashboard-grid {
+        display: block;
+      }
+      .side-rail {
+        position: static;
+      }
+
+      /* Mobile tab view switching */
+      body[data-mobile-tab="brief"] #panel-ranking,
+      body[data-mobile-tab="brief"] #panel-tools { display: none; }
+
+      body[data-mobile-tab="ranking"] #col-brief,
+      body[data-mobile-tab="ranking"] #panel-tools,
+      body[data-mobile-tab="ranking"] .mobile-glance { display: none; }
+
+      body[data-mobile-tab="tools"] #col-brief,
+      body[data-mobile-tab="tools"] #panel-ranking,
+      body[data-mobile-tab="tools"] .mobile-glance { display: none; }
+
+      /* Mobile Quick Glance Strip (shows Ranking & Tools highlight right on Home) */
+      .mobile-glance {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .glance-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .glance-kicker {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+      .glance-main {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .glance-sub {
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .brief-title { font-size: 23px; }
+      .news-headline { font-size: 17.5px; }
+
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      }
+      .mob-tab-btn {
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 4px;
+        font-size: 11.5px;
+        font-weight: 600;
+        border-radius: 10px;
+      }
+      .mob-tab-btn.active {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .mob-tab-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body data-mobile-tab="brief">
+  <div class="horizon-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 16a8 8 0 0 1 16 0" />
+            <circle cx="12" cy="16" r="2.5" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span data-i18n="siteName">AI All Along</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <a href="#col-brief" class="active" data-i18n="nav.brief">每日精選</a>
+        <a href="#panel-ranking" data-i18n="nav.ranking">模型排行</a>
+        <a href="#panel-tools" data-i18n="nav.tools">工具介紹</a>
+        <a href="#archive" data-i18n="nav.archive">封存</a>
+        <a href="#about" data-i18n="nav.about">關於</a>
+      </nav>
+
+      <div class="controls">
+        <button type="button" class="ctrl-btn" id="btn-lang">EN</button>
+        <button type="button" class="ctrl-btn" id="btn-theme" aria-label="切換深淺色模式">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-label">系統</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <!-- Mobile-only glanceable summary strip -->
+    <div class="mobile-glance" id="mobile-glance"></div>
+
+    <div class="dashboard-grid">
+      <!-- Left Primary Column: Daily Brief -->
+      <section id="col-brief" aria-labelledby="brief-heading">
+        <div class="brief-header">
+          <div class="brief-meta">
+            <span id="brief-date"></span>
+            <span class="read-pill" id="brief-readtime"></span>
+          </div>
+          <h1 class="brief-title" id="brief-heading"></h1>
+          <p class="brief-sub" id="brief-sub"></p>
+        </div>
+        <div class="news-list" id="news-list"></div>
+      </section>
+
+      <!-- Right Sticky Dashboard Rail -->
+      <aside class="side-rail">
+        <section class="rail-panel" id="panel-ranking" aria-labelledby="ranking-heading">
+          <div class="panel-head">
+            <h2 class="panel-title" id="ranking-heading"></h2>
+            <span class="panel-meta" id="ranking-updated"></span>
+          </div>
+          <p class="panel-sub" id="ranking-sub"></p>
+          <div class="rank-list" id="rank-list"></div>
+          <a href="#ranking-full" class="panel-footer-link" id="ranking-full-link"></a>
+        </section>
+
+        <section class="rail-panel" id="panel-tools" aria-labelledby="tools-heading">
+          <div class="panel-head">
+            <h2 class="panel-title" id="tools-heading"></h2>
+            <span class="panel-meta" id="tools-updated"></span>
+          </div>
+          <p class="panel-sub" id="tools-sub"></p>
+          <div class="company-tabs" id="company-tabs" role="tablist"></div>
+          <div id="company-content"></div>
+          <a href="#tools-full" class="panel-footer-link" id="tools-full-link"></a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile PWA Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="行動版導覽">
+    <button type="button" class="mob-tab-btn active" data-tab="brief">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span data-i18n="nav.brief">每日精選</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="ranking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span data-i18n="nav.ranking">模型排行</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="nav.tools">工具介紹</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-tab="brief" onclick="alert('封存頁將於正式版實作 / Archive page coming in full build')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+      <span data-i18n="nav.archive">封存</span>
+    </button>
+  </nav>
+
+  <script src="./mock-data.js"></script>
+  <script>
+    let lang = "zh";
+    let themeMode = "auto"; // auto | light | dark
+    let activeCompanyId = "anthropic";
+
+    function formatDelta(item) {
+      if (item.status === "new") return { cls: "new", text: "NEW" };
+      if (item.status === "up") return { cls: "up", text: "▲ " + item.delta };
+      if (item.status === "down") return { cls: "down", text: "▼ " + Math.abs(item.delta) };
+      return { cls: "same", text: "—" };
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const d = window.MOCK_DATA[lang];
+      const iconEl = document.getElementById("theme-icon");
+      const labelEl = document.getElementById("theme-label");
+      if (themeMode === "auto") {
+        root.removeAttribute("data-theme");
+        iconEl.textContent = "◐";
+        labelEl.textContent = d.controls.themeAuto;
+      } else if (themeMode === "light") {
+        root.setAttribute("data-theme", "light");
+        iconEl.textContent = "☀";
+        labelEl.textContent = d.controls.themeLight;
+      } else {
+        root.setAttribute("data-theme", "dark");
+        iconEl.textContent = "☾";
+        labelEl.textContent = d.controls.themeDark;
+      }
+    }
+
+    function render() {
+      const d = window.MOCK_DATA[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const keys = el.dataset.i18n.split(".");
+        let val = d;
+        keys.forEach(k => val = val[k]);
+        el.textContent = val;
+      });
+
+      document.getElementById("btn-lang").textContent = d.controls.langLabel;
+      applyTheme();
+
+      // Brief header
+      document.getElementById("brief-date").textContent = d.date;
+      document.getElementById("brief-readtime").textContent = d.readTime;
+      document.getElementById("brief-heading").textContent = d.sections.briefTitle;
+      document.getElementById("brief-sub").textContent = d.sections.briefSub;
+
+      // Mobile glance cards
+      const topModel = d.rankings[0];
+      const topDelta = formatDelta(topModel);
+      const featComp = d.companies[0];
+      document.getElementById("mobile-glance").innerHTML = `
+        <button type="button" class="glance-card" data-jump="ranking">
+          <span class="glance-kicker">${d.sections.rankingTitle} #1</span>
+          <span class="glance-main">${topModel.name}</span>
+          <span class="glance-sub">${topModel.score} (${topDelta.text})</span>
+        </button>
+        <button type="button" class="glance-card" data-jump="tools">
+          <span class="glance-kicker">${d.sections.toolsTitle}</span>
+          <span class="glance-main">${featComp.tools[0].name}</span>
+          <span class="glance-sub">${featComp.name}</span>
+        </button>
+      `;
+      document.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => setMobileTab(btn.dataset.jump));
+      });
+
+      // News list
+      document.getElementById("news-list").innerHTML = d.news.map(item => `
+        <article class="news-item">
+          <div class="news-source">${item.source}</div>
+          <h2 class="news-headline">${item.title}</h2>
+          <p class="news-summary">${item.summary}</p>
+          <div class="news-why">
+            <div class="news-why-label">${d.sections.whyLabel}</div>
+            <p class="news-why-text">${item.why}</p>
+          </div>
+          <a class="news-link" href="${item.url}">${d.sections.sourceLink}</a>
+        </article>
+      `).join("");
+
+      // Ranking panel
+      document.getElementById("ranking-heading").textContent = d.sections.rankingTitle;
+      document.getElementById("ranking-updated").textContent = d.weeklyUpdated;
+      document.getElementById("ranking-sub").textContent = d.sections.rankingSub;
+      document.getElementById("ranking-full-link").textContent = d.sections.rankingFull;
+
+      document.getElementById("rank-list").innerHTML = d.rankings.map(r => {
+        const delta = formatDelta(r);
+        return `
+          <div class="rank-row">
+            <div class="rank-num">${r.rank}</div>
+            <div class="rank-info">
+              <div class="rank-name">${r.name}</div>
+              <div class="rank-company">${r.company}</div>
+            </div>
+            <div class="rank-score">${r.score}</div>
+            <div class="delta ${delta.cls}">${delta.text}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Tool Directory panel
+      document.getElementById("tools-heading").textContent = d.sections.toolsTitle;
+      document.getElementById("tools-updated").textContent = d.weeklyUpdated;
+      document.getElementById("tools-sub").textContent = d.sections.toolsSub;
+      document.getElementById("tools-full-link").textContent = d.sections.toolsFull;
+
+      document.getElementById("company-tabs").innerHTML = d.companies.map(c => `
+        <button type="button" role="tab" aria-selected="${c.id === activeCompanyId}" class="company-tab ${c.id === activeCompanyId ? "active" : ""}" data-company="${c.id}">
+          ${c.name}
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".company-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCompanyId = btn.dataset.company;
+          render();
+        });
+      });
+
+      const comp = d.companies.find(c => c.id === activeCompanyId) || d.companies[0];
+      document.getElementById("company-content").innerHTML = `
+        <div class="dir-group-label">${d.sections.modelsLabel}</div>
+        ${comp.models.map(m => `
+          <div class="dir-item">
+            <div class="dir-item-top">
+              <span class="dir-item-name">${m.name}</span>
+              <span class="rank-badge">${d.sections.rankPrefix}${m.rank}</span>
+            </div>
+            <p class="dir-item-desc">${m.desc}</p>
+          </div>
+        `).join("")}
+        <div class="dir-group-label">${d.sections.toolsLabel}</div>
+        ${comp.tools.map(t => `
+          <div class="dir-item">
+            <div class="dir-item-top">
+              <span class="dir-item-name">${t.name}</span>
+            </div>
+            <p class="dir-item-desc">${t.desc}</p>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function setMobileTab(tab) {
+      document.body.dataset.mobileTab = tab;
+      document.querySelectorAll(".mob-tab-btn[data-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab && !b.hasAttribute("onclick"));
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      render();
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const order = ["auto", "light", "dark"];
+      themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+      applyTheme();
+    });
+
+    document.querySelectorAll(".mob-tab-btn[data-tab]").forEach(btn => {
+      if (!btn.hasAttribute("onclick")) {
+        btn.addEventListener("click", () => setMobileTab(btn.dataset.tab));
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

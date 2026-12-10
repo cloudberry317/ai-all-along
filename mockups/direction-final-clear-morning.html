@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI All Along — 晴空紙白（Clear Morning）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Clear Morning Palette — Light */
+      --canvas: #F7F9FC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5FA;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --accent: #0284C7;
+      --accent-soft: #E0F2FE;
+      --accent-bar: #BAE6FD;
+      --hairline: rgba(15, 23, 42, 0.06);
+      --divider: rgba(15, 23, 42, 0.07);
+      --up: #059669;
+      --up-bg: #ECFDF5;
+      --down: #DC2626;
+      --down-bg: #FEF2F2;
+      --new-fg: #0284C7;
+      --new-bg: #E0F2FE;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #0B1220;
+        --surface: #111B2E;
+        --surface-subtle: #18253D;
+        --ink: #F1F5F9;
+        --ink-secondary: #B6C5D9;
+        --ink-muted: #7C92B0;
+        --accent: #38BDF8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --accent-bar: rgba(56, 189, 248, 0.28);
+        --hairline: rgba(241, 245, 249, 0.07);
+        --divider: rgba(241, 245, 249, 0.08);
+        --up: #34D399;
+        --up-bg: rgba(52, 211, 153, 0.14);
+        --down: #F87171;
+        --down-bg: rgba(248, 113, 113, 0.14);
+        --new-fg: #38BDF8;
+        --new-bg: rgba(56, 189, 248, 0.14);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --canvas: #0B1220;
+      --surface: #111B2E;
+      --surface-subtle: #18253D;
+      --ink: #F1F5F9;
+      --ink-secondary: #B6C5D9;
+      --ink-muted: #7C92B0;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-bar: rgba(56, 189, 248, 0.28);
+      --hairline: rgba(241, 245, 249, 0.07);
+      --divider: rgba(241, 245, 249, 0.08);
+      --up: #34D399;
+      --up-bg: rgba(52, 211, 153, 0.14);
+      --down: #F87171;
+      --down-bg: rgba(248, 113, 113, 0.14);
+      --new-fg: #38BDF8;
+      --new-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.68;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Desktop Shell: Left Sidebar + Clean Bento Canvas */
+    .shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--hairline);
+      padding: 28px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-tagline {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .side-nav {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .side-nav a {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .side-nav a:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+    .side-nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Signature Element: Companion Reading Progress Card in Left Sidebar */
+    .side-progress {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+    }
+    .side-progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .side-progress-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .side-progress-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .side-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .side-step {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--divider);
+      transition: background 0.25s ease;
+    }
+    .side-step.done {
+      background: var(--accent);
+    }
+    .side-progress-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .side-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-ctrl-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .side-ctrl-btn:hover {
+      color: var(--ink);
+    }
+
+    /* Mobile-only chrome hidden on desktop */
+    .mobile-header, .mobile-progress-bar, .mobile-glance, .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Main Dashboard Canvas */
+    .main-canvas {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 34px 72px;
+    }
+
+    .welcome-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .welcome-tip.hidden { display: none; }
+    .welcome-dismiss {
+      flex-shrink: 0;
+      border: none;
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .canvas-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .canvas-date {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .read-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Clean Bento Grid */
+    .bento-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(300px, 0.92fr);
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Crisp top reading progress line on Daily Brief panel */
+    .brief-top-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 3px;
+      background: var(--surface-subtle);
+    }
+    .brief-top-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--accent);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .panel-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Equal-Weight Daily Brief Items (Clean editorial rhythm, no nested card clutter) */
+    .brief-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .news-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+    }
+    .news-item:first-child { padding-top: 2px; }
+    .news-item:last-child { padding-bottom: 2px; border-bottom: none; }
+
+    .news-source {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .news-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      max-width: 64ch;
+    }
+    .news-summary {
+      margin: 0 0 13px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+      max-width: 64ch;
+    }
+    .news-why {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--accent);
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      max-width: 64ch;
+    }
+    .news-why strong {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+    .news-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 1px;
+    }
+    .news-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Model Ranking */
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .r-row {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .r-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .r-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .r-rank {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      width: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+    .r-row:first-child .r-rank { color: var(--accent); }
+    .r-name {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .r-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .r-score {
+      font-weight: 700;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 42px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta.up { color: var(--up); background: var(--up-bg); }
+    .delta.down { color: var(--down); background: var(--down-bg); }
+    .delta.same { color: var(--ink-muted); background: var(--surface); }
+    .delta.new { color: var(--new-fg); background: var(--new-bg); }
+
+    .r-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 28px;
+    }
+    .r-company {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .r-bar-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .r-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-bar);
+    }
+    .r-row:first-child .r-bar-fill {
+      background: var(--accent);
+    }
+
+    /* Full-width 3-Column Tool Directory */
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .company-card {
+      background: var(--surface-subtle);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .company-name {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+    .dir-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 12px 0 6px;
+    }
+    .dir-label:first-of-type { margin-top: 0; }
+    .dir-entry {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .dir-entry:last-child { margin-bottom: 0; }
+    .dir-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .rank-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dir-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Mobile Layout (< 1024px): Direction 1 PWA Architecture */
+    @media (max-width: 1023px) {
+      .shell { display: block; }
+      .sidebar { display: none; }
+
+      .mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .mob-ctrls { display: flex; gap: 6px; }
+      .mob-btn {
+        height: 32px;
+        padding: 0 11px;
+        border-radius: 999px;
+        border: none;
+        background: var(--surface-subtle);
+        color: var(--ink-secondary);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .mobile-progress-bar {
+        position: sticky;
+        top: 56px;
+        z-index: 39;
+        display: block;
+        height: 3px;
+        background: var(--surface-subtle);
+      }
+      .mobile-progress-fill {
+        height: 100%;
+        width: 25%;
+        background: var(--accent);
+        transition: width 0.25s ease;
+      }
+
+      .main-canvas {
+        padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
+      }
+      .welcome-tip { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+      .mobile-glance {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .glance-card {
+        background: var(--surface);
+        border: 1px solid var(--hairline);
+        border-radius: 14px;
+        padding: 12px 14px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .glance-kicker { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+      .glance-main { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .glance-sub { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+      .bento-top { display: block; }
+      .panel { padding: 18px 16px; border-radius: 16px; }
+      .brief-top-progress { display: none; }
+      .company-grid { grid-template-columns: 1fr; }
+
+      body[data-mob-tab="brief"] #panel-ranking,
+      body[data-mob-tab="brief"] #panel-tools { display: none; }
+
+      body[data-mob-tab="ranking"] #panel-brief,
+      body[data-mob-tab="ranking"] #panel-tools,
+      body[data-mob-tab="ranking"] .mobile-glance,
+      body[data-mob-tab="ranking"] .canvas-top { display: none; }
+
+      body[data-mob-tab="tools"] #panel-brief,
+      body[data-mob-tab="tools"] #panel-ranking,
+      body[data-mob-tab="tools"] .mobile-glance,
+      body[data-mob-tab="tools"] .canvas-top { display: none; }
+
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--hairline);
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      }
+      .mob-tab-btn {
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 4px;
+        font-size: 11.5px;
+        font-weight: 600;
+        border-radius: 10px;
+      }
+      .mob-tab-btn.active {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .mob-tab-btn svg { width: 20px; height: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body data-mob-tab="brief">
+  <header class="mobile-header">
+    <a href="#top" class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 16a8 8 0 0 1 16 0" />
+          <circle cx="12" cy="16" r="2.2" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <span data-i18n="siteName">AI All Along</span>
+    </a>
+    <div class="mob-ctrls">
+      <button type="button" class="mob-btn" id="mob-lang">EN</button>
+      <button type="button" class="mob-btn" id="mob-theme">◐ 系統</button>
+    </div>
+  </header>
+  <div class="mobile-progress-bar" aria-hidden="true">
+    <div class="mobile-progress-fill" id="mob-progress-fill"></div>
+  </div>
+
+  <div class="shell" id="top">
+    <aside class="sidebar">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 16a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="16" r="2.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span data-i18n="siteName">AI All Along</span>
+        </a>
+        <p class="brand-tagline" id="side-tagline"></p>
+
+        <nav class="side-nav" aria-label="主要導覽">
+          <a href="#top" class="active" data-i18n="nav.home">首頁</a>
+          <a href="#panel-brief" data-i18n="nav.brief">每日精選</a>
+          <a href="#panel-ranking" data-i18n="nav.ranking">模型排行</a>
+          <a href="#panel-tools" data-i18n="nav.tools">工具介紹</a>
+          <a href="#archive" data-i18n="nav.archive">封存</a>
+          <a href="#about" data-i18n="nav.about">關於</a>
+        </nav>
+
+        <!-- Signature 5-Minute Companion Progress Widget -->
+        <div class="side-progress" aria-live="polite">
+          <div class="side-progress-top">
+            <span class="side-progress-label" id="side-prog-label">今日閱讀進度</span>
+            <span class="side-progress-count" id="side-prog-count">1 / 4</span>
+          </div>
+          <div class="side-steps" id="side-steps">
+            <span class="side-step done"></span>
+            <span class="side-step"></span>
+            <span class="side-step"></span>
+            <span class="side-step"></span>
+          </div>
+          <div class="side-progress-hint" id="side-prog-hint">約 4 分鐘讀完</div>
+        </div>
+      </div>
+
+      <div class="side-controls">
+        <button type="button" class="side-ctrl-btn" id="desk-lang">
+          <span id="desk-lang-cap">切換語言</span>
+          <strong id="desk-lang-val">EN</strong>
+        </button>
+        <button type="button" class="side-ctrl-btn" id="desk-theme">
+          <span id="desk-theme-cap">顯示模式</span>
+          <strong id="desk-theme-val">◐ 系統</strong>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-canvas">
+      <div class="welcome-tip" id="welcome-tip">
+        <span id="welcome-text"></span>
+        <button type="button" class="welcome-dismiss" id="welcome-dismiss"></button>
+      </div>
+
+      <div class="mobile-glance" id="mobile-glance"></div>
+
+      <div class="canvas-top">
+        <div class="canvas-date" id="canvas-date"></div>
+        <div class="read-pill" id="canvas-readtime"></div>
+      </div>
+
+      <div class="bento-top">
+        <section class="panel" id="panel-brief" aria-labelledby="brief-title">
+          <div class="brief-top-progress" aria-hidden="true">
+            <div class="brief-top-progress-fill" id="brief-top-fill"></div>
+          </div>
+          <div class="panel-head">
+            <h1 class="panel-title" id="brief-title"></h1>
+            <span class="panel-meta" id="brief-sub"></span>
+          </div>
+          <div class="brief-list" id="brief-list"></div>
+        </section>
+
+        <section class="panel" id="panel-ranking" aria-labelledby="ranking-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="ranking-title"></h2>
+            <span class="panel-meta" id="ranking-meta"></span>
+          </div>
+          <div class="ranking-list" id="ranking-list"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="panel-tools" aria-labelledby="tools-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="tools-title"></h2>
+          <span class="panel-meta" id="tools-meta"></span>
+        </div>
+        <div class="company-grid" id="company-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="行動版導覽">
+    <button type="button" class="mob-tab-btn active" data-mob-btn="brief">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span data-i18n="nav.brief">每日精選</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-btn="ranking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span data-i18n="nav.ranking">模型排行</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-btn="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="nav.tools">工具介紹</span>
+    </button>
+    <button type="button" class="mob-tab-btn" data-mob-btn="archive">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+      <span data-i18n="nav.archive">封存</span>
+    </button>
+  </nav>
+
+  <script src="./mock-data.js"></script>
+  <script>
+    let lang = "zh";
+    let themeMode = "auto";
+    let activeNewsIdx = 0;
+
+    function fmtDelta(r) {
+      if (r.status === "new") return { cls: "new", text: "NEW" };
+      if (r.status === "up") return { cls: "up", text: "▲ " + r.delta };
+      if (r.status === "down") return { cls: "down", text: "▼ " + Math.abs(r.delta) };
+      return { cls: "same", text: "—" };
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const d = window.MOCK_DATA[lang];
+      let icon = "◐", label = d.controls.themeAuto;
+      if (themeMode === "auto") root.removeAttribute("data-theme");
+      else if (themeMode === "light") { root.setAttribute("data-theme", "light"); icon = "☀"; label = d.controls.themeLight; }
+      else { root.setAttribute("data-theme", "dark"); icon = "☾"; label = d.controls.themeDark; }
+      document.getElementById("desk-theme-val").textContent = icon + " " + label;
+      document.getElementById("mob-theme").textContent = icon + " " + label;
+    }
+
+    function updateProgress(idx) {
+      const total = window.MOCK_DATA[lang].news.length;
+      activeNewsIdx = Math.max(0, Math.min(total - 1, idx));
+      const pct = Math.round(((activeNewsIdx + 1) / total) * 100);
+      document.getElementById("brief-top-fill").style.width = pct + "%";
+      document.getElementById("mob-progress-fill").style.width = pct + "%";
+      document.getElementById("side-prog-count").textContent = (activeNewsIdx + 1) + " / " + total;
+      document.querySelectorAll(".side-step").forEach((el, i) => {
+        el.classList.toggle("done", i <= activeNewsIdx);
+      });
+    }
+
+    function render() {
+      const d = window.MOCK_DATA[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        let v = d;
+        el.dataset.i18n.split(".").forEach(k => v = v[k]);
+        el.textContent = v;
+      });
+
+      document.getElementById("side-tagline").textContent = d.tagline;
+      document.getElementById("side-prog-label").textContent = lang === "zh" ? "今日閱讀進度" : "Today's progress";
+      document.getElementById("side-prog-hint").textContent = d.readTime;
+      document.getElementById("desk-lang-cap").textContent = lang === "zh" ? "切換語言" : "Language";
+      document.getElementById("desk-theme-cap").textContent = lang === "zh" ? "顯示模式" : "Theme";
+      document.getElementById("desk-lang-val").textContent = d.controls.langLabel;
+      document.getElementById("mob-lang").textContent = d.controls.langLabel;
+      applyTheme();
+
+      document.getElementById("welcome-text").textContent = d.welcomeHint;
+      document.getElementById("welcome-dismiss").textContent = d.welcomeAction;
+      document.getElementById("canvas-date").textContent = d.date;
+      document.getElementById("canvas-readtime").textContent = d.readTime;
+
+      const topM = d.rankings[0], topD = fmtDelta(topM), featC = d.companies[0];
+      document.getElementById("mobile-glance").innerHTML = `
+        <button type="button" class="glance-card" data-jump="ranking">
+          <span class="glance-kicker">${d.sections.rankingTitle} #1</span>
+          <span class="glance-main">${topM.name}</span>
+          <span class="glance-sub">${topM.score} (${topD.text})</span>
+        </button>
+        <button type="button" class="glance-card" data-jump="tools">
+          <span class="glance-kicker">${d.sections.toolsTitle}</span>
+          <span class="glance-main">${featC.tools[0].name}</span>
+          <span class="glance-sub">${featC.name}</span>
+        </button>
+      `;
+      document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => setMobTab(b.dataset.jump)));
+
+      document.getElementById("brief-title").textContent = d.sections.briefTitle;
+      document.getElementById("brief-sub").textContent = d.sections.briefSub;
+      document.getElementById("brief-list").innerHTML = d.news.map((n, i) => `
+        <article class="news-item" data-idx="${i}">
+          <div class="news-source">${n.source}</div>
+          <h2 class="news-title">${n.title}</h2>
+          <p class="news-summary">${n.summary}</p>
+          <div class="news-why"><strong>${d.sections.whyLabel}</strong>${n.why}</div>
+          <a class="news-link" href="${n.url}">${d.sections.sourceLink}</a>
+        </article>
+      `).join("");
+      document.querySelectorAll(".news-item").forEach(el => {
+        el.addEventListener("click", () => updateProgress(Number(el.dataset.idx)));
+      });
+
+      document.getElementById("ranking-title").textContent = d.sections.rankingTitle;
+      document.getElementById("ranking-meta").textContent = d.weeklyUpdated;
+      const minS = 1340, maxS = 1425;
+      document.getElementById("ranking-list").innerHTML = d.rankings.map(r => {
+        const dl = fmtDelta(r);
+        const pct = Math.max(18, Math.min(100, Math.round(((r.score - minS) / (maxS - minS)) * 100)));
+        return `
+          <div class="r-row">
+            <div class="r-top">
+              <div class="r-left"><span class="r-rank">${r.rank}</span><span class="r-name">${r.name}</span></div>
+              <div class="r-right"><span class="r-score">${r.score}</span><span class="delta ${dl.cls}">${dl.text}</span></div>
+            </div>
+            <div class="r-sub">
+              <span class="r-company">${r.company}</span>
+              <div class="r-bar-track" aria-hidden="true"><div class="r-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("tools-title").textContent = d.sections.toolsTitle;
+      document.getElementById("tools-meta").textContent = d.weeklyUpdated;
+      document.getElementById("company-grid").innerHTML = d.companies.map(c => `
+        <div class="company-card">
+          <h3 class="company-name">${c.name}</h3>
+          <div class="dir-label">${d.sections.modelsLabel}</div>
+          ${c.models.map(m => `
+            <div class="dir-entry">
+              <div class="dir-head"><span>${m.name}</span><span class="rank-pill">${d.sections.rankPrefix}${m.rank}</span></div>
+              <p class="dir-desc">${m.desc}</p>
+            </div>
+          `).join("")}
+          <div class="dir-label">${d.sections.toolsLabel}</div>
+          ${c.tools.map(t => `
+            <div class="dir-entry">
+              <div class="dir-head"><span>${t.name}</span></div>
+              <p class="dir-desc">${t.desc}</p>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      updateProgress(activeNewsIdx);
+    }
+
+    function setMobTab(tab) {
+      if (tab === "archive") return;
+      document.body.dataset.mobTab = tab;
+      document.querySelectorAll("[data-mob-btn]").forEach(b => b.classList.toggle("active", b.dataset.mobBtn === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("scroll", () => {
+      const items = Array.from(document.querySelectorAll(".news-item"));
+      if (!items.length) return;
+      const triggerY = window.innerHeight * 0.42;
+      let current = 0;
+      items.forEach((el, idx) => {
+        if (el.getBoundingClientRect().top <= triggerY) current = idx;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        current = items.length - 1;
+      }
+      if (current !== activeNewsIdx) updateProgress(current);
+    }, { passive: true });
+
+    const toggleLang = () => { lang = lang === "zh" ? "en" : "zh"; render(); };
+    const toggleTheme = () => { const o = ["auto", "light", "dark"]; themeMode = o[(o.indexOf(themeMode) + 1) % 3]; applyTheme(); };
+
+    document.getElementById("desk-lang").addEventListener("click", toggleLang);
+    document.getElementById("mob-lang").addEventListener("click", toggleLang);
+    document.getElementById("desk-theme").addEventListener("click", toggleTheme);
+    document.getElementById("mob-theme").addEventListener("click", toggleTheme);
+    document.getElementById("welcome-dismiss").addEventListener("click", () => document.getElementById("welcome-tip").classList.add("hidden"));
+    document.querySelectorAll("[data-mob-btn]").forEach(b => b.addEventListener("click", () => setMobTab(b.dataset.mobBtn)));
+
+    render();
+  </script>
+</body>
+</html>
