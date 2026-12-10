@@ -28,13 +28,11 @@
 
 為了省免費額度，依工作難度用不同的模型（細節見 AGENTS.md「省額度」）：
 
-- 工作用 GitHub issue 記錄，開 issue 時標 `easy` 或 `hard`。
-- 審查與 `easy` 的工作交給 repo 裡設定好的子代理，自動用較省的模型：
-  - Claude Code：`.claude/agents/reviewer.md`、`.claude/agents/small-task.md`（都是 Sonnet 5.5）。
-  - Antigravity：`.agents/agents/reviewer.md`、`.agents/agents/small-task.md`（`flash`，即 Gemini 4 Hydrogen）。
-- `hard` 的工作在主對話做：Claude Code 選 Opus 5.5，Antigravity 選 Gemini 4 Neon。
-- 只用這四個模型：Opus 5.5、Sonnet 5.5、Gemini 4 Neon、Gemini 4 Hydrogen。
-- Antigravity 的定時審查（Automations）請選 Gemini 4 Hydrogen，因為它每 3 小時就會跑一次。
+- 工作用 GitHub issue 記錄。作者在 issue 和 PR 都標 `easy` 或 `hard`；什麼一定算 `hard` 見 AGENTS.md。
+- **做事和審查都看同一個難度**：`easy` 用小模型（Sonnet 5.5 / Gemini 4 Hydrogen），`hard` 用大模型（Opus 5.5 / Gemini 4 Neon）。
+- Claude Code：`.claude/agents/small-task.md`、`reviewer.md`（Sonnet 5.5）處理 `easy`；`reviewer-hard.md`（Opus 5.5）審 `hard`；`hard` 的工作在主對話選 Opus 5.5。
+- Antigravity：`.agents/agents/small-task.md`、`reviewer.md`（`flash`，即 Gemini 4 Hydrogen）處理 `easy`；`hard` 的工作和審查在主對話選 Gemini 4 Neon。
+- Antigravity 的定時審查（Automations）用 **Gemini 4 Neon** 當主模型：沒有 PR 時只花一點額度；`easy` 的 PR 交給 `reviewer` agent（Hydrogen）審，`hard` 的 PR 由 Neon 自己審。
 
 ## 程式碼審查流程
 

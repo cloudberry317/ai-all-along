@@ -35,19 +35,23 @@ AI 工具的免費額度有限，做事時照這些規則：
 1. **工作切小**：一個 issue / PR 只做一件小而明確的事。
 2. **只讀需要的檔案**：不要一開始就掃整個 repo；先讀本檔，再打開和這件工作有關的檔案。
 3. **審查只看改動**：用 `gh pr diff` 看 PR 的改動，加上必讀規則檔，不重讀整個 repo。
-4. **依難度選模型**：issue 標上 `easy` 或 `hard` 標籤（作者開 issue 時標）。
+4. **依難度選模型，做事和審查都一樣**：issue 和 PR 都標 `easy` 或 `hard` 標籤（作者標）。
 
 本專案只用四個模型：Claude Opus 5.5、Claude Sonnet 5.5、Gemini 4 Neon、Gemini 4 Hydrogen。
 
-| 工作 | Claude Code | Antigravity |
+| 難度 | Claude Code（做事 / 審查） | Antigravity（做事 / 審查） |
 | --- | --- | --- |
-| 審查 PR | `reviewer` 子代理（Sonnet 5.5） | `reviewer` agent（Gemini 4 Hydrogen） |
-| `easy`：錯字、文字、小調整 | `small-task` 子代理（Sonnet 5.5） | `small-task` agent（Gemini 4 Hydrogen） |
-| `hard`：設計、新功能、架構 | 主對話，選 Opus 5.5 | 主對話，選 Gemini 4 Neon |
+| `easy` | Sonnet 5.5：`small-task` / `reviewer` 子代理 | Gemini 4 Hydrogen：`small-task` / `reviewer` agent |
+| `hard` | Opus 5.5：主對話 / `reviewer-hard` 子代理 | Gemini 4 Neon：主對話（審查也在主對話做） |
+
+**一定算 `hard`**，就算標了 `easy` 也一樣：
+- 沒有標難度的 issue 或 PR。
+- 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
+- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`、`.agents/`。
+- 新功能或架構改動。
 
 子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
-Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模型名稱；`flash` 對應 Gemini 4 Hydrogen。不要用 `pro`（可能對應到清單外的模型），強的工作在主對話手動選 Gemini 4 Neon。
-沒有標難度的工作，先當成 `hard`。
+Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模型名稱：`flash` 對應 Gemini 4 Hydrogen；不要用 `pro`（可能對應到清單外的模型）。所以 Antigravity 的 `hard` 工作和審查都在選了 Gemini 4 Neon 的主對話裡做。
 
 ## 文件與名詞
 
