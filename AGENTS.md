@@ -26,6 +26,7 @@
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
 6. **一個 PR 只做一件事**，PR 說明寫清楚做了什麼、為什麼、怎麼驗證。
 7. **和擁有者溝通用繁體中文**，用不懂技術的人也看得懂的說法。
+8. **照分工做事**（見 docs/workflow.md「分工」）：spec、GLOSSARY、ADR 和規則檔只由 Claude Code 修改；網站畫面由 Antigravity 做；背後的自動化由 Claude Code 做。不是自己負責的部分，先提出再動手。
 
 ## 文件與名詞
 

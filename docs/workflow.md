@@ -13,6 +13,17 @@
 | **內容產生器** | GitHub Actions + Gemini | 每天 / 每週產生網站內容（不經 PR，見下方「自動內容」）。 |
 | **內容審查者** | GitHub Actions + 第二次 Gemini 呼叫 | 對自動產生的內容做 **內容審查**（見 ADR 0002）。 |
 
+## 分工
+
+| 工作 | 作者 | 審查者 |
+| --- | --- | --- |
+| spec、GLOSSARY、ADR、規則檔（AGENTS.md、workflow.md 等） | Claude Code | Antigravity |
+| 網站畫面：版面、樣式、PWA | Antigravity（內建瀏覽器，方便邊改邊看） | Claude Code |
+| 背後的自動化：抓新聞、呼叫 Gemini、內容審查、GitHub Actions | Claude Code | Antigravity |
+
+- spec 只由 Claude Code 修改，避免兩邊各寫各的。Antigravity 發現 spec 有問題時，先提出（PR 留言或告訴擁有者），不直接改。
+- 分工是起點，不是死規定；做了幾個 PR 覺得不順，擁有者可以調整。
+
 ## 程式碼審查流程
 
 1. **開工**：擁有者提出需求（在 Claude 專案、Claude Code 或 Antigravity 裡都可以）。
