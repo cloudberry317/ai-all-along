@@ -1,0 +1,82 @@
+# 開發工作流程 (Workflow)
+
+> 這份文件定義誰寫 code、誰審查、分支與 PR 的規則，以及什麼時候可以 merge。
+> 產品內容見 [spec.md](spec.md)，名詞見 [GLOSSARY.md](../GLOSSARY.md)，重大決定見 [adr/](adr/)。
+
+## 角色
+
+| 角色 | 由誰擔任 | 負責 |
+| --- | --- | --- |
+| **擁有者** | Cloudberry | 決定要做什麼、回答問題、最後決定是否 merge。只有擁有者可以 merge 到 `main`。 |
+| **作者 (Author)** | Claude Code 或 Antigravity | 開分支、寫 code 和文件、開 PR。 |
+| **審查者 (Reviewer)** | 另一個 AI 工具 | 對 PR 做 **程式碼審查**，留下審查意見。 |
+| **內容產生器** | GitHub Actions + Gemini | 每天 / 每週產生網站內容（不經 PR，見下方「自動內容」）。 |
+| **內容審查者** | GitHub Actions + 第二次 Gemini 呼叫 | 對自動產生的內容做 **內容審查**（見 ADR 0002）。 |
+
+## 分工
+
+| 工作 | 作者 | 審查者 |
+| --- | --- | --- |
+| spec、GLOSSARY、ADR、規則檔（AGENTS.md、workflow.md 等） | Claude Code | Antigravity |
+| 網站畫面：版面、樣式、PWA | Antigravity（內建瀏覽器，方便邊改邊看） | Claude Code |
+| 背後的自動化：抓新聞、呼叫 Gemini、內容審查、GitHub Actions | Claude Code | Antigravity |
+
+- spec 只由 Claude Code 修改，避免兩邊各寫各的。Antigravity 發現 spec 有問題時，先提出（PR 留言或告訴擁有者），不直接改。
+- 分工是起點，不是死規定；做了幾個 PR 覺得不順，擁有者可以調整。
+
+## 程式碼審查流程
+
+1. **開工**：擁有者提出需求（在 Claude 專案、Claude Code 或 Antigravity 裡都可以）。
+   如果需求會改變 spec 裡的決定，先更新 spec 或新增 ADR，再寫 code。
+2. **作者開分支**，一個 PR 只做一件事。
+3. **作者開 PR**：說明做了什麼、為什麼、怎麼驗證；把 PR 指派給擁有者。
+4. **審查者審查**：審查者必須是 *另一個* 工具。
+   - Claude Code 寫的 PR → Antigravity 審。
+   - Antigravity 寫的 PR → Claude Code 審。
+   - 審查重點：是否符合 spec 與 ADR、有沒有 bug、有沒有洩漏 secret、是否仍然免費、名詞是否和 GLOSSARY 一致。
+   - 審查結果以 PR 留言呈現，結尾寫明結論：`✅ 可以 merge` 或 `❌ 需要修改`。
+5. **作者修改**：依審查意見修正後再請審查者看一次。
+6. **擁有者 merge**：看過審查結論後，由擁有者在 GitHub（或 GitHub Desktop）按下 merge。AI 工具不可以自己 merge。
+
+### 可以 merge 的條件
+
+- 審查者結論是 `✅ 可以 merge`。
+- GitHub 上的檢查（Actions）都通過。
+- 擁有者看過並同意。
+
+## 分支與 PR 規則
+
+- `main` 永遠是可以上線的狀態，不直接 push 到 `main`（自動內容除外）。
+- 分支命名：
+  - Claude Code：`claude/<簡短主題>`
+  - Antigravity：`antigravity/<簡短主題>`
+  - 擁有者自己：隨意，例如 `cloudberry/<主題>`
+- **PR 標題與 commit 標題用英文**，用祈使句，例如 `Add daily brief page`。
+- PR 內文與 commit 內文可以用中文或英文。
+- 一律用 **Squash and merge**，讓 `main` 的歷史一個 PR 一個 commit。
+- merge 後刪除分支。
+
+## 自動內容
+
+依 spec 與 ADR 0001、0002：
+
+- **每日精選**（每天台灣時間早上）、**模型排行**與 **工具介紹**（每週）由 GitHub Actions 產生，
+  經 **內容審查** 通過後，直接 commit 到 `main` 並自動上線，不開 PR、不需要人工確認。
+- **工具提議** 例外：AI 每週找到的新工具以 PR 提出，走上面的程式碼審查流程，由擁有者決定是否加入 **工具清單**。
+- Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
+
+## 共用的 Skills
+
+兩個工具讀 skills 的位置不同，所以同一份 skills 放了兩份：
+
+- Claude Code 讀 `.claude/skills/`
+- Antigravity 讀 `.agents/skills/`
+
+兩份內容必須完全相同。修改或新增 skill 時，兩邊都要改；GitHub Actions 的 `Skills in sync` 檢查會在不一致時失敗。
+不用 symlink，因為 Windows + GitHub Desktop 預設會把 symlink 變成普通文字檔。
+
+## 規則檔
+
+- [AGENTS.md](../AGENTS.md)：所有 AI 工具共用的主要規則（Antigravity 會自動讀取）。
+- [CLAUDE.md](../CLAUDE.md)：只引用 AGENTS.md，再加 Claude Code 專用的補充。
+- 規則只寫在 AGENTS.md，避免兩份內容不同步。

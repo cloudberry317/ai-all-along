@@ -1,0 +1,27 @@
+name: Skills in sync
+
+on:
+  pull_request:
+    paths:
+      - ".claude/skills/**"
+      - ".agents/skills/**"
+  push:
+    branches: [main]
+    paths:
+      - ".claude/skills/**"
+      - ".agents/skills/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare .claude/skills and .agents/skills
+        run: |
+          if ! diff -r .claude/skills .agents/skills; then
+            echo "::error::.claude/skills (Claude Code) and .agents/skills (Antigravity) must be identical. Copy your change to both folders."
+            exit 1
+          fi
