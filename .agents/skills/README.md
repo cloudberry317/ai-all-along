@@ -1,6 +1,6 @@
 # Project skills
 
-Agent skills shared by everyone working on this repo (local Claude Code and cloud sessions). Each folder is copied unchanged from its upstream source, with its license kept beside it.
+Agent skills shared by everyone working on this repo (Claude Code, Antigravity and cloud sessions). Each folder is copied unchanged from its upstream source, with its license kept beside it.
 
 | Skill | Source | License |
 | --- | --- | --- |

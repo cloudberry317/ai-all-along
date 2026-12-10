@@ -24,6 +24,16 @@
 - spec 只由 Claude Code 修改，避免兩邊各寫各的。Antigravity 發現 spec 有問題時，先提出（PR 留言或告訴擁有者），不直接改。
 - 分工是起點，不是死規定；做了幾個 PR 覺得不順，擁有者可以調整。
 
+## 模型與額度
+
+為了省免費額度，依工作難度用不同的模型（細節見 AGENTS.md「省額度」）：
+
+- 工作用 GitHub issue 記錄。作者在 issue 和 PR 都標 `easy` 或 `hard`；什麼一定算 `hard` 見 AGENTS.md。
+- **做事和審查都看同一個難度**：`easy` 用小模型（Sonnet 5.5 / Gemini 4 Hydrogen），`hard` 用大模型（Opus 5.5 / Gemini 4 Neon）。
+- Claude Code：`.claude/agents/small-task.md`、`reviewer.md`（Sonnet 5.5）處理 `easy`；`reviewer-hard.md`（Opus 5.5）審 `hard`；`hard` 的工作在主對話選 Opus 5.5。
+- Antigravity：`.agents/agents/small-task.md`、`reviewer.md`（`flash`，即 Gemini 4 Hydrogen）處理 `easy`；`hard` 的工作和審查在主對話選 Gemini 4 Neon。
+- Antigravity 的定時審查（Automations）用 **Gemini 4 Neon** 當主模型：沒有 PR 時只花一點額度；`easy` 的 PR 交給 `reviewer` agent（Hydrogen）審，`hard` 的 PR 由 Neon 自己審。
+
 ## 程式碼審查流程
 
 1. **開工**：擁有者提出需求（在 Claude 專案、Claude Code 或 Antigravity 裡都可以）。
