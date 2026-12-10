@@ -170,7 +170,23 @@
     <p class="intro">三個簡約方向的靜態樣稿（皆為假資料）。每個樣稿內建「系統預設＋手動切換」深淺色模式與繁中／英文切換，電腦版與手機版有各自專屬排版。</p>
 
     <div class="cards" id="cards">
-      <div class="card active" data-src="./direction-1-daylight.html">
+      <div class="card active" data-src="./direction-final-sage-bento.html">
+        <div>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#EEF2EE"></span>
+            <span class="swatch" style="background:#2A6B4F"></span>
+            <span class="swatch" style="background:#0E1411"></span>
+          </div>
+          <h2>定案候選：礦石苔綠（電腦版 3 ＋手機版 1）</h2>
+          <p>結合電腦版左側導覽與三欄儀表板、手機版頂部速覽卡與底部導覽列；採用無邊框柔和色塊層次、等重每日精選與「今日 5 分鐘」陪伴進度線。</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn primary" data-preview="./direction-final-sage-bento.html">在下方預覽</button>
+          <a class="btn" href="./direction-final-sage-bento.html" target="_blank">開新分頁</a>
+        </div>
+      </div>
+
+      <div class="card" data-src="./direction-1-daylight.html">
         <div>
           <div class="swatch-row">
             <span class="swatch" style="background:#F6F9FC"></span>
@@ -220,7 +236,7 @@
     </div>
 
     <div class="preview-bar">
-      <strong id="preview-title">預覽中：方向一：晨光伴讀</strong>
+      <strong id="preview-title">預覽中：定案候選：礦石苔綠（電腦版 3 ＋手機版 1）</strong>
       <div class="viewport-switch">
         <button type="button" class="vp-btn active" id="vp-desktop">電腦版</button>
         <button type="button" class="vp-btn" id="vp-mobile">手機版 (390px)</button>
@@ -228,7 +244,7 @@
     </div>
 
     <div class="stage">
-      <iframe id="frame" src="./direction-1-daylight.html" title="樣稿預覽"></iframe>
+      <iframe id="frame" src="./direction-final-sage-bento.html" title="樣稿預覽"></iframe>
     </div>
   </div>
 
@@ -236,6 +252,7 @@
     const frame = document.getElementById("frame");
     const titleEl = document.getElementById("preview-title");
     const titles = {
+      "./direction-final-sage-bento.html": "預覽中：定案候選：礦石苔綠（電腦版 3 ＋手機版 1）",
       "./direction-1-daylight.html": "預覽中：方向一：晨光伴讀（Morning Light）",
       "./direction-2-thread.html": "預覽中：方向二：綠意軌跡（Quiet Thread）",
       "./direction-3-bento.html": "預覽中：方向三：星圖矩陣（Indigo Bento）"
