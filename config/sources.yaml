@@ -1,0 +1,58 @@
+# 精選來源清單（Source List）。擁有者 2026-12-11 選用推薦清單。
+# 格式見 docs/data-format.md。format 省略時是 rss；html 表示沒有 RSS，要讀新聞列表網頁。
+sources:
+  - id: openai
+    name: OpenAI
+    kind: official
+    lang: en
+    site: https://openai.com/news/
+    rss: https://openai.com/news/rss.xml
+  - id: google-ai
+    name: Google AI
+    kind: official
+    lang: en
+    site: https://blog.google/technology/ai/
+    rss: https://blog.google/technology/ai/rss/
+  - id: google-deepmind
+    name: Google DeepMind
+    kind: official
+    lang: en
+    site: https://deepmind.google/blog/
+    rss: https://deepmind.google/blog/rss.xml
+  - id: anthropic
+    name: Anthropic
+    kind: official
+    lang: en
+    site: https://www.anthropic.com/news
+    rss: https://www.anthropic.com/news
+    format: html
+  - id: techcrunch-ai
+    name: TechCrunch AI
+    kind: media
+    lang: en
+    site: https://techcrunch.com/category/artificial-intelligence/
+    rss: https://techcrunch.com/category/artificial-intelligence/feed/
+  - id: the-verge-ai
+    name: The Verge AI
+    kind: media
+    lang: en
+    site: https://www.theverge.com/ai-artificial-intelligence
+    rss: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+  - id: ars-technica-ai
+    name: Ars Technica AI
+    kind: media
+    lang: en
+    site: https://arstechnica.com/ai/
+    rss: https://arstechnica.com/ai/feed/
+  - id: mit-tech-review-ai
+    name: MIT Technology Review AI
+    kind: media
+    lang: en
+    site: https://www.technologyreview.com/topic/artificial-intelligence/
+    rss: https://www.technologyreview.com/topic/artificial-intelligence/feed
+  - id: ithome
+    name: iThome
+    kind: media
+    lang: zh
+    site: https://www.ithome.com.tw/
+    rss: https://www.ithome.com.tw/rss

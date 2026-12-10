@@ -1,0 +1,16 @@
+# 術語清單（Term List）。擁有者 2026-12-11 選用推薦清單。
+# 專業術語頁會為每個名詞寫中英文白話解釋（#23）。
+terms:
+  - {id: api, name: API}
+  - {id: mcp, name: MCP}
+  - {id: skill, name: Skill}
+  - {id: hook, name: Hook}
+  - {id: agent, name: Agent（代理）}
+  - {id: prompt, name: Prompt（提示詞）}
+  - {id: token, name: Token}
+  - {id: context-window, name: Context window（上下文長度）}
+  - {id: hallucination, name: 幻覺（Hallucination）}
+  - {id: multimodal, name: 多模態（Multimodal）}
+  - {id: open-weight, name: 開源權重模型（Open-weight）}
+  - {id: rag, name: RAG}
+  - {id: benchmark, name: Benchmark／Arena 排行}

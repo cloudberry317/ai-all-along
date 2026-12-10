@@ -1,0 +1,84 @@
+# 工具清單（Tool List）。擁有者 2026-12-11 選用推薦清單：9 家公司，功能區介紹 API、MCP、Skill、Hook、Agent。
+# arena_prefix：模型排行裡 model_name 的開頭，同一系列取最好的名次（名稱取自 2026-11-22 的 Arena 排行）。
+# features：專業術語的 id；#22 產生介紹時只寫這家公司真的有提供的。
+companies:
+  - id: anthropic
+    brand: Claude
+    company: Anthropic
+    models:
+      - {id: claude-opus, name: Opus, arena_prefix: ["Claude Opus"]}
+      - {id: claude-fable, name: Fable, arena_prefix: ["Claude Fable"]}
+      - {id: claude-sonnet, name: Sonnet, arena_prefix: ["Claude Sonnet"]}
+    tools:
+      - {id: claude, name: Claude, url: "https://claude.ai/"}
+      - {id: claude-code, name: Claude Code, url: "https://claude.com/product/claude-code"}
+    features: [api, mcp, skill, hook, agent]
+  - id: google
+    brand: Gemini
+    company: Google
+    models:
+      - {id: gemini-pro, name: Gemini 4, arena_prefix: ["Gemini 4"]}
+      - {id: gemini-flash, name: Gemini Flash, arena_prefix: ["Gemini 3.8 Flash", "Gemini 3.7 Flash", "Gemini 3.6 Flash", "Gemini 3.5 Flash"]}
+    tools:
+      - {id: gemini, name: Gemini, url: "https://gemini.google.com/"}
+      - {id: antigravity, name: Antigravity, url: "https://antigravity.google/"}
+      - {id: notebooklm, name: NotebookLM, url: "https://notebooklm.google.com/"}
+    features: [api, mcp, agent]
+  - id: openai
+    brand: ChatGPT
+    company: OpenAI
+    models:
+      - {id: gpt, name: GPT, arena_prefix: ["GPT-"]}
+    tools:
+      - {id: chatgpt, name: ChatGPT, url: "https://chatgpt.com/"}
+      - {id: codex, name: Codex, url: "https://openai.com/codex/"}
+      - {id: sora, name: Sora, url: "https://sora.com/"}
+    features: [api, mcp, agent]
+  - id: meta
+    brand: Meta AI
+    company: Meta
+    models:
+      - {id: meta-muse, name: Muse, arena_prefix: ["Muse"]}
+      - {id: llama, name: Llama, arena_prefix: ["Llama"]}
+    tools:
+      - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/"}
+    features: [api]
+  - id: xai
+    brand: Grok
+    company: xAI
+    models:
+      - {id: grok, name: Grok, arena_prefix: ["Grok"]}
+    tools:
+      - {id: grok-app, name: Grok, url: "https://grok.com/"}
+    features: [api]
+  - id: deepseek
+    brand: DeepSeek
+    company: DeepSeek
+    models:
+      - {id: deepseek, name: DeepSeek, arena_prefix: ["DeepSeek"]}
+    tools:
+      - {id: deepseek-chat, name: DeepSeek, url: "https://chat.deepseek.com/"}
+    features: [api]
+  - id: mistral
+    brand: Mistral
+    company: Mistral AI
+    models:
+      - {id: mistral, name: Mistral, arena_prefix: ["Mistral"]}
+    tools:
+      - {id: le-chat, name: Le Chat, url: "https://chat.mistral.ai/"}
+    features: [api, agent]
+  - id: microsoft
+    brand: Copilot
+    company: Microsoft
+    models: []
+    tools:
+      - {id: copilot, name: Copilot, url: "https://copilot.microsoft.com/"}
+      - {id: github-copilot, name: GitHub Copilot, url: "https://github.com/features/copilot"}
+    features: [mcp, agent]
+  - id: perplexity
+    brand: Perplexity
+    company: Perplexity
+    models: []
+    tools:
+      - {id: perplexity, name: Perplexity, url: "https://www.perplexity.ai/"}
+    features: [api]

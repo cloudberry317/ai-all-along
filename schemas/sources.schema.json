@@ -48,6 +48,12 @@
           "rss": {
             "type": "string",
             "pattern": "^https://"
+          },
+          "format": {
+            "enum": [
+              "rss",
+              "html"
+            ]
           }
         }
       }

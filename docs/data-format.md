@@ -125,6 +125,7 @@ sources:
     lang: en            # en / zh
     site: https://openai.com/news/
     rss: https://openai.com/news/rss.xml
+    # format: html   # 沒有 RSS 時，rss 填新聞列表網頁，程式改讀網頁
 
 # config/tools.yaml
 companies:
@@ -134,7 +135,7 @@ companies:
     models:
       - id: claude-opus
         name: Opus
-        arena_names: ["claude-opus-..."]   # 對應排行資料的 model_name，可多個
+        arena_prefix: ["Claude Opus"]      # 排行資料 model_name 的開頭，同系列取最好名次
     tools:
       - id: claude-code
         name: Claude Code
