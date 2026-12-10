@@ -1,0 +1,60 @@
+name: Auto merge
+
+# 符合 docs/workflow.md「自動 merge」條件的 PR，由這個流程按 merge。
+# AI 工具本身不按 merge。這個檔案在 .github/ 底下，改它的 PR 一律要擁有者手動 merge。
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_run:
+    workflows: ["PR checks"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR number to evaluate"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Collect PR numbers
+        id: prs
+        env:
+          EVENT: ${{ github.event_name }}
+          ISSUE_PR: ${{ github.event.issue.number }}
+          INPUT_PR: ${{ github.event.inputs.pr }}
+          RUN_PRS: ${{ toJson(github.event.workflow_run.pull_requests) }}
+        run: |
+          case "$EVENT" in
+            issue_comment) echo "list=$ISSUE_PR" >> "$GITHUB_OUTPUT" ;;
+            workflow_dispatch) echo "list=$INPUT_PR" >> "$GITHUB_OUTPUT" ;;
+            workflow_run) echo "list=$(echo "$RUN_PRS" | jq -r '[.[].number] | join(" ")')" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Evaluate and merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PRS: ${{ steps.prs.outputs.list }}
+        run: |
+          for pr in $PRS; do
+            bash scripts/ci/auto_merge.sh "$pr" || true
+          done

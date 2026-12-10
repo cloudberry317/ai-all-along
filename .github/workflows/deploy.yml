@@ -1,0 +1,41 @@
+name: Deploy site
+
+# 把 site/ 和 data/ 發布到 GitHub Pages（Settings → Pages 的來源已設為 GitHub Actions）。
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          if [ -d site ]; then cp -r site/. _site/; fi
+          if [ -d data ]; then mkdir -p _site/data && cp -r data/. _site/data/; fi
+          if [ ! -f _site/index.html ]; then
+            echo '<!doctype html><meta charset="utf-8"><title>AI All Along</title><p>AI All Along 準備中。</p>' > _site/index.html
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

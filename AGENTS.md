@@ -21,7 +21,7 @@
 
 1. **全部免費**：不可以加入需要付費的服務、套件或 API。用免費方案時，在 PR 說明額度限制。
 2. **不改 spec 就不改方向**：需求和 spec 或 ADR 衝突時，先問擁有者；決定後更新 spec 或新增 ADR，再寫 code。
-3. **不直接 push 到 `main`**，也不可以自己 merge PR。開 PR，交給另一個 AI 工具審查，由擁有者 merge（見 docs/workflow.md）。
+3. **不直接 push 到 `main`**，也不可以自己 merge PR。開 PR，交給另一個 AI 工具審查；符合條件的由 `Auto merge` 流程自動 merge，其餘由擁有者 merge（見 docs/workflow.md「自動 merge」）。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
 6. **一個 PR 只做一件事**，PR 說明寫清楚做了什麼、為什麼、怎麼驗證。
@@ -80,4 +80,4 @@ Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模�
 
 - 只審別的工具寫的 PR，不審自己寫的。
 - 檢查：符合 spec 與 ADR、正確性與 bug、secret 外洩、是否仍免費、名詞是否和 GLOSSARY 一致。
-- 以 PR 留言給出意見，結尾寫 `✅ 可以 merge` 或 `❌ 需要修改`。
+- 以 PR 留言給出意見，留言裡要有一行 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號），最後一行寫 `✅ 可以 merge` 或 `❌ 需要修改`，後面不要再加其他文字。自動 merge 靠這兩行判斷。
