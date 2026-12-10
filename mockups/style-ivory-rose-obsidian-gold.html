@@ -250,6 +250,26 @@
     body.sim-mobile[data-mob-tab="tools"] #zone-brief, body.sim-mobile[data-mob-tab="tools"] #zone-ranking, body.sim-mobile[data-mob-tab="tools"] .mobile-glance, body.sim-mobile[data-mob-tab="tools"] .canvas-header { display: none; }
     body.sim-mobile .mobile-bottom-nav { position: sticky; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr); background: color-mix(in srgb, var(--sidebar-bg) 95%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--hairline); padding: 6px 8px 8px; }
 
+
+    /* Real phones (≤ 700px): apply the phone layout automatically, no button needed.
+       The "電腦版" preview button adds .sim-desktop to force the desktop layout. */
+    @media (max-width: 700px) {
+      body:not(.sim-desktop) .shell { display: block; min-height: auto; }
+      body:not(.sim-desktop) .sidebar { display: none; }
+      body:not(.sim-desktop) .mobile-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: color-mix(in srgb, var(--canvas) 94%, transparent); backdrop-filter: blur(12px); }
+      body:not(.sim-desktop) .mobile-progress-bar { display: block; height: 2.5px; background: var(--hairline); }
+      body:not(.sim-desktop) .main-canvas { padding: 16px 18px 24px; }
+      body:not(.sim-desktop) .canvas-header { margin-bottom: 16px; padding-bottom: 12px; }
+      body:not(.sim-desktop) .mobile-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+      body:not(.sim-desktop) .upper-split { display: block; margin-bottom: 0; }
+      body:not(.sim-desktop) .tools-section { padding-top: 0; border-top: none; }
+      body:not(.sim-desktop) .company-grid { grid-template-columns: 1fr; gap: 24px; }
+      body:not(.sim-desktop)[data-mob-tab="brief"] #zone-ranking, body:not(.sim-desktop)[data-mob-tab="brief"] #zone-tools { display: none; }
+      body:not(.sim-desktop)[data-mob-tab="ranking"] #zone-brief, body:not(.sim-desktop)[data-mob-tab="ranking"] #zone-tools, body:not(.sim-desktop)[data-mob-tab="ranking"] .mobile-glance, body:not(.sim-desktop)[data-mob-tab="ranking"] .canvas-header { display: none; }
+      body:not(.sim-desktop)[data-mob-tab="tools"] #zone-brief, body:not(.sim-desktop)[data-mob-tab="tools"] #zone-ranking, body:not(.sim-desktop)[data-mob-tab="tools"] .mobile-glance, body:not(.sim-desktop)[data-mob-tab="tools"] .canvas-header { display: none; }
+      body:not(.sim-desktop) .mobile-bottom-nav { position: sticky; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr); background: color-mix(in srgb, var(--sidebar-bg) 95%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--hairline); padding: 6px 8px 8px; }
+    }
+
     .mob-ctrls { display: flex; gap: 10px; }
     .mob-btn { border: none; background: transparent; color: var(--ink-secondary); font-size: 12.5px; font-weight: 600; padding: 3px 6px; border-radius: var(--r-sm); }
     .mobile-progress-fill { height: 100%; width: 25%; background: var(--accent); transition: width 0.25s ease; }
@@ -528,8 +548,8 @@
     document.getElementById("desk-theme").onclick = toggleTheme;
     document.getElementById("mob-theme").onclick = toggleTheme;
     document.querySelectorAll("[data-mob-btn]").forEach(b => b.onclick = () => setMobTab(b.dataset.mobBtn));
-    document.getElementById("pv-desk").onclick = () => { document.body.classList.remove("sim-mobile"); document.getElementById("pv-desk").classList.add("active"); document.getElementById("pv-mob").classList.remove("active"); };
-    document.getElementById("pv-mob").onclick = () => { document.body.classList.add("sim-mobile"); document.getElementById("pv-mob").classList.add("active"); document.getElementById("pv-desk").classList.remove("active"); };
+    document.getElementById("pv-desk").onclick = () => { document.body.classList.remove("sim-mobile"); document.body.classList.add("sim-desktop"); document.getElementById("pv-desk").classList.add("active"); document.getElementById("pv-mob").classList.remove("active"); };
+    document.getElementById("pv-mob").onclick = () => { document.body.classList.add("sim-mobile"); document.body.classList.remove("sim-desktop"); document.getElementById("pv-mob").classList.add("active"); document.getElementById("pv-desk").classList.remove("active"); };
     render();
   </script>
 </body>

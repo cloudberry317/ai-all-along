@@ -167,17 +167,34 @@
 <body>
   <div class="wrap">
     <h1>AI All Along — 首頁設計樣稿</h1>
-    <p class="intro">三個簡約方向的靜態樣稿（皆為假資料）。每個樣稿內建「系統預設＋手動切換」深淺色模式與繁中／英文切換，電腦版與手機版有各自專屬排版。</p>
+    <p class="intro">第一個是定案樣稿，其他是挑選過程中的探索方向（皆為假資料）。每個樣稿內建「系統預設＋手動切換」深淺色模式與繁中／英文切換，電腦版與手機版有各自專屬排版。</p>
 
     <div class="cards" id="cards">
-      <div class="card active" data-src="./direction-final-clear-morning.html">
+      <div class="card active" data-src="./style-ivory-rose-obsidian-gold.html">
+        <div>
+          <div class="swatch-row">
+            <span class="swatch" style="background:#F3EAE0"></span>
+            <span class="swatch" style="background:#B84D69"></span>
+            <span class="swatch" style="background:#0F0E0D"></span>
+            <span class="swatch" style="background:#D4AF6A"></span>
+          </div>
+          <h2>定案：溫潤伴讀（淺色米白粉紅・深色黑金）</h2>
+          <p>正式網站照這個做，規格見 DESIGN.md。電腦版是左側欄加主畫面；手機打開會自動換成手機版（頂部列、今日速覽、底部導覽列）。</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn primary" data-preview="./style-ivory-rose-obsidian-gold.html">在下方預覽</button>
+          <a class="btn" href="./style-ivory-rose-obsidian-gold.html" target="_blank">開新分頁</a>
+        </div>
+      </div>
+
+      <div class="card" data-src="./direction-final-clear-morning.html">
         <div>
           <div class="swatch-row">
             <span class="swatch" style="background:#F7F9FC"></span>
             <span class="swatch" style="background:#0284C7"></span>
             <span class="swatch" style="background:#0B1220"></span>
           </div>
-          <h2>定案候選：晴空紙白（Clear Morning）</h2>
+          <h2>早期候選：晴空紙白（Clear Morning）</h2>
           <p>純淨冷白底配澄澈海藍（深色為深海夜藍）；電腦版左側導覽欄內建「今日閱讀進度」與三欄儀表板，手機版採頂部速覽卡與 PWA 底部導覽列。</p>
         </div>
         <div class="card-actions">
@@ -236,7 +253,7 @@
     </div>
 
     <div class="preview-bar">
-      <strong id="preview-title">預覽中：定案候選：晴空紙白（Clear Morning）</strong>
+      <strong id="preview-title">預覽中：定案：溫潤伴讀（淺色米白粉紅・深色黑金）</strong>
       <div class="viewport-switch">
         <button type="button" class="vp-btn active" id="vp-desktop">電腦版</button>
         <button type="button" class="vp-btn" id="vp-mobile">手機版 (390px)</button>
@@ -244,7 +261,7 @@
     </div>
 
     <div class="stage">
-      <iframe id="frame" src="./direction-final-clear-morning.html" title="樣稿預覽"></iframe>
+      <iframe id="frame" src="./style-ivory-rose-obsidian-gold.html" title="樣稿預覽"></iframe>
     </div>
   </div>
 
@@ -252,7 +269,8 @@
     const frame = document.getElementById("frame");
     const titleEl = document.getElementById("preview-title");
     const titles = {
-      "./direction-final-clear-morning.html": "預覽中：定案候選：晴空紙白（Clear Morning）",
+      "./style-ivory-rose-obsidian-gold.html": "預覽中：定案：溫潤伴讀（淺色米白粉紅・深色黑金）",
+      "./direction-final-clear-morning.html": "預覽中：早期候選：晴空紙白（Clear Morning）",
       "./direction-1-daylight.html": "預覽中：方向一：晨光伴讀（Morning Light）",
       "./direction-2-thread.html": "預覽中：方向二：綠意軌跡（Quiet Thread）",
       "./direction-3-bento.html": "預覽中：方向三：星圖矩陣（Indigo Bento）"
