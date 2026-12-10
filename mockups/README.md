@@ -2,10 +2,10 @@
 
 這裡放 3 個不同方向的 **AI All Along** 首頁靜態樣稿（使用假資料，未接資料流程），供擁有者挑選視覺與排版方向。
 
-## 定案候選
+## 定案方向（正式開發依據）
 
-- **[定案候選：晴空紙白（Clear Morning）](direction-final-clear-morning.html)**
-  純淨冷白底配澄澈海藍（深色為深海夜藍）；電腦版採左側導覽欄（內建「今日閱讀進度」）＋三欄工具儀表板，手機版採頂部速覽卡＋PWA 底部導覽列，每日精選等重排列。
+- **[定案樣稿：溫潤伴讀・淺色米白粉紅 × 深色黑金](style-ivory-rose-obsidian-gold.html)**
+- **[設計定案指南（DESIGN.md）](DESIGN.md)** 與 **[共用色票變數（design-tokens.css）](design-tokens.css)** — 後續所有頁面（首頁、封存、模型排行、工具介紹、關於）與 PWA 皆照此規格製作。
 
 ## 初期三個探索方向
 
