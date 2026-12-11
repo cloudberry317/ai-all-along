@@ -56,7 +56,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 - 拿不準的時候。
 
 子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
-Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模型名稱：`flash` 對應 Gemini 4 Hydrogen；不要用 `pro`（可能對應到清單外的模型）。所以 Antigravity 的 `hard` 工作和審查都在選了 Gemini 4 Neon 的主對話裡做。
+Antigravity 的設定只能選 `flash` / `pro` 等級，不能寫模型名稱：`flash` = Gemini 4 Hydrogen，`pro` = Gemini 4 Neon（Antigravity 選單上寫成「Gemini 4 Neon (Pro)」）。主對話和 Automations 選 Gemini 4 Neon (Pro)，`medium` 的工作和審查再交給設成 `flash` 的 agent；`hard` 的工作和審查在 Neon 的主對話裡做。
 
 ## 文件與名詞
 

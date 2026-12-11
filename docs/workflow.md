@@ -33,7 +33,7 @@
 - Claude Code：`.claude/agents/small-task.md`、`reviewer.md`（Sonnet 5.5）處理 `medium`；`reviewer-hard.md`（Opus 5.5）審 `hard`；`hard` 的工作在主對話選 Opus 5.5。
 - Antigravity：`.agents/agents/small-task.md`、`reviewer.md`（`flash`，即 Gemini 4 Hydrogen）處理 `medium`；`hard` 的工作和審查在主對話選 Gemini 4 Neon。
 - 思考程度（effort）所有模型都用 `medium`（見 AGENTS.md）。
-- Antigravity 的定時審查（Automations）用 **Gemini 4 Neon** 當主模型：沒有 PR 時只花一點額度；`medium` 的 PR 交給 `reviewer` agent（Hydrogen）審，`hard` 的 PR 由 Neon 自己審。
+- Antigravity 的定時輪（Automations）用 **Gemini 4 Neon (Pro)** 當主模型：沒有 PR 時只花一點額度；`medium` 的 PR 交給 `reviewer` agent（Hydrogen）審，`hard` 的 PR 由 Neon 自己審。
 
 ## 程式碼審查流程
 
