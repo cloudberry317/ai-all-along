@@ -171,7 +171,7 @@
   "terms": [
     {
       "id": "mcp",
-      "name":    {"zh": "MCP（模型上下文協定）", "en": "MCP (Model Context Protocol)"},
+      "name":    "MCP（模型上下文協定）",
       "what":    {"zh": "是什麼", "en": "What it is"},
       "who":     {"zh": "誰會用到", "en": "Who uses it"},
       "example": {"zh": "一個例子", "en": "An example"},
@@ -181,6 +181,7 @@
 }
 ```
 
+- `name` 只有一個字串，格式「英文（中文）」，中英文版都顯示它；`what`、`who`、`example` 才有中英文。
 - `is_new` 為 `true` 的術語是這週剛加入的，首頁「本週術語」顯示它；沒有就不顯示那一塊。
 
 ## 清單（`config/*.yaml`）

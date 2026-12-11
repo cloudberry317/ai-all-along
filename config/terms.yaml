@@ -1,13 +1,14 @@
 # 術語清單（Term List）。擁有者 2026-12-11 勾選 10 個。
-# 專業術語頁會為每個名詞寫中英文白話解釋（#23）。
+# AI 術語頁會為每個名詞寫中英文白話解釋（#23）。
+# 名稱格式一律「英文（中文）」，中英切換都顯示同一個名稱。
 terms:
-  - {id: api, name: API}
-  - {id: mcp, name: MCP}
-  - {id: skill, name: Skill}
-  - {id: hook, name: Hook}
-  - {id: agent, name: Agent（代理）}
-  - {id: prompt, name: Prompt（提示詞）}
-  - {id: token, name: Token}
-  - {id: context-window, name: Context window（上下文長度）}
-  - {id: hallucination, name: 幻覺（Hallucination）}
-  - {id: benchmark, name: Benchmark／Arena 排行}
+  - {id: api, name: "API（應用程式介面）"}
+  - {id: mcp, name: "MCP（模型上下文協定）"}
+  - {id: skill, name: "Skill（技能）"}
+  - {id: hook, name: "Hook（掛勾）"}
+  - {id: agent, name: "Agent（AI 代理人）"}
+  - {id: prompt, name: "Prompt（提示詞）"}
+  - {id: token, name: "Token（詞元）"}
+  - {id: context-window, name: "Context Window（上下文長度）"}
+  - {id: hallucination, name: "Hallucination（幻覺）"}
+  - {id: benchmark, name: "Benchmark（基準測試）"}
