@@ -64,12 +64,16 @@ _Avoid_: feeds、訂閱清單
 ### 排行
 
 **排行類別 (Ranking Category)**:
-**模型排行** 的分類，共 5 類，依顯示順序：聊天 (Chat)、AI 代理 (Agents)、程式 (Coding)、畫圖 (Images)、影片 (Video)。每類對應 Arena 的一張排行榜。
+**模型排行** 的分類，共 5 類，依顯示順序：聊天 (Chat)、AI 代理 (Agents)、做網頁 (Web Apps)、畫圖 (Images)、影片 (Video)。每類對應 Arena 的一張排行榜。
 _Avoid_: 分組、項目
 
 **聊天 (Chat)**:
 Arena 的文字聊天總排名；首頁顯示的就是這一張的前 5 名。
 _Avoid_: 總分、自己算的綜合分數（我們不自己合併各類分數）
+
+**做網頁 (Web Apps)**:
+Arena 的 WebDev 排行：請 AI 用一句話做出網頁或小 App，由真人投票看誰做得好。不是一般寫程式的排行；AI 自己動手完成多步驟工作的能力看 **AI 代理**。資料裡的 id 沿用 `coding`。
+_Avoid_: 程式、Coding、寫程式（和 **產品類型** 的「寫程式」混淆）
 
 ### 各家 AI
 
