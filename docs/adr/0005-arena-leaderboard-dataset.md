@@ -6,7 +6,7 @@
 用法：
 
 - 分割 `latest`，類別 `overall`。**模型排行** 用 5 個子集，對應 5 張 **排行類別**（2026-12-11 更新）：
-  - 聊天：`text_style_control`（Arena 網站預設看的文字排行，也是首頁的「綜合」）
+  - 聊天：`text_style_control`（Arena 網站預設看的文字排行，首頁也顯示這一張）
   - AI 代理：`agent`（只用總榜，不用 `agent_*` 細項）
   - 程式：`webdev`
   - 畫圖：`text_to_image`

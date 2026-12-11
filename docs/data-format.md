@@ -8,7 +8,9 @@
 - **正式內容**：只在 `content` 分支的 `data/`，由內容排程寫入。部署時和 `main` 的 `site/` 合在一起發布。
 - **範例資料**：在 `main` 的 `data/sample/`，路徑和格式與正式內容相同（例如 `data/sample/brief/latest.json`），只給開發畫面用。
 - **起始內容**：在 `main` 的 `data/seed/tools/latest.json`、`data/seed/terms/latest.json`，是事先寫好、擁有者看過的產品介紹、比較表和術語解釋（模型是空的，等排行資料）。每週更新第一次執行、`content` 分支還沒有這些檔案時，從起始內容開始，只補新的項目和模型。
-- 網站讀 `data/<種類>/latest.json`；本機開發時可以改讀 `data/sample/`。正式內容還沒產生前，網站顯示「準備中」。
+- 網站讀 `data/<種類>/latest.json`，找不到就顯示「準備中」。**不可以**在讀不到正式內容時改讀範例資料。
+- 讀檔只用網站骨架（`site/app.js`）提供的共用函式。網址加上 `?sample=1` 時，這個函式才改讀 `data/sample/<種類>/latest.json`，給開發和審查畫面用；正式網站不放這個參數的連結。
+- 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、各家 AI）。
 
 ## 共通規則
 
@@ -214,5 +216,5 @@ companies:
 # config/terms.yaml
 terms:
   - id: mcp
-    name: MCP
+    name: "MCP（模型上下文協定）"   # 英文（中文），切換語言時不變
 ```
