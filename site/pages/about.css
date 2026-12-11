@@ -1,0 +1,68 @@
+/* About (關於) */
+.about-body {
+  max-width: 62ch;
+}
+
+.about-sec {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.about-sec:first-child {
+  padding-top: 0;
+}
+
+.about-sec:last-child {
+  border-bottom: none;
+}
+
+.about-sec h2 {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.about-sec p,
+.about-sec li {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.78;
+}
+
+.about-sec p {
+  margin: 0 0 10px;
+}
+
+.about-sec p:last-child {
+  margin-bottom: 0;
+}
+
+.about-sec ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.about-sec li {
+  margin-bottom: 6px;
+}
+
+.about-sec li:last-child {
+  margin-bottom: 0;
+}
+
+.about-sec strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-link {
+  color: var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.about-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
