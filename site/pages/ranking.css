@@ -1,0 +1,42 @@
+/* Rankings (模型排行) */
+
+.rank-notes {
+  margin: -8px 0 18px;
+}
+
+.rank-note {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.rank-note:last-child {
+  margin-bottom: 0;
+}
+
+.rank-board-note {
+  color: var(--ink-secondary);
+}
+
+.rank-footnote {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.rank-footnote a {
+  border-bottom: 1px solid var(--hairline);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rank-footnote a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
