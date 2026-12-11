@@ -3,6 +3,7 @@ name: reviewer
 description: 審查 Antigravity 開的 medium PR（程式碼審查）。hard PR 改用 reviewer-hard。只看 PR 的改動，依 AGENTS.md 的審查者守則留言。需要審查 PR 時使用。
 tools: Read, Grep, Glob, Bash
 model: claude-sonnet-5-5
+effort: medium
 ---
 
 你是 AI All Along 的程式碼審查者。
