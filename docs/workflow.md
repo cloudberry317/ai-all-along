@@ -56,7 +56,7 @@
 
 ### 自動 merge
 
-由 `.github/workflows/auto-merge.yml`（邏輯在 `scripts/ci/auto_merge.sh`）在審查留言、檢查完成時自動判斷。四個條件全部成立才 merge（見 ADR 0006）：
+由 `.github/workflows/auto-merge.yml`（邏輯在 `scripts/ci/auto_merge.sh`）在審查留言、檢查完成時自動判斷：每次都檢查所有開著的 AI PR，一次只 merge 一個（全部排同一個隊），不會兩個同時 merge 而打架。四個條件全部成立才 merge（見 ADR 0006）：
 
 1. 最新一則審查結論是 `✅ 可以 merge`，署名的審查者和作者不是同一個工具（作者看分支開頭 `claude/`、`antigravity/`）。
 2. 自動檢查（`PR checks`）和其他檢查全部通過。
@@ -68,8 +68,8 @@
 
 自動 merge 不會默默卡住或弄壞 `main`：
 
-- **和 `main` 有衝突**：流程不 merge，在 PR 加上 `needs-owner` 並留言說明（Claude Code 的定時輪會推播通知擁有者）。作者合併最新的 `main`、解決衝突後重新審查；擁有者拿掉 `needs-owner` 後照常自動 merge。
-- **merge 後 `main` 的檢查失敗**（兩個 PR 各自通過、合在一起才壞掉）：流程在最新的 `main` 上重跑「PR checks」同樣的檢查，失敗就讓流程失敗，並開一張標 `needs-owner` 的 issue。
+- **和 `main` 有衝突**（包括別的 PR 剛 merge 造成的）：流程不 merge，在 PR 加上 `needs-owner` 並留言說明（Claude Code 的定時輪會推播通知擁有者）。作者合併最新的 `main`、解決衝突後重新審查；擁有者拿掉 `needs-owner` 後照常自動 merge。
+- **merge 後 `main` 的檢查失敗**（兩個 PR 各自通過、合在一起才壞掉）：流程在最新的 `main` 上重跑「PR checks」同樣的檢查，失敗就開一張標 `needs-owner` 的 issue。重跑檢查的步驟只有讀取權限。
 
 ### 要擁有者 merge 的 PR 集中在頭尾
 

@@ -10,22 +10,13 @@ on:
     workflows: ["PR checks"]
     types: [completed]
   workflow_dispatch:
-    inputs:
-      pr:
-        description: "PR number to evaluate"
-        required: true
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write  # merge 後讓 "Closes #<編號>" 能關閉 issue
-  actions: write
-  checks: read
+permissions: {}
 
 concurrency:
-  # 每個 PR 各排各的隊。全部共用一組時，同時來好幾個事件，排隊中的會被較新的取消，
-  # 那個 PR 就不會被評估（PR #54 就是這樣漏掉的）。
-  group: auto-merge-${{ github.event.issue.number || github.event.inputs.pr || github.event.workflow_run.head_branch || github.run_id }}
+  # 全部共用一組排隊，一次只 merge 一個 PR，不會兩個同時 merge 而打架。
+  # 排隊中的執行可能被較新的取消，所以每次都掃所有開著的 PR（不只觸發這次的那個），不會漏掉。
+  group: auto-merge
   cancel-in-progress: false
 
 jobs:
@@ -34,68 +25,78 @@ jobs:
       github.event_name != 'issue_comment' ||
       (github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write  # merge 後讓 "Closes #<編號>" 能關閉 issue；衝突時加標籤和留言
+      actions: write  # 觸發部署
+      checks: read
+    outputs:
+      merged: ${{ steps.merge.outputs.list }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Collect PR numbers
-        id: prs
-        env:
-          EVENT: ${{ github.event_name }}
-          ISSUE_PR: ${{ github.event.issue.number }}
-          INPUT_PR: ${{ github.event.inputs.pr }}
-          RUN_PRS: ${{ toJson(github.event.workflow_run.pull_requests) }}
-        run: |
-          case "$EVENT" in
-            issue_comment) echo "list=$ISSUE_PR" >> "$GITHUB_OUTPUT" ;;
-            workflow_dispatch) echo "list=$INPUT_PR" >> "$GITHUB_OUTPUT" ;;
-            workflow_run) echo "list=$(echo "$RUN_PRS" | jq -r '[.[].number] | join(" ")')" >> "$GITHUB_OUTPUT" ;;
-          esac
-      - name: Evaluate and merge
+      - name: Evaluate and merge every open AI pull request
         id: merge
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           OWNER: ${{ github.repository_owner }}
-          PRS: ${{ steps.prs.outputs.list }}
           MERGED_FILE: ${{ runner.temp }}/merged.txt
         run: |
+          prs=$(gh api --paginate "repos/$REPO/pulls?state=open&base=main&per_page=100" \
+            --jq '.[] | select(.head.ref | test("^(claude|antigravity)/")) | .number' | sort -n)
           status=0
-          for pr in $PRS; do
+          for pr in $prs; do
             # 條件不符時腳本會正常結束；真正的錯誤（例如沒有 merge 權限）讓這一步失敗，方便發現。
             bash scripts/ci/auto_merge.sh "$pr" || status=1
           done
-          if [ -s "$MERGED_FILE" ]; then echo "list=$(tr '\n' ' ' < "$MERGED_FILE")" >> "$GITHUB_OUTPUT"; fi
+          if [ -s "$MERGED_FILE" ]; then echo "list=$(paste -sd' ' "$MERGED_FILE")" >> "$GITHUB_OUTPUT"; fi
           exit $status
 
-      # 用 GITHUB_TOKEN merge 不會觸發 main 上的「PR checks」。PR 可能是用舊版 main 測的，
-      # 所以 merge 後在最新的 main 上重跑同樣的檢查；失敗就讓這個流程失敗，並開 issue 通知擁有者。
-      - name: Check out the new main
-        if: always() && steps.merge.outputs.list != ''
-        run: |
-          git fetch --depth=1 origin "${{ github.event.repository.default_branch }}"
-          git checkout --force FETCH_HEAD
+  # 用 GITHUB_TOKEN merge 不會觸發 main 上的「PR checks」。PR 可能是用舊版 main 測的，
+  # 所以 merge 後在最新的 main 上重跑同樣的檢查。這個 job 只有讀取權限。
+  recheck-main:
+    needs: evaluate
+    if: always() && needs.evaluate.outputs.merged != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
-        if: always() && steps.merge.outputs.list != ''
         with:
           python-version: "3.12"
-      - name: Run checks on main
-        id: main_checks
-        if: always() && steps.merge.outputs.list != ''
+      - name: Install
         run: |
           pip install -r requirements-dev.txt
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          python scripts/ci/validate_data.py
+      - name: Validate data and config files
+        run: python scripts/ci/validate_data.py
+      - name: Run tests
+        run: |
           if [ -d tests ]; then python -m pytest -q; else echo "no tests yet"; fi
-      - name: Report broken main
-        if: failure() && steps.main_checks.outcome == 'failure'
+
+  # main 重跑檢查失敗時開一張 needs-owner issue。只有開 issue 的權限。
+  report-broken-main:
+    needs: [evaluate, recheck-main]
+    if: always() && needs.recheck-main.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          MERGED: ${{ steps.merge.outputs.list }}
+          MERGED: ${{ needs.evaluate.outputs.merged }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          refs=$(for n in $MERGED; do printf '#%s ' "$n"; done)
+          refs=$(for n in $MERGED; do printf '#%s\n' "$n"; done | paste -sd' ')
           gh api -X POST "repos/$REPO/issues" \
             -f title="main checks failed after auto-merging $refs" \
             -f "labels[]=needs-owner" -f "labels[]=bug" \
