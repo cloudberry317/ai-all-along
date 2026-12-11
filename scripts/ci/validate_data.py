@@ -18,6 +18,8 @@ KINDS = [("brief", "brief"), ("highlights", "highlights"), ("ranking", "ranking"
 RULES = [
     *[(f"data/{d}/*.json", n) for d, n in KINDS],
     *[(f"data/sample/{d}/*.json", n) for d, n in KINDS],
+    ("data/seed/tools/*.json", "tools"),
+    ("data/seed/terms/*.json", "terms"),
     ("config/sources.yaml", "sources"),
     ("config/tools.yaml", "tool-list"),
     ("config/terms.yaml", "term-list"),

@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-11T06:00:00Z",
+  "terms": [
+    {
+      "id": "agent",
+      "name": "Agent（AI 代理人）",
+      "what": {
+        "zh": "不只回答問題，還會自己規劃步驟、使用工具，把一件事做完的 AI。",
+        "en": "AI that doesn't just answer but plans steps and uses tools to finish a task."
+      },
+      "who": {
+        "zh": "想把整件工作交給 AI 的一般人和上班族。",
+        "en": "Anyone who wants to hand a whole task to AI."
+      },
+      "example": {
+        "zh": "請 AI 代理人「訂下週五台北的餐廳」，它會自己查、比較，再幫你訂位。",
+        "en": "Ask an agent to \"book a Taipei restaurant next Friday\" and it searches, compares and books."
+      },
+      "is_new": false
+    },
+    {
+      "id": "api",
+      "name": "API（應用程式介面）",
+      "what": {
+        "zh": "讓兩個程式互相溝通的「窗口」。開發者透過 API 把 AI 的能力接進自己的 App。",
+        "en": "A \"window\" that lets two programs talk. Developers use APIs to plug AI into their own apps."
+      },
+      "who": {
+        "zh": "想在自己的產品裡加入 AI 功能的開發者。",
+        "en": "Developers who want to add AI to their products."
+      },
+      "example": {
+        "zh": "一個記帳 App 透過 Gemini 的 API，自動把收據照片變成記帳資料。",
+        "en": "A budgeting app uses the Gemini API to turn receipt photos into expense records."
+      },
+      "is_new": false
+    },
+    {
+      "id": "benchmark",
+      "name": "Benchmark（基準測試）",
+      "what": {
+        "zh": "比較 AI 模型能力的測驗或排行。Arena 是讓大量真人投票，比較哪個 AI 回答得比較好。",
+        "en": "Tests or rankings that compare AI models. Arena has many people vote on which AI answers better."
+      },
+      "who": {
+        "zh": "想知道現在哪個 AI 最強、該選哪一個的人。",
+        "en": "People who want to know which AI is best right now."
+      },
+      "example": {
+        "zh": "本站的「模型排行」就是用 Arena 的投票結果，每週更新。",
+        "en": "This site's Rankings page uses Arena's votes, updated weekly."
+      },
+      "is_new": false
+    },
+    {
+      "id": "context-window",
+      "name": "Context Window（上下文長度）",
+      "what": {
+        "zh": "AI 一次能「記住」的內容量，包括你給的資料和前面的對話。",
+        "en": "How much the AI can \"keep in mind\" at once, including your files and the conversation so far."
+      },
+      "who": {
+        "zh": "要丟很長的文件或很長的對話給 AI 的人。",
+        "en": "People who give AI long documents or have long chats."
+      },
+      "example": {
+        "zh": "上下文夠長，就能一次丟進整本 300 頁的報告，請 AI 整理重點。",
+        "en": "With a long enough context window, you can give it a whole 300-page report to summarize."
+      },
+      "is_new": false
+    },
+    {
+      "id": "hallucination",
+      "name": "Hallucination（幻覺）",
+      "what": {
+        "zh": "AI 很有自信地說出錯誤或編造的內容。",
+        "en": "When AI confidently states something wrong or made up."
+      },
+      "who": {
+        "zh": "所有使用 AI 的人，特別是查資料、寫報告的時候。",
+        "en": "Everyone using AI, especially for research or reports."
+      },
+      "example": {
+        "zh": "問 AI 某本書的作者，它可能編出一個不存在的人名，所以重要資訊要再查證。",
+        "en": "Ask for a book's author and AI might invent a name, so double-check important facts."
+      },
+      "is_new": false
+    },
+    {
+      "id": "hook",
+      "name": "Hook（掛勾）",
+      "what": {
+        "zh": "設定在 AI 做某件事之前或之後自動執行的規則。",
+        "en": "A rule that runs automatically before or after the AI does something."
+      },
+      "who": {
+        "zh": "用 AI 寫程式、想加上自動檢查的開發者。",
+        "en": "Developers using AI for coding who want automatic checks."
+      },
+      "example": {
+        "zh": "設定一個 hook：AI 每次改完程式，就自動跑一次測試。",
+        "en": "Set a hook so tests run automatically every time the AI edits code."
+      },
+      "is_new": false
+    },
+    {
+      "id": "mcp",
+      "name": "MCP（模型上下文協定）",
+      "what": {
+        "zh": "讓 AI 用同一套方式連接外部工具和資料的規格，像是 AI 的「萬用插頭」。",
+        "en": "A standard way for AI to connect to outside tools and data, like a universal plug for AI."
+      },
+      "who": {
+        "zh": "想讓 AI 讀自己的檔案、行事曆或公司系統的人和開發者。",
+        "en": "People and developers who want AI to use their files, calendars or company systems."
+      },
+      "example": {
+        "zh": "在 Claude 裝上 Google 雲端硬碟的 MCP，就能請它直接找出並整理你的文件。",
+        "en": "Add a Google Drive MCP to Claude and it can find and sort your documents directly."
+      },
+      "is_new": false
+    },
+    {
+      "id": "prompt",
+      "name": "Prompt（提示詞）",
+      "what": {
+        "zh": "你打給 AI 的文字指令。說得越清楚，AI 的回答通常越好。",
+        "en": "The text instruction you give AI. The clearer it is, the better the answer usually is."
+      },
+      "who": {
+        "zh": "所有使用 AI 的人。",
+        "en": "Everyone who uses AI."
+      },
+      "example": {
+        "zh": "與其說「寫一封信」，不如說「用輕鬆的語氣寫一封 100 字的生日祝福給同事」。",
+        "en": "Instead of \"write a letter\", try \"write a casual 100-word birthday note to a coworker\"."
+      },
+      "is_new": false
+    },
+    {
+      "id": "skill",
+      "name": "Skill（技能）",
+      "what": {
+        "zh": "一份寫好的做事說明，AI 遇到對應的工作時會自動照著做。",
+        "en": "A written set of instructions that AI follows automatically for a certain kind of task."
+      },
+      "who": {
+        "zh": "常常要 AI 用固定方式做同一種事的人。",
+        "en": "People who often want AI to do the same kind of task the same way."
+      },
+      "example": {
+        "zh": "寫一個「週報」skill，之後只要說「幫我寫週報」，AI 就會照你的格式完成。",
+        "en": "Write a \"weekly report\" skill, and \"write my weekly report\" gets your format every time."
+      },
+      "is_new": false
+    },
+    {
+      "id": "token",
+      "name": "Token（詞元）",
+      "what": {
+        "zh": "AI 計算文字的單位，大約是一個中文字或半個英文單字。用量和價格常用 token 計算。",
+        "en": "The unit AI uses to count text, roughly one Chinese character or part of an English word. Usage and prices are often counted in tokens."
+      },
+      "who": {
+        "zh": "想了解 AI 怎麼收費、為什麼有用量上限的人。",
+        "en": "People curious about how AI is priced and why there are usage limits."
+      },
+      "example": {
+        "zh": "「你好嗎」大約是 3 個 token；免費方案常會限制每天能用多少 token。",
+        "en": "\"How are you\" is about 3 tokens; free plans often limit tokens per day."
+      },
+      "is_new": false
+    }
+  ]
+}
