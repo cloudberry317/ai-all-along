@@ -138,7 +138,7 @@
          "ranks": [{"board": "chat", "rank": 1}, {"board": "coding", "rank": 3}]}
       ],
       "apps": [
-        {"id": "claude-code", "name": "Claude Code", "url": "https://…", "type": "coding", "pricing": "paid",
+        {"id": "claude-code", "name": "Claude Code", "type": "coding", "pricing": "paid",
          "platforms": ["terminal", "desktop"], "blurb": {"zh": "…", "en": "…"}, "is_new": false,
          "compare": {"best_for": {"zh": "最適合誰", "en": "…"}, "highlight": {"zh": "一個特色", "en": "…"}}}
       ]
@@ -204,7 +204,6 @@ companies:
     apps:
       - id: claude-code
         name: Claude Code
-        url: https://...
         type: coding                       # 產品類型
         pricing: paid                      # free / paid
         platforms: [terminal, desktop]     # 在哪裡用

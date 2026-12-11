@@ -43,7 +43,6 @@
               "required": [
                 "id",
                 "name",
-                "url",
                 "type",
                 "pricing",
                 "platforms"
@@ -56,10 +55,6 @@
                 },
                 "name": {
                   "type": "string"
-                },
-                "url": {
-                  "type": "string",
-                  "pattern": "^https://"
                 },
                 "type": {
                   "enum": [

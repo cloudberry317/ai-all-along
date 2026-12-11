@@ -9,53 +9,53 @@ companies:
     company: Anthropic
     arena_org: [Anthropic]
     apps:
-      - {id: claude, name: Claude, url: "https://claude.ai/", type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
-      - {id: claude-code, name: Claude Code, url: "https://claude.com/product/claude-code", type: coding, pricing: paid, platforms: [terminal, desktop], compare: true}
+      - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
+      - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [terminal, desktop], compare: true}
   - id: google
     brand: Gemini
     company: Google
     arena_org: [Google]
     apps:
-      - {id: gemini, name: Gemini, url: "https://gemini.google.com/", type: chat, pricing: free, platforms: [web, mobile], compare: true}
-      - {id: antigravity, name: Antigravity, url: "https://antigravity.google/", type: coding, pricing: free, platforms: [desktop], compare: true}
-      - {id: notebooklm, name: NotebookLM, url: "https://notebooklm.google.com/", type: research, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [desktop], compare: true}
+      - {id: notebooklm, name: NotebookLM, type: research, pricing: free, platforms: [web, mobile], compare: true}
   - id: openai
     brand: ChatGPT
     company: OpenAI
     arena_org: [OpenAI]
     apps:
-      - {id: chatgpt, name: ChatGPT, url: "https://chatgpt.com/", type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
-      - {id: codex, name: Codex, url: "https://openai.com/codex/", type: coding, pricing: paid, platforms: [terminal, web, desktop], compare: true}
-      - {id: sora, name: Sora, url: "https://sora.com/", type: creative, pricing: free, platforms: [web, mobile]}
+      - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
+      - {id: codex, name: Codex, type: coding, pricing: paid, platforms: [terminal, web, desktop], compare: true}
+      - {id: sora, name: Sora, type: creative, pricing: free, platforms: [web, mobile]}
   - id: meta
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
     apps:
-      - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/", type: assistant, pricing: free, platforms: [web, mobile, in-app]}
-      - {id: muse, name: Muse, url: "https://apps.apple.com/app/6760173601", type: assistant, pricing: free, platforms: [mobile, desktop]}
+      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app]}
+      - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [mobile, desktop]}
   - id: xai
     brand: Grok
     company: xAI
     arena_org: [xAI]
     apps:
-      - {id: grok-app, name: Grok, url: "https://grok.com/", type: chat, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], compare: true}
   - id: deepseek
     brand: DeepSeek
     company: DeepSeek
     arena_org: [DeepSeek]
     apps:
-      - {id: deepseek-chat, name: DeepSeek, url: "https://chat.deepseek.com/", type: chat, pricing: free, platforms: [web, mobile]}
+      - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile]}
   - id: microsoft
     brand: Copilot
     company: Microsoft
     arena_org: [Microsoft]
     apps:
-      - {id: copilot, name: Copilot, url: "https://copilot.microsoft.com/", type: work, pricing: free, platforms: [web, mobile, desktop]}
-      - {id: github-copilot, name: GitHub Copilot, url: "https://github.com/features/copilot", type: coding, pricing: free, platforms: [desktop, web], compare: true}
+      - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop]}
+      - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [desktop, web], compare: true}
   - id: perplexity
     brand: Perplexity
     company: Perplexity
     arena_org: [Perplexity]
     apps:
-      - {id: perplexity, name: Perplexity, url: "https://www.perplexity.ai/", type: research, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile], compare: true}

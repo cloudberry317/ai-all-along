@@ -98,7 +98,6 @@
               "required": [
                 "id",
                 "name",
-                "url",
                 "blurb",
                 "is_new",
                 "type",
@@ -113,10 +112,6 @@
                 },
                 "name": {
                   "type": "string"
-                },
-                "url": {
-                  "type": "string",
-                  "pattern": "^https://"
                 },
                 "blurb": {
                   "$ref": "#/$defs/text"
