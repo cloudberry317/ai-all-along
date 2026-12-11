@@ -71,7 +71,7 @@ export const PLATFORM_LABELS = {
 export const BOARD_NAMES = {
   chat: { zh: "聊天", en: "Chat" },
   agents: { zh: "AI 代理", en: "Agents" },
-  coding: { zh: "程式", en: "Coding" },
+  coding: { zh: "做網頁", en: "Web Apps" },
   images: { zh: "畫圖", en: "Images" },
   video: { zh: "影片", en: "Video" },
 };
