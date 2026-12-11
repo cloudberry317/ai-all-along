@@ -15,12 +15,15 @@
   --hairline: rgba(38, 29, 32, 0.10);
   --accent: #B84D69;
   --accent-soft: #EDD6DC;
+  --accent-ink: #FFFFFF;
   --up: #257354;
   --down: #B64242;
 
-  /* Geometry & Typography */
+  /* Geometry, Layout & Typography */
   --r-sm: 8px;
   --r-md: 11px;
+  --sidebar-width: 214px;
+  --canvas-max: 1040px;
   --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -36,6 +39,7 @@
     --hairline: rgba(212, 175, 106, 0.14);
     --accent: #D4AF6A;
     --accent-soft: rgba(212, 175, 106, 0.13);
+    --accent-ink: #161513;
     --up: #58C492;
     --down: #E87A72;
   }
@@ -52,6 +56,7 @@
   --hairline: rgba(212, 175, 106, 0.14);
   --accent: #D4AF6A;
   --accent-soft: rgba(212, 175, 106, 0.13);
+  --accent-ink: #161513;
   --up: #58C492;
   --down: #E87A72;
 }

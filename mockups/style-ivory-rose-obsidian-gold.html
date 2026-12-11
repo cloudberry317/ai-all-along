@@ -3,59 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AI All Along — 淺色米白粉紅 × 深色黑金</title>
+  <title>AI All Along — 溫潤伴讀設計樣稿</title>
+  <link rel="stylesheet" href="./design-tokens.css" />
   <style>
-    :root {
-      /* Light Mode: 米白粉紅 (Warm Cream & Dusty Rose) */
-      --canvas: #F3EAE0;
-      --sidebar-bg: #E9DDD2;
-      --tint: #DFD0C3;
-      --ink: #261D20;
-      --ink-secondary: #5B4C50;
-      --ink-muted: #8A7A7F;
-      --hairline: rgba(38, 29, 32, 0.10);
-      --accent: #B84D69;
-      --accent-soft: #EDD6DC;
-      --up: #257354;
-      --down: #B64242;
-      --r-sm: 8px;
-      --r-md: 11px;
-      --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        /* Dark Mode: 黑金 (Obsidian & Champagne Gold) */
-        --canvas: #0F0E0D;
-        --sidebar-bg: #161513;
-        --tint: #22201C;
-        --ink: #F5F1E8;
-        --ink-secondary: #B9B1A3;
-        --ink-muted: #827A6E;
-        --hairline: rgba(212, 175, 106, 0.14);
-        --accent: #D4AF6A;
-        --accent-soft: rgba(212, 175, 106, 0.13);
-        --up: #58C492;
-        --down: #E87A72;
-      }
-    }
-
-    :root[data-theme="dark"] {
-      /* Dark Mode: 黑金 (Obsidian & Champagne Gold) */
-      --canvas: #0F0E0D;
-      --sidebar-bg: #161513;
-      --tint: #22201C;
-      --ink: #F5F1E8;
-      --ink-secondary: #B9B1A3;
-      --ink-muted: #827A6E;
-      --hairline: rgba(212, 175, 106, 0.14);
-      --accent: #D4AF6A;
-      --accent-soft: rgba(212, 175, 106, 0.13);
-      --up: #58C492;
-      --down: #E87A72;
-    }
-
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -64,13 +16,13 @@
       line-height: 1.72;
       font-size: 14.5px;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* Top Preview Bar: Easy toggle between 米白粉紅 (Light) & 黑金 (Dark) */
+    /* Mockup Preview Bar (not part of production site) */
     .pv-bar {
       background: var(--sidebar-bg);
       border-bottom: 1px solid var(--hairline);
@@ -86,6 +38,7 @@
       top: 0;
       z-index: 60;
     }
+    body.hide-pv-bar .pv-bar { display: none; }
     .pv-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .mode-btn {
       display: inline-flex;
@@ -94,10 +47,10 @@
       border: 1px solid var(--hairline);
       background: var(--canvas);
       color: var(--ink-secondary);
-      border-radius: 999px;
-      padding: 4px 11px;
+      border-radius: var(--r-sm);
+      padding: 4px 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
     }
     .mode-btn.active {
       border-color: var(--accent);
@@ -105,29 +58,31 @@
       background: var(--accent-soft);
     }
     .dot-pair { display: inline-flex; align-items: center; gap: 2px; }
-    .dot-pair i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot-pair i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
     .pv-btn {
       border: 1px solid var(--hairline);
       background: var(--canvas);
       color: var(--ink-secondary);
       border-radius: var(--r-sm);
-      padding: 4px 11px;
+      padding: 4px 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
     }
-    .pv-btn.active { background: var(--accent); border-color: var(--accent); color: #FFF; }
-    :root[data-theme="dark"] .pv-btn.active { color: #161513; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .pv-btn.active { color: #161513; }
-    }
+    .pv-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
     /* Desktop Shell */
-    .shell { display: grid; grid-template-columns: 214px minmax(0, 1fr); min-height: calc(100vh - 46px); }
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: calc(100vh - 45px);
+    }
+    body.hide-pv-bar .shell { min-height: 100vh; }
+
     .sidebar {
       position: sticky;
-      top: 46px;
-      height: calc(100vh - 46px);
+      top: 45px;
+      height: calc(100vh - 45px);
       background: var(--sidebar-bg);
       border-right: 1px solid var(--hairline);
       padding: 28px 16px 22px;
@@ -135,12 +90,35 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; padding: 0 8px; }
-    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-    .brand-tagline { margin: 8px 0 0; padding: 0 8px; font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+    body.hide-pv-bar .sidebar { top: 0; height: 100vh; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
+      transition: background 0.15s ease;
+    }
+    .brand:hover { background: var(--tint); }
+    .brand.is-home { color: var(--ink); }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .brand-tagline {
+      margin: 6px 0 0;
+      padding: 0 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
 
     .side-nav { margin-top: 26px; display: flex; flex-direction: column; gap: 2px; }
-    .side-nav a {
+    .side-nav button {
+      width: 100%;
+      border: none;
+      background: transparent;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -149,144 +127,674 @@
       font-size: 13.5px;
       font-weight: 500;
       color: var(--ink-secondary);
+      text-align: left;
       transition: background 0.15s ease, color 0.15s ease;
     }
-    .side-nav a svg { width: 16px; height: 16px; opacity: 0.72; flex-shrink: 0; }
-    .side-nav a:hover { background: var(--tint); color: var(--ink); }
-    .side-nav a.active { background: var(--canvas); color: var(--ink); font-weight: 600; }
-    .side-nav a.active svg { color: var(--accent); opacity: 1; }
+    .side-nav button svg { width: 16px; height: 16px; opacity: 0.72; flex-shrink: 0; }
+    .side-nav button:hover { background: var(--tint); color: var(--ink); }
+    .side-nav button.active { background: var(--canvas); color: var(--ink); font-weight: 600; }
+    .side-nav button.active svg { color: var(--accent); opacity: 1; }
 
-    .side-bottom { padding: 0 6px; }
-    .side-progress { margin-bottom: 18px; }
-    .side-prog-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted); margin-bottom: 7px; }
-    .side-prog-num { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .side-prog-track { height: 3px; border-radius: 999px; background: var(--hairline); overflow: hidden; }
-    .side-prog-fill { height: 100%; width: 25%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
-
-    .side-controls { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--hairline); gap: 8px; }
-    .side-ctrl-btn { border: none; background: transparent; color: var(--ink-secondary); font-size: 12.5px; font-weight: 500; padding: 5px 8px; border-radius: var(--r-sm); }
+    .side-bottom { padding: 0 4px; }
+    .side-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      gap: 8px;
+    }
+    .side-ctrl-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
+    }
     .side-ctrl-btn:hover { background: var(--tint); color: var(--ink); }
 
-    .mobile-header, .mobile-progress-bar, .mobile-glance, .mobile-bottom-nav { display: none; }
+    .mobile-header, .mobile-bottom-nav { display: none; }
 
-    /* Open Reading Canvas */
-    .main-canvas { max-width: 1080px; width: 100%; margin: 0 auto; padding: 32px 44px 72px; }
-    .canvas-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); margin-bottom: 32px; }
-    .canvas-date { font-size: 14px; font-weight: 600; color: var(--ink); }
-    .canvas-read { font-size: 13px; color: var(--accent); font-weight: 600; }
-
-    .upper-split { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.88fr); gap: 52px; align-items: start; margin-bottom: 52px; }
-    @media (max-width: 820px) {
-      body:not(.sim-mobile) .main-canvas { padding: 24px 24px 56px; }
-      body:not(.sim-mobile) .upper-split { grid-template-columns: 1fr; gap: 36px; }
-      body:not(.sim-mobile) .company-grid { grid-template-columns: 1fr; gap: 28px; }
+    /* Main Reading Canvas */
+    .main-canvas {
+      max-width: var(--canvas-max);
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 44px 76px;
+    }
+    .page-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 30px;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .page-date {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-    .sec-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-    .sec-meta { font-size: 12.5px; color: var(--ink-muted); }
-
-    .news-item { padding: 22px 0; border-bottom: 1px solid var(--hairline); cursor: pointer; }
-    .news-item:first-child { padding-top: 0; }
-    .news-item:last-child { padding-bottom: 0; border-bottom: none; }
-    .news-source { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: 5px; }
-    .news-headline { margin: 0 0 8px; font-size: 17.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; max-width: 58ch; }
-    .news-summary { margin: 0 0 13px; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.75; max-width: 58ch; }
-    .news-why {
-      margin: 0 0 11px;
-      padding: 10px 14px;
+    /* First-visit brief tip */
+    .welcome-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 15px;
+      margin-bottom: 24px;
       border-radius: var(--r-sm);
       background: var(--sidebar-bg);
-      border-left: 2.5px solid var(--accent);
-      font-size: 13.5px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .welcome-tip-dismiss {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 6px;
+      flex-shrink: 0;
+      border-radius: var(--r-sm);
+    }
+    .welcome-tip-dismiss:hover { background: var(--tint); }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .sec-action {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 1px solid transparent;
+    }
+    .sec-action:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .sec-meta { font-size: 12.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    /* Highlights (本週焦點) */
+    .highlights-block {
+      padding-bottom: 30px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .highlights-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .highlight-item {
+      display: block;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      color: inherit;
+      cursor: pointer;
+    }
+    .highlight-item:hover .hl-title { color: var(--accent); }
+    .hl-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      transition: color 0.15s ease;
+    }
+
+    /* Teaser (亮點句) — line icon in --accent, no "亮點句" label */
+    .teaser {
+      margin: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 500;
       line-height: 1.6;
       color: var(--ink);
-      max-width: 58ch;
+      max-width: 60ch;
     }
-    .news-why strong { color: var(--accent); font-weight: 600; margin-right: 6px; }
-    .news-link { font-size: 13px; font-weight: 500; color: var(--ink-muted); border-bottom: 1px solid var(--hairline); padding-bottom: 1px; }
+    .teaser-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .highlights-list .teaser {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    /* Home Middle Split (Desktop: Daily Picks Top 3 + Chat Top 5) */
+    .home-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.95fr);
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    /* Understated News Category label & Source meta */
+    .news-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+    .cat-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 1px 7px;
+      line-height: 1.5;
+    }
+    .news-source {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* News Item (Compact on Home, Full on Daily Picks) */
+    .news-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .news-item:first-child { padding-top: 0; }
+    .news-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .news-item.clickable { cursor: pointer; }
+    .news-item.clickable:hover .news-headline { color: var(--accent); }
+    .news-item.is-target {
+      background: var(--accent-soft);
+      border-radius: var(--r-sm);
+      padding: 18px 16px;
+      margin: 0 -16px;
+      border-bottom-color: transparent;
+    }
+
+    .news-headline {
+      margin: 0 0 9px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      max-width: 60ch;
+      transition: color 0.15s ease;
+    }
+    .news-summary {
+      margin: 10px 0 12px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+      max-width: 60ch;
+    }
+    .news-link {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 1px;
+    }
     .news-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-    .rank-list { display: flex; flex-direction: column; gap: 4px; }
-    .rank-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; align-items: baseline; gap: 10px; padding: 11px 10px; border-radius: var(--r-sm); }
-    .rank-row:first-child { background: var(--accent-soft); }
-    .r-num { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+    /* Category Filter Bar (Daily Picks) */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 26px;
+      padding-bottom: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 10px 10px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Rankings List */
+    .board-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 22px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .board-tabs::-webkit-scrollbar { display: none; }
+    .board-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 14px;
+      min-height: 42px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .board-tab:hover { color: var(--ink); }
+    .board-tab.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    .rank-list { display: flex; flex-direction: column; gap: 2px; }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto auto;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--r-sm);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .rank-row:last-child { border-bottom: none; }
+    .rank-row:first-child {
+      background: var(--accent-soft);
+      border-bottom-color: transparent;
+    }
+    .rank-row.clickable { cursor: pointer; }
+    .rank-row.clickable:hover:not(:first-child) { background: var(--sidebar-bg); }
+    .r-num {
+      font-size: 14.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
     .rank-row:first-child .r-num { color: var(--accent); }
     .r-model { font-weight: 600; font-size: 14px; line-height: 1.35; }
     .r-comp { font-size: 12px; color: var(--ink-muted); margin-top: 1px; }
-    .r-score { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-secondary); }
-    .r-delta { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+    .r-score {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+    .r-delta {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: right;
+    }
     .r-delta.up { color: var(--up); }
     .r-delta.down { color: var(--down); }
     .r-delta.same { color: var(--ink-muted); font-weight: 400; }
-    .r-delta.new { color: var(--accent); }
+    .r-delta.new { color: var(--accent); font-weight: 600; }
 
-    .tools-section { padding-top: 36px; border-top: 1px solid var(--hairline); }
-    .company-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
-    .company-name { margin: 0 0 14px; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
-    .dir-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); margin: 16px 0 8px; }
-    .dir-label:first-of-type { margin-top: 0; }
-    .dir-entry { margin-bottom: 12px; }
-    .dir-entry:last-child { margin-bottom: 0; }
-    .dir-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 600; }
-    .dir-rank { font-size: 12px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .dir-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.58; }
+    .rank-footnote {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .rank-footnote a { border-bottom: 1px solid var(--hairline); }
+    .rank-footnote a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-    /* Mobile Mode (390px) */
+    /* Home Bottom Row (Conditional New Apps & New Terms) */
+    .home-new-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline);
+    }
+    .home-new-row.single-col { grid-template-columns: 1fr; }
+    .mini-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--hairline);
+      color: inherit;
+    }
+    .mini-item:first-child { padding-top: 0; }
+    .mini-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .mini-item:hover .mini-title { color: var(--accent); }
+    .mini-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mini-title { font-size: 14.5px; font-weight: 600; transition: color 0.15s ease; }
+    .mini-sub { font-size: 12px; color: var(--ink-muted); }
+    .mini-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6; }
+
+    /* AI Makers (各家 AI) */
+    .makers-list { display: flex; flex-direction: column; gap: 40px; }
+    .maker-block {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .maker-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .maker-heading {
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .maker-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .maker-columns.two-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .maker-subhead {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .maker-entry { margin-bottom: 14px; }
+    .maker-entry:last-child { margin-bottom: 0; }
+    .maker-entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .maker-entry-head a:hover { color: var(--accent); }
+    .maker-rank {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .new-mark {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .maker-desc {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+    .term-jump-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .term-jump-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* AI Terms (AI 術語) */
+    .terms-list { display: flex; flex-direction: column; gap: 0; }
+    .term-block {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 0.25s ease;
+    }
+    .term-block:first-child { padding-top: 0; }
+    .term-block:last-child { border-bottom: none; padding-bottom: 0; }
+    .term-block.is-target {
+      background: var(--accent-soft);
+      border-radius: var(--r-sm);
+      padding: 20px 18px;
+      margin: 0 -18px;
+      border-bottom-color: transparent;
+    }
+    .term-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .term-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .term-grid {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 8px 18px;
+      max-width: 64ch;
+    }
+    .term-k {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+    .term-v {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+    }
+
+    /* About (關於) */
+    .about-body { max-width: 62ch; }
+    .about-sec {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .about-sec:first-child { padding-top: 0; }
+    .about-sec:last-child { border-bottom: none; }
+    .about-sec h2 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .about-sec p, .about-sec li {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.78;
+    }
+    .about-sec p { margin: 0 0 10px; }
+    .about-sec p:last-child { margin-bottom: 0; }
+    .about-sec ul { margin: 0; padding-left: 18px; }
+    .about-sec li { margin-bottom: 6px; }
+    .about-sec strong { color: var(--ink); font-weight: 600; }
+
+    /* Responsive Desktop Intermediate */
+    @media (max-width: 900px) {
+      body:not(.sim-mobile) .main-canvas { padding: 28px 24px 64px; }
+      body:not(.sim-mobile) .highlights-list { grid-template-columns: 1fr; gap: 18px; }
+      body:not(.sim-mobile) .home-split { grid-template-columns: 1fr; gap: 36px; }
+      body:not(.sim-mobile) .home-new-row { grid-template-columns: 1fr; gap: 28px; }
+      body:not(.sim-mobile) .maker-columns,
+      body:not(.sim-mobile) .maker-columns.two-cols { grid-template-columns: 1fr; gap: 22px; }
+    }
+
+    /* Mobile Mode (Preview 390px) */
     body.sim-mobile { background: var(--sidebar-bg); }
-    body.sim-mobile .device-frame { max-width: 390px; margin: 18px auto 32px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: 26px; overflow: hidden; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16); }
+    body.sim-mobile .device-frame {
+      max-width: 390px;
+      margin: 18px auto 32px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      overflow: hidden;
+    }
     body.sim-mobile .shell { display: block; min-height: auto; }
     body.sim-mobile .sidebar { display: none; }
-    body.sim-mobile .mobile-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: color-mix(in srgb, var(--canvas) 94%, transparent); backdrop-filter: blur(12px); }
-    body.sim-mobile .mobile-progress-bar { display: block; height: 2.5px; background: var(--hairline); }
-    body.sim-mobile .main-canvas { padding: 16px 18px 24px; }
-    body.sim-mobile .canvas-header { margin-bottom: 16px; padding-bottom: 12px; }
-    body.sim-mobile .mobile-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
-    body.sim-mobile .upper-split { display: block; margin-bottom: 0; }
-    body.sim-mobile .tools-section { padding-top: 0; border-top: none; }
-    body.sim-mobile .company-grid { grid-template-columns: 1fr; gap: 24px; }
-    body.sim-mobile[data-mob-tab="brief"] #zone-ranking, body.sim-mobile[data-mob-tab="brief"] #zone-tools { display: none; }
-    body.sim-mobile[data-mob-tab="ranking"] #zone-brief, body.sim-mobile[data-mob-tab="ranking"] #zone-tools, body.sim-mobile[data-mob-tab="ranking"] .mobile-glance, body.sim-mobile[data-mob-tab="ranking"] .canvas-header { display: none; }
-    body.sim-mobile[data-mob-tab="tools"] #zone-brief, body.sim-mobile[data-mob-tab="tools"] #zone-ranking, body.sim-mobile[data-mob-tab="tools"] .mobile-glance, body.sim-mobile[data-mob-tab="tools"] .canvas-header { display: none; }
-    body.sim-mobile .mobile-bottom-nav { position: sticky; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr); background: color-mix(in srgb, var(--sidebar-bg) 95%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--hairline); padding: 6px 8px 8px; }
+    body.sim-mobile .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+    body.sim-mobile .main-canvas { padding: 20px 18px 28px; }
+    body.sim-mobile .page-head { margin-bottom: 22px; padding-bottom: 14px; }
+    body.sim-mobile .page-title { font-size: 20px; }
+    body.sim-mobile .highlights-list { grid-template-columns: 1fr; gap: 18px; }
+    body.sim-mobile .home-split { grid-template-columns: 1fr; gap: 34px; margin-bottom: 34px; }
+    body.sim-mobile .home-new-row { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+    body.sim-mobile .maker-columns,
+    body.sim-mobile .maker-columns.two-cols { grid-template-columns: 1fr; gap: 22px; }
+    body.sim-mobile .term-grid { grid-template-columns: 1fr; gap: 2px; }
+    body.sim-mobile .term-k { margin-top: 8px; }
+    body.sim-mobile .term-k:first-child { margin-top: 0; }
+    body.sim-mobile .mobile-bottom-nav {
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--sidebar-bg);
+      border-top: 1px solid var(--hairline);
+      padding: 6px 6px 8px;
+    }
 
-
-    /* Real phones (≤ 700px): apply the phone layout automatically, no button needed.
-       The "電腦版" preview button adds .sim-desktop to force the desktop layout. */
+    /* Real phones (≤ 700px) */
     @media (max-width: 700px) {
       body:not(.sim-desktop) .shell { display: block; min-height: auto; }
       body:not(.sim-desktop) .sidebar { display: none; }
-      body:not(.sim-desktop) .mobile-header { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: color-mix(in srgb, var(--canvas) 94%, transparent); backdrop-filter: blur(12px); }
-      body:not(.sim-desktop) .mobile-progress-bar { display: block; height: 2.5px; background: var(--hairline); }
-      body:not(.sim-desktop) .main-canvas { padding: 16px 18px 24px; }
-      body:not(.sim-desktop) .canvas-header { margin-bottom: 16px; padding-bottom: 12px; }
-      body:not(.sim-desktop) .mobile-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
-      body:not(.sim-desktop) .upper-split { display: block; margin-bottom: 0; }
-      body:not(.sim-desktop) .tools-section { padding-top: 0; border-top: none; }
-      body:not(.sim-desktop) .company-grid { grid-template-columns: 1fr; gap: 24px; }
-      body:not(.sim-desktop)[data-mob-tab="brief"] #zone-ranking, body:not(.sim-desktop)[data-mob-tab="brief"] #zone-tools { display: none; }
-      body:not(.sim-desktop)[data-mob-tab="ranking"] #zone-brief, body:not(.sim-desktop)[data-mob-tab="ranking"] #zone-tools, body:not(.sim-desktop)[data-mob-tab="ranking"] .mobile-glance, body:not(.sim-desktop)[data-mob-tab="ranking"] .canvas-header { display: none; }
-      body:not(.sim-desktop)[data-mob-tab="tools"] #zone-brief, body:not(.sim-desktop)[data-mob-tab="tools"] #zone-ranking, body:not(.sim-desktop)[data-mob-tab="tools"] .mobile-glance, body:not(.sim-desktop)[data-mob-tab="tools"] .canvas-header { display: none; }
-      body:not(.sim-desktop) .mobile-bottom-nav { position: sticky; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr); background: color-mix(in srgb, var(--sidebar-bg) 95%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--hairline); padding: 6px 8px 8px; }
+      body:not(.sim-desktop) .mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--canvas);
+        border-bottom: 1px solid var(--hairline);
+      }
+      body:not(.sim-desktop) .main-canvas { padding: 20px 18px 84px; }
+      body:not(.sim-desktop) .page-head { margin-bottom: 22px; padding-bottom: 14px; }
+      body:not(.sim-desktop) .page-title { font-size: 20px; }
+      body:not(.sim-desktop) .highlights-list { grid-template-columns: 1fr; gap: 18px; }
+      body:not(.sim-desktop) .home-split { grid-template-columns: 1fr; gap: 34px; margin-bottom: 34px; }
+      body:not(.sim-desktop) .home-new-row { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+      body:not(.sim-desktop) .maker-columns,
+      body:not(.sim-desktop) .maker-columns.two-cols { grid-template-columns: 1fr; gap: 22px; }
+      body:not(.sim-desktop) .term-grid { grid-template-columns: 1fr; gap: 2px; }
+      body:not(.sim-desktop) .term-k { margin-top: 8px; }
+      body:not(.sim-desktop) .term-k:first-child { margin-top: 0; }
+      body:not(.sim-desktop) .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: var(--sidebar-bg);
+        border-top: 1px solid var(--hairline);
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      }
     }
 
-    .mob-ctrls { display: flex; gap: 10px; }
-    .mob-btn { border: none; background: transparent; color: var(--ink-secondary); font-size: 12.5px; font-weight: 600; padding: 3px 6px; border-radius: var(--r-sm); }
-    .mobile-progress-fill { height: 100%; width: 25%; background: var(--accent); transition: width 0.25s ease; }
-    .glance-box { border: none; background: var(--sidebar-bg); border-radius: var(--r-md); padding: 11px 13px; text-align: left; display: flex; flex-direction: column; gap: 2px; }
-    .glance-kicker { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
-    .glance-main { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .glance-sub { font-size: 11.5px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .mob-tab-btn { border: none; background: transparent; color: var(--ink-muted); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; font-size: 11px; font-weight: 600; border-radius: var(--r-sm); }
-    .mob-tab-btn.active { color: var(--accent); }
+    .mob-ctrls { display: flex; align-items: center; gap: 4px; }
+    .mob-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 7px;
+      border-radius: var(--r-sm);
+    }
+    .mob-btn:hover { background: var(--tint); color: var(--ink); }
+    .mob-btn.active { color: var(--accent); font-weight: 600; }
+
+    .mob-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: var(--r-sm);
+    }
+    .mob-tab-btn.active { color: var(--accent); font-weight: 600; }
     .mob-tab-btn svg { width: 19px; height: 19px; }
   </style>
 </head>
-<body data-mob-tab="brief">
+<body>
   <div class="pv-bar">
     <div class="pv-group">
       <button type="button" class="mode-btn" data-set-theme="light">
-        <span class="dot-pair"><i style="background:#FAF6F2;border:1px solid #D5C8BE"></i><i style="background:#BE5872"></i></span>
+        <span class="dot-pair"><i style="background:#F3EAE0;border:1px solid #D5C8BE"></i><i style="background:#B84D69"></i></span>
         淺色・米白粉紅
       </button>
       <button type="button" class="mode-btn" data-set-theme="dark">
@@ -302,53 +810,52 @@
   </div>
 
   <div class="device-frame">
+    <!-- Mobile Top Header: site name, lang/theme toggles, About -->
     <header class="mobile-header">
-      <a href="#top" class="brand"><span class="brand-dot"></span><span data-i18n="siteName">AI All Along</span></a>
+      <button type="button" class="brand" id="mob-brand" style="border:none;background:transparent;">
+        <span class="brand-dot"></span><span>AI All Along</span>
+      </button>
       <div class="mob-ctrls">
         <button type="button" class="mob-btn" id="mob-lang">EN</button>
         <button type="button" class="mob-btn" id="mob-theme">系統</button>
+        <button type="button" class="mob-btn" id="mob-about" data-page-btn="about">關於</button>
       </div>
     </header>
-    <div class="mobile-progress-bar"><div class="mobile-progress-fill" id="mob-progress-fill"></div></div>
 
     <div class="shell" id="top">
+      <!-- Desktop Left Sidebar: brand -> Home, 5 pages, lang & theme toggles -->
       <aside class="sidebar">
         <div>
-          <a href="#top" class="brand"><span class="brand-dot"></span><span data-i18n="siteName">AI All Along</span></a>
+          <button type="button" class="brand" id="desk-brand" style="border:none;background:transparent;">
+            <span class="brand-dot"></span><span>AI All Along</span>
+          </button>
           <p class="brand-tagline" id="side-tagline"></p>
 
           <nav class="side-nav" aria-label="主要導覽">
-            <a href="#zone-brief" class="active">
+            <button type="button" data-page-btn="brief">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
               <span data-i18n="nav.brief">每日精選</span>
-            </a>
-            <a href="#zone-ranking">
+            </button>
+            <button type="button" data-page-btn="ranking">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
               <span data-i18n="nav.ranking">模型排行</span>
-            </a>
-            <a href="#zone-tools">
+            </button>
+            <button type="button" data-page-btn="makers">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-              <span data-i18n="nav.tools">工具介紹</span>
-            </a>
-            <a href="#archive">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
-              <span data-i18n="nav.archive">封存</span>
-            </a>
-            <a href="#about">
+              <span data-i18n="nav.makers">各家 AI</span>
+            </button>
+            <button type="button" data-page-btn="terms">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span data-i18n="nav.terms">AI 術語</span>
+            </button>
+            <button type="button" data-page-btn="about">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
               <span data-i18n="nav.about">關於</span>
-            </a>
+            </button>
           </nav>
         </div>
 
         <div class="side-bottom">
-          <div class="side-progress">
-            <div class="side-prog-head">
-              <span id="side-prog-label">今日閱讀</span>
-              <span class="side-prog-num" id="side-prog-count">1 / 4</span>
-            </div>
-            <div class="side-prog-track"><div class="side-prog-fill" id="side-prog-fill"></div></div>
-          </div>
           <div class="side-controls">
             <button type="button" class="side-ctrl-btn" id="desk-lang">EN</button>
             <button type="button" class="side-ctrl-btn" id="desk-theme">◐ 系統</button>
@@ -356,200 +863,1101 @@
         </div>
       </aside>
 
-      <main class="main-canvas">
-        <div class="canvas-header">
-          <span class="canvas-date" id="canvas-date"></span>
-          <span class="canvas-read" id="canvas-readtime"></span>
-        </div>
-
-        <div class="mobile-glance" id="mobile-glance"></div>
-
-        <div class="upper-split">
-          <section id="zone-brief">
-            <div class="sec-head"><h1 class="sec-title" id="brief-title"></h1><span class="sec-meta" id="brief-sub"></span></div>
-            <div id="brief-list"></div>
-          </section>
-
-          <section id="zone-ranking">
-            <div class="sec-head"><h2 class="sec-title" id="ranking-title"></h2><span class="sec-meta" id="ranking-meta"></span></div>
-            <div class="rank-list" id="ranking-list"></div>
-          </section>
-        </div>
-
-        <section class="tools-section" id="zone-tools">
-          <div class="sec-head"><h2 class="sec-title" id="tools-title"></h2><span class="sec-meta" id="tools-meta"></span></div>
-          <div class="company-grid" id="company-grid"></div>
-        </section>
-      </main>
+      <main class="main-canvas" id="main-canvas"></main>
     </div>
 
+    <!-- Mobile Bottom Navigation: 4 main pages -->
     <nav class="mobile-bottom-nav" aria-label="行動版導覽">
-      <button type="button" class="mob-tab-btn active" data-mob-btn="brief">
+      <button type="button" class="mob-tab-btn" data-page-btn="brief">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span data-i18n="nav.brief">每日精選</span>
       </button>
-      <button type="button" class="mob-tab-btn" data-mob-btn="ranking">
+      <button type="button" class="mob-tab-btn" data-page-btn="ranking">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
         <span data-i18n="nav.ranking">模型排行</span>
       </button>
-      <button type="button" class="mob-tab-btn" data-mob-btn="tools">
+      <button type="button" class="mob-tab-btn" data-page-btn="makers">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span data-i18n="nav.tools">工具介紹</span>
+        <span data-i18n="nav.makers">各家 AI</span>
       </button>
-      <button type="button" class="mob-tab-btn" data-mob-btn="archive">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/></svg>
-        <span data-i18n="nav.archive">封存</span>
+      <button type="button" class="mob-tab-btn" data-page-btn="terms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i18n="nav.terms">AI 術語</span>
       </button>
     </nav>
   </div>
 
   <script>
-    const MOCK_DATA = {
+    /* ============================================================
+     * UI Copy & Category Dictionaries (strictly per GLOSSARY.md)
+     * ============================================================ */
+    const UI = {
       zh: {
-        siteName: "AI All Along", tagline: "每天 5 分鐘，輕鬆跟上 AI 發展", date: "2026 年 12 月 10 日 星期四", readTime: "約 4 分鐘讀完", weeklyUpdated: "每週更新 12/07",
-        nav: { brief: "每日精選", ranking: "模型排行", tools: "工具介紹", archive: "封存", about: "關於" },
-        sections: { briefTitle: "每日精選", briefSub: "今日 4 則", whyLabel: "為什麼重要", sourceLink: "原文連結", rankingTitle: "模型排行", toolsTitle: "工具介紹", modelsLabel: "模型", toolsLabel: "工具", rankPrefix: "排行 #" },
-        controls: { langLabel: "EN", themeAuto: "系統", themeLight: "淺色", themeDark: "深色" },
-        news: [
-          { source: "Anthropic Blog", title: "Anthropic 推出新一代語音對話，聽起來更像真人聊天", summary: "Anthropic 更新了 Claude 的語音模式，大幅降低說話時的停頓延遲，並能辨識使用者的語氣變化。現在你可以在通勤或散步時直接用口說整理筆記、練習英文，中途打斷它也能自然接話。", why: "AI 不再只能靠打字互動，口語對話已經流暢到可以融入日常瑣事。", url: "#src1" },
-          { source: "Google Blog", title: "Google 將深度研究整合進 Gmail 與雲端文件", summary: "Google 宣布 Gemini 的深度研究現在可以直接讀取你授權的 Gmail 信件與雲端文件，自動彙整專案進度或旅遊行程，並標出每一段的資料來源。", why: "對一般上班族來說，不用學新操作、在原本的工作畫面裡就能直接省下整理時間。", url: "#src2" },
-          { source: "OpenAI News", title: "OpenAI 開放免費用戶使用精準的區域圖片編修", summary: "OpenAI 讓 ChatGPT 免費版本也能直接框選照片裡的特定區域進行修改，例如移除背景路人或修正海報上的錯字，用口語描述就能完成。", why: "日常做簡報、修照片的門檻再次降低，不花錢也能用到實用的視覺輔助。", url: "#src3" },
-          { source: "The Verge", title: "歐盟啟用 AI 透明標示指引，要求清楚標註合成影音", summary: "歐盟公布新的實作指引，要求主要社群平台與 AI 開發者為 AI 生成的影片和人聲加上明確標記，讓一般民眾更容易分辨真實與合成內容。", why: "隨著 AI 影音越來越逼真，清楚的標示是每個人防範假訊息的基本防線。", url: "#src4" }
-        ],
-        rankings: [
-          { rank: 1, name: "Claude Opus 4.5", company: "Claude（Anthropic）", score: 1418, delta: 1, status: "up" },
-          { rank: 2, name: "Gemini 2.5 Pro", company: "Gemini（Google）", score: 1412, delta: -1, status: "down" },
-          { rank: 3, name: "GPT-5", company: "ChatGPT（OpenAI）", score: 1405, delta: 0, status: "same" },
-          { rank: 4, name: "Claude Sonnet 4.5", company: "Claude（Anthropic）", score: 1389, delta: 2, status: "up" },
-          { rank: 5, name: "Gemini 2.5 Flash", company: "Gemini（Google）", score: 1374, delta: null, status: "new" }
-        ],
-        companies: [
-          { id: "anthropic", name: "Claude（Anthropic）", models: [{ name: "Claude Opus 4.5", rank: 1, desc: "擅長複雜思考、長文寫作與細緻分析的旗艦模型。" }, { name: "Claude Sonnet 4.5", rank: 4, desc: "速度與品質均衡，日常問答與整理資料的好選擇。" }], tools: [{ name: "Claude Code", desc: "協助寫程式與修改專案的命令列工具，能理解整個資料夾的脈絡。" }, { name: "Claude Projects", desc: "把相關檔案集中在同一個工作區，讓每次對話都記得背景。" }] },
-          { id: "google", name: "Gemini（Google）", models: [{ name: "Gemini 2.5 Pro", rank: 2, desc: "擅長閱讀超長文件、影片與多媒體資料的通用模型。" }, { name: "Gemini 2.5 Flash", rank: 5, desc: "回應極快的輕量模型，適合快速摘要與日常查詢。" }], tools: [{ name: "Antigravity", desc: "協助規劃、設計與測試網站畫面的開發工具。" }, { name: "NotebookLM", desc: "上傳 PDF 或網頁後，自動整理筆記並生成雙人對談語音。" }] },
-          { id: "openai", name: "ChatGPT（OpenAI）", models: [{ name: "GPT-5", rank: 3, desc: "功能全面的主力模型，能自動依問題難度調整思考深度。" }], tools: [{ name: "ChatGPT Canvas", desc: "左右分割的共同編輯畫面，方便邊對話邊直接修改文字段落。" }, { name: "Deep Research", desc: "自動上網查閱大量資料，彙整成附有來源的整理報告。" }] }
-        ]
+        tagline: "自動更新 AI 最新開發資訊",
+        nav: { home: "首頁", brief: "每日精選", ranking: "模型排行", makers: "各家 AI", terms: "AI 術語", about: "關於" },
+        controls: { lang: "EN", themeAuto: "系統", themeLight: "淺色", themeDark: "深色" },
+        welcomeTip: "這裡每天自動整理 AI 最新開發資訊，從首頁即可快速瀏覽本週焦點、今日精選與最新模型排行。",
+        welcomeDismiss: "知道了",
+        highlights: "本週焦點",
+        dailyPicks: "每日精選",
+        chatTop5: "聊天排行前 5 名",
+        newAppsWeek: "本週新產品",
+        newTermsWeek: "本週術語",
+        viewAllPicks: "看全部 8 則",
+        viewAllRankings: "看 5 張排行",
+        viewAllMakers: "看各家 AI",
+        viewAllTerms: "看全部術語",
+        allCategories: "全部",
+        sourceLink: "原文連結",
+        contentDate: "內容日期",
+        publishedDate: "排行發布日期",
+        arenaAttribution: "資料來源：Arena（lmarena.ai），CC BY 4.0",
+        newOnBoard: "新上榜",
+        newThisWeek: "本週新加入",
+        models: "模型",
+        apps: "產品",
+        devFeatures: "開發功能",
+        chatRankPrefix: "聊天 #",
+        termWhat: "是什麼",
+        termWho: "誰會用到",
+        termExample: "一個例子",
+        noCategoryItems: "今天這個類別沒有新聞條目。",
+        about: {
+          title: "關於",
+          introTitle: "這是什麼網站",
+          introBody: "AI All Along 是一個會自動更新 AI 最新開發資訊的網站，讓沒時間研究 AI 的人隨時能了解現況，不必到處翻找消息。",
+          guideTitle: "各頁怎麼看",
+          guideItems: [
+            "<strong>首頁</strong>：精簡版入口，放本週焦點、今天前 3 則每日精選、聊天排行前 5 名，以及這週新加入的產品與術語。",
+            "<strong>每日精選</strong>：每天台灣時間早上 7 點更新，挑出最多 10 則重要新聞，並可依 7 個新聞類別篩選。",
+            "<strong>模型排行</strong>：每週更新，整理 Arena 的 5 張排行（聊天、AI 代理、程式、畫圖、影片），看各家最新模型的名次變化。",
+            "<strong>各家 AI</strong>：依公司分組，一次看懂每家的模型、產品與開發功能。",
+            "<strong>AI 術語</strong>：用白話解釋現在 AI 時代常見的新名詞，附上誰會用到與一個例子。"
+          ],
+          pwaTitle: "加到手機主畫面",
+          pwaIos: "<strong>iPhone（Safari）</strong>：點底部「分享」圖示，選擇「加入主畫面」。",
+          pwaAndroid: "<strong>Android（Chrome）</strong>：點右上角選單，選擇「加到主畫面」或「安裝應用程式」。",
+          sourceTitle: "更新與資料出處",
+          sourceBody: "每日精選每天自動更新一次，若當天更新失敗會保留前一天的內容並清楚標出日期。模型排行每週更新，資料來源：Arena（lmarena.ai），採用 CC BY 4.0 授權。"
+        }
       },
       en: {
-        siteName: "AI All Along", tagline: "Keep up with AI in 5 quiet minutes a day", date: "Thu, Dec 10, 2026", readTime: "~4 min read", weeklyUpdated: "Updated Dec 7",
-        nav: { brief: "Daily Brief", ranking: "Model Ranking", tools: "Tool Directory", archive: "Archive", about: "About" },
-        sections: { briefTitle: "Daily Brief", briefSub: "4 items today", whyLabel: "Why it matters", sourceLink: "Original source", rankingTitle: "Model Ranking", toolsTitle: "Tool Directory", modelsLabel: "Models", toolsLabel: "Tools", rankPrefix: "Rank #" },
-        controls: { langLabel: "繁中", themeAuto: "System", themeLight: "Light", themeDark: "Dark" },
-        news: [
-          { source: "Anthropic Blog", title: "Anthropic launches a more natural voice mode for everyday chat", summary: "Anthropic updated Claude's voice mode with much lower pause delay and better awareness of tone, letting you talk through notes naturally while walking.", why: "AI is moving beyond typing—spoken conversation is now smooth enough for everyday errands.", url: "#src1" },
-          { source: "Google Blog", title: "Google brings Deep Research directly into Gmail and Docs", summary: "Gemini Deep Research can now draw from Gmail threads and Docs you choose to share, producing cited summaries automatically.", why: "Saves real time inside tools people already use without learning a new workflow.", url: "#src2" },
-          { source: "OpenAI News", title: "OpenAI opens precise area image editing to free users", summary: "Free ChatGPT users can now highlight part of a photo to edit—such as removing clutter or fixing poster typos—using plain language.", why: "Everyday visual tasks like cleaning up slides or photos just became easier for free.", url: "#src3" },
-          { source: "The Verge", title: "EU activates AI transparency guidelines for synthetic media", summary: "New EU guidelines require major platforms and AI makers to clearly label synthetic video and voice clips by Q1.", why: "Clear labeling is a baseline safeguard as synthetic media becomes harder to spot.", url: "#src4" }
-        ],
-        rankings: [
-          { rank: 1, name: "Claude Opus 4.5", company: "Claude (Anthropic)", score: 1418, delta: 1, status: "up" },
-          { rank: 2, name: "Gemini 2.5 Pro", company: "Gemini (Google)", score: 1412, delta: -1, status: "down" },
-          { rank: 3, name: "GPT-5", company: "ChatGPT (OpenAI)", score: 1405, delta: 0, status: "same" },
-          { rank: 4, name: "Claude Sonnet 4.5", company: "Claude (Anthropic)", score: 1389, delta: 2, status: "up" },
-          { rank: 5, name: "Gemini 2.5 Flash", company: "Gemini (Google)", score: 1374, delta: null, status: "new" }
-        ],
+        tagline: "AI developments, updated automatically",
+        nav: { home: "Home", brief: "Daily Picks", ranking: "Rankings", makers: "AI Makers", terms: "AI Terms", about: "About" },
+        controls: { lang: "繁中", themeAuto: "System", themeLight: "Light", themeDark: "Dark" },
+        welcomeTip: "AI All Along automatically gathers the latest AI developments. Start here for weekly highlights, today's top picks, and model rankings.",
+        welcomeDismiss: "Got it",
+        highlights: "Highlights",
+        dailyPicks: "Daily Picks",
+        chatTop5: "Chat Top 5",
+        newAppsWeek: "New Apps This Week",
+        newTermsWeek: "New Terms This Week",
+        viewAllPicks: "All 8 picks",
+        viewAllRankings: "All 5 boards",
+        viewAllMakers: "All AI Makers",
+        viewAllTerms: "All terms",
+        allCategories: "All",
+        sourceLink: "Original source",
+        contentDate: "Content date",
+        publishedDate: "Published",
+        arenaAttribution: "Source: Arena (lmarena.ai), CC BY 4.0",
+        newOnBoard: "New",
+        newThisWeek: "New this week",
+        models: "Models",
+        apps: "Apps",
+        devFeatures: "Dev Features",
+        chatRankPrefix: "Chat #",
+        termWhat: "What it is",
+        termWho: "Who uses it",
+        termExample: "Example",
+        noCategoryItems: "No news items in this category today.",
+        about: {
+          title: "About",
+          introTitle: "What this site is",
+          introBody: "AI All Along automatically updates with the latest AI developments so anyone—even without time to follow AI closely—can stay up to date at a glance.",
+          guideTitle: "How to read each page",
+          guideItems: [
+            "<strong>Home</strong>: A compact entry view with weekly Highlights, today's top 3 Daily Picks, Chat Top 5 Rankings, and newly added apps or terms.",
+            "<strong>Daily Picks</strong>: Updated daily at 7:00 AM (Taipei time) with up to 10 curated news items, filterable by 7 categories.",
+            "<strong>Rankings</strong>: Updated weekly from Arena across 5 boards (Chat, Agents, Coding, Images, Video).",
+            "<strong>AI Makers</strong>: Grouped by company so you can see each maker's Models, Apps, and Dev Features in one place.",
+            "<strong>AI Terms</strong>: Plain-language explanations of essential AI terms—what it is, who uses it, and one concrete example."
+          ],
+          pwaTitle: "Add to Home Screen",
+          pwaIos: "<strong>iPhone (Safari)</strong>: Tap Share at the bottom, then choose Add to Home Screen.",
+          pwaAndroid: "<strong>Android (Chrome)</strong>: Open the top-right menu, then choose Add to Home screen or Install app.",
+          sourceTitle: "Schedule & Attribution",
+          sourceBody: "Daily Picks updates once a day; if an update fails, the previous day's edition remains visible with its date clearly marked. Rankings updates weekly from Arena (lmarena.ai) under CC BY 4.0."
+        }
+      }
+    };
+
+    const CATEGORIES = [
+      { id: "products", zh: "產品功能", en: "Products" },
+      { id: "models", zh: "模型", en: "Models" },
+      { id: "safety-policy", zh: "安全政策", en: "Safety & Policy" },
+      { id: "use-cases", zh: "AI 應用", en: "Use Cases" },
+      { id: "companies", zh: "公司動態", en: "Companies" },
+      { id: "chips-compute", zh: "晶片算力", en: "Chips & Compute" },
+      { id: "funding", zh: "融資投資", en: "Funding" }
+    ];
+
+    const SOURCE_NAMES = {
+      anthropic: "Anthropic",
+      google: "Google Blog",
+      openai: "OpenAI",
+      ithome: "iThome",
+      theverge: "The Verge",
+      techcrunch: "TechCrunch",
+      reuters: "Reuters"
+    };
+
+    /* ============================================================
+     * Mock Data following docs/data-format.md schemas
+     * ============================================================ */
+    const DATA = {
+      highlights: {
+        week: "2026-W50",
+        generated_at: "2026-12-10T23:20:00Z",
+        items: [
+          {
+            id: "anthropic-2026-12-11-1",
+            date: "2026-12-11",
+            category: "products",
+            title: {
+              zh: "Anthropic 推出 Claude Cowork，讓非工程師也能交辦整理資料夾與試算表",
+              en: "Anthropic launches Claude Cowork for everyday folder and spreadsheet tasks"
+            },
+            teaser: {
+              zh: "不用懂指令列，直接指定電腦資料夾就能讓 AI 幫忙分類發票、整理報告草稿。",
+              en: "Point Claude at a local folder to sort receipts and draft reports—no terminal needed."
+            },
+            url: "https://www.anthropic.com/news",
+            source: "anthropic"
+          },
+          {
+            id: "google-2026-12-11-2",
+            date: "2026-12-11",
+            category: "models",
+            title: {
+              zh: "Google 發表 Gemini 4 系列，同步登上聊天與程式排行前段班",
+              en: "Google releases Gemini 4 family, climbing near the top of Chat and Coding boards"
+            },
+            teaser: {
+              zh: "長文件理解與即時語音回應同步提速，免費版 Gemini App 本週陸續開放。",
+              en: "Faster long-document reading and live voice responses rolling out to the free Gemini App this week."
+            },
+            url: "https://blog.google/",
+            source: "google"
+          },
+          {
+            id: "ithome-2026-12-10-3",
+            date: "2026-12-10",
+            category: "safety-policy",
+            title: {
+              zh: "歐盟正式啟用合成影音透明標示指引，社群平台須清楚標記 AI 內容",
+              en: "EU activates synthetic media labeling guidelines for major social platforms"
+            },
+            teaser: {
+              zh: "AI 生成的人聲與影片未來都會附上可辨識標記，降低深偽詐騙風險。",
+              en: "AI-generated voices and clips must carry visible disclosures to curb deepfake scams."
+            },
+            url: "https://www.ithome.com.tw/",
+            source: "ithome"
+          }
+        ]
+      },
+
+      brief: {
+        date: "2026-12-11",
+        generated_at: "2026-12-10T23:05:00Z",
+        items: [
+          {
+            id: "anthropic-2026-12-11-1",
+            category: "products",
+            title: {
+              zh: "Anthropic 推出 Claude Cowork，讓非工程師也能交辦整理資料夾與試算表",
+              en: "Anthropic launches Claude Cowork for everyday folder and spreadsheet tasks"
+            },
+            teaser: {
+              zh: "不用懂指令列，直接指定電腦資料夾就能讓 AI 幫忙分類發票、整理報告草稿。",
+              en: "Point Claude at a local folder to sort receipts and draft reports—no terminal needed."
+            },
+            summary: {
+              zh: "Anthropic 正式推出桌面工作助手 Claude Cowork，讓一般使用者授權特定資料夾後，由 Claude 批次整理檔案、彙整報帳試算表或產出會議摘要。所有修改在存檔前都會先請使用者確認，降低誤刪風險。",
+              en: "Anthropic introduced Claude Cowork, a desktop assistant that organizes files, updates expense spreadsheets, and drafts meeting notes inside folders you explicitly share. Every file change asks for confirmation before saving."
+            },
+            url: "https://www.anthropic.com/news",
+            source: "anthropic",
+            published_at: "2026-12-10T16:00:00Z"
+          },
+          {
+            id: "google-2026-12-11-2",
+            category: "models",
+            title: {
+              zh: "Google 發表 Gemini 4 系列，同步登上聊天與程式排行前段班",
+              en: "Google releases Gemini 4 family, climbing near the top of Chat and Coding boards"
+            },
+            teaser: {
+              zh: "長文件理解與即時語音回應同步提速，免費版 Gemini App 本週陸續開放。",
+              en: "Faster long-document reading and live voice responses rolling out to the free Gemini App this week."
+            },
+            summary: {
+              zh: "Google 推出新一代 Gemini 4 Pro 與輕量版 Gemini 4 Hydrogen，強化跨檔案推論與中英文混合理解能力。新模型已同步整合進 Gemini App 與 Workspace 服務，台灣使用者也可直接切換使用。",
+              en: "Google unveiled Gemini 4 Pro and the lighter Gemini 4 Hydrogen, improving cross-document reasoning and bilingual comprehension. Both models are rolling out across the Gemini App and Google Workspace."
+            },
+            url: "https://blog.google/",
+            source: "google",
+            published_at: "2026-12-10T14:30:00Z"
+          },
+          {
+            id: "openai-2026-12-11-3",
+            category: "products",
+            title: {
+              zh: "OpenAI 開放免費用戶使用區域圖片編修，口語描述就能修掉背景路人",
+              en: "OpenAI opens selective image editing to free ChatGPT users"
+            },
+            teaser: {
+              zh: "日常做簡報、修照片的門檻再降一階，不用付費方案也能局部改圖。",
+              en: "Everyday slide cleanup and photo touch-ups no longer require a paid plan."
+            },
+            summary: {
+              zh: "OpenAI 宣布 ChatGPT 免費版本現在也能直接框選圖片局部區域，用自然語言要求修改細節、替換物件或修正海報錯字。這項功能同時支援網頁版與手機 App。",
+              en: "Free ChatGPT users can now brush over a specific part of an image and describe edits in plain language—such as removing background clutter or fixing poster typos—on both web and mobile."
+            },
+            url: "https://openai.com/news/",
+            source: "openai",
+            published_at: "2026-12-10T11:20:00Z"
+          },
+          {
+            id: "ithome-2026-12-11-4",
+            category: "safety-policy",
+            title: {
+              zh: "台灣數發部公布公務機關導入生成式 AI 資安檢核指引更新版",
+              en: "Taiwan's Ministry of Digital Affairs updates generative AI security checklist for public agencies"
+            },
+            teaser: {
+              zh: "明確列出機敏資料不可直接上傳外部雲端模型，並補充代理型 AI 的權限控管。",
+              en: "Clarifies data-handling boundaries for external cloud models and adds permission rules for AI agents."
+            },
+            summary: {
+              zh: "數位發展部更新政府機關使用生成式 AI 的作業指引，針對近年普及的 AI 代理與外掛工具，要求事前盤點存取權限並留存稽核紀錄。民間企業與醫療機構也可作為內部規範參考。",
+              en: "Taiwan's digital ministry updated its public-sector AI guidelines to address autonomous agents and plugins, requiring explicit permission reviews and audit logs that private organizations can also adopt."
+            },
+            url: "https://www.ithome.com.tw/",
+            source: "ithome",
+            published_at: "2026-12-10T08:40:00Z"
+          },
+          {
+            id: "theverge-2026-12-11-5",
+            category: "use-cases",
+            title: {
+              zh: "大型醫院導入 AI 護理交班摘要，每位護理師每天平均省下 35 分鐘文書時間",
+              en: "Hospitals report 35 minutes saved per nurse daily using AI shift-handoff summaries"
+            },
+            teaser: {
+              zh: "系統只做初步整理、最後仍由護理師核對確認，準確率與滿意度都高於預期。",
+              en: "The system drafts notes for nurses to verify, cutting paperwork without removing human oversight."
+            },
+            summary: {
+              zh: "多家醫學中心公布半年試辦成果，將語音紀錄轉成結構化交班重點後，護理人員花在重複填表的時間明顯下降。院方強調所有醫療紀錄仍須經人工簽核，不讓 AI 直接做臨床決定。",
+              en: "A six-month trial across major hospitals showed voice-to-summary handoff tools significantly reduced repetitive charting. Administrators emphasized that every record still requires human sign-off."
+            },
+            url: "https://www.theverge.com/",
+            source: "theverge",
+            published_at: "2026-12-10T07:15:00Z"
+          },
+          {
+            id: "reuters-2026-12-11-6",
+            category: "companies",
+            title: {
+              zh: "微軟與多家歐洲電信商合作，擴大企業級在地資料中心 AI 託管服務",
+              en: "Microsoft partners with European telcos to expand local enterprise AI hosting"
+            },
+            teaser: {
+              zh: "鎖定重視資料落地法規的金融與製造客戶，讓企業不必把內部資料送出國界。",
+              en: "Targets regulated banks and manufacturers that need company data to stay within national borders."
+            },
+            summary: {
+              zh: "微軟宣布與三家歐洲電信集團簽署多年協議，在當地機房直接部署企業專屬的 AI 模型託管環境。此舉回應歐洲企業對資料主權與法規遵循的迫切需求。",
+              en: "Microsoft signed multi-year agreements with three European telecom groups to host enterprise AI models inside regional facilities, addressing strict data-residency requirements."
+            },
+            url: "https://www.reuters.com/",
+            source: "reuters",
+            published_at: "2026-12-10T05:50:00Z"
+          },
+          {
+            id: "ithome-2026-12-11-7",
+            category: "chips-compute",
+            title: {
+              zh: "台積電先進封裝產能明年再擴增三成，因應新一代 AI 推論晶片需求",
+              en: "TSMC to expand advanced packaging capacity by 30% next year for AI inference chips"
+            },
+            teaser: {
+              zh: "算力瓶頸正從訓練轉向日常推論，台灣供應鏈仍是全球 AI 晶片出貨關鍵。",
+              en: "As demand shifts toward everyday inference, Taiwan's packaging supply chain remains the key bottleneck."
+            },
+            summary: {
+              zh: "供應鏈消息指出，台積電因應各大雲端業者自研推論晶片訂單大增，規劃明年持續擴充先進封裝產線。分析師認為這有助緩解高階 AI 伺服器交期吃緊的狀況。",
+              en: "Supply-chain reports indicate TSMC is expanding advanced packaging lines next year to meet rising orders for custom cloud inference chips, easing delivery bottlenecks for AI servers."
+            },
+            url: "https://www.ithome.com.tw/",
+            source: "ithome",
+            published_at: "2026-12-10T04:10:00Z"
+          },
+          {
+            id: "techcrunch-2026-12-11-8",
+            category: "funding",
+            title: {
+              zh: "語音客服新創 Sierra 完成新一輪 2.4 億美元融資，估值突破 60 億美元",
+              en: "Voice AI startup Sierra raises $240M in new funding at over $6B valuation"
+            },
+            teaser: {
+              zh: "投資人持續押注能直接替企業接電話、處理退換貨的實用型 AI 代理。",
+              en: "Investors continue backing practical AI agents that handle real customer calls and returns."
+            },
+            summary: {
+              zh: "主打企業語音與文字客服代理的新創 Sierra 宣布完成 2.4 億美元融資，資金將用於擴展多語言支援與歐洲市場。該公司表示過去一年企業客戶數成長超過兩倍。",
+              en: "Enterprise customer-service agent startup Sierra raised $240 million to expand multilingual voice support and European operations after more than doubling its customer base over the past year."
+            },
+            url: "https://techcrunch.com/",
+            source: "techcrunch",
+            published_at: "2026-12-10T02:00:00Z"
+          }
+        ]
+      },
+
+      ranking: {
+        week: "2026-W50",
+        generated_at: "2026-12-10T23:30:00Z",
+        source: {
+          name: "Arena (lmarena.ai)",
+          url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          license: "CC BY 4.0"
+        },
+        boards: [
+          {
+            id: "chat",
+            name: { zh: "聊天", en: "Chat" },
+            published: "2026-12-10",
+            models: [
+              { rank: 1, name: "Claude Opus 5.5 (thinking)", raw_name: "claude-opus-5-5-thinking", organization: "Anthropic", rating: 1502, previous_rank: 2 },
+              { rank: 2, name: "Gemini 4 Pro", raw_name: "gemini-4-pro", organization: "Google", rating: 1496, previous_rank: null },
+              { rank: 3, name: "GPT-5.2 (high)", raw_name: "gpt-5-2-high", organization: "OpenAI", rating: 1488, previous_rank: 1 },
+              { rank: 4, name: "Claude Sonnet 5.5", raw_name: "claude-sonnet-5-5", organization: "Anthropic", rating: 1471, previous_rank: 4 },
+              { rank: 5, name: "GPT-5.2", raw_name: "gpt-5-2", organization: "OpenAI", rating: 1464, previous_rank: 3 },
+              { rank: 6, name: "Gemini 4 Neon", raw_name: "gemini-4-neon", organization: "Google", rating: 1455, previous_rank: 7 },
+              { rank: 7, name: "DeepSeek-R3", raw_name: "deepseek-r3", organization: "DeepSeek", rating: 1448, previous_rank: 5 },
+              { rank: 8, name: "Grok 4", raw_name: "grok-4", organization: "xAI", rating: 1439, previous_rank: 6 },
+              { rank: 9, name: "Claude Haiku 5.5", raw_name: "claude-haiku-5-5", organization: "Anthropic", rating: 1422, previous_rank: 9 },
+              { rank: 10, name: "Gemini 4 Hydrogen", raw_name: "gemini-4-hydrogen", organization: "Google", rating: 1416, previous_rank: null }
+            ]
+          },
+          {
+            id: "agents",
+            name: { zh: "AI 代理", en: "Agents" },
+            published: "2026-12-09",
+            models: [
+              { rank: 1, name: "Claude Opus 5.5 (thinking)", raw_name: "claude-opus-5-5-thinking", organization: "Anthropic", rating: 1494, previous_rank: 1 },
+              { rank: 2, name: "GPT-5.2 (high)", raw_name: "gpt-5-2-high", organization: "OpenAI", rating: 1478, previous_rank: 2 },
+              { rank: 3, name: "Gemini 4 Pro", raw_name: "gemini-4-pro", organization: "Google", rating: 1472, previous_rank: null },
+              { rank: 4, name: "Claude Sonnet 5.5", raw_name: "claude-sonnet-5-5", organization: "Anthropic", rating: 1456, previous_rank: 3 },
+              { rank: 5, name: "DeepSeek-R3", raw_name: "deepseek-r3", organization: "DeepSeek", rating: 1430, previous_rank: 4 },
+              { rank: 6, name: "Qwen 3.5 Max", raw_name: "qwen-3-5-max", organization: "Alibaba", rating: 1412, previous_rank: 5 }
+            ]
+          },
+          {
+            id: "coding",
+            name: { zh: "程式", en: "Coding" },
+            published: "2026-12-10",
+            models: [
+              { rank: 1, name: "Claude Opus 5.5 (thinking)", raw_name: "claude-opus-5-5-thinking", organization: "Anthropic", rating: 1518, previous_rank: 1 },
+              { rank: 2, name: "Claude Sonnet 5.5", raw_name: "claude-sonnet-5-5", organization: "Anthropic", rating: 1495, previous_rank: 2 },
+              { rank: 3, name: "Gemini 4 Pro", raw_name: "gemini-4-pro", organization: "Google", rating: 1491, previous_rank: null },
+              { rank: 4, name: "GPT-5.2 (high)", raw_name: "gpt-5-2-high", organization: "OpenAI", rating: 1482, previous_rank: 3 },
+              { rank: 5, name: "Gemini 4 Neon", raw_name: "gemini-4-neon", organization: "Google", rating: 1466, previous_rank: 5 },
+              { rank: 6, name: "DeepSeek-R3", raw_name: "deepseek-r3", organization: "DeepSeek", rating: 1452, previous_rank: 4 },
+              { rank: 7, name: "Qwen 3.5 Coder", raw_name: "qwen-3-5-coder", organization: "Alibaba", rating: 1434, previous_rank: 6 },
+              { rank: 8, name: "GPT-5.2 mini", raw_name: "gpt-5-2-mini", organization: "OpenAI", rating: 1415, previous_rank: 7 }
+            ]
+          },
+          {
+            id: "images",
+            name: { zh: "畫圖", en: "Images" },
+            published: "2026-12-08",
+            models: [
+              { rank: 1, name: "Imagen 4 Ultra", raw_name: "imagen-4-ultra", organization: "Google", rating: 1246, previous_rank: 2 },
+              { rank: 2, name: "GPT Image 2", raw_name: "gpt-image-2", organization: "OpenAI", rating: 1241, previous_rank: 1 },
+              { rank: 3, name: "Midjourney v7", raw_name: "midjourney-v7", organization: "Midjourney", rating: 1228, previous_rank: 3 },
+              { rank: 4, name: "FLUX.2 Pro", raw_name: "flux-2-pro", organization: "Black Forest Labs", rating: 1215, previous_rank: null },
+              { rank: 5, name: "Ideogram 3", raw_name: "ideogram-3", organization: "Ideogram", rating: 1198, previous_rank: 4 },
+              { rank: 6, name: "Recraft V4", raw_name: "recraft-v4", organization: "Recraft", rating: 1185, previous_rank: 5 }
+            ]
+          },
+          {
+            id: "video",
+            name: { zh: "影片", en: "Video" },
+            published: "2026-12-08",
+            models: [
+              { rank: 1, name: "Veo 3.5", raw_name: "veo-3-5", organization: "Google", rating: 1262, previous_rank: 1 },
+              { rank: 2, name: "Sora 2", raw_name: "sora-2", organization: "OpenAI", rating: 1248, previous_rank: 2 },
+              { rank: 3, name: "Kling 2.5 Pro", raw_name: "kling-2-5-pro", organization: "Kuaishou", rating: 1231, previous_rank: 4 },
+              { rank: 4, name: "Runway Gen-4.5", raw_name: "runway-gen-4-5", organization: "Runway", rating: 1224, previous_rank: 3 },
+              { rank: 5, name: "Hailuo 2", raw_name: "hailuo-2", organization: "MiniMax", rating: 1205, previous_rank: null }
+            ]
+          }
+        ]
+      },
+
+      tools: {
+        generated_at: "2026-12-10T23:40:00Z",
         companies: [
-          { id: "anthropic", name: "Claude (Anthropic)", models: [{ name: "Claude Opus 4.5", rank: 1, desc: "Flagship model for deep reasoning and careful analysis." }, { name: "Claude Sonnet 4.5", rank: 4, desc: "Balanced speed and quality for daily questions." }], tools: [{ name: "Claude Code", desc: "Command-line coding tool that understands your project folder." }, { name: "Claude Projects", desc: "Keeps related files in one workspace for shared context." }] },
-          { id: "google", name: "Gemini (Google)", models: [{ name: "Gemini 2.5 Pro", rank: 2, desc: "Versatile model strong at long documents and video." }, { name: "Gemini 2.5 Flash", rank: 5, desc: "Fast, lightweight model for quick daily lookups." }], tools: [{ name: "Antigravity", desc: "Development tool for planning, building, and testing web interfaces." }, { name: "NotebookLM", desc: "Turns PDFs or web pages into organized notes and audio." }] },
-          { id: "openai", name: "ChatGPT (OpenAI)", models: [{ name: "GPT-5", rank: 3, desc: "All-around flagship model with adaptive reasoning depth." }], tools: [{ name: "ChatGPT Canvas", desc: "Split-screen editor for revising drafts side by side." }, { name: "Deep Research", desc: "Reads across the web to compile a source-cited report." }] }
+          {
+            id: "anthropic",
+            brand: "Claude",
+            company: "Anthropic",
+            models: [
+              { id: "claude-opus-5-5", name: "Claude Opus 5.5", rank: 1, blurb: { zh: "擅長複雜推論、長文寫作與深度分析的旗艦模型。", en: "Flagship model for deep reasoning, long-form writing, and careful analysis." } },
+              { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", rank: 4, blurb: { zh: "速度與品質均衡，日常問答與寫程式的主力選擇。", en: "Balanced speed and quality for everyday questions and coding." } },
+              { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", rank: 9, blurb: { zh: "反應最快的輕量模型，適合快速摘要與簡單分類。", en: "Fastest lightweight model for quick summaries and classification." } }
+            ],
+            apps: [
+              { id: "claude", name: "Claude", url: "https://claude.ai/", is_new: false, blurb: { zh: "網頁、桌面與手機都能用的主力對話產品，可上傳文件與專案整理。", en: "Main chat app on web, desktop, and mobile with file uploads and projects." } },
+              { id: "claude-code", name: "Claude Code", url: "https://claude.ai/code", is_new: false, blurb: { zh: "協助寫程式與修改整個專案的終端機開發產品。", en: "Terminal-based coding app that understands and edits full repositories." } },
+              { id: "claude-cowork", name: "Claude Cowork", url: "https://www.anthropic.com/news", is_new: true, blurb: { zh: "直接協助整理電腦資料夾、試算表與文件草稿的桌面助手。", en: "Desktop assistant that organizes local folders, spreadsheets, and drafts." } }
+            ],
+            dev_features: [
+              { id: "anthropic-api", name: "API", term: "api", blurb: { zh: "讓開發者把 Claude 接進自家網站或工作流程的程式介面。", en: "Programmatic interface for embedding Claude into your own apps." } },
+              { id: "anthropic-mcp", name: "MCP", term: "mcp", blurb: { zh: "讓 AI 用統一方式連接外部檔案、行事曆與資料庫的開放協定。", en: "Open protocol connecting AI to external files, calendars, and databases." } },
+              { id: "anthropic-skill", name: "Skill", term: "skill", blurb: { zh: "把常用步驟打包成固定指令集，讓 AI 每次照同一個標準做事。", en: "Reusable instruction packages so AI follows the same workflow every time." } },
+              { id: "anthropic-hook", name: "Hook", term: "hook", blurb: { zh: "在 AI 執行動作前後自動觸發檢查或通知的掛鉤機制。", en: "Automatic triggers that run checks or alerts before and after AI actions." } }
+            ]
+          },
+          {
+            id: "google",
+            brand: "Gemini",
+            company: "Google",
+            models: [
+              { id: "gemini-4-pro", name: "Gemini 4 Pro", rank: 2, blurb: { zh: "擅長處理超長文件、影片與跨媒體資料的旗艦模型。", en: "Flagship multimodal model built for long documents and video." } },
+              { id: "gemini-4-neon", name: "Gemini 4 Neon", rank: 6, blurb: { zh: "針對複雜規劃與介面設計最佳化的高能力模型。", en: "High-capability model tuned for planning and interface design." } },
+              { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", rank: 10, blurb: { zh: "低延遲輕量模型，適合快速查詢與即時輔助。", en: "Low-latency lightweight model for quick lookups and everyday assistance." } }
+            ],
+            apps: [
+              { id: "gemini-app", name: "Gemini App", url: "https://gemini.google.com/", is_new: false, blurb: { zh: "整合 Gmail、雲端硬碟與搜尋的日常 AI 助手。", en: "Everyday AI assistant connected with Gmail, Drive, and Search." } },
+              { id: "antigravity", name: "Antigravity", url: "https://deepmind.google/", is_new: true, blurb: { zh: "協助規劃、撰寫與在瀏覽器即時驗證網站畫面的開發產品。", en: "Agentic development app for planning, building, and testing web UIs." } },
+              { id: "notebooklm", name: "NotebookLM", url: "https://notebooklm.google.com/", is_new: false, blurb: { zh: "上傳 PDF 或網頁後，自動整理筆記並生成語音對談。", en: "Turns PDFs and web pages into organized notes and audio overviews." } }
+            ],
+            dev_features: [
+              { id: "google-api", name: "API", term: "api", blurb: { zh: "提供免費額度與付費方案，讓開發者呼叫 Gemini 系列模型。", en: "Developer interface with a free tier for calling Gemini models." } },
+              { id: "google-mcp", name: "MCP", term: "mcp", blurb: { zh: "支援以標準協定串接外部資料與自動化工具。", en: "Supports connecting external data sources via the standard protocol." } },
+              { id: "google-skill", name: "Skill", term: "skill", blurb: { zh: "可重複套用的工作技能檔，方便團隊共用固定流程。", en: "Reusable workflow instructions that teams can share across tasks." } }
+            ]
+          },
+          {
+            id: "openai",
+            brand: "ChatGPT",
+            company: "OpenAI",
+            models: [
+              { id: "gpt-5-2", name: "GPT-5.2", rank: 3, blurb: { zh: "功能全面的主力模型，能依問題難度自動調整思考深度。", en: "All-around flagship model with adaptive reasoning depth." } }
+            ],
+            apps: [
+              { id: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/", is_new: false, blurb: { zh: "涵蓋文字對話、語音、上網研究與圖片編修的全方位產品。", en: "All-in-one app for chat, voice, deep research, and image editing." } },
+              { id: "codex", name: "Codex", url: "https://openai.com/codex/", is_new: false, blurb: { zh: "可在雲端背景協助修 bug 與開 PR 的程式開發產品。", en: "Cloud coding assistant that fixes bugs and drafts pull requests." } }
+            ],
+            dev_features: [
+              { id: "openai-api", name: "API", term: "api", blurb: { zh: "讓開發者呼叫 GPT 與影音生成模型的標準程式介面。", en: "Standard interface for calling GPT, image, and video models." } },
+              { id: "openai-mcp", name: "MCP", term: "mcp", blurb: { zh: "支援透過標準協定讓模型安全存取外部系統。", en: "Connects models securely to external tools using the open protocol." } }
+            ]
+          },
+          {
+            id: "perplexity",
+            brand: "Perplexity",
+            company: "Perplexity AI",
+            models: [],
+            apps: [
+              { id: "perplexity-app", name: "Perplexity", url: "https://www.perplexity.ai/", is_new: false, blurb: { zh: "主打即時查資料並附上每句來源連結的 AI 搜尋產品。", en: "AI answer engine that searches the live web and cites every claim." } }
+            ],
+            dev_features: [
+              { id: "perplexity-api", name: "API", term: "api", blurb: { zh: "讓開發者在自己的產品中加入附出處的即時搜尋問答。", en: "Lets developers embed source-cited live web answers in their apps." } }
+            ]
+          }
+        ]
+      },
+
+      terms: {
+        generated_at: "2026-12-10T23:50:00Z",
+        terms: [
+          {
+            id: "mcp",
+            name: { zh: "MCP（模型上下文協定）", en: "MCP (Model Context Protocol)" },
+            what: { zh: "一種讓 AI 用統一規格連接外部資料與服務的開放協定，就像 AI 世界的 USB-C 接頭。", en: "An open standard that lets AI connect to external data and apps in one consistent way—like USB-C for AI." },
+            who: { zh: "想讓 AI 直接讀取自己行事曆、筆記、檔案或公司系統的人與開發者。", en: "People and developers who want AI to read their calendar, notes, files, or internal systems." },
+            example: { zh: "接上 Google 日曆的 MCP 後，你可以直接問 AI「我下週三下午哪段時間有空？」，不必自己複製貼上行程。", en: "With a Google Calendar MCP connected, you can ask AI 'When am I free next Wednesday afternoon?' without copying your schedule." },
+            is_new: true
+          },
+          {
+            id: "skill",
+            name: { zh: "Skill（技能）", en: "Skill" },
+            what: { zh: "一份寫好規則與步驟的小檔案，讓 AI 遇到特定任務時每次都照同樣的標準完成。", en: "A small file of reusable rules and steps so AI handles a recurring task the same way every time." },
+            who: { zh: "常常重複叫 AI 做同一類工作（例如寫週報、排版、審查程式）的使用者。", en: "Anyone who repeatedly asks AI to do the same type of job, such as drafting reports or reviewing code." },
+            example: { zh: "把公司的簡報風格存成一個 Skill，之後只要說「用簡報 Skill 整理這份筆記」，AI 就會照固定格式產出。", en: "Save your team's report format as a Skill, then ask AI to organize your notes using that Skill for consistent output." },
+            is_new: true
+          },
+          {
+            id: "api",
+            name: { zh: "API（應用程式介面）", en: "API (Application Programming Interface)" },
+            what: { zh: "讓兩個軟體彼此溝通的窗口。透過 AI 的 API，程式可以在背景自動呼叫 AI，不需要人手動打開網頁輸入。", en: "A doorway that lets two programs talk to each other, allowing software to call AI automatically in the background." },
+            who: { zh: "製作網站、App 或自動化排程的開發者。", en: "Developers building websites, apps, or automated workflows." },
+            example: { zh: "本網站每天早上 7 點自動抓新聞、寫摘要，就是透過 Gemini API 在背景完成。", en: "This site fetches news and writes summaries every morning at 7 AM by calling the Gemini API automatically." },
+            is_new: false
+          },
+          {
+            id: "hook",
+            name: { zh: "Hook（掛鉤）", en: "Hook" },
+            what: { zh: "預先設定在 AI 動作「之前」或「之後」自動執行的小檢查，確保 AI 不會漏掉規則。", en: "An automatic check configured to run right before or after an AI action so important rules are never skipped." },
+            who: { zh: "使用 AI 輔助寫程式或自動化流程、想確保安全與格式一致的開發者。", en: "Developers using AI for coding or automation who want guaranteed safety checks and formatting." },
+            example: { zh: "設定一個存檔後自動檢查格式與錯字的 Hook，AI 每次改完檔案就會立刻自動跑一次檢查。", en: "Set a Hook that runs a formatter right after AI edits a file so every change stays clean automatically." },
+            is_new: false
+          },
+          {
+            id: "agent",
+            name: { zh: "AI 代理（Agent）", en: "AI Agent" },
+            what: { zh: "不只回答問題，還能自己拆解步驟、查資料、操作軟體直到把任務做完的 AI。", en: "An AI that doesn't just answer a prompt—it breaks a goal into steps, uses tools, and works until the task is done." },
+            who: { zh: "想把一連串繁瑣步驟（例如查資料、整理表格、修改檔案）交給 AI 一次處理的人。", en: "Anyone who wants to hand off multi-step work like researching, organizing sheets, or editing files." },
+            example: { zh: "請 AI 代理幫你比較三家航空的班機時間並整理成表格，它會自己查完再把結果交給你。", en: "Ask an AI agent to compare flight times across three airlines and build a table—it gathers the info and returns the finished comparison." },
+            is_new: false
+          }
         ]
       }
     };
 
-    let lang = "zh", themeMode = "auto", activeNewsIdx = 0;
-    const fmtDelta = r => r.status === "new" ? { cls: "new", text: "NEW" } : r.status === "up" ? { cls: "up", text: "+" + r.delta } : r.status === "down" ? { cls: "down", text: String(r.delta) } : { cls: "same", text: "—" };
+    /* ============================================================
+     * State & Helpers
+     * ============================================================ */
+    const TEASER_ICON_SVG = `<svg class="teaser-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75L9.55 6.45L14.25 8L9.55 9.55L8 14.25L6.45 9.55L1.75 8L6.45 6.45L8 1.75Z"/></svg>`;
+
+    const params = new URLSearchParams(location.search);
+    let lang = params.get("lang") === "en" ? "en" : "zh";
+    let themeMode = ["light", "dark", "auto"].includes(params.get("theme")) ? params.get("theme") : "auto";
+    let currentPage = ["home", "brief", "ranking", "makers", "terms", "about"].includes(params.get("page")) ? params.get("page") : "home";
+    let activeCategory = "all";
+    let activeBoardId = params.get("board") || "chat";
+    let showWelcomeTip = params.get("tip") !== "0";
+    let highlightTargetId = null;
+
+    if (params.get("view") === "mobile") {
+      document.body.classList.add("sim-mobile");
+      document.getElementById("pv-mob").classList.add("active");
+      document.getElementById("pv-desk").classList.remove("active");
+    }
+    if (params.get("chrome") === "0") {
+      document.body.classList.add("hide-pv-bar");
+    }
+
+    const t = (obj) => (typeof obj === "string" ? obj : obj[lang]);
+
+    function formatDate(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      if (lang === "zh") return `${y} 年 ${m} 月 ${d} 日`;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${months[m - 1]} ${d}, ${y}`;
+    }
+
+    function catName(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found[lang] : catId;
+    }
+
+    function sourceName(srcId) {
+      return SOURCE_NAMES[srcId] || srcId;
+    }
+
+    function companyTitle(c) {
+      return lang === "zh" ? `${c.brand}（${c.company}）` : `${c.brand} (${c.company})`;
+    }
+
+    function fmtDelta(model) {
+      if (model.previous_rank === null || model.previous_rank === undefined) {
+        return { cls: "new", text: UI[lang].newOnBoard };
+      }
+      const diff = model.previous_rank - model.rank;
+      if (diff > 0) return { cls: "up", text: `+${diff}` };
+      if (diff < 0) return { cls: "down", text: `${diff}` };
+      return { cls: "same", text: "—" };
+    }
 
     function applyTheme() {
-      const root = document.documentElement, d = MOCK_DATA[lang];
-      let icon = "◐", label = d.controls.themeAuto;
-      if (themeMode === "auto") root.removeAttribute("data-theme");
-      else if (themeMode === "light") { root.setAttribute("data-theme", "light"); icon = "☀"; label = d.controls.themeLight; }
-      else { root.setAttribute("data-theme", "dark"); icon = "☾"; label = d.controls.themeDark; }
-      document.getElementById("desk-theme").textContent = icon + " " + label;
+      const root = document.documentElement;
+      const u = UI[lang];
+      let icon = "◐", label = u.controls.themeAuto;
+      if (themeMode === "auto") {
+        root.removeAttribute("data-theme");
+      } else if (themeMode === "light") {
+        root.setAttribute("data-theme", "light");
+        icon = "☀";
+        label = u.controls.themeLight;
+      } else {
+        root.setAttribute("data-theme", "dark");
+        icon = "☾";
+        label = u.controls.themeDark;
+      }
+      document.getElementById("desk-theme").textContent = `${icon} ${label}`;
       document.getElementById("mob-theme").textContent = label;
-      document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("active", b.dataset.setTheme === themeMode));
+      document.querySelectorAll("[data-set-theme]").forEach(b => {
+        b.classList.toggle("active", b.dataset.setTheme === themeMode);
+      });
     }
 
-    function updateProgress(idx) {
-      const total = MOCK_DATA[lang].news.length;
-      activeNewsIdx = Math.max(0, Math.min(total - 1, idx));
-      const pct = Math.round(((activeNewsIdx + 1) / total) * 100);
-      document.getElementById("side-prog-fill").style.width = pct + "%";
-      document.getElementById("mob-progress-fill").style.width = pct + "%";
-      document.getElementById("side-prog-count").textContent = (activeNewsIdx + 1) + " / " + total;
+    function navigate(page, targetId = null) {
+      currentPage = page;
+      highlightTargetId = targetId;
+      render();
+      if (targetId) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
 
+    /* ============================================================
+     * Page Renderers
+     * ============================================================ */
+    function renderHome() {
+      const u = UI[lang];
+      const top3 = DATA.brief.items.slice(0, 3);
+      const chatBoard = DATA.ranking.boards.find(b => b.id === "chat") || DATA.ranking.boards[0];
+      const chatTop5 = chatBoard.models.slice(0, 5);
+
+      const newApps = [];
+      DATA.tools.companies.forEach(c => {
+        c.apps.filter(a => a.is_new).forEach(a => {
+          newApps.push({ app: a, company: c });
+        });
+      });
+      const newTerms = DATA.terms.terms.filter(term => term.is_new);
+
+      let newSectionHtml = "";
+      if (newApps.length > 0 || newTerms.length > 0) {
+        const single = (newApps.length === 0 || newTerms.length === 0) ? " single-col" : "";
+        newSectionHtml = `<section class="home-new-row${single}">`;
+        if (newApps.length > 0) {
+          newSectionHtml += `
+            <div>
+              <div class="sec-head">
+                <h2 class="sec-title">${u.newAppsWeek}</h2>
+                <button type="button" class="sec-action" data-go="makers">${u.viewAllMakers}</button>
+              </div>
+              <div>
+                ${newApps.map(({ app, company }) => `
+                  <button type="button" class="mini-item" data-go="makers" data-target="maker-${company.id}">
+                    <div class="mini-head">
+                      <span class="mini-title">${app.name}</span>
+                      <span class="mini-sub">${companyTitle(company)}</span>
+                    </div>
+                    <p class="mini-desc">${t(app.blurb)}</p>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+        if (newTerms.length > 0) {
+          newSectionHtml += `
+            <div>
+              <div class="sec-head">
+                <h2 class="sec-title">${u.newTermsWeek}</h2>
+                <button type="button" class="sec-action" data-go="terms">${u.viewAllTerms}</button>
+              </div>
+              <div>
+                ${newTerms.map(term => `
+                  <button type="button" class="mini-item" data-go="terms" data-target="term-${term.id}">
+                    <div class="mini-head">
+                      <span class="mini-title">${t(term.name)}</span>
+                    </div>
+                    <p class="mini-desc">${t(term.what)}</p>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+        newSectionHtml += `</section>`;
+      }
+
+      return `
+        ${showWelcomeTip ? `
+          <div class="welcome-tip" role="status">
+            <span>${u.welcomeTip}</span>
+            <button type="button" class="welcome-tip-dismiss" id="dismiss-welcome">${u.welcomeDismiss}</button>
+          </div>
+        ` : ""}
+
+        <div class="page-head">
+          <h1 class="page-title">${u.nav.home}</h1>
+          <span class="page-date">${formatDate(DATA.brief.date)}</span>
+        </div>
+
+        <section class="highlights-block">
+          <div class="sec-head">
+            <h2 class="sec-title">${u.highlights}</h2>
+            <span class="sec-meta">${DATA.highlights.week}</span>
+          </div>
+          <div class="highlights-list">
+            ${DATA.highlights.items.map(item => `
+              <button type="button" class="highlight-item" data-go="brief" data-target="news-${item.id}">
+                <h3 class="hl-title">${t(item.title)}</h3>
+                <p class="teaser">${TEASER_ICON_SVG}<span>${t(item.teaser)}</span></p>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+
+        <div class="home-split">
+          <section>
+            <div class="sec-head">
+              <h2 class="sec-title">${u.dailyPicks}</h2>
+              <button type="button" class="sec-action" data-go="brief">${u.viewAllPicks}</button>
+            </div>
+            <div>
+              ${top3.map(item => `
+                <article class="news-item clickable" data-go="brief" data-target="news-${item.id}">
+                  <div class="news-meta">
+                    <span class="cat-label">${catName(item.category)}</span>
+                    <span class="news-source">${sourceName(item.source)}</span>
+                  </div>
+                  <h3 class="news-headline">${t(item.title)}</h3>
+                  <p class="teaser">${TEASER_ICON_SVG}<span>${t(item.teaser)}</span></p>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <section>
+            <div class="sec-head">
+              <h2 class="sec-title">${u.chatTop5}</h2>
+              <button type="button" class="sec-action" data-go="ranking">${u.viewAllRankings}</button>
+            </div>
+            <div class="rank-list">
+              ${chatTop5.map(m => {
+                const dl = fmtDelta(m);
+                return `
+                  <div class="rank-row clickable" data-go="ranking">
+                    <div class="r-num">${m.rank}</div>
+                    <div>
+                      <div class="r-model">${m.name}</div>
+                      <div class="r-comp">${m.organization}</div>
+                    </div>
+                    <div class="r-score">${m.rating}</div>
+                    <div class="r-delta ${dl.cls}">${dl.text}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        </div>
+
+        ${newSectionHtml}
+      `;
+    }
+
+    function renderBrief() {
+      const u = UI[lang];
+      const filtered = activeCategory === "all"
+        ? DATA.brief.items
+        : DATA.brief.items.filter(item => item.category === activeCategory);
+
+      return `
+        <div class="page-head">
+          <h1 class="page-title">${u.dailyPicks}</h1>
+          <span class="page-date">${u.contentDate}：${formatDate(DATA.brief.date)}</span>
+        </div>
+
+        <section class="highlights-block">
+          <div class="sec-head">
+            <h2 class="sec-title">${u.highlights}</h2>
+            <span class="sec-meta">${DATA.highlights.week}</span>
+          </div>
+          <div class="highlights-list">
+            ${DATA.highlights.items.map(item => `
+              <a class="highlight-item" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                <h3 class="hl-title">${t(item.title)}</h3>
+                <p class="teaser">${TEASER_ICON_SVG}<span>${t(item.teaser)}</span></p>
+              </a>
+            `).join("")}
+          </div>
+        </section>
+
+        <div class="filter-bar" role="tablist" aria-label="新聞類別篩選">
+          <button type="button" class="filter-btn${activeCategory === "all" ? " active" : ""}" data-cat="all">${u.allCategories}</button>
+          ${CATEGORIES.map(c => `
+            <button type="button" class="filter-btn${activeCategory === c.id ? " active" : ""}" data-cat="${c.id}">${c[lang]}</button>
+          `).join("")}
+        </div>
+
+        <div>
+          ${filtered.length === 0 ? `<p class="sec-meta">${u.noCategoryItems}</p>` : filtered.map(item => `
+            <article class="news-item${highlightTargetId === "news-" + item.id ? " is-target" : ""}" id="news-${item.id}">
+              <div class="news-meta">
+                <span class="cat-label">${catName(item.category)}</span>
+                <span class="news-source">${sourceName(item.source)}</span>
+              </div>
+              <h2 class="news-headline">${t(item.title)}</h2>
+              <p class="teaser">${TEASER_ICON_SVG}<span>${t(item.teaser)}</span></p>
+              <p class="news-summary">${t(item.summary)}</p>
+              <a class="news-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${u.sourceLink}</a>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderRanking() {
+      const u = UI[lang];
+      const board = DATA.ranking.boards.find(b => b.id === activeBoardId) || DATA.ranking.boards[0];
+      activeBoardId = board.id;
+
+      return `
+        <div class="page-head">
+          <h1 class="page-title">${u.nav.ranking}</h1>
+          <span class="page-date">${DATA.ranking.week}</span>
+        </div>
+
+        <div class="board-tabs" role="tablist" aria-label="排行類別">
+          ${DATA.ranking.boards.map(b => `
+            <button type="button" role="tab" aria-selected="${b.id === board.id}" class="board-tab${b.id === board.id ? " active" : ""}" data-board="${b.id}">${t(b.name)}</button>
+          `).join("")}
+        </div>
+
+        <div class="rank-list">
+          ${board.models.map(m => {
+            const dl = fmtDelta(m);
+            return `
+              <div class="rank-row">
+                <div class="r-num">${m.rank}</div>
+                <div>
+                  <div class="r-model">${m.name}</div>
+                  <div class="r-comp">${m.organization}</div>
+                </div>
+                <div class="r-score">${m.rating}</div>
+                <div class="r-delta ${dl.cls}">${dl.text}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="rank-footnote">
+          <span>${u.publishedDate}：${formatDate(board.published)}</span>
+          <a href="${DATA.ranking.source.url}" target="_blank" rel="noopener noreferrer">${u.arenaAttribution}</a>
+        </div>
+      `;
+    }
+
+    function renderMakers() {
+      const u = UI[lang];
+      return `
+        <div class="page-head">
+          <h1 class="page-title">${u.nav.makers}</h1>
+          <span class="page-date">${DATA.ranking.week}</span>
+        </div>
+
+        <div class="makers-list">
+          ${DATA.tools.companies.map(c => {
+            const hasModels = c.models && c.models.length > 0;
+            return `
+              <section class="maker-block" id="maker-${c.id}">
+                <h2 class="maker-heading">${companyTitle(c)}</h2>
+                <div class="maker-columns${hasModels ? "" : " two-cols"}">
+                  ${hasModels ? `
+                    <div>
+                      <h3 class="maker-subhead">${u.models}</h3>
+                      ${c.models.slice(0, 5).map(m => `
+                        <div class="maker-entry">
+                          <div class="maker-entry-head">
+                            <span>${m.name}</span>
+                            <span class="maker-rank">${u.chatRankPrefix}${m.rank}</span>
+                          </div>
+                          <p class="maker-desc">${t(m.blurb)}</p>
+                        </div>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+
+                  <div>
+                    <h3 class="maker-subhead">${u.apps}</h3>
+                    ${c.apps.map(a => `
+                      <div class="maker-entry">
+                        <div class="maker-entry-head">
+                          <a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.name}</a>
+                          ${a.is_new ? `<span class="new-mark">${u.newThisWeek}</span>` : ""}
+                        </div>
+                        <p class="maker-desc">${t(a.blurb)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  <div>
+                    <h3 class="maker-subhead">${u.devFeatures}</h3>
+                    ${c.dev_features.map(f => `
+                      <div class="maker-entry">
+                        <div class="maker-entry-head">
+                          ${f.term
+                            ? `<button type="button" class="term-jump-btn" data-go="terms" data-target="term-${f.term}">${f.name}</button>`
+                            : `<span>${f.name}</span>`}
+                        </div>
+                        <p class="maker-desc">${t(f.blurb)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </section>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderTerms() {
+      const u = UI[lang];
+      return `
+        <div class="page-head">
+          <h1 class="page-title">${u.nav.terms}</h1>
+          <span class="page-date">${DATA.terms.terms.length} ${lang === "zh" ? "個名詞" : "terms"}</span>
+        </div>
+
+        <div class="terms-list">
+          ${DATA.terms.terms.map(term => `
+            <article class="term-block${highlightTargetId === "term-" + term.id ? " is-target" : ""}" id="term-${term.id}">
+              <div class="term-head">
+                <h2 class="term-name">${t(term.name)}</h2>
+                ${term.is_new ? `<span class="new-mark">${u.newThisWeek}</span>` : ""}
+              </div>
+              <div class="term-grid">
+                <div class="term-k">${u.termWhat}</div>
+                <p class="term-v">${t(term.what)}</p>
+                <div class="term-k">${u.termWho}</div>
+                <p class="term-v">${t(term.who)}</p>
+                <div class="term-k">${u.termExample}</div>
+                <p class="term-v">${t(term.example)}</p>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      const a = UI[lang].about;
+      return `
+        <div class="page-head">
+          <h1 class="page-title">${a.title}</h1>
+        </div>
+        <div class="about-body">
+          <section class="about-sec">
+            <h2>${a.introTitle}</h2>
+            <p>${a.introBody}</p>
+          </section>
+          <section class="about-sec">
+            <h2>${a.guideTitle}</h2>
+            <ul>${a.guideItems.map(li => `<li>${li}</li>`).join("")}</ul>
+          </section>
+          <section class="about-sec">
+            <h2>${a.pwaTitle}</h2>
+            <p>${a.pwaIos}</p>
+            <p>${a.pwaAndroid}</p>
+          </section>
+          <section class="about-sec">
+            <h2>${a.sourceTitle}</h2>
+            <p>${a.sourceBody}</p>
+          </section>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+     * Main Render & Event Wiring
+     * ============================================================ */
     function render() {
-      const d = MOCK_DATA[lang];
-      document.querySelectorAll("[data-i18n]").forEach(el => { let v = d; el.dataset.i18n.split(".").forEach(k => v = v[k]); el.textContent = v; });
-      document.getElementById("side-tagline").textContent = d.tagline;
-      document.getElementById("side-prog-label").textContent = lang === "zh" ? "今日閱讀" : "Today";
-      document.getElementById("desk-lang").textContent = d.controls.langLabel;
-      document.getElementById("mob-lang").textContent = d.controls.langLabel;
+      const u = UI[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.getElementById("side-tagline").textContent = u.tagline;
+      document.getElementById("desk-lang").textContent = u.controls.lang;
+      document.getElementById("mob-lang").textContent = u.controls.lang;
+      document.getElementById("mob-about").textContent = u.nav.about;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        let v = u;
+        el.dataset.i18n.split(".").forEach(k => { v = v[k]; });
+        el.textContent = v;
+      });
+
+      document.getElementById("desk-brand").classList.toggle("is-home", currentPage === "home");
+      document.getElementById("mob-brand").classList.toggle("is-home", currentPage === "home");
+      document.querySelectorAll("[data-page-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pageBtn === currentPage);
+      });
+
       applyTheme();
 
-      document.getElementById("canvas-date").textContent = d.date;
-      document.getElementById("canvas-readtime").textContent = d.readTime;
+      const main = document.getElementById("main-canvas");
+      if (currentPage === "home") main.innerHTML = renderHome();
+      else if (currentPage === "brief") main.innerHTML = renderBrief();
+      else if (currentPage === "ranking") main.innerHTML = renderRanking();
+      else if (currentPage === "makers") main.innerHTML = renderMakers();
+      else if (currentPage === "terms") main.innerHTML = renderTerms();
+      else if (currentPage === "about") main.innerHTML = renderAbout();
 
-      const topM = d.rankings[0], topD = fmtDelta(topM), featC = d.companies[0];
-      document.getElementById("mobile-glance").innerHTML = `
-        <button type="button" class="glance-box" data-jump="ranking"><span class="glance-kicker">${d.sections.rankingTitle} #1</span><span class="glance-main">${topM.name}</span><span class="glance-sub">${topM.score} (${topD.text})</span></button>
-        <button type="button" class="glance-box" data-jump="tools"><span class="glance-kicker">${d.sections.toolsTitle}</span><span class="glance-main">${featC.tools[0].name}</span><span class="glance-sub">${featC.name}</span></button>
-      `;
-      document.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => setMobTab(b.dataset.jump));
-
-      document.getElementById("brief-title").textContent = d.sections.briefTitle;
-      document.getElementById("brief-sub").textContent = d.sections.briefSub;
-      document.getElementById("brief-list").innerHTML = d.news.map((n, i) => `
-        <article class="news-item" data-idx="${i}">
-          <div class="news-source">${n.source}</div>
-          <h2 class="news-headline">${n.title}</h2>
-          <p class="news-summary">${n.summary}</p>
-          <p class="news-why"><strong>${d.sections.whyLabel}</strong>${n.why}</p>
-          <a class="news-link" href="${n.url}">${d.sections.sourceLink}</a>
-        </article>
-      `).join("");
-      document.querySelectorAll(".news-item").forEach(el => el.onclick = () => updateProgress(Number(el.dataset.idx)));
-
-      document.getElementById("ranking-title").textContent = d.sections.rankingTitle;
-      document.getElementById("ranking-meta").textContent = d.weeklyUpdated;
-      document.getElementById("ranking-list").innerHTML = d.rankings.map(r => {
-        const dl = fmtDelta(r);
-        return `<div class="rank-row"><div class="r-num">${r.rank}</div><div><div class="r-model">${r.name}</div><div class="r-comp">${r.company}</div></div><div class="r-score">${r.score}</div><div class="r-delta ${dl.cls}">${dl.text}</div></div>`;
-      }).join("");
-
-      document.getElementById("tools-title").textContent = d.sections.toolsTitle;
-      document.getElementById("tools-meta").textContent = d.weeklyUpdated;
-      document.getElementById("company-grid").innerHTML = d.companies.map(c => `
-        <div class="company-col">
-          <h3 class="company-name">${c.name}</h3>
-          <div class="dir-label">${d.sections.modelsLabel}</div>
-          ${c.models.map(m => `<div class="dir-entry"><div class="dir-head"><span>${m.name}</span><span class="dir-rank">${d.sections.rankPrefix}${m.rank}</span></div><p class="dir-desc">${m.desc}</p></div>`).join("")}
-          <div class="dir-label">${d.sections.toolsLabel}</div>
-          ${c.tools.map(t => `<div class="dir-entry"><div class="dir-head"><span>${t.name}</span></div><p class="dir-desc">${t.desc}</p></div>`).join("")}
-        </div>
-      `).join("");
-      updateProgress(activeNewsIdx);
+      // Bind dynamic interactions inside main
+      const dismissBtn = document.getElementById("dismiss-welcome");
+      if (dismissBtn) {
+        dismissBtn.onclick = () => { showWelcomeTip = false; render(); };
+      }
+      main.querySelectorAll("[data-go]").forEach(el => {
+        el.onclick = () => navigate(el.dataset.go, el.dataset.target || null);
+      });
+      main.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.onclick = () => { activeCategory = btn.dataset.cat; highlightTargetId = null; render(); };
+      });
+      main.querySelectorAll("[data-board]").forEach(btn => {
+        btn.onclick = () => { activeBoardId = btn.dataset.board; render(); };
+      });
     }
 
-    function setMobTab(tab) {
-      if (tab === "archive") return;
-      document.body.dataset.mobTab = tab;
-      document.querySelectorAll("[data-mob-btn]").forEach(b => b.classList.toggle("active", b.dataset.mobBtn === tab));
-    }
-
-    document.querySelectorAll("[data-set-theme]").forEach(b => {
-      b.onclick = () => { themeMode = b.dataset.setTheme; applyTheme(); };
+    document.getElementById("desk-brand").onclick = () => navigate("home");
+    document.getElementById("mob-brand").onclick = () => navigate("home");
+    document.querySelectorAll("[data-page-btn]").forEach(btn => {
+      btn.onclick = () => navigate(btn.dataset.pageBtn);
     });
 
     const toggleLang = () => { lang = lang === "zh" ? "en" : "zh"; render(); };
-    const toggleTheme = () => { const o = ["auto", "light", "dark"]; themeMode = o[(o.indexOf(themeMode) + 1) % 3]; applyTheme(); };
+    const toggleTheme = () => {
+      const order = ["auto", "light", "dark"];
+      themeMode = order[(order.indexOf(themeMode) + 1) % 3];
+      applyTheme();
+    };
     document.getElementById("desk-lang").onclick = toggleLang;
     document.getElementById("mob-lang").onclick = toggleLang;
     document.getElementById("desk-theme").onclick = toggleTheme;
     document.getElementById("mob-theme").onclick = toggleTheme;
-    document.querySelectorAll("[data-mob-btn]").forEach(b => b.onclick = () => setMobTab(b.dataset.mobBtn));
-    document.getElementById("pv-desk").onclick = () => { document.body.classList.remove("sim-mobile"); document.body.classList.add("sim-desktop"); document.getElementById("pv-desk").classList.add("active"); document.getElementById("pv-mob").classList.remove("active"); };
-    document.getElementById("pv-mob").onclick = () => { document.body.classList.add("sim-mobile"); document.body.classList.remove("sim-desktop"); document.getElementById("pv-mob").classList.add("active"); document.getElementById("pv-desk").classList.remove("active"); };
+
+    document.querySelectorAll("[data-set-theme]").forEach(b => {
+      b.onclick = () => { themeMode = b.dataset.setTheme; applyTheme(); };
+    });
+    document.getElementById("pv-desk").onclick = () => {
+      document.body.classList.remove("sim-mobile");
+      document.body.classList.add("sim-desktop");
+      document.getElementById("pv-desk").classList.add("active");
+      document.getElementById("pv-mob").classList.remove("active");
+    };
+    document.getElementById("pv-mob").onclick = () => {
+      document.body.classList.add("sim-mobile");
+      document.body.classList.remove("sim-desktop");
+      document.getElementById("pv-mob").classList.add("active");
+      document.getElementById("pv-desk").classList.remove("active");
+    };
+
     render();
   </script>
 </body>
