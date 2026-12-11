@@ -130,6 +130,22 @@
                       "in-app"
                     ]
                   }
+                },
+                "compare": {
+                  "type": "object",
+                  "required": [
+                    "best_for",
+                    "highlight"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "best_for": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "highlight": {
+                      "$ref": "#/$defs/text"
+                    }
+                  }
                 }
               }
             }

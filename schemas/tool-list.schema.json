@@ -91,6 +91,9 @@
                       "in-app"
                     ]
                   }
+                },
+                "compare": {
+                  "type": "boolean"
                 }
               }
             }

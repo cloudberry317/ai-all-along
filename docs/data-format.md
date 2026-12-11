@@ -138,7 +138,8 @@
       ],
       "apps": [
         {"id": "claude-code", "name": "Claude Code", "url": "https://…", "type": "coding", "pricing": "paid",
-         "platforms": ["terminal", "desktop"], "blurb": {"zh": "…", "en": "…"}, "is_new": false}
+         "platforms": ["terminal", "desktop"], "blurb": {"zh": "…", "en": "…"}, "is_new": false,
+         "compare": {"best_for": {"zh": "最適合誰", "en": "…"}, "highlight": {"zh": "一個特色", "en": "…"}}}
       ]
     }
   ]
@@ -148,6 +149,7 @@
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
 - `models` 最多 5 個，從聊天排行自動取，同一個模型的不同思考模式只算一個；`rank` 是它在聊天排行的名次。沒有模型時是空陣列，網站不顯示這一區。
 - `type`、`pricing`、`platforms` 從 **各家 AI 清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
+- 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
 - 介紹文字只在項目是新的或有重大更新時重寫，其他沿用上週。
 
@@ -205,6 +207,7 @@ companies:
         type: coding                       # 產品類型
         pricing: paid                      # free / freemium / paid
         platforms: [terminal, desktop]     # 在哪裡用
+        compare: true                      # 放進同類比較（每種類型 2–4 個主流產品）
 
 # config/terms.yaml
 terms:
