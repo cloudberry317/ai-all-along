@@ -82,3 +82,12 @@ def test_cli_writes_file(fake_net, tmp_path):
                             "--now", "2026-12-11T12:00:00Z", "-o", str(out)])
     assert code == 0
     assert len(json.loads(out.read_text())) == 3
+
+
+def test_parse_html_date_outside_link():
+    items = fetch_news.parse_html((FIX / "anthropic_sibling.html").read_bytes(),
+                                  {"id": "anthropic", "rss": "https://www.anthropic.com/news"})
+    assert [(i["url"].rsplit("/", 1)[1], i["published"][:10]) for i in items] == [
+        ("risk-report-updates", "2026-12-09"),
+        ("joint-statement", "2026-12-05"),
+    ]

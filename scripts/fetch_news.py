@@ -104,7 +104,7 @@ def parse_html(content: bytes | str, source: dict) -> list[dict]:
         path = url.split("://", 1)[-1].split("/", 1)[-1]
         if not re.match(r"news/[^/]+/?$", path) or url in seen:
             continue
-        time_tag = a.find("time")
+        time_tag = _find_date_tag(a)
         heading = a.find(re.compile(r"^h[1-6]$"))
         if not time_tag or not heading:
             continue
@@ -121,6 +121,23 @@ def parse_html(content: bytes | str, source: dict) -> list[dict]:
             "summary": "",
         })
     return items
+
+
+def _find_date_tag(link, max_levels: int = 4):
+    """找這則新聞的 <time>：先找連結裡面，再往外找幾層。
+
+    Anthropic 的列表頁把日期放在連結外面（和連結同一個區塊），
+    所以往外找；只有那一層剛好一個 <time> 才算，免得拿到別則的日期。
+    """
+    node = link
+    for _ in range(max_levels + 1):
+        tags = node.find_all("time")
+        if len(tags) == 1:
+            return tags[0]
+        if len(tags) > 1 or node.parent is None:
+            return None
+        node = node.parent
+    return None
 
 
 def fetch_source(source: dict) -> list[dict]:
