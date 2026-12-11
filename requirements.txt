@@ -1,0 +1,9 @@
+# 第一版後端（scripts/）會用到的套件，一次列齊；之後的 issue 不用再改這個檔案。
+# 開發與檢查用的套件在 requirements-dev.txt。
+requests==2.34.2          # 呼叫 Gemini API（scripts/lib/gemini.py）、抓網頁
+feedparser==6.0.14        # 讀 RSS（精選來源清單）
+beautifulsoup4==4.15.0    # 解析沒有 RSS 的新聞列表網頁（例如 Anthropic）
+lxml==6.2.1               # beautifulsoup4 用的解析器
+PyYAML==6.0.2             # 讀 config/*.yaml
+jsonschema==4.23.0        # 寫檔前照 schemas/ 檢查
+datasets==5.2.0           # 讀 Arena 在 Hugging Face 的排行資料集（ADR 0005）
