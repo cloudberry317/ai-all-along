@@ -1,0 +1,213 @@
+"""從精選來源清單抓最近一天的文章（給 make_brief 匯入）。
+
+用法：
+    python scripts/fetch_news.py --data-dir data [--now 2026-12-11T23:00:00Z] [-o out.json]
+
+做的事：
+- 讀 config/sources.yaml 的所有來源；RSS 用 feedparser，format: html 的用 requests + beautifulsoup4。
+- 只留下 now 之前 24 小時內發布的文章；同網址或標題正規化後相同的只留一則。
+- 讀 <data-dir>/brief/YYYY-MM-DD.json 過去 7 天的檔案，排除已出現過的網址；檔案不夠有多少讀多少。
+- 某個來源壞掉時記錄後跳過，不讓整次失敗。
+"""
+from __future__ import annotations
+
+import argparse
+import calendar
+import datetime as dt
+import json
+import logging
+import pathlib
+import re
+import sys
+import unicodedata
+from urllib.parse import urljoin, urldefrag
+
+import feedparser
+import requests
+import yaml
+from bs4 import BeautifulSoup
+
+log = logging.getLogger("fetch_news")
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DEFAULT_SOURCES = ROOT / "config" / "sources.yaml"
+WINDOW = dt.timedelta(days=1)
+HISTORY_DAYS = 7
+TIMEOUT = 30
+USER_AGENT = "ai-all-along-bot/1.0 (+https://github.com/cloudberry317/ai-all-along)"
+TW = dt.timezone(dt.timedelta(hours=8))
+
+# 測試時可以換掉
+_session = requests.Session()
+
+
+def _get(url: str) -> bytes:
+    resp = _session.get(url, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
+    resp.raise_for_status()
+    return resp.content
+
+
+def normalize_title(title: str) -> str:
+    text = unicodedata.normalize("NFKC", title).casefold()
+    return re.sub(r"[\W_]+", "", text)
+
+
+def _clean_text(html: str) -> str:
+    return re.sub(r"\s+", " ", BeautifulSoup(html or "", "lxml").get_text(" ")).strip()
+
+
+def _iso(d: dt.datetime) -> str:
+    return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_rss(content: bytes | str, source: dict) -> list[dict]:
+    feed = feedparser.parse(content)
+    items = []
+    for e in feed.entries:
+        title = _clean_text(e.get("title", ""))
+        url = (e.get("link") or "").strip()
+        parsed = e.get("published_parsed") or e.get("updated_parsed")
+        if not title or not url or not parsed:
+            continue
+        published = dt.datetime.fromtimestamp(calendar.timegm(parsed), dt.timezone.utc)
+        items.append({
+            "title": title,
+            "url": url,
+            "source": source["id"],
+            "published": _iso(published),
+            "summary": _clean_text(e.get("summary", "")),
+        })
+    return items
+
+
+def _parse_date(text: str) -> dt.datetime | None:
+    text = text.strip()
+    for fmt in ("%b %d, %Y", "%B %d, %Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(text, fmt).replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            pass
+    try:
+        d = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def parse_html(content: bytes | str, source: dict) -> list[dict]:
+    """讀新聞列表網頁：每個指向 /news/<slug> 的連結算一則，要有標題和日期。"""
+    soup = BeautifulSoup(content, "lxml")
+    base = source["rss"]
+    items, seen = [], set()
+    for a in soup.find_all("a", href=True):
+        url = urldefrag(urljoin(base, a["href"]))[0]
+        path = url.split("://", 1)[-1].split("/", 1)[-1]
+        if not re.match(r"news/[^/]+/?$", path) or url in seen:
+            continue
+        time_tag = a.find("time")
+        heading = a.find(re.compile(r"^h[1-6]$"))
+        if not time_tag or not heading:
+            continue
+        published = _parse_date(time_tag.get("datetime") or time_tag.get_text())
+        title = _clean_text(str(heading))
+        if not published or not title:
+            continue
+        seen.add(url)
+        items.append({
+            "title": title,
+            "url": url,
+            "source": source["id"],
+            "published": _iso(published),
+            "summary": "",
+        })
+    return items
+
+
+def fetch_source(source: dict) -> list[dict]:
+    content = _get(source["rss"])
+    if source.get("format") == "html":
+        return parse_html(content, source)
+    return parse_rss(content, source)
+
+
+def load_sources(path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)["sources"]
+
+
+def load_seen_urls(data_dir: pathlib.Path, now: dt.datetime) -> set[str]:
+    """讀過去 7 天每日精選的網址；檔案缺了或壞了就略過。"""
+    urls: set[str] = set()
+    today = now.astimezone(TW).date()
+    for n in range(HISTORY_DAYS + 1):
+        path = pathlib.Path(data_dir) / "brief" / f"{today - dt.timedelta(days=n)}.json"
+        if not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            urls.update(i["url"] for i in data.get("items", []))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            log.warning("skip unreadable brief %s: %s", path, e)
+    return urls
+
+
+def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] | None = None,
+                 sources_path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
+    """回傳最近一天、去重、排除過去 7 天已出現過的文章（新的在前）。
+
+    每則有 title、url、source、published（ISO 8601 UTC）、summary。
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    if sources is None:
+        sources = load_sources(sources_path)
+    seen_urls = load_seen_urls(pathlib.Path(data_dir), now)
+    cutoff = now - WINDOW
+
+    articles: list[dict] = []
+    for source in sources:
+        try:
+            articles.extend(fetch_source(source))
+        except Exception as e:  # 單一來源壞掉不影響其他來源
+            log.warning("skip source %s: %s", source.get("id"), e)
+
+    articles.sort(key=lambda a: a["published"], reverse=True)
+    result, urls, titles = [], set(), set()
+    for a in articles:
+        published = dt.datetime.strptime(a["published"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        if not (cutoff <= published <= now):
+            continue
+        key = normalize_title(a["title"])
+        if a["url"] in seen_urls or a["url"] in urls or key in titles:
+            continue
+        urls.add(a["url"])
+        titles.add(key)
+        result.append(a)
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Fetch recent articles from the Source List.")
+    p.add_argument("--data-dir", default=str(ROOT / "data"), help="含 brief/ 的資料夾")
+    p.add_argument("--sources", default=str(DEFAULT_SOURCES), help="精選來源清單路徑")
+    p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")
+    p.add_argument("-o", "--output", help="輸出 JSON 檔；省略時印到 stdout")
+    args = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+
+    now = None
+    if args.now:
+        now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00"))
+    articles = fetch_recent(args.data_dir, now=now, sources_path=pathlib.Path(args.sources))
+    text = json.dumps(articles, ensure_ascii=False, indent=2)
+    if args.output:
+        pathlib.Path(args.output).write_text(text + "\n", encoding="utf-8")
+    else:
+        print(text)
+    log.info("%d articles", len(articles))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
