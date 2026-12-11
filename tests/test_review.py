@@ -168,3 +168,39 @@ def test_prompt_file_has_both_sections():
     for key in ("{kind}", "{items}", "{guidance}"):
         assert key in parts["審查"] and key in parts["重寫"]
     assert "{problems}" in parts["重寫"]
+
+
+def test_single_string_field_rewrite_when_allowed(fake):
+    orig = {"id": "m1", "name": "Claude Opus 5.5 (thinking!!)", "score": 1500}
+    g = fake([
+        verdicts(m1=False),
+        {"items": [{"id": "m1", "name": " Claude Opus 5.5 (thinking) ", "score": 1}]},
+        verdicts(m1=True),
+    ])
+    res = review.review_items([orig], kind="模型排行", check_links=False, text_fields=("name",))
+    assert res.items == [{"id": "m1", "name": "Claude Opus 5.5 (thinking)", "score": 1500}]
+    assert res.rewritten == ["m1"]
+
+
+def test_single_string_field_not_rewritten_by_default(fake):
+    orig = {"id": "m1", "name": "Old Name"}
+    g = fake([
+        verdicts(m1=False),
+        {"items": [{"id": "m1", "name": "New Name"}]},
+        verdicts(m1=False),
+    ])
+    res = review.review_items([orig], kind="模型排行", check_links=False)
+    assert "New Name" not in g.prompts[2]
+    assert [d["id"] for d in res.dropped] == ["m1"]
+
+
+def test_empty_single_string_rewrite_fails(fake):
+    fake([verdicts(m1=False), {"items": [{"id": "m1", "name": "  "}]}])
+    res = review.review_items([{"id": "m1", "name": "X"}], kind="模型排行",
+                              check_links=False, text_fields=("name",))
+    assert res.dropped[0]["reasons"][-1] == "重寫失敗"
+
+
+def test_fill_does_not_expand_placeholders_inside_values():
+    out = review._fill("P:{problems}\nI:{items}", "k", "", "DATA", problems="看 {items}")
+    assert out == "P:看 {items}\nI:DATA"

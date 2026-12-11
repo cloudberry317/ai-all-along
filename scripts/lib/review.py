@@ -9,6 +9,7 @@
         kind="每日精選",             # 給 AI 看的內容種類
         sources={"id": "原文…"},     # 選用：每則對照用的原文或資料
         guidance="亮點句不可誇大…",  # 選用：這種內容額外要檢查的地方
+        text_fields=("name",),      # 選用：可以重寫的單一字串欄位（例如模型排行的模型名稱）
     )
     result.items     # 通過的條目（含重寫後通過的），照原本的順序
     result.dropped   # 拿掉的條目：[{"id", "reasons"}]
@@ -16,7 +17,7 @@
 流程：
 1. 條目有 "url" 時先檢查連結打不打得開。打不開的直接拿掉（重寫也修不好連結）。
 2. 一次 Gemini 呼叫審完整批：對照原文檢查事實、語氣、雙語是否一致、亮點句有沒有誇大。
-3. 不通過的條目一次呼叫重寫（只改雙語文字欄位），再一次呼叫審查重寫後的版本。
+3. 不通過的條目一次呼叫重寫（只改雙語文字欄位和 text_fields 指定的欄位），再一次呼叫審查重寫後的版本。
 4. 仍不通過就拿掉。一批最多 3 次 Gemini 呼叫。
 
 AI 回覆裡沒有提到的條目一律當作不通過。每日額度用完（gemini.QuotaExhaustedError）
@@ -28,6 +29,8 @@ import copy
 import json
 import logging
 import pathlib
+import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 import requests
@@ -79,12 +82,14 @@ def review_items(
     sources: dict[str, str] | None = None,
     guidance: str = "",
     check_links: bool = True,
+    text_fields: Iterable[str] = (),
 ) -> ReviewResult:
     """審查一批條目；回傳通過的條目和拿掉的條目。不會改到傳進來的 items。"""
     ids = [item["id"] for item in items]
     if len(set(ids)) != len(ids):
         raise ValueError("條目的 id 必須唯一")
     sources = sources or {}
+    text_fields = tuple(text_fields)
     result = ReviewResult()
     if not items:
         return result
@@ -103,7 +108,7 @@ def review_items(
 
     failed = [by_id[i] for i in ids if i in problems]
     if failed:
-        rewrites = _rewrite(failed, problems, kind, sources, guidance)
+        rewrites = _rewrite(failed, problems, kind, sources, guidance, text_fields)
         candidates = []
         for item in failed:
             new = rewrites.get(item["id"])
@@ -170,12 +175,14 @@ def _payload(items: list[dict], sources: dict[str, str]) -> str:
     return json.dumps(rows, ensure_ascii=False, indent=1)
 
 
+_PLACEHOLDER = re.compile(r"\{(kind|guidance|problems|items)\}")
+
+
 def _fill(template: str, kind: str, guidance: str, data: str, problems: str = "") -> str:
-    # 不用 str.format，免得內容裡的大括號出錯
-    return (template.replace("{kind}", kind)
-            .replace("{guidance}", guidance or "（無）")
-            .replace("{problems}", problems)
-            .replace("{items}", data))
+    # 一次換完所有佔位字：不用 str.format（內容裡有大括號），也不逐一 replace
+    # （免得換進去的內容裡剛好有 {items} 之類的字又被換掉）
+    values = {"kind": kind, "guidance": guidance or "（無）", "problems": problems, "items": data}
+    return _PLACEHOLDER.sub(lambda m: values[m.group(1)], template)
 
 
 def _review(items: list[dict], kind: str, sources: dict[str, str], guidance: str) -> dict[str, list[str]]:
@@ -196,8 +203,8 @@ def _review(items: list[dict], kind: str, sources: dict[str, str], guidance: str
     return failed
 
 
-def _rewrite(items, problems, kind, sources, guidance) -> dict[str, dict]:
-    """一次呼叫重寫所有不通過的條目；只接受雙語文字欄位的修改。"""
+def _rewrite(items, problems, kind, sources, guidance, text_fields=()) -> dict[str, dict]:
+    """一次呼叫重寫所有不通過的條目；只接受雙語文字欄位和 text_fields 的修改。"""
     listing = "\n".join(f"- {i['id']}：{'；'.join(problems[i['id']])}" for i in items)
     prompt = _fill(_prompts()["重寫"], kind, guidance, _payload(items, sources), listing)
     try:
@@ -213,7 +220,7 @@ def _rewrite(items, problems, kind, sources, guidance) -> dict[str, dict]:
     for row in rows if isinstance(rows, list) else []:
         if not isinstance(row, dict) or row.get("id") not in originals:
             continue
-        merged = _merge_text(originals[row["id"]], row)
+        merged = _merge_text(originals[row["id"]], row, text_fields)
         if merged is not None:
             out[row["id"]] = merged
     return out
@@ -224,15 +231,22 @@ def _is_bilingual(value) -> bool:
             and all(isinstance(v, str) and v.strip() for v in value.values()))
 
 
-def _merge_text(original: dict, new: dict) -> dict | None:
-    """把重寫結果的雙語文字套回原條目；其他欄位（id、網址、日期…）一律沿用原本的。
+def _merge_text(original: dict, new: dict, text_fields=()) -> dict | None:
+    """把重寫結果的文字套回原條目；其他欄位（id、網址、日期…）一律沿用原本的。
 
-    重寫結果裡的雙語欄位格式不對就回傳 None（當作重寫失敗）。
+    可以改的是最上層的雙語欄位，以及 text_fields 指定的單一字串欄位。
+    重寫結果裡這些欄位格式不對（雙語缺一種語言、字串是空的）就回傳 None（當作重寫失敗）。
     """
     merged = copy.deepcopy(original)
     for key, value in original.items():
-        if _is_bilingual(value) and key in new:
+        if key not in new:
+            continue
+        if _is_bilingual(value):
             if not _is_bilingual(new[key]):
                 return None
             merged[key] = {"zh": new[key]["zh"].strip(), "en": new[key]["en"].strip()}
+        elif key in text_fields and isinstance(value, str):
+            if not isinstance(new[key], str) or not new[key].strip():
+                return None
+            merged[key] = new[key].strip()
     return merged
