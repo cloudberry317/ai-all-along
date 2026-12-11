@@ -46,7 +46,7 @@
                 "id",
                 "name",
                 "blurb",
-                "rank"
+                "ranks"
               ],
               "additionalProperties": false,
               "properties": {
@@ -60,9 +60,33 @@
                 "blurb": {
                   "$ref": "#/$defs/text"
                 },
-                "rank": {
-                  "type": "integer",
-                  "minimum": 1
+                "ranks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "board",
+                      "rank"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "board": {
+                        "enum": [
+                          "chat",
+                          "agents",
+                          "coding",
+                          "images",
+                          "video"
+                        ]
+                      },
+                      "rank": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
                 }
               }
             }

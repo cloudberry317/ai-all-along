@@ -134,7 +134,8 @@
       "brand": "Claude",
       "company": "Anthropic",
       "models": [
-        {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "blurb": {"zh": "…", "en": "…"}, "rank": 1}
+        {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "blurb": {"zh": "…", "en": "…"},
+         "ranks": [{"board": "chat", "rank": 1}, {"board": "coding", "rank": 3}]}
       ],
       "apps": [
         {"id": "claude-code", "name": "Claude Code", "url": "https://…", "type": "coding", "pricing": "paid",
@@ -147,7 +148,7 @@
 ```
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
-- `models` 最多 5 個，從聊天排行自動取，同一個模型的不同思考模式只算一個；`rank` 是它在聊天排行的名次。沒有模型時是空陣列，網站不顯示這一區。
+- `models` 最多 5 個，從 5 張排行一起挑，依最好的名次排序，同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行的顯示順序排列，網站顯示成「聊天 #1・程式 #3」。沒有模型時是空陣列，網站不顯示這一區。
 - `type`、`pricing`、`platforms` 從 **各家 AI 清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
