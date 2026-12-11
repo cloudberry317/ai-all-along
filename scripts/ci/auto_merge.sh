@@ -60,7 +60,27 @@ if jq -e 'any(.[]; (.conclusion | IN("success","skipped","neutral")) | not)' <<<
   log "some checks failed"; exit 0
 fi
 
+# 和 main 有衝突就 merge 不了。不默默卡住：加 needs-owner 並留言，Claude Code 的定時輪會推播通知擁有者。
+# mergeable 剛開始可能還在計算（null），等一下再問。
+mergeable=null
+for _ in 1 2 3 4 5; do
+  mergeable=$(gh api "repos/$REPO/pulls/$pr" --jq '.mergeable | tostring')
+  [ "$mergeable" != null ] && break
+  sleep 5
+done
+if [ "$mergeable" = false ]; then
+  log "conflicts with main, marking needs-owner"
+  gh api -X POST "repos/$REPO/issues/$pr/labels" -f "labels[]=needs-owner" >/dev/null
+  gh api -X POST "repos/$REPO/issues/$pr/comments" -f body="<!-- auto-merge-conflict -->
+這個 PR 已拿到 ✅，但和最新的 \`main\` 有衝突，自動 merge 不了，所以加上 \`needs-owner\`。
+
+處理方式：作者合併最新的 \`main\`、解決衝突並推上新 commit，再請審查者重新審一次；擁有者確認後拿掉 \`needs-owner\`，之後拿到 ✅ 就會照常自動 merge。" >/dev/null
+  exit 0
+fi
+
 log "all conditions met, merging"
 gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="$head_sha" >/dev/null
+# 記下 merge 了哪些 PR，讓流程接著在 main 上重跑檢查。
+if [ -n "${MERGED_FILE:-}" ]; then echo "$pr" >> "$MERGED_FILE"; fi
 # 用 GITHUB_TOKEN merge 不會觸發 push 事件，所以手動觸發部署。
 gh workflow run deploy.yml --repo "$REPO" --ref main || log "deploy dispatch failed"

@@ -66,6 +66,11 @@
 
 不符合第 4 點的 PR 一律由擁有者手動 merge；作者開 PR 時就加上 `manual-merge` 標籤，方便擁有者找。
 
+自動 merge 不會默默卡住或弄壞 `main`：
+
+- **和 `main` 有衝突**：流程不 merge，在 PR 加上 `needs-owner` 並留言說明（Claude Code 的定時輪會推播通知擁有者）。作者合併最新的 `main`、解決衝突後重新審查；擁有者拿掉 `needs-owner` 後照常自動 merge。
+- **merge 後 `main` 的檢查失敗**（兩個 PR 各自通過、合在一起才壞掉）：流程在最新的 `main` 上重跑「PR checks」同樣的檢查，失敗就讓流程失敗，並開一張標 `needs-owner` 的 issue。
+
 ### 要擁有者 merge 的 PR 集中在頭尾
 
 為了讓擁有者一次處理完，第一版要擁有者 merge 的 PR 只出現在開頭和結尾，中間的都自動 merge：
