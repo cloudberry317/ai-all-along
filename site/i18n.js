@@ -1,0 +1,173 @@
+/**
+ * Shared bilingual dictionary (zh-Hant / en) and formatting helpers
+ * Strictly follows GLOSSARY.md and docs/data-format.md.
+ */
+
+export const SHELL_I18N = {
+  siteName: "AI All Along",
+  tagline: {
+    zh: "自動更新 AI 最新開發資訊",
+    en: "AI developments, updated automatically",
+  },
+  nav: {
+    home: { zh: "首頁", en: "Home" },
+    brief: { zh: "每日精選", en: "Daily Picks" },
+    ranking: { zh: "模型排行", en: "Rankings" },
+    tools: { zh: "各家 AI", en: "AI Makers" },
+    terms: { zh: "AI 術語", en: "AI Terms" },
+    about: { zh: "關於", en: "About" },
+  },
+  navAria: {
+    primary: { zh: "主要導覽", en: "Primary navigation" },
+    mobile: { zh: "行動版導覽", en: "Mobile navigation" },
+    skipToContent: { zh: "跳至主要內容", en: "Skip to main content" },
+  },
+  controls: {
+    switchToOtherLang: { zh: "EN", en: "繁中" },
+    langAria: { zh: "切換為英文", en: "Switch to Traditional Chinese" },
+    themeAuto: { zh: "系統", en: "System" },
+    themeLight: { zh: "淺色", en: "Light" },
+    themeDark: { zh: "深色", en: "Dark" },
+    themeAria: { zh: "切換深淺色主題", en: "Switch theme" },
+  },
+  comingSoon: {
+    zh: "準備中",
+    en: "Coming soon",
+  },
+};
+
+export const CATEGORIES = [
+  { id: "products", zh: "產品功能", en: "Products" },
+  { id: "models", zh: "模型", en: "Models" },
+  { id: "safety-policy", zh: "安全政策", en: "Safety & Policy" },
+  { id: "use-cases", zh: "AI 應用", en: "Use Cases" },
+  { id: "companies", zh: "公司動態", en: "Companies" },
+  { id: "chips-compute", zh: "晶片算力", en: "Chips & Compute" },
+  { id: "funding", zh: "融資投資", en: "Funding" },
+];
+
+export const APP_TYPES = [
+  { id: "chat", zh: "聊天助理", en: "Chat" },
+  { id: "assistant", zh: "個人助理", en: "Assistant" },
+  { id: "coding", zh: "寫程式", en: "Coding" },
+  { id: "work", zh: "辦公助手", en: "Work" },
+  { id: "research", zh: "搜尋研究", en: "Research" },
+  { id: "creative", zh: "畫圖影片", en: "Creative" },
+];
+
+export const PRICING_LABELS = {
+  free: { zh: "可免費用", en: "Free" },
+  paid: { zh: "需付費", en: "Paid" },
+};
+
+export const PLATFORM_LABELS = {
+  web: { zh: "網頁", en: "Web" },
+  mobile: { zh: "手機 App", en: "Mobile" },
+  desktop: { zh: "電腦程式", en: "Desktop" },
+  terminal: { zh: "終端機", en: "Terminal" },
+  "in-app": { zh: "其他 App 裡", en: "In other apps" },
+};
+
+export const BOARD_NAMES = {
+  chat: { zh: "聊天", en: "Chat" },
+  agents: { zh: "AI 代理", en: "Agents" },
+  coding: { zh: "程式", en: "Coding" },
+  images: { zh: "畫圖", en: "Images" },
+  video: { zh: "影片", en: "Video" },
+};
+
+export const SOURCE_NAMES = {
+  openai: "OpenAI",
+  google: "Google Blog",
+  "google-deepmind": "Google DeepMind",
+  anthropic: "Anthropic",
+  "techcrunch-ai": "TechCrunch AI",
+  "the-verge-ai": "The Verge AI",
+  "ars-technica-ai": "Ars Technica AI",
+  "mit-tech-review-ai": "MIT Technology Review AI",
+  ithome: "iThome",
+};
+
+export const ARENA_SOURCE = {
+  url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+  attribution: {
+    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0",
+    en: "Source: Arena (lmarena.ai), CC BY 4.0",
+  },
+};
+
+export const TEASER_ICON_SVG = `<svg class="teaser-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75L9.55 6.45L14.25 8L9.55 9.55L8 14.25L6.45 9.55L1.75 8L6.45 6.45L8 1.75Z"/></svg>`;
+
+const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export function t(value, lang = "zh") {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "object") {
+    return value[lang] ?? value.zh ?? value.en ?? "";
+  }
+  return String(value);
+}
+
+export function formatDate(isoDate, lang = "zh") {
+  if (typeof isoDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+    return typeof isoDate === "string" ? isoDate : "";
+  }
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (m < 1 || m > 12 || d < 1 || d > 31) return isoDate;
+  if (lang === "zh") return `${y} 年 ${m} 月 ${d} 日`;
+  return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+export function catName(catId, lang = "zh") {
+  const found = CATEGORIES.find((c) => c.id === catId);
+  return found ? found[lang] : catId;
+}
+
+export function appTypeName(typeId, lang = "zh") {
+  const found = APP_TYPES.find((a) => a.id === typeId);
+  return found ? found[lang] : typeId;
+}
+
+export function pricingName(pricingId, lang = "zh") {
+  const found = PRICING_LABELS[pricingId];
+  return found ? found[lang] : pricingId;
+}
+
+export function platformsText(platforms, lang = "zh") {
+  const sep = lang === "zh" ? "、" : ", ";
+  return (platforms || [])
+    .map((p) => (PLATFORM_LABELS[p] ? PLATFORM_LABELS[p][lang] : p))
+    .join(sep);
+}
+
+export function formatModelRanks(ranks, lang = "zh") {
+  const sep = lang === "zh" ? "・" : " · ";
+  return (ranks || [])
+    .map((r) => {
+      const label = BOARD_NAMES[r.board] ? BOARD_NAMES[r.board][lang] : r.board;
+      return `${label} #${r.rank}`;
+    })
+    .join(sep);
+}
+
+export function sourceName(sourceId) {
+  return SOURCE_NAMES[sourceId] || sourceId;
+}
+
+export function companyTitle(company, lang = "zh") {
+  if (!company) return "";
+  if (company.brand === company.company) return company.brand;
+  return lang === "zh"
+    ? `${company.brand}（${company.company}）`
+    : `${company.brand} (${company.company})`;
+}
+
+export function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
