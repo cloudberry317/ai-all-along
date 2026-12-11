@@ -70,7 +70,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 
 | 中文 | English | Arena 排行 |
 | --- | --- | --- |
-| 聊天 | Chat | 文字聊天總排名（首頁的「綜合」） |
+| 聊天 | Chat | 文字聊天總排名（首頁也顯示這一張） |
 | AI 代理 | Agents | Agent 總榜 |
 | 程式 | Coding | WebDev |
 | 畫圖 | Images | Text-to-Image |

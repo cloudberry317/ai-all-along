@@ -15,6 +15,8 @@ Python 讀 RSS、Hugging Face 資料集都有現成的免費套件。
 ## Consequences
 
 - 每一頁是 `site/pages/<名字>.js`，由 `site/app.js` 依網址載入，新增頁面不用改共用檔案，方便兩個工具同時做不同頁。
-- 外觀只寫在 `site/theme.css`，顏色等變數照 `mockups/design-tokens.css`。
+- 網址用 `#/` 開頭切換頁面（`#/`、`#/brief`、`#/ranking`、`#/tools`、`#/terms`、`#/about`）。GitHub Pages 是純靜態空間，用 `/brief` 這種網址在重新整理或分享連結時會找不到網頁（404）。
+- 每一頁自己的介面文字（中英）寫在自己的 `site/pages/<名字>.js`，自己的樣式寫在 `site/pages/<名字>.css`（骨架自動載入）。共用的 `site/i18n.js`、`site/theme.css` 只放骨架和各頁共用的部分，做單一頁面時不改它們，避免同時做的工作撞檔。
+- 顏色、字型等共用外觀寫在 `site/theme.css`，變數照 `mockups/design-tokens.css`；各頁的 CSS 只用這些變數，不自己定顏色。
 - 資料格式寫在 `docs/data-format.md`，由 `schemas/` 的 JSON Schema 在每個 PR 自動檢查。
 - 之後頁數變多、需要框架時，另寫 ADR。

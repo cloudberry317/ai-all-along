@@ -44,16 +44,12 @@ AI 工具的免費額度有限，做事時照這些規則：
 | `medium` | Sonnet 5.5：`small-task` / `reviewer` 子代理 | Gemini 4 Hydrogen：`small-task` / `reviewer` agent |
 | `hard` | Opus 5.5：主對話 / `reviewer-hard` 子代理 | Gemini 4 Neon：主對話（審查也在主對話做） |
 
-`medium`：照 spec、資料格式和現有寫法就做得出來、不用做設計決定的工作，例如照 DESIGN.md 做一個頁面、寫一個照格式產生資料的腳本。
+第一版的 issue 預設都是 `medium`（擁有者 2026-12-11 決定：照 spec 和 issue 寫好的工作，小模型就夠）。
 
 **一定算 `hard`**，就算標了 `medium` 也一樣：
 - 沒有標難度的 issue 或 PR。
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
 - 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`、`.agents/`。
-- 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
-- 決定內容品質的主要提示詞（每日精選、內容審查、各家 AI）。
-- 跨很多頁面的工作（例如首頁、整站檢查）。
-- 拿不準的時候。
 
 子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
 Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模型名稱：`flash` 對應 Gemini 4 Hydrogen；不要用 `pro`（可能對應到清單外的模型）。所以 Antigravity 的 `hard` 工作和審查都在選了 Gemini 4 Neon 的主對話裡做。

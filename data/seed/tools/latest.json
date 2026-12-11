@@ -237,7 +237,17 @@
             "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
             "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
           },
-          "is_new": false
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Facebook、Instagram、WhatsApp 的人",
+              "en": "People who already use Facebook, Instagram or WhatsApp"
+            },
+            "highlight": {
+              "zh": "不用另外裝 App，在聊天軟體裡就能問",
+              "en": "No extra app needed: ask right inside your chat apps"
+            }
+          }
         },
         {
           "id": "muse",
@@ -252,7 +262,17 @@
             "zh": "Meta 的個人 AI 助理 App，可以幫你處理行程、訊息和日常代辦事情。",
             "en": "Meta's personal AI assistant app that helps with plans, messages and everyday tasks."
           },
-          "is_new": false
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想要 AI 幫忙安排日常事情的人",
+              "en": "People who want AI help with everyday plans"
+            },
+            "highlight": {
+              "zh": "獨立的 App，專門幫你處理行程和代辦事項",
+              "en": "A standalone app focused on your plans and to-dos"
+            }
+          }
         }
       ]
     },
