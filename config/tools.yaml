@@ -33,6 +33,7 @@ companies:
     arena_org: [Meta]
     apps:
       - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/", type: assistant, pricing: free, platforms: [web, mobile, in-app]}
+      - {id: muse, name: Muse, url: "https://apps.apple.com/app/6760173601", type: assistant, pricing: free, platforms: [mobile, desktop]}
   - id: xai
     brand: Grok
     company: xAI
