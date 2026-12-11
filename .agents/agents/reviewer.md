@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: 審查 Claude Code 開的 easy PR（程式碼審查）。只看 PR 的改動，依 AGENTS.md 的審查者守則留言。hard PR 不用這個 agent，在選了 Gemini 4 Neon 的主對話裡審。
+description: 審查 Claude Code 開的 medium PR（程式碼審查）。只看 PR 的改動，依 AGENTS.md 的審查者守則留言。hard PR 不用這個 agent，在選了 Gemini 4 Neon 的主對話裡審。
 tools:
   - read_file
   - run_command

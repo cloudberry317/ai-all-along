@@ -1,6 +1,6 @@
 # 開發工作流程 (Workflow)
 
-> 這份文件定義誰寫 code、誰審查、分支與 PR 的規則、什麼時候可以 merge（含自動 merge），以及第一版的排程。
+> 這份文件定義誰寫 code、誰審查、分支與 PR 的規則、什麼時候可以 merge（含自動 merge），以及第一版的排程與驗收。
 > 產品內容見 [spec.md](spec.md)，名詞見 [GLOSSARY.md](../GLOSSARY.md)，重大決定見 [adr/](adr/)。
 
 ## 角色
@@ -28,11 +28,12 @@
 
 為了省免費額度，依工作難度用不同的模型（細節見 AGENTS.md「省額度」）：
 
-- 工作用 GitHub issue 記錄。作者在 issue 和 PR 都標 `easy` 或 `hard`；什麼一定算 `hard` 見 AGENTS.md。
-- **做事和審查都看同一個難度**：`easy` 用小模型（Sonnet 5.5 / Gemini 4 Hydrogen），`hard` 用大模型（Opus 5.5 / Gemini 4 Neon）。
-- Claude Code：`.claude/agents/small-task.md`、`reviewer.md`（Sonnet 5.5）處理 `easy`；`reviewer-hard.md`（Opus 5.5）審 `hard`；`hard` 的工作在主對話選 Opus 5.5。
-- Antigravity：`.agents/agents/small-task.md`、`reviewer.md`（`flash`，即 Gemini 4 Hydrogen）處理 `easy`；`hard` 的工作和審查在主對話選 Gemini 4 Neon。
-- Antigravity 的定時審查（Automations）用 **Gemini 4 Neon** 當主模型：沒有 PR 時只花一點額度；`easy` 的 PR 交給 `reviewer` agent（Hydrogen）審，`hard` 的 PR 由 Neon 自己審。
+- 工作用 GitHub issue 記錄。作者在 issue 和 PR 都標 `medium` 或 `hard`；什麼一定算 `hard` 見 AGENTS.md。
+- **做事和審查都看同一個難度**：`medium` 用小模型（Sonnet 5.5 / Gemini 4 Hydrogen），`hard` 用大模型（Opus 5.5 / Gemini 4 Neon）。
+- Claude Code：`.claude/agents/small-task.md`、`reviewer.md`（Sonnet 5.5）處理 `medium`；`reviewer-hard.md`（Opus 5.5）審 `hard`；`hard` 的工作在主對話選 Opus 5.5。
+- Antigravity：`.agents/agents/small-task.md`、`reviewer.md`（`flash`，即 Gemini 4 Hydrogen）處理 `medium`；`hard` 的工作和審查在主對話選 Gemini 4 Neon。
+- 思考程度（effort）所有模型都用預設。
+- Antigravity 的定時審查（Automations）用 **Gemini 4 Neon** 當主模型：沒有 PR 時只花一點額度；`medium` 的 PR 交給 `reviewer` agent（Hydrogen）審，`hard` 的 PR 由 Neon 自己審。
 
 ## 程式碼審查流程
 
@@ -51,7 +52,7 @@
    - 符合下面「自動 merge」條件的 PR，由 GitHub Actions 的 `Auto merge` 流程自動 merge。
    - 其他 PR 由擁有者在 GitHub（或 GitHub Desktop）按下 merge。
    - AI 工具本身不可以按 merge，也不可以呼叫 merge 的 API。
-7. **被打 ❌**：作者下一輪修改後再請審查。最多來回 2 次；第 3 次審查仍是 ❌，作者在 PR 加上 `needs-owner` 標籤並停下來，等擁有者決定。
+7. **被打 ❌**：作者下一輪依意見修改、推上新 commit，審查者下一輪再審，直到 ✅。同一個 PR 最多審 3 次；第 3 次審查仍是 ❌，作者在 PR 加上 `needs-owner` 標籤、留言說明卡在哪裡並停下來，等擁有者決定。
 
 ### 自動 merge
 
@@ -64,6 +65,14 @@
    `.github/`、`scripts/ci/`、`docs/spec.md`、`docs/adr/`、`docs/workflow.md`、`GLOSSARY.md`、`AGENTS.md`、`CLAUDE.md`、`.claude/`、`.agents/`、`config/`、`mockups/`。
 
 不符合第 4 點的 PR 一律由擁有者手動 merge；作者開 PR 時就加上 `manual-merge` 標籤，方便擁有者找。
+
+### 要擁有者 merge 的 PR 集中在頭尾
+
+為了讓擁有者一次處理完，第一版要擁有者 merge 的 PR 只出現在開頭和結尾，中間的都自動 merge：
+
+- **開頭**：規則檔 PR（Claude Code）、網站風格設計 PR（Antigravity，改到 `mockups/`）。
+- **結尾**：一個「排程 PR」，把每日、每週、清單提議的 GitHub Actions 設定一次放進去（見 issue「Schedule the daily and weekly content runs」）。各流程的程式本體先在前面的 issue 做好、自動 merge。
+- 中間的 issue 不改受保護的路徑；真的需要改時，先在 issue 留言提出，等擁有者決定。
 **產品提議**、**術語提議** 的 PR 會改到 `config/`，所以一定是擁有者決定。
 
 ## 分支與 PR 規則
@@ -93,52 +102,49 @@
 
 ## 第一版的排程
 
-第一版的 issue 都標 `v1`，負責的工具標 `claude-code` 或 `antigravity`。兩個工具各自定時跑「一輪」（台灣時間）：
+第一版的 issue 都標 `v1`，負責的工具標 `claude-code` 或 `antigravity`。兩個工具各自定時跑「一輪」，**每 5 小時一輪**（配合 Claude 的 5 小時額度），兩邊錯開約 2.5 小時，讓一邊開的 PR 在另一邊的下一輪就被審到。實際時間記在各自的排程設定裡。
 
-| 工具 | 時間 | 設定在哪 |
-| --- | --- | --- |
-| Claude Code | 每天 08:52、13:52、19:52 | Claude 的排程任務 |
-| Antigravity | 每天 09:30、14:30、20:30 | Antigravity 的 Automations |
+速度只靠「多久跑一輪」調整，不設每天上限。擁有者覺得額度用太快，關掉排程、重新設定就好，不用改這份文件。
 
 ### 每一輪做什麼（依序）
 
 0. 先檢查：沒有可以審的 PR、要修的 PR、可以領的 issue 或清單提議，就直接結束，不做別的。
-1. **審查** 另一個工具開的、還沒有審查結論（或作者在上次審查後有新 commit）的 PR。
-2. **修改** 自己被打 ❌ 的 PR（最多來回 2 次，見上面）。
-3. **領新 issue**，一輪最多 2 張，必須全部符合：
+1. **審查** 另一個工具開的、還沒有審查結論（或作者在上次審查後有新 commit）的 PR。數量不限。
+2. **修改** 自己被打 ❌ 的 PR（同一個 PR 最多審 3 次，見上面）。
+3. **領新 issue**，一輪最多 **3** 張，必須全部符合：
    - 有 `v1` 和自己工具的標籤，沒有人在做（沒有對應的 open PR）。
    - issue 寫的「相依」都已關閉。
    - 沒有 `needs-owner` 標籤（等擁有者勾選或決定中）。
    - 「會改的檔案」不和自己其他 open PR 重疊。
    - 領的順序：issue 編號小的先。
-   開 PR 時在說明寫 `Closes #<issue 編號>`，並照 issue 加上 `easy`／`hard` 和需要時的 `manual-merge` 標籤。
-4. **處理清單提議**（只有 Claude Code）：有 `proposal` 標籤、已經拿掉 `needs-owner` 的 issue，只把擁有者勾選的項目開成 PR；沒有勾任何項目就關掉 issue。這種 PR 不算進每天的新 PR 上限。
-
-### 每天上限
-
-AI 看不到自己剩多少額度，所以用 GitHub 上看得到的數量當上限，每個工具各自算（台灣時間的一天）：
-
-- 最多開 **4** 個新 PR。
-- 最多寫 **6** 則審查結論。
-
-到了上限，這一輪就只做「修改被打 ❌ 的 PR」或直接結束。擁有者覺得額度用太快，可以調低上限或關掉排程。
+   開 PR 時在說明寫 `Closes #<issue 編號>`，並照 issue 加上 `medium`／`hard` 和需要時的 `manual-merge` 標籤。
+4. **處理清單提議**（只有 Claude Code）：有 `proposal` 標籤、已經拿掉 `needs-owner` 的 issue，只把擁有者勾選的項目開成 PR；沒有勾任何項目就關掉 issue。這種 PR 不算進每輪 3 張的上限。
+5. **回報**：這一輪審了哪些 PR、開了哪些 PR、哪些在等擁有者。
 
 ### 擁有者
 
 - 每天看一兩次：標 `manual-merge` 的 PR 要不要 merge、標 `needs-owner` 的 issue 或 PR 要做什麼決定。
 - 前幾天看一下兩邊的用量頁面。
 
-### 第一版怎麼結束
+### 驗收
 
-四件事都做到，第一版就完成：
+第一版分兩個階段驗收：
+
+**第一階段：功能完成**（目標：2026-12-13 星期天晚上）
 
 1. 所有標 `v1` 的 issue 都已關閉。
 2. 網站在 `cloudberry317.github.io/ai-all-along` 打得開，手機能加到主畫面。
-3. 每日精選連續 3 天自動更新成功。
+3. 每日精選自動更新成功跑過一次。
 4. 每週更新（本週焦點、模型排行、各家 AI、AI 術語、清單提議）成功跑過一次。
 
-完成後 Claude Code 通知擁有者；擁有者刪掉 Claude Code 的開發排程、關掉 Antigravity 的 Automations（排程不會自己刪除）。
-網站內容的每日、每週自動更新繼續跑（那是網站本身），失敗時 GitHub 會寄信給擁有者。之後要加功能，另開 issue。
+Claude Code 的某一輪發現四件事都做到時，在這一輪的回報裡寫「第一階段完成，請關掉開發排程」（排程的回報會推播到擁有者的 Claude App）。
+擁有者關掉 Claude Code 的開發排程和 Antigravity 的 Automations（排程不會自己刪除）。網站內容的每日、每週自動更新繼續跑（那是網站本身）。
+
+**第二階段：穩定運作**
+
+5. 每日精選連續 3 天自動更新成功。
+
+不另外設檢查：自動更新失敗時 GitHub 會寄信給擁有者，連續 3 天沒收到失敗通知就算通過。之後要加功能，另開 issue。
 
 ## 共用的 Skills
 
