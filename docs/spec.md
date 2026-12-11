@@ -94,7 +94,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 中文 | English | 例子 |
 | --- | --- | --- |
 | 聊天助理 | Chat | ChatGPT、Claude、Gemini App |
-| 社群助理 | Social | 放在社群或通訊軟體裡的 AI，例如 Meta 的 Muse |
+| 個人助理 | Assistant | 幫你代辦事情的 AI 代理人，常放在社群或通訊軟體裡，例如 Meta 的 Muse、Grok bot |
 | 寫程式 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot |
 | 辦公助手 | Work | Microsoft Copilot |
 | 搜尋研究 | Research | Perplexity、NotebookLM |

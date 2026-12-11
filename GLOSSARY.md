@@ -86,7 +86,7 @@ _Avoid_: LLM、引擎
 _Avoid_: 工具、Tool、服務
 
 **產品類型 (App Type)**:
-**產品** 的分類，共 6 種，依顯示順序：聊天助理 (Chat)、社群助理 (Social)、寫程式 (Coding)、辦公助手 (Work)、搜尋研究 (Research)、畫圖影片 (Creative)。一個產品只標一種。
+**產品** 的分類，共 6 種，依顯示順序：聊天助理 (Chat)、個人助理 (Assistant)、寫程式 (Coding)、辦公助手 (Work)、搜尋研究 (Research)、畫圖影片 (Creative)。一個產品只標一種。
 _Avoid_: 工具類別、產品分類（和 **新聞類別** 混淆）
 
 **同類比較 (Compare)**:

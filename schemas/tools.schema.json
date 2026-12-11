@@ -103,7 +103,7 @@
                 "type": {
                   "enum": [
                     "chat",
-                    "social",
+                    "assistant",
                     "coding",
                     "work",
                     "research",

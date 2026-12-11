@@ -32,7 +32,7 @@ companies:
     company: Meta
     arena_org: [Meta]
     apps:
-      - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/", type: social, pricing: free, platforms: [web, mobile, in-app]}
+      - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/", type: assistant, pricing: free, platforms: [web, mobile, in-app]}
   - id: xai
     brand: Grok
     company: xAI
