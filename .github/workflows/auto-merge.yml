@@ -52,15 +52,55 @@ jobs:
             workflow_run) echo "list=$(echo "$RUN_PRS" | jq -r '[.[].number] | join(" ")')" >> "$GITHUB_OUTPUT" ;;
           esac
       - name: Evaluate and merge
+        id: merge
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           OWNER: ${{ github.repository_owner }}
           PRS: ${{ steps.prs.outputs.list }}
+          MERGED_FILE: ${{ runner.temp }}/merged.txt
         run: |
           status=0
           for pr in $PRS; do
             # 條件不符時腳本會正常結束；真正的錯誤（例如沒有 merge 權限）讓這一步失敗，方便發現。
             bash scripts/ci/auto_merge.sh "$pr" || status=1
           done
+          if [ -s "$MERGED_FILE" ]; then echo "list=$(tr '\n' ' ' < "$MERGED_FILE")" >> "$GITHUB_OUTPUT"; fi
           exit $status
+
+      # 用 GITHUB_TOKEN merge 不會觸發 main 上的「PR checks」。PR 可能是用舊版 main 測的，
+      # 所以 merge 後在最新的 main 上重跑同樣的檢查；失敗就讓這個流程失敗，並開 issue 通知擁有者。
+      - name: Check out the new main
+        if: always() && steps.merge.outputs.list != ''
+        run: |
+          git fetch --depth=1 origin "${{ github.event.repository.default_branch }}"
+          git checkout --force FETCH_HEAD
+      - uses: actions/setup-python@v5
+        if: always() && steps.merge.outputs.list != ''
+        with:
+          python-version: "3.12"
+      - name: Run checks on main
+        id: main_checks
+        if: always() && steps.merge.outputs.list != ''
+        run: |
+          pip install -r requirements-dev.txt
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          python scripts/ci/validate_data.py
+          if [ -d tests ]; then python -m pytest -q; else echo "no tests yet"; fi
+      - name: Report broken main
+        if: failure() && steps.main_checks.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MERGED: ${{ steps.merge.outputs.list }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          refs=$(for n in $MERGED; do printf '#%s ' "$n"; done)
+          gh api -X POST "repos/$REPO/issues" \
+            -f title="main checks failed after auto-merging $refs" \
+            -f "labels[]=needs-owner" -f "labels[]=bug" \
+            -f body="自動 merge $refs 之後，在最新的 \`main\` 上重跑檢查失敗了（可能是兩個 PR 各自通過、合在一起才壞掉）。
+
+          紀錄：$RUN_URL
+
+          請擁有者決定由誰修；修好之前網站仍會照常部署。" >/dev/null
