@@ -21,11 +21,12 @@
     "items": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 5,
+      "maxItems": 10,
       "items": {
         "type": "object",
         "required": [
           "id",
+          "category",
           "title",
           "teaser",
           "summary",
@@ -37,6 +38,17 @@
           "id": {
             "type": "string",
             "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "category": {
+            "enum": [
+              "products",
+              "models",
+              "safety-policy",
+              "use-cases",
+              "companies",
+              "chips-compute",
+              "funding"
+            ]
           },
           "title": {
             "$ref": "#/$defs/text"

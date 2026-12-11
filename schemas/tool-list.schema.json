@@ -29,34 +29,14 @@
           "company": {
             "type": "string"
           },
-          "models": {
+          "arena_org": {
             "type": "array",
             "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "name"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "pattern": "^[a-z0-9][a-z0-9-]*$"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "arena_prefix": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                }
-              }
+              "type": "string",
+              "minLength": 1
             }
           },
-          "tools": {
+          "apps": {
             "type": "array",
             "items": {
               "type": "object",
@@ -81,7 +61,7 @@
               }
             }
           },
-          "features": {
+          "dev_features": {
             "type": "array",
             "items": {
               "type": "string",

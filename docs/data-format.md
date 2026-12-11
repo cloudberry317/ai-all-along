@@ -3,26 +3,46 @@
 網站只讀 `data/` 裡的 JSON；自動化只寫 `data/`。兩邊照這份文件做，就能各自開工（見 ADR 0004）。
 每種檔案都有對應的 JSON Schema 在 `schemas/`，每個 PR 由 `PR checks` 自動檢查。名詞見 [GLOSSARY.md](../GLOSSARY.md)。
 
+## 放在哪裡（ADR 0007）
+
+- **正式內容**：只在 `content` 分支的 `data/`，由內容排程寫入。部署時和 `main` 的 `site/` 合在一起發布。
+- **範例資料**：在 `main` 的 `data/sample/`，路徑和格式與正式內容相同（例如 `data/sample/brief/latest.json`），只給開發畫面用。
+- 網站讀 `data/<種類>/latest.json`；本機開發時可以改讀 `data/sample/`。正式內容還沒產生前，網站顯示「準備中」。
+
 ## 共通規則
 
-- 編碼 UTF-8，時間用 ISO 8601（UTC，例如 `2026-12-11T23:05:00Z`），日期用台灣時間的 `YYYY-MM-DD`。
-- **雙語文字** 一律是物件 `{"zh": "繁體中文", "en": "English"}`，兩個都必填。
+- 編碼 UTF-8，時間用 ISO 8601（UTC，例如 `2026-12-11T23:05:00Z`），日期用台灣時間的 `YYYY-MM-DD`，週次用 ISO 週（`2026-W50`）。
+- **雙語文字** 一律是物件 `{"zh": "繁體中文", "en": "English"}`，兩個都必填。不論來源語言，兩種都要寫。
 - `id` 用小寫英文、數字和 `-`，例如 `claude-code`。
 - 每種內容都有一個 `latest.json` 給網站讀；有日期或週次的檔案另外保留，當作歷史紀錄（第一版網站不顯示）。
+- 某次產生失敗時不覆寫 `latest.json`，網站照舊顯示上一次的內容和它的日期。
 
 ## 檔案
 
 | 內容 | 路徑 | Schema | 誰寫 |
 | --- | --- | --- | --- |
 | **每日精選** | `data/brief/latest.json`、`data/brief/YYYY-MM-DD.json` | `schemas/brief.schema.json` | 每日排程 |
+| **本週焦點** | `data/highlights/latest.json`、`data/highlights/YYYY-Www.json` | `schemas/highlights.schema.json` | 每週排程 |
 | **模型排行** | `data/ranking/latest.json`、`data/ranking/YYYY-Www.json` | `schemas/ranking.schema.json` | 每週排程 |
-| **工具介紹** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
-| **專業術語** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
+| **各家 AI** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
+| **AI 術語** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
-| **工具清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者勾選，**工具提議** PR |
-| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者勾選，PR |
+| **各家 AI 清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者勾選 **產品提議**，PR |
+| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者勾選 **術語提議**，PR |
 
-範例檔放在 `data/` 對應路徑（由 #10 提供）。
+## 新聞類別 id
+
+| id | 中文 | English |
+| --- | --- | --- |
+| `products` | 產品功能 | Products |
+| `models` | 模型 | Models |
+| `safety-policy` | 安全政策 | Safety & Policy |
+| `use-cases` | AI 應用 | Use Cases |
+| `companies` | 公司動態 | Companies |
+| `chips-compute` | 晶片算力 | Chips & Compute |
+| `funding` | 融資投資 | Funding |
+
+表格順序就是優先度。網站上的中英文名稱照這張表（由網站的語言檔提供，不寫在資料檔）。
 
 ## 每日精選 `data/brief/*.json`
 
@@ -32,21 +52,45 @@
   "generated_at": "2026-12-10T23:05:00Z",
   "items": [
     {
-      "id": "openai-2026-12-11-1",
-      "title":   {"zh": "原文標題的中文", "en": "Original title"},
+      "id": "ithome-2026-12-11-1",
+      "category": "products",
+      "title":   {"zh": "標題的中文", "en": "Title in English"},
       "teaser":  {"zh": "一句亮點句", "en": "One-line teaser"},
       "summary": {"zh": "2–3 句摘要", "en": "2–3 sentence summary"},
-      "url": "https://openai.com/...",
-      "source": "openai",
-      "published_at": "2026-12-10T18:00:00Z"
+      "url": "https://www.ithome.com.tw/news/...",
+      "source": "ithome",
+      "published_at": "2026-12-10T04:12:25Z"
     }
   ]
 }
 ```
 
-- `items` 1–5 則（目標 3–5 則；內容審查拿掉的會變少）。順序就是網站顯示的順序。
+- `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 3 則。
 - `source` 是精選來源清單裡的 `id`。
 - 網站上 `teaser` 前面用小圖示標示，不顯示「亮點句」字樣。
+
+## 本週焦點 `data/highlights/*.json`
+
+```json
+{
+  "week": "2026-W50",
+  "generated_at": "2026-12-13T23:20:00Z",
+  "items": [
+    {
+      "id": "ithome-2026-12-10-1",
+      "date": "2026-12-10",
+      "category": "products",
+      "title":  {"zh": "…", "en": "…"},
+      "teaser": {"zh": "…", "en": "…"},
+      "url": "https://…",
+      "source": "ithome"
+    }
+  ]
+}
+```
+
+- `items` 3–5 則（最少 1 則），從過去 7 天的每日精選挑出，`id` 和 `date` 是原本那一天的新聞條目。
+- 首頁和每日精選頁最上面都只顯示標題和亮點句。
 
 ## 模型排行 `data/ranking/*.json`
 
@@ -57,19 +101,29 @@
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-    "license": "CC BY 4.0",
-    "published": "2026-12-10"
+    "license": "CC BY 4.0"
   },
-  "models": [
-    {"rank": 1, "name": "model-name-in-arena", "organization": "Anthropic", "rating": 1500, "previous_rank": 2}
+  "boards": [
+    {
+      "id": "chat",
+      "name": {"zh": "聊天", "en": "Chat"},
+      "published": "2026-12-10",
+      "models": [
+        {"rank": 1, "name": "Claude Opus 5.5 (thinking)", "raw_name": "claude-opus-5-5-thinking",
+         "organization": "Anthropic", "rating": 1500, "previous_rank": 2}
+      ]
+    }
   ]
 }
 ```
 
-- `models` 依 `rank` 排序，最多 20 個。`previous_rank` 是上週名次，上週沒有就是 `null`（網站顯示「新上榜」）。
-- 出處標示規則見 ADR 0005。
+- `boards` 依顯示順序：`chat` 聊天、`agents` AI 代理、`coding` 程式、`images` 畫圖、`video` 影片。某張排行讀不到時可以缺，但順序不變。
+- 每張 `models` 最多 10 個，依 `rank` 排序。`name` 是 AI 整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
+- `previous_rank` 是上週名次，上週沒有就是 `null`（網站顯示「新上榜」）。
+- `published` 是 Arena 這張排行的發布日期，網站要顯示。出處標示規則見 ADR 0005。
+- 首頁取 `chat` 的前 5 名。
 
-## 工具介紹 `data/tools/latest.json`
+## 各家 AI `data/tools/latest.json`
 
 ```json
 {
@@ -80,12 +134,12 @@
       "brand": "Claude",
       "company": "Anthropic",
       "models": [
-        {"id": "claude-opus", "name": "Opus", "blurb": {"zh": "…", "en": "…"}, "rank": 1}
+        {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "blurb": {"zh": "…", "en": "…"}, "rank": 1}
       ],
-      "tools": [
-        {"id": "claude-code", "name": "Claude Code", "url": "https://…", "blurb": {"zh": "…", "en": "…"}}
+      "apps": [
+        {"id": "claude-code", "name": "Claude Code", "url": "https://…", "blurb": {"zh": "…", "en": "…"}, "is_new": false}
       ],
-      "features": [
+      "dev_features": [
         {"id": "anthropic-mcp", "name": "MCP", "term": "mcp", "blurb": {"zh": "一句白話說明", "en": "…"}}
       ]
     }
@@ -93,11 +147,13 @@
 }
 ```
 
-- 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。
-- `rank` 是該模型在模型排行的名次，不在排行裡就是 `null`。
-- `features[].term` 是專業術語的 `id`，網站連到那個名詞；沒有對應就是 `null`。
+- 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。三區的標題是「模型 Models」「產品 Apps」「開發功能 Dev Features」。
+- `models` 最多 5 個，從聊天排行自動取，同一個模型的不同思考模式只算一個；`rank` 是它在聊天排行的名次。沒有模型時是空陣列，網站不顯示這一區。
+- `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
+- `dev_features[].term` 是 AI 術語的 `id`，網站連到那個名詞；沒有對應就是 `null`。
+- 介紹文字只在項目是新的或有重大更新時重寫，其他沿用上週。
 
-## 專業術語 `data/terms/latest.json`
+## AI 術語 `data/terms/latest.json`
 
 ```json
 {
@@ -108,11 +164,14 @@
       "name":    {"zh": "MCP（模型上下文協定）", "en": "MCP (Model Context Protocol)"},
       "what":    {"zh": "是什麼", "en": "What it is"},
       "who":     {"zh": "誰會用到", "en": "Who uses it"},
-      "example": {"zh": "一個例子", "en": "An example"}
+      "example": {"zh": "一個例子", "en": "An example"},
+      "is_new": false
     }
   ]
 }
 ```
+
+- `is_new` 為 `true` 的術語是這週剛加入的，首頁「本週術語」顯示它；沒有就不顯示那一塊。
 
 ## 清單（`config/*.yaml`）
 
@@ -125,22 +184,19 @@ sources:
     lang: en            # en / zh
     site: https://openai.com/news/
     rss: https://openai.com/news/rss.xml
-    # format: html   # 沒有 RSS 時，rss 填新聞列表網頁，程式改讀網頁
+    # format: html   # 沒有 RSS 時，rss 填新聞列表網頁，程式改讀網頁；讀不到就跳過並記錄
 
-# config/tools.yaml
+# config/tools.yaml（各家 AI 清單）
 companies:
   - id: anthropic
     brand: Claude
     company: Anthropic
-    models:
-      - id: claude-opus
-        name: Opus
-        arena_prefix: ["Claude Opus"]      # 排行資料 model_name 的開頭，同系列取最好名次
-    tools:
+    arena_org: [Anthropic]                 # Arena 資料 organization 欄位的寫法，用來取模型
+    apps:
       - id: claude-code
         name: Claude Code
         url: https://...
-    features: [api, mcp, skill, hook]      # 專業術語的 id
+    dev_features: [api, mcp, skill, hook]  # AI 術語的 id
 
 # config/terms.yaml
 terms:

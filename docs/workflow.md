@@ -64,11 +64,12 @@
    `.github/`、`scripts/ci/`、`docs/spec.md`、`docs/adr/`、`docs/workflow.md`、`GLOSSARY.md`、`AGENTS.md`、`CLAUDE.md`、`.claude/`、`.agents/`、`config/`、`mockups/`。
 
 不符合第 4 點的 PR 一律由擁有者手動 merge；作者開 PR 時就加上 `manual-merge` 標籤，方便擁有者找。
-**工具提議** 的 PR 會改到 `config/`，所以一定是擁有者決定。
+**產品提議**、**術語提議** 的 PR 會改到 `config/`，所以一定是擁有者決定。
 
 ## 分支與 PR 規則
 
-- `main` 永遠是可以上線的狀態，不直接 push 到 `main`（自動內容除外）。
+- `main` 永遠是可以上線的狀態，任何人和流程都不直接 push 到 `main`。
+- 自動產生的內容只寫在 `content` 分支（見 ADR 0007），開發的 PR 不改 `content`。
 - 分支命名：
   - Claude Code：`claude/<簡短主題>`
   - Antigravity：`antigravity/<簡短主題>`
@@ -82,9 +83,12 @@
 
 依 spec 與 ADR 0001、0002：
 
-- **每日精選**（每天台灣時間早上）、**模型排行**與 **工具介紹**（每週）由 GitHub Actions 產生，
-  經 **內容審查** 通過後，直接 commit 到 `main` 並自動上線，不開 PR、不需要人工確認。
-- **工具提議** 例外：AI 每週找到的新工具以 PR 提出，走上面的程式碼審查流程，由擁有者決定是否加入 **工具清單**。
+- **每日精選**（每天台灣時間 07:00）、**本週焦點**、**模型排行**、**各家 AI** 與 **AI 術語**（每週）由 GitHub Actions 產生，
+  經 **內容審查** 通過後，commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
+- 某次產生失敗時保留上一次的內容，網站標出內容的日期。
+- **產品提議**、**術語提議** 例外：每週流程只開一張 GitHub issue 列出建議（標 `proposal`、`needs-owner`），不直接改清單。
+  擁有者在 issue 勾選後拿掉 `needs-owner`；Claude Code 的定時輪把勾選的項目照一般流程開 PR（`claude/` 分支、標 `manual-merge`），Antigravity 審查，擁有者 merge。
+- 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
 
 ## 第一版的排程
@@ -93,12 +97,12 @@
 
 | 工具 | 時間 | 設定在哪 |
 | --- | --- | --- |
-| Claude Code | 每天 09:00、14:00、20:00 | Claude 的排程任務 |
+| Claude Code | 每天 08:52、13:52、19:52 | Claude 的排程任務 |
 | Antigravity | 每天 09:30、14:30、20:30 | Antigravity 的 Automations |
 
 ### 每一輪做什麼（依序）
 
-0. 先檢查：沒有可以審的 PR、要修的 PR、可以領的 issue，就直接結束，不做別的。
+0. 先檢查：沒有可以審的 PR、要修的 PR、可以領的 issue 或清單提議，就直接結束，不做別的。
 1. **審查** 另一個工具開的、還沒有審查結論（或作者在上次審查後有新 commit）的 PR。
 2. **修改** 自己被打 ❌ 的 PR（最多來回 2 次，見上面）。
 3. **領新 issue**，一輪最多 2 張，必須全部符合：
@@ -108,6 +112,7 @@
    - 「會改的檔案」不和自己其他 open PR 重疊。
    - 領的順序：issue 編號小的先。
    開 PR 時在說明寫 `Closes #<issue 編號>`，並照 issue 加上 `easy`／`hard` 和需要時的 `manual-merge` 標籤。
+4. **處理清單提議**（只有 Claude Code）：有 `proposal` 標籤、已經拿掉 `needs-owner` 的 issue，只把擁有者勾選的項目開成 PR；沒有勾任何項目就關掉 issue。這種 PR 不算進每天的新 PR 上限。
 
 ### 每天上限
 
@@ -130,9 +135,9 @@ AI 看不到自己剩多少額度，所以用 GitHub 上看得到的數量當上
 1. 所有標 `v1` 的 issue 都已關閉。
 2. 網站在 `cloudberry317.github.io/ai-all-along` 打得開，手機能加到主畫面。
 3. 每日精選連續 3 天自動更新成功。
-4. 每週更新（模型排行、工具介紹、專業術語）成功跑過一次。
+4. 每週更新（本週焦點、模型排行、各家 AI、AI 術語、清單提議）成功跑過一次。
 
-完成後 Claude Code 通知擁有者，並刪掉 Claude Code 的開發排程；擁有者關掉 Antigravity 的 Automations。
+完成後 Claude Code 通知擁有者；擁有者刪掉 Claude Code 的開發排程、關掉 Antigravity 的 Automations（排程不會自己刪除）。
 網站內容的每日、每週自動更新繼續跑（那是網站本身），失敗時 GitHub 會寄信給擁有者。之後要加功能，另開 issue。
 
 ## 共用的 Skills

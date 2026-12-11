@@ -5,7 +5,13 @@
 
 用法：
 
-- 子集 `text_style_control`、分割 `latest`、類別 `overall`（Arena 網站預設看的文字排行）。
+- 分割 `latest`，類別 `overall`。**模型排行** 用 5 個子集，對應 5 張 **排行類別**（2026-12-11 更新）：
+  - 聊天：`text_style_control`（Arena 網站預設看的文字排行，也是首頁的「綜合」）
+  - AI 代理：`agent`（只用總榜，不用 `agent_*` 細項）
+  - 程式：`webdev`
+  - 畫圖：`text_to_image`
+  - 影片：`text_to_video`
+- 每張取前 10 名；不自己合併各類分數。某個子集沒有 `overall` 類別時，用它的總榜類別，實作時確認後寫進程式註解。
 - 欄位用 `rank`、`model_name`、`organization`、`rating`、`leaderboard_publish_date`。
 - 每週讀一次；「和上週比升降」由我們自己和上一週存下的排行檔比較，不依賴資料集的歷史分割。
 - 網站的模型排行頁與資料檔都要標示出處：「資料來源：Arena（lmarena.ai），CC BY 4.0」，並連到資料集頁面。
@@ -15,4 +21,5 @@
 ## Consequences
 
 - 如果資料集改授權、改欄位或停止更新，排行產生程式要失敗並保留上一週的資料，而不是顯示錯的內容；屆時另寫 ADR 換來源。
-- 模型名稱以資料集的 `model_name` 為準，**工具清單** 裡的模型要寫對應的排行名稱，**工具介紹** 才能顯示名次。
+- 資料檔保留原始的 `model_name`，網站顯示由 AI 整理過的名稱（例如「Claude Opus 5.5 (thinking)」），整理結果經 **內容審查**。
+- **各家 AI** 的模型區每週直接從聊天排行依 `organization` 取每家公司最好的 5 個模型，**各家 AI 清單** 不再列模型。

@@ -1,4 +1,4 @@
-# 精選來源清單（Source List）。擁有者 2026-12-11 選用推薦清單。
+# 精選來源清單（Source List）。擁有者 2026-12-11 選用推薦清單；同日把停更的 Google AI RSS 換成 Google 部落格科技分類。
 # 格式見 docs/data-format.md。format 省略時是 rss；html 表示沒有 RSS，要讀新聞列表網頁。
 sources:
   - id: openai
@@ -7,12 +7,12 @@ sources:
     lang: en
     site: https://openai.com/news/
     rss: https://openai.com/news/rss.xml
-  - id: google-ai
-    name: Google AI
+  - id: google
+    name: Google Blog
     kind: official
     lang: en
-    site: https://blog.google/technology/ai/
-    rss: https://blog.google/technology/ai/rss/
+    site: https://blog.google/innovation-and-ai/technology/
+    rss: https://www.blog.google/technology/rss/   # 2026-12-11 換掉停更的 AI 分類 RSS
   - id: google-deepmind
     name: Google DeepMind
     kind: official
