@@ -23,8 +23,7 @@
           "brand",
           "company",
           "models",
-          "apps",
-          "dev_features"
+          "apps"
         ],
         "additionalProperties": false,
         "properties": {
@@ -47,7 +46,7 @@
                 "id",
                 "name",
                 "blurb",
-                "rank"
+                "ranks"
               ],
               "additionalProperties": false,
               "properties": {
@@ -61,9 +60,33 @@
                 "blurb": {
                   "$ref": "#/$defs/text"
                 },
-                "rank": {
-                  "type": "integer",
-                  "minimum": 1
+                "ranks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "board",
+                      "rank"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "board": {
+                        "enum": [
+                          "chat",
+                          "agents",
+                          "coding",
+                          "images",
+                          "video"
+                        ]
+                      },
+                      "rank": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -75,9 +98,11 @@
               "required": [
                 "id",
                 "name",
-                "url",
                 "blurb",
-                "is_new"
+                "is_new",
+                "type",
+                "pricing",
+                "platforms"
               ],
               "additionalProperties": false,
               "properties": {
@@ -87,52 +112,58 @@
                 },
                 "name": {
                   "type": "string"
-                },
-                "url": {
-                  "type": "string",
-                  "pattern": "^https://"
                 },
                 "blurb": {
                   "$ref": "#/$defs/text"
                 },
                 "is_new": {
                   "type": "boolean"
-                }
-              }
-            }
-          },
-          "dev_features": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "name",
-                "term",
-                "blurb"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "pattern": "^[a-z0-9][a-z0-9-]*$"
                 },
-                "name": {
-                  "type": "string"
-                },
-                "term": {
-                  "oneOf": [
-                    {
-                      "type": "string",
-                      "pattern": "^[a-z0-9][a-z0-9-]*$"
-                    },
-                    {
-                      "type": "null"
-                    }
+                "type": {
+                  "enum": [
+                    "chat",
+                    "assistant",
+                    "coding",
+                    "work",
+                    "research",
+                    "creative"
                   ]
                 },
-                "blurb": {
-                  "$ref": "#/$defs/text"
+                "pricing": {
+                  "enum": [
+                    "free",
+                    "paid"
+                  ]
+                },
+                "platforms": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "web",
+                      "mobile",
+                      "desktop",
+                      "terminal",
+                      "in-app"
+                    ]
+                  }
+                },
+                "compare": {
+                  "type": "object",
+                  "required": [
+                    "best_for",
+                    "highlight"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "best_for": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "highlight": {
+                      "$ref": "#/$defs/text"
+                    }
+                  }
                 }
               }
             }

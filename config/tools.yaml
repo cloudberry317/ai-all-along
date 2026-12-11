@@ -1,67 +1,61 @@
-# 各家 AI 清單（Maker List）。2026-12-11 擁有者勾選 8 家公司（不含 Mistral）；開發功能介紹 API、MCP、Skill、Hook、Agent。
+# 各家 AI 清單（Maker List）。2026-12-11 擁有者勾選 8 家公司（不含 Mistral）。
 # 模型不寫在這裡：每週從 Arena 聊天排行依 arena_org 自動取這家公司最好的 5 個模型（ADR 0005）。
+# 產品的 type（產品類型）、pricing（價格）、platforms（在哪裡用）：2026-12-11 由 Claude 依當時所知填寫，請擁有者確認；id 見 docs/data-format.md。
+# compare: true 表示放進同類比較（每種類型 2–4 個主流產品），2026-12-11 Claude 建議，請擁有者確認。
 # arena_org：Arena 資料的 organization 欄位寫法；實作時對照資料確認。
-# dev_features：AI 術語的 id；產生介紹時只寫這家公司真的有提供的。
 companies:
   - id: anthropic
     brand: Claude
     company: Anthropic
     arena_org: [Anthropic]
     apps:
-      - {id: claude, name: Claude, url: "https://claude.ai/"}
-      - {id: claude-code, name: Claude Code, url: "https://claude.com/product/claude-code"}
-    dev_features: [api, mcp, skill, hook, agent]
+      - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
+      - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [terminal, desktop], compare: true}
   - id: google
     brand: Gemini
     company: Google
     arena_org: [Google]
     apps:
-      - {id: gemini, name: Gemini, url: "https://gemini.google.com/"}
-      - {id: antigravity, name: Antigravity, url: "https://antigravity.google/"}
-      - {id: notebooklm, name: NotebookLM, url: "https://notebooklm.google.com/"}
-    dev_features: [api, mcp, agent]
+      - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [desktop], compare: true}
+      - {id: notebooklm, name: NotebookLM, type: research, pricing: free, platforms: [web, mobile], compare: true}
   - id: openai
     brand: ChatGPT
     company: OpenAI
     arena_org: [OpenAI]
     apps:
-      - {id: chatgpt, name: ChatGPT, url: "https://chatgpt.com/"}
-      - {id: codex, name: Codex, url: "https://openai.com/codex/"}
-      - {id: sora, name: Sora, url: "https://sora.com/"}
-    dev_features: [api, mcp, agent]
+      - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
+      - {id: codex, name: Codex, type: coding, pricing: paid, platforms: [terminal, web, desktop], compare: true}
+      - {id: sora, name: Sora, type: creative, pricing: free, platforms: [web, mobile]}
   - id: meta
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
     apps:
-      - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/"}
-    dev_features: [api]
+      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app]}
+      - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [mobile, desktop]}
   - id: xai
     brand: Grok
     company: xAI
     arena_org: [xAI]
     apps:
-      - {id: grok-app, name: Grok, url: "https://grok.com/"}
-    dev_features: [api]
+      - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], compare: true}
   - id: deepseek
     brand: DeepSeek
     company: DeepSeek
     arena_org: [DeepSeek]
     apps:
-      - {id: deepseek-chat, name: DeepSeek, url: "https://chat.deepseek.com/"}
-    dev_features: [api]
+      - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile]}
   - id: microsoft
     brand: Copilot
     company: Microsoft
     arena_org: [Microsoft]
     apps:
-      - {id: copilot, name: Copilot, url: "https://copilot.microsoft.com/"}
-      - {id: github-copilot, name: GitHub Copilot, url: "https://github.com/features/copilot"}
-    dev_features: [mcp, agent]
+      - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop]}
+      - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [desktop, web], compare: true}
   - id: perplexity
     brand: Perplexity
     company: Perplexity
     arena_org: [Perplexity]
     apps:
-      - {id: perplexity, name: Perplexity, url: "https://www.perplexity.ai/"}
-    dev_features: [api]
+      - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile], compare: true}

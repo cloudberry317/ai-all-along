@@ -43,7 +43,9 @@
               "required": [
                 "id",
                 "name",
-                "url"
+                "type",
+                "pricing",
+                "platforms"
               ],
               "additionalProperties": false,
               "properties": {
@@ -54,18 +56,40 @@
                 "name": {
                   "type": "string"
                 },
-                "url": {
-                  "type": "string",
-                  "pattern": "^https://"
+                "type": {
+                  "enum": [
+                    "chat",
+                    "assistant",
+                    "coding",
+                    "work",
+                    "research",
+                    "creative"
+                  ]
+                },
+                "pricing": {
+                  "enum": [
+                    "free",
+                    "paid"
+                  ]
+                },
+                "platforms": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "web",
+                      "mobile",
+                      "desktop",
+                      "terminal",
+                      "in-app"
+                    ]
+                  }
+                },
+                "compare": {
+                  "type": "boolean"
                 }
               }
-            }
-          },
-          "dev_features": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[a-z0-9][a-z0-9-]*$"
             }
           }
         }
