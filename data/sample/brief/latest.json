@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-10T23:05:00Z",
+  "items": [
+    {
+      "id": "openai-2026-12-11-1",
+      "category": "products",
+      "title": {
+        "zh": "OpenAI 推出可長時間自主工作的新代理功能",
+        "en": "OpenAI launches an agent mode that works on its own for hours"
+      },
+      "teaser": {
+        "zh": "交代一件事，AI 可以自己做好幾個小時再回報。",
+        "en": "Hand off a task and the AI works for hours before reporting back."
+      },
+      "summary": {
+        "zh": "OpenAI 在 ChatGPT 推出新的代理模式，能自己查資料、操作網頁並整理成報告。付費用戶本週先開放，其他人之後陸續加入。",
+        "en": "OpenAI added an agent mode to ChatGPT that researches, browses and compiles a report on its own. Paid users get it first, others follow later."
+      },
+      "url": "https://openai.com/news/sample-1",
+      "source": "openai",
+      "published_at": "2026-12-10T16:00:00Z"
+    },
+    {
+      "id": "anthropic-2026-12-11-2",
+      "category": "products",
+      "title": {
+        "zh": "Claude Code 支援同時開多個工作區",
+        "en": "Claude Code now runs multiple workspaces at once"
+      },
+      "teaser": {
+        "zh": "一次處理多個專案，不用來回切換。",
+        "en": "Work on several projects without switching back and forth."
+      },
+      "summary": {
+        "zh": "Claude Code 新增多工作區功能，可以讓多個 AI 同時各做各的。每個工作區彼此獨立，不會互相干擾。",
+        "en": "Claude Code adds multi-workspace support so several AI sessions can run side by side. Each workspace is isolated and does not interfere with the others."
+      },
+      "url": "https://www.anthropic.com/news/sample-2",
+      "source": "anthropic",
+      "published_at": "2026-12-10T14:30:00Z"
+    },
+    {
+      "id": "google-2026-12-11-3",
+      "category": "products",
+      "title": {
+        "zh": "NotebookLM 加入影片摘要",
+        "en": "NotebookLM adds video summaries"
+      },
+      "teaser": {
+        "zh": "把一堆資料變成幾分鐘的影片說明。",
+        "en": "Turn a pile of documents into a short explainer video."
+      },
+      "summary": {
+        "zh": "Google 的 NotebookLM 現在能把上傳的文件做成影片摘要。免費用戶也能使用，每天有次數限制。",
+        "en": "Google's NotebookLM can now turn uploaded documents into a video summary. Free users can use it too, with a daily limit."
+      },
+      "url": "https://blog.google/technology/ai/sample-3",
+      "source": "google",
+      "published_at": "2026-12-10T09:00:00Z"
+    },
+    {
+      "id": "google-deepmind-2026-12-11-4",
+      "category": "models",
+      "title": {
+        "zh": "Gemini 4 Hydrogen 登上聊天排行前五",
+        "en": "Gemini 4 Hydrogen enters the top five on the Chat ranking"
+      },
+      "teaser": {
+        "zh": "輕量版模型也擠進前段班。",
+        "en": "Even the lightweight model makes the upper tier."
+      },
+      "summary": {
+        "zh": "Google 的輕量模型 Gemini 4 Hydrogen 首度進入 Arena 聊天排行前五名。速度快、價格低，適合日常使用。",
+        "en": "Google's lightweight Gemini 4 Hydrogen entered the top five on Arena's Chat ranking for the first time. It is fast and cheap, suited for everyday use."
+      },
+      "url": "https://deepmind.google/discover/blog/sample-4",
+      "source": "google-deepmind",
+      "published_at": "2026-12-10T13:00:00Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-11-5",
+      "category": "models",
+      "title": {
+        "zh": "新一代開源模型在程式測試追上封閉模型",
+        "en": "New open model catches up with closed models on coding tests"
+      },
+      "teaser": {
+        "zh": "開源陣營第一次這麼接近。",
+        "en": "The open-source camp has never been this close."
+      },
+      "summary": {
+        "zh": "一款新的開源模型在程式類基準測試中，分數只落後頂尖封閉模型一點點。開發者可以免費下載自己架設。",
+        "en": "A new open model scores just behind top closed models on coding benchmarks. Developers can download it free and host it themselves."
+      },
+      "url": "https://techcrunch.com/sample-5",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-10T11:20:00Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-11-6",
+      "category": "safety-policy",
+      "title": {
+        "zh": "歐盟公布 AI 法規的新指引",
+        "en": "EU publishes new guidance for its AI rules"
+      },
+      "teaser": {
+        "zh": "公司需要說明訓練資料從哪裡來。",
+        "en": "Companies must explain where training data comes from."
+      },
+      "summary": {
+        "zh": "歐盟發布最新指引，要求大型 AI 公司公開訓練資料的來源摘要。規定將從明年中開始分階段執行。",
+        "en": "The EU issued new guidance requiring large AI companies to publish a summary of their training data. The rules phase in from mid next year."
+      },
+      "url": "https://www.theverge.com/sample-6",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-10T08:45:00Z"
+    },
+    {
+      "id": "ithome-2026-12-11-7",
+      "category": "use-cases",
+      "title": {
+        "zh": "台灣醫院導入 AI 協助整理病歷",
+        "en": "Taiwan hospitals use AI to organize medical records"
+      },
+      "teaser": {
+        "zh": "醫師省下一半文書時間。",
+        "en": "Doctors save half their paperwork time."
+      },
+      "summary": {
+        "zh": "多家台灣醫院開始用 AI 整理門診紀錄，醫師說明後再確認即可。院方表示文書時間平均少了一半。",
+        "en": "Several Taiwanese hospitals now use AI to draft clinic notes that doctors then review. The hospitals say paperwork time is cut roughly in half."
+      },
+      "url": "https://www.ithome.com.tw/news/sample-7",
+      "source": "ithome",
+      "published_at": "2026-12-10T04:12:25Z"
+    },
+    {
+      "id": "ars-technica-ai-2026-12-11-8",
+      "category": "companies",
+      "title": {
+        "zh": "Meta 重組 AI 團隊，成立新的研究部門",
+        "en": "Meta reorganizes its AI teams and forms a new research unit"
+      },
+      "teaser": {
+        "zh": "內部分工大調整，目標是更快推出模型。",
+        "en": "A big internal shake-up aimed at shipping models faster."
+      },
+      "summary": {
+        "zh": "Meta 宣布整合旗下 AI 團隊，新部門直接向執行長報告。外界解讀是為了加速下一代模型的開發。",
+        "en": "Meta merged its AI teams into a new unit reporting directly to the CEO. Observers see it as a push to speed up the next-generation model."
+      },
+      "url": "https://arstechnica.com/sample-8",
+      "source": "ars-technica-ai",
+      "published_at": "2026-12-10T15:10:00Z"
+    },
+    {
+      "id": "mit-tech-review-ai-2026-12-11-9",
+      "category": "chips-compute",
+      "title": {
+        "zh": "新一代 AI 晶片耗電量降低三成",
+        "en": "Next-generation AI chip cuts power use by 30%"
+      },
+      "teaser": {
+        "zh": "同樣的算力，電費少一大截。",
+        "en": "Same compute, a much smaller power bill."
+      },
+      "summary": {
+        "zh": "新發表的 AI 晶片在相同效能下耗電減少約三成。資料中心的電力壓力有機會因此減輕。",
+        "en": "A newly announced AI chip uses about 30% less power at the same performance. That could ease the electricity strain on data centers."
+      },
+      "url": "https://www.technologyreview.com/sample-9",
+      "source": "mit-tech-review-ai",
+      "published_at": "2026-12-10T06:00:00Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-11-10",
+      "category": "funding",
+      "title": {
+        "zh": "AI 搜尋新創完成新一輪融資",
+        "en": "AI search startup closes a new funding round"
+      },
+      "teaser": {
+        "zh": "估值在半年內翻了一倍。",
+        "en": "Valuation doubled in six months."
+      },
+      "summary": {
+        "zh": "一家專注 AI 搜尋的新創宣布完成新一輪融資，估值比半年前翻倍。資金會用在擴充運算資源和招募人才。",
+        "en": "An AI search startup announced a new round that doubled its valuation from six months ago. The money will go to compute and hiring."
+      },
+      "url": "https://techcrunch.com/sample-10",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-10T12:00:00Z"
+    }
+  ]
+}

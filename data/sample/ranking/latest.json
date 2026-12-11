@@ -1,0 +1,309 @@
+{
+  "week": "2026-W50",
+  "generated_at": "2026-12-13T23:30:00Z",
+  "source": {
+    "name": "Arena (lmarena.ai)",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "license": "CC BY 4.0"
+  },
+  "boards": [
+    {
+      "id": "chat",
+      "name": {
+        "zh": "聊天",
+        "en": "Chat"
+      },
+      "published": "2026-12-10",
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.5 (thinking)",
+          "raw_name": "claude-opus-5-5-thinking",
+          "organization": "Anthropic",
+          "rating": 1500,
+          "previous_rank": 2
+        },
+        {
+          "rank": 2,
+          "name": "Gemini 4 Neon",
+          "raw_name": "gemini-4-neon",
+          "organization": "Google",
+          "rating": 1495,
+          "previous_rank": 1
+        },
+        {
+          "rank": 3,
+          "name": "GPT-6",
+          "raw_name": "gpt-6",
+          "organization": "OpenAI",
+          "rating": 1488,
+          "previous_rank": 3
+        },
+        {
+          "rank": 4,
+          "name": "Grok 5",
+          "raw_name": "grok-5",
+          "organization": "xAI",
+          "rating": 1470,
+          "previous_rank": 6
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Hydrogen",
+          "raw_name": "gemini-4-hydrogen",
+          "organization": "Google",
+          "rating": 1462,
+          "previous_rank": null
+        },
+        {
+          "rank": 6,
+          "name": "Claude Sonnet 5.5",
+          "raw_name": "claude-sonnet-5-5",
+          "organization": "Anthropic",
+          "rating": 1455,
+          "previous_rank": 4
+        },
+        {
+          "rank": 7,
+          "name": "Llama 5",
+          "raw_name": "llama-5-instruct",
+          "organization": "Meta",
+          "rating": 1440,
+          "previous_rank": 7
+        },
+        {
+          "rank": 8,
+          "name": "Qwen 4",
+          "raw_name": "qwen-4-max",
+          "organization": "Alibaba",
+          "rating": 1432,
+          "previous_rank": 8
+        },
+        {
+          "rank": 9,
+          "name": "Mistral Large 4",
+          "raw_name": "mistral-large-4",
+          "organization": "Mistral",
+          "rating": 1420,
+          "previous_rank": 10
+        },
+        {
+          "rank": 10,
+          "name": "DeepSeek V4",
+          "raw_name": "deepseek-v4",
+          "organization": "DeepSeek",
+          "rating": 1410,
+          "previous_rank": 5
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "name": {
+        "zh": "AI 代理",
+        "en": "Agents"
+      },
+      "published": "2026-12-09",
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.5 (thinking)",
+          "raw_name": "claude-opus-5-5-thinking",
+          "organization": "Anthropic",
+          "rating": 1420,
+          "previous_rank": 1
+        },
+        {
+          "rank": 2,
+          "name": "GPT-6",
+          "raw_name": "gpt-6",
+          "organization": "OpenAI",
+          "rating": 1405,
+          "previous_rank": 3
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 Neon",
+          "raw_name": "gemini-4-neon",
+          "organization": "Google",
+          "rating": 1398,
+          "previous_rank": 2
+        },
+        {
+          "rank": 4,
+          "name": "Claude Sonnet 5.5",
+          "raw_name": "claude-sonnet-5-5",
+          "organization": "Anthropic",
+          "rating": 1380,
+          "previous_rank": null
+        },
+        {
+          "rank": 5,
+          "name": "Grok 5",
+          "raw_name": "grok-5",
+          "organization": "xAI",
+          "rating": 1362,
+          "previous_rank": 4
+        }
+      ]
+    },
+    {
+      "id": "coding",
+      "name": {
+        "zh": "程式",
+        "en": "Coding"
+      },
+      "published": "2026-12-10",
+      "models": [
+        {
+          "rank": 1,
+          "name": "Claude Opus 5.5 (thinking)",
+          "raw_name": "claude-opus-5-5-thinking",
+          "organization": "Anthropic",
+          "rating": 1510,
+          "previous_rank": 1
+        },
+        {
+          "rank": 2,
+          "name": "GPT-6 Codex",
+          "raw_name": "gpt-6-codex",
+          "organization": "OpenAI",
+          "rating": 1498,
+          "previous_rank": 4
+        },
+        {
+          "rank": 3,
+          "name": "Gemini 4 Neon",
+          "raw_name": "gemini-4-neon",
+          "organization": "Google",
+          "rating": 1490,
+          "previous_rank": 2
+        },
+        {
+          "rank": 4,
+          "name": "Claude Sonnet 5.5",
+          "raw_name": "claude-sonnet-5-5",
+          "organization": "Anthropic",
+          "rating": 1476,
+          "previous_rank": 3
+        },
+        {
+          "rank": 5,
+          "name": "Gemini 4 Hydrogen",
+          "raw_name": "gemini-4-hydrogen",
+          "organization": "Google",
+          "rating": 1450,
+          "previous_rank": 5
+        },
+        {
+          "rank": 6,
+          "name": "Qwen 4 Coder",
+          "raw_name": "qwen-4-coder",
+          "organization": "Alibaba",
+          "rating": 1441,
+          "previous_rank": null
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "name": {
+        "zh": "畫圖",
+        "en": "Images"
+      },
+      "published": "2026-12-08",
+      "models": [
+        {
+          "rank": 1,
+          "name": "GPT Image 3",
+          "raw_name": "gpt-image-3",
+          "organization": "OpenAI",
+          "rating": 1250,
+          "previous_rank": 1
+        },
+        {
+          "rank": 2,
+          "name": "Imagen 5",
+          "raw_name": "imagen-5",
+          "organization": "Google",
+          "rating": 1244,
+          "previous_rank": 3
+        },
+        {
+          "rank": 3,
+          "name": "FLUX.3",
+          "raw_name": "flux-3-pro",
+          "organization": "Black Forest Labs",
+          "rating": 1238,
+          "previous_rank": 2
+        },
+        {
+          "rank": 4,
+          "name": "Grok Imagine 2",
+          "raw_name": "grok-imagine-2",
+          "organization": "xAI",
+          "rating": 1225,
+          "previous_rank": null
+        },
+        {
+          "rank": 5,
+          "name": "Seedream 5",
+          "raw_name": "seedream-5",
+          "organization": "ByteDance",
+          "rating": 1210,
+          "previous_rank": 4
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": {
+        "zh": "影片",
+        "en": "Video"
+      },
+      "published": "2026-12-07",
+      "models": [
+        {
+          "rank": 1,
+          "name": "Veo 4",
+          "raw_name": "veo-4",
+          "organization": "Google",
+          "rating": 1330,
+          "previous_rank": 1
+        },
+        {
+          "rank": 2,
+          "name": "Sora 3",
+          "raw_name": "sora-3",
+          "organization": "OpenAI",
+          "rating": 1322,
+          "previous_rank": 3
+        },
+        {
+          "rank": 3,
+          "name": "Kling 3",
+          "raw_name": "kling-3",
+          "organization": "Kuaishou",
+          "rating": 1315,
+          "previous_rank": 2
+        },
+        {
+          "rank": 4,
+          "name": "Hailuo 3",
+          "raw_name": "hailuo-3",
+          "organization": "MiniMax",
+          "rating": 1300,
+          "previous_rank": 5
+        },
+        {
+          "rank": 5,
+          "name": "Wan 3",
+          "raw_name": "wan-3",
+          "organization": "Alibaba",
+          "rating": 1288,
+          "previous_rank": null
+        }
+      ]
+    }
+  ]
+}
