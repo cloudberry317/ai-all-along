@@ -1,0 +1,170 @@
+"""scripts/lib/review.py 的單元測試：不會真的呼叫 Gemini 或連網。"""
+import pathlib
+import sys
+
+import pytest
+import requests
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+from lib import gemini, review  # noqa: E402
+
+
+def item(i, zh="原本的中文", en="Original English", url=None):
+    data = {
+        "id": i,
+        "category": "products",
+        "title": {"zh": zh, "en": en},
+        "teaser": {"zh": "亮點", "en": "Teaser"},
+    }
+    if url:
+        data["url"] = url
+    return data
+
+
+class FakeGemini:
+    """照順序回傳準備好的回覆，並記下每次的提示詞。"""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.prompts = []
+
+    def __call__(self, prompt, **kwargs):
+        self.prompts.append(prompt)
+        r = self.replies.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    def install(replies):
+        g = FakeGemini(replies)
+        monkeypatch.setattr(gemini, "generate_json", g)
+        return g
+    return install
+
+
+def verdicts(**passes):
+    return {"results": [
+        {"id": k, "pass": v, "problems": [] if v else [f"{k} 有問題"]} for k, v in passes.items()
+    ]}
+
+
+def test_all_pass_one_call(fake):
+    g = fake([verdicts(a=True, b=True)])
+    res = review.review_items([item("a"), item("b")], kind="每日精選", check_links=False)
+    assert [i["id"] for i in res.items] == ["a", "b"]
+    assert res.dropped == [] and res.rewritten == []
+    assert len(g.prompts) == 1
+    assert "每日精選" in g.prompts[0] and "原本的中文" in g.prompts[0]
+
+
+def test_rewrite_then_pass(fake):
+    rewritten = item("b", zh="改好的中文", en="Fixed English")
+    rewritten["category"] = "funding"   # 不可以改非文字欄位
+    rewritten["id"] = "b"
+    g = fake([
+        verdicts(a=True, b=False),
+        {"items": [rewritten]},
+        verdicts(b=True),
+    ])
+    res = review.review_items([item("a"), item("b")], kind="每日精選",
+                              sources={"b": "原文 B"}, check_links=False)
+    assert [i["id"] for i in res.items] == ["a", "b"]
+    assert res.items[1]["title"] == {"zh": "改好的中文", "en": "Fixed English"}
+    assert res.items[1]["category"] == "products"
+    assert res.rewritten == ["b"]
+    assert len(g.prompts) == 3
+    assert "b 有問題" in g.prompts[1] and "原文 B" in g.prompts[1]
+    assert "改好的中文" in g.prompts[2] and "原本的中文" not in g.prompts[2]
+
+
+def test_rewrite_still_fails_is_dropped(fake):
+    fake([
+        verdicts(a=False, b=True),
+        {"items": [item("a", zh="還是錯")]},
+        verdicts(a=False),
+    ])
+    res = review.review_items([item("a"), item("b")], kind="AI 術語", check_links=False)
+    assert [i["id"] for i in res.items] == ["b"]
+    assert res.dropped == [{"id": "a", "reasons": ["a 有問題"]}]
+
+
+def test_missing_verdict_and_bad_rewrite_are_dropped(fake):
+    fake([
+        verdicts(a=True),                                   # b 沒有被回覆
+        {"items": [{"id": "b", "title": {"zh": "只有中文"}}]},  # 少了 en
+    ])
+    res = review.review_items([item("a"), item("b")], kind="每日精選", check_links=False)
+    assert [i["id"] for i in res.items] == ["a"]
+    assert res.dropped[0]["id"] == "b"
+    assert "重寫失敗" in res.dropped[0]["reasons"]
+
+
+def test_rewrite_api_error_drops_without_crash(fake):
+    fake([verdicts(a=False), gemini.GeminiError("boom")])
+    res = review.review_items([item("a")], kind="每日精選", check_links=False)
+    assert res.items == [] and res.dropped[0]["id"] == "a"
+
+
+def test_quota_exhausted_propagates(fake):
+    fake([gemini.QuotaExhaustedError("daily")])
+    with pytest.raises(gemini.QuotaExhaustedError):
+        review.review_items([item("a")], kind="每日精選", check_links=False)
+
+
+def test_input_not_mutated(fake):
+    fake([verdicts(a=False), {"items": [item("a", zh="新")]}, verdicts(a=True)])
+    original = item("a")
+    review.review_items([original], kind="每日精選", check_links=False)
+    assert original["title"]["zh"] == "原本的中文"
+
+
+def test_duplicate_ids_rejected():
+    with pytest.raises(ValueError):
+        review.review_items([item("a"), item("a")], kind="x", check_links=False)
+
+
+class FakeResp:
+    def __init__(self, status):
+        self.status_code = status
+
+    def close(self):
+        pass
+
+
+class FakeSession:
+    def __init__(self, by_url):
+        self.by_url = by_url
+
+    def get(self, url, **kwargs):
+        r = self.by_url[url]
+        if isinstance(r, Exception):
+            raise r
+        return FakeResp(r)
+
+
+def test_dead_link_dropped_before_review(fake, monkeypatch):
+    monkeypatch.setattr(review, "_session", FakeSession({
+        "https://ok.example/1": 200,
+        "https://gone.example/2": 404,
+        "https://blocked.example/3": 403,
+        "https://down.example/4": requests.ConnectionError("x"),
+    }))
+    g = fake([verdicts(a=True, c=True)])
+    items = [item("a", url="https://ok.example/1"), item("b", url="https://gone.example/2"),
+             item("c", url="https://blocked.example/3"), item("d", url="https://down.example/4")]
+    res = review.review_items(items, kind="每日精選")
+    assert [i["id"] for i in res.items] == ["a", "c"]
+    assert [d["id"] for d in res.dropped] == ["b", "d"]
+    # 打不開的連結不送去 AI 審查
+    assert "gone.example" not in g.prompts[0]
+
+
+def test_prompt_file_has_both_sections():
+    parts = review._prompts()
+    assert {"審查", "重寫"} <= set(parts)
+    for key in ("{kind}", "{items}", "{guidance}"):
+        assert key in parts["審查"] and key in parts["重寫"]
+    assert "{problems}" in parts["重寫"]

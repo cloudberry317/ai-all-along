@@ -1,0 +1,238 @@
+"""內容審查（Content Review）共用模組（ADR 0002）。
+
+每日精選、本週焦點、模型排行的整理名稱、各家 AI、AI 術語都用這個模組：
+
+    from lib import review
+
+    result = review.review_items(
+        items,                      # list[dict]，每則都要有唯一的 "id"
+        kind="每日精選",             # 給 AI 看的內容種類
+        sources={"id": "原文…"},     # 選用：每則對照用的原文或資料
+        guidance="亮點句不可誇大…",  # 選用：這種內容額外要檢查的地方
+    )
+    result.items     # 通過的條目（含重寫後通過的），照原本的順序
+    result.dropped   # 拿掉的條目：[{"id", "reasons"}]
+
+流程：
+1. 條目有 "url" 時先檢查連結打不打得開。打不開的直接拿掉（重寫也修不好連結）。
+2. 一次 Gemini 呼叫審完整批：對照原文檢查事實、語氣、雙語是否一致、亮點句有沒有誇大。
+3. 不通過的條目一次呼叫重寫（只改雙語文字欄位），再一次呼叫審查重寫後的版本。
+4. 仍不通過就拿掉。一批最多 3 次 Gemini 呼叫。
+
+AI 回覆裡沒有提到的條目一律當作不通過。每日額度用完（gemini.QuotaExhaustedError）
+直接往外丟，讓呼叫端保留上一次的內容。
+"""
+from __future__ import annotations
+
+import copy
+import json
+import logging
+import pathlib
+from dataclasses import dataclass, field
+
+import requests
+
+from lib import gemini
+
+log = logging.getLogger("review")
+
+PROMPT_PATH = pathlib.Path(__file__).resolve().parents[2] / "prompts" / "review.md"
+LINK_TIMEOUT = 15  # 秒
+USER_AGENT = "Mozilla/5.0 (compatible; ai-all-along-link-check)"
+# 這些狀態碼代表網頁確定不存在；403、429、5xx 常是網站擋機器人或暫時故障，不算打不開。
+DEAD_STATUS = {404, 410}
+
+REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "pass": {"type": "boolean"},
+                    "problems": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["id", "pass", "problems"],
+            },
+        }
+    },
+    "required": ["results"],
+}
+
+# 測試時可以換掉
+_session = requests.Session()
+
+
+@dataclass
+class ReviewResult:
+    items: list[dict] = field(default_factory=list)
+    dropped: list[dict] = field(default_factory=list)
+    rewritten: list[str] = field(default_factory=list)  # 重寫後通過的 id
+
+
+def review_items(
+    items: list[dict],
+    *,
+    kind: str,
+    sources: dict[str, str] | None = None,
+    guidance: str = "",
+    check_links: bool = True,
+) -> ReviewResult:
+    """審查一批條目；回傳通過的條目和拿掉的條目。不會改到傳進來的 items。"""
+    ids = [item["id"] for item in items]
+    if len(set(ids)) != len(ids):
+        raise ValueError("條目的 id 必須唯一")
+    sources = sources or {}
+    result = ReviewResult()
+    if not items:
+        return result
+
+    by_id = {item["id"]: copy.deepcopy(item) for item in items}
+    dropped: dict[str, list[str]] = {}
+
+    if check_links:
+        for item_id, item in by_id.items():
+            url = item.get("url")
+            if url and not link_ok(url):
+                dropped[item_id] = [f"連結打不開：{url}"]
+
+    pending = [by_id[i] for i in ids if i not in dropped]
+    problems = _review(pending, kind, sources, guidance) if pending else {}
+
+    failed = [by_id[i] for i in ids if i in problems]
+    if failed:
+        rewrites = _rewrite(failed, problems, kind, sources, guidance)
+        candidates = []
+        for item in failed:
+            new = rewrites.get(item["id"])
+            if new is None:
+                dropped[item["id"]] = problems[item["id"]] + ["重寫失敗"]
+            else:
+                candidates.append(new)
+        second = _review(candidates, kind, sources, guidance) if candidates else {}
+        for new in candidates:
+            if new["id"] in second:
+                dropped[new["id"]] = second[new["id"]]
+            else:
+                by_id[new["id"]] = new
+                result.rewritten.append(new["id"])
+
+    for item_id in ids:
+        if item_id in dropped:
+            log.warning("內容審查拿掉 %s：%s", item_id, "；".join(dropped[item_id]))
+            result.dropped.append({"id": item_id, "reasons": dropped[item_id]})
+        else:
+            result.items.append(by_id[item_id])
+    log.info(
+        "內容審查（%s）：%d 則通過（%d 則重寫後通過），%d 則拿掉",
+        kind, len(result.items), len(result.rewritten), len(result.dropped),
+    )
+    return result
+
+
+def link_ok(url: str) -> bool:
+    """連結打得開就回傳 True。只有確定不存在（404、410）或連不上才算打不開。"""
+    headers = {"User-Agent": USER_AGENT}
+    for attempt in range(2):
+        try:
+            resp = _session.get(url, headers=headers, timeout=LINK_TIMEOUT,
+                                allow_redirects=True, stream=True)
+            resp.close()
+        except requests.RequestException as e:
+            log.info("連結第 %d 次連不上 %s（%s）", attempt + 1, url, type(e).__name__)
+            continue
+        if resp.status_code in DEAD_STATUS:
+            return False
+        if resp.status_code >= 400:
+            log.info("連結 %s 回應 %d，當作打得開", url, resp.status_code)
+        return True
+    return False
+
+
+def _prompts() -> dict[str, str]:
+    """prompts/review.md 用「## 審查」「## 重寫」兩個標題分成兩段。"""
+    text = PROMPT_PATH.read_text(encoding="utf-8")
+    parts: dict[str, str] = {}
+    current = None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = line[3:].strip()
+            parts[current] = ""
+        elif current:
+            parts[current] += line + "\n"
+    return {k: v.strip() for k, v in parts.items()}
+
+
+def _payload(items: list[dict], sources: dict[str, str]) -> str:
+    rows = [{"item": item, "source": sources.get(item["id"], "")} for item in items]
+    return json.dumps(rows, ensure_ascii=False, indent=1)
+
+
+def _fill(template: str, kind: str, guidance: str, data: str, problems: str = "") -> str:
+    # 不用 str.format，免得內容裡的大括號出錯
+    return (template.replace("{kind}", kind)
+            .replace("{guidance}", guidance or "（無）")
+            .replace("{problems}", problems)
+            .replace("{items}", data))
+
+
+def _review(items: list[dict], kind: str, sources: dict[str, str], guidance: str) -> dict[str, list[str]]:
+    """回傳不通過的條目：{id: [問題…]}。AI 沒回到的條目也算不通過。"""
+    prompt = _fill(_prompts()["審查"], kind, guidance, _payload(items, sources))
+    reply = gemini.generate_json(prompt, schema=REVIEW_SCHEMA, temperature=0.0)
+    verdicts = {}
+    for row in (reply or {}).get("results", []) if isinstance(reply, dict) else []:
+        if isinstance(row, dict) and isinstance(row.get("id"), str):
+            verdicts[row["id"]] = row
+    failed = {}
+    for item in items:
+        row = verdicts.get(item["id"])
+        if row is None:
+            failed[item["id"]] = ["內容審查沒有回覆這則"]
+        elif row.get("pass") is not True:
+            failed[item["id"]] = [str(p) for p in row.get("problems") or []] or ["未通過內容審查"]
+    return failed
+
+
+def _rewrite(items, problems, kind, sources, guidance) -> dict[str, dict]:
+    """一次呼叫重寫所有不通過的條目；只接受雙語文字欄位的修改。"""
+    listing = "\n".join(f"- {i['id']}：{'；'.join(problems[i['id']])}" for i in items)
+    prompt = _fill(_prompts()["重寫"], kind, guidance, _payload(items, sources), listing)
+    try:
+        reply = gemini.generate_json(prompt, temperature=0.4)
+    except gemini.QuotaExhaustedError:
+        raise
+    except gemini.GeminiError as e:
+        log.warning("重寫失敗：%s", e)
+        return {}
+    rows = reply.get("items") if isinstance(reply, dict) else reply
+    out = {}
+    originals = {i["id"]: i for i in items}
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or row.get("id") not in originals:
+            continue
+        merged = _merge_text(originals[row["id"]], row)
+        if merged is not None:
+            out[row["id"]] = merged
+    return out
+
+
+def _is_bilingual(value) -> bool:
+    return (isinstance(value, dict) and set(value) == {"zh", "en"}
+            and all(isinstance(v, str) and v.strip() for v in value.values()))
+
+
+def _merge_text(original: dict, new: dict) -> dict | None:
+    """把重寫結果的雙語文字套回原條目；其他欄位（id、網址、日期…）一律沿用原本的。
+
+    重寫結果裡的雙語欄位格式不對就回傳 None（當作重寫失敗）。
+    """
+    merged = copy.deepcopy(original)
+    for key, value in original.items():
+        if _is_bilingual(value) and key in new:
+            if not _is_bilingual(new[key]):
+                return None
+            merged[key] = {"zh": new[key]["zh"].strip(), "en": new[key]["en"].strip()}
+    return merged
