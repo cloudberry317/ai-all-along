@@ -1,0 +1,93 @@
+"""scripts/fetch_news.py 的單元測試：不連網，用 tests/fixtures/fetch_news/ 的範例檔。"""
+import datetime as dt
+import json
+import pathlib
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import fetch_news  # noqa: E402
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "fetch_news"
+NOW = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)
+
+
+@pytest.fixture
+def fake_net(monkeypatch):
+    def fake_get(url):
+        if url == "https://example.com/feed":
+            return (FIX / "sample.rss").read_bytes()
+        if url == "https://www.anthropic.com/news":
+            return (FIX / "anthropic.html").read_bytes()
+        raise RuntimeError("boom")
+    monkeypatch.setattr(fetch_news, "_get", fake_get)
+
+
+def write_brief(data_dir, date, urls):
+    d = data_dir / "brief"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{date}.json").write_text(json.dumps({"items": [{"url": u} for u in urls]}))
+
+
+def test_parse_rss():
+    src = {"id": "good"}
+    items = fetch_news.parse_rss((FIX / "sample.rss").read_bytes(), src)
+    assert len(items) == 4
+    first = items[0]
+    assert first["summary"] == "A new model."
+    assert first["published"] == "2026-12-11T02:00:00Z"
+    assert set(first) == {"title", "url", "source", "published", "summary"}
+
+
+def test_parse_html():
+    items = fetch_news.parse_html((FIX / "anthropic.html").read_bytes(),
+                                  {"id": "anthropic", "rss": "https://www.anthropic.com/news"})
+    assert [i["url"] for i in items] == ["https://www.anthropic.com/news/new-thing",
+                                          "https://www.anthropic.com/news/older-thing"]
+    assert items[0]["title"] == "Anthropic ships a new thing"
+    assert items[0]["published"] == "2026-12-11T00:00:00Z"
+
+
+def test_fetch_recent_filters_dedupes_and_skips_broken(fake_net, tmp_path):
+    write_brief(tmp_path, "2026-12-08", ["https://example.com/seen"])
+    got = fetch_news.fetch_recent(tmp_path, now=NOW, sources_path=FIX / "sources.yaml")
+    urls = [a["url"] for a in got]
+    # 舊文章、已出現過的網址、標題重複的、壞掉的來源都被排除
+    assert sorted(urls) == ["https://example.com/a", "https://www.anthropic.com/news/new-thing"]
+    assert "https://example.com/dup" not in urls
+
+
+def test_brief_older_than_7_days_not_excluded(fake_net, tmp_path):
+    write_brief(tmp_path, "2026-12-01", ["https://example.com/seen"])
+    got = fetch_news.fetch_recent(tmp_path, now=NOW, sources_path=FIX / "sources.yaml")
+    assert "https://example.com/seen" in [a["url"] for a in got]
+
+
+def test_missing_and_bad_brief_files_ok(fake_net, tmp_path):
+    (tmp_path / "brief").mkdir()
+    (tmp_path / "brief" / "2026-12-10.json").write_text("not json")
+    got = fetch_news.fetch_recent(tmp_path, now=NOW, sources_path=FIX / "sources.yaml")
+    assert got
+    assert fetch_news.fetch_recent(tmp_path / "nope", now=NOW, sources_path=FIX / "sources.yaml")
+
+
+def test_normalize_title():
+    assert fetch_news.normalize_title("  New   Model Launched! ") == fetch_news.normalize_title("new model launched")
+
+
+def test_cli_writes_file(fake_net, tmp_path):
+    out = tmp_path / "out.json"
+    code = fetch_news.main(["--data-dir", str(tmp_path), "--sources", str(FIX / "sources.yaml"),
+                            "--now", "2026-12-11T12:00:00Z", "-o", str(out)])
+    assert code == 0
+    assert len(json.loads(out.read_text())) == 3
+
+
+def test_parse_html_date_outside_link():
+    items = fetch_news.parse_html((FIX / "anthropic_sibling.html").read_bytes(),
+                                  {"id": "anthropic", "rss": "https://www.anthropic.com/news"})
+    assert [(i["url"].rsplit("/", 1)[1], i["published"][:10]) for i in items] == [
+        ("risk-report-updates", "2026-12-09"),
+        ("joint-statement", "2026-12-05"),
+    ]

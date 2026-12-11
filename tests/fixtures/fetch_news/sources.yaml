@@ -1,0 +1,4 @@
+sources:
+  - {id: good, name: Good, kind: media, lang: en, site: "https://example.com/", rss: "https://example.com/feed"}
+  - {id: broken, name: Broken, kind: media, lang: en, site: "https://broken.example/", rss: "https://broken.example/feed"}
+  - {id: anthropic, name: Anthropic, kind: official, lang: en, site: "https://www.anthropic.com/news", rss: "https://www.anthropic.com/news", format: html}
