@@ -101,10 +101,10 @@
       letter-spacing: -0.02em;
       padding: 5px 8px;
       border-radius: var(--r-sm);
+      color: var(--ink);
       transition: background 0.15s ease;
     }
     .brand:hover { background: var(--tint); }
-    .brand.is-home { color: var(--ink); }
     .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
     .brand-tagline {
       margin: 6px 0 0;
@@ -524,52 +524,101 @@
     .mini-sub { font-size: 12px; color: var(--ink-muted); }
     .mini-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6; }
 
+    .rank-note {
+      margin: -8px 0 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .coming-soon {
+      padding: 48px 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
     /* AI Makers (各家 AI) */
-    .makers-list { display: flex; flex-direction: column; gap: 40px; }
-    .maker-block {
-      padding-bottom: 36px;
+    .makers-tabs-desk { display: flex; }
+    .makers-tabs-mob { display: none; }
+
+    .makers-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .makers-col {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 265px);
+      min-height: 440px;
+    }
+    body.hide-pv-bar .makers-col {
+      height: calc(100vh - 220px);
+    }
+    .makers-col-head {
+      flex-shrink: 0;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--hairline);
     }
-    .maker-block:last-child { border-bottom: none; padding-bottom: 0; }
-    .maker-heading {
-      margin: 0 0 20px;
-      font-size: 18px;
+    .makers-col-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+    .makers-col-filter {
+      flex-shrink: 0;
+      margin-bottom: 18px;
+    }
+    .makers-col-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--hairline) transparent;
+    }
+    .makers-col-scroll::-webkit-scrollbar { width: 5px; }
+    .makers-col-scroll::-webkit-scrollbar-thumb {
+      background: var(--hairline);
+      border-radius: 999px;
+    }
+
+    .maker-group {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .maker-group:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+      margin-bottom: 0;
+    }
+    .maker-group-title {
+      margin: 0 0 14px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.015em;
     }
-    .maker-columns {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-    }
-    .maker-columns.two-cols {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .maker-subhead {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin: 0 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .maker-entry { margin-bottom: 14px; }
+    .maker-entry { margin-bottom: 16px; }
     .maker-entry:last-child { margin-bottom: 0; }
     .maker-entry-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 14px;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 14.5px;
       font-weight: 600;
     }
-    .maker-entry-head a:hover { color: var(--accent); }
-    .maker-rank {
+    .maker-ranks {
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
     }
     .new-mark {
       font-size: 11.5px;
@@ -577,22 +626,119 @@
       color: var(--accent);
       white-space: nowrap;
     }
-    .maker-desc {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.62;
+    .app-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 7px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
     }
-    .term-jump-btn {
-      border: none;
-      background: transparent;
-      padding: 0;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
+    .app-type-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      padding: 0 6px;
+      line-height: 1.55;
+    }
+    .app-meta-dot { opacity: 0.65; }
+    .maker-desc {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Compare Tab (同類比較) */
+    .compare-sections { display: flex; flex-direction: column; gap: 38px; }
+    .compare-section {
+      padding-bottom: 34px;
       border-bottom: 1px solid var(--hairline);
     }
-    .term-jump-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .compare-section:last-child { border-bottom: none; padding-bottom: 0; }
+    .compare-type-title {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13.5px;
+    }
+    .compare-table th, .compare-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--hairline);
+      line-height: 1.6;
+    }
+    .compare-table th:first-child, .compare-table td:first-child {
+      width: 104px;
+      padding-left: 0;
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .compare-table thead th {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 2px;
+      padding-bottom: 12px;
+    }
+    .compare-table td { color: var(--ink-secondary); }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+
+    .compare-cards {
+      display: none;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .compare-cards::-webkit-scrollbar { display: none; }
+    .compare-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      background: var(--sidebar-bg);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 15px 16px;
+    }
+    .compare-card-title {
+      margin: 0 0 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .compare-card-row {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: 8px;
+      padding: 5px 0;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .compare-card-k {
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .compare-card-v { color: var(--ink-secondary); }
 
     /* AI Terms (AI 術語) */
     .terms-list { display: flex; flex-direction: column; gap: 0; }
@@ -671,8 +817,7 @@
       body:not(.sim-mobile) .highlights-list { grid-template-columns: 1fr; gap: 18px; }
       body:not(.sim-mobile) .home-split { grid-template-columns: 1fr; gap: 36px; }
       body:not(.sim-mobile) .home-new-row { grid-template-columns: 1fr; gap: 28px; }
-      body:not(.sim-mobile) .maker-columns,
-      body:not(.sim-mobile) .maker-columns.two-cols { grid-template-columns: 1fr; gap: 22px; }
+      body:not(.sim-mobile) .makers-split { gap: 24px; }
     }
 
     /* Mobile Mode (Preview 390px) */
@@ -704,8 +849,15 @@
     body.sim-mobile .highlights-list { grid-template-columns: 1fr; gap: 18px; }
     body.sim-mobile .home-split { grid-template-columns: 1fr; gap: 34px; margin-bottom: 34px; }
     body.sim-mobile .home-new-row { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
-    body.sim-mobile .maker-columns,
-    body.sim-mobile .maker-columns.two-cols { grid-template-columns: 1fr; gap: 22px; }
+    body.sim-mobile .makers-tabs-desk { display: none; }
+    body.sim-mobile .makers-tabs-mob { display: flex; }
+    body.sim-mobile .makers-split { display: block; }
+    body.sim-mobile .makers-col { height: auto; min-height: 0; }
+    body.sim-mobile .makers-col-head { display: none; }
+    body.sim-mobile .makers-col-scroll { overflow-y: visible; padding-right: 0; }
+    body.sim-mobile .makers-col.mob-hidden { display: none; }
+    body.sim-mobile .compare-table-wrap { display: none; }
+    body.sim-mobile .compare-cards { display: flex; }
     body.sim-mobile .term-grid { grid-template-columns: 1fr; gap: 2px; }
     body.sim-mobile .term-k { margin-top: 8px; }
     body.sim-mobile .term-k:first-child { margin-top: 0; }
@@ -741,8 +893,15 @@
       body:not(.sim-desktop) .highlights-list { grid-template-columns: 1fr; gap: 18px; }
       body:not(.sim-desktop) .home-split { grid-template-columns: 1fr; gap: 34px; margin-bottom: 34px; }
       body:not(.sim-desktop) .home-new-row { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
-      body:not(.sim-desktop) .maker-columns,
-      body:not(.sim-desktop) .maker-columns.two-cols { grid-template-columns: 1fr; gap: 22px; }
+      body:not(.sim-desktop) .makers-tabs-desk { display: none; }
+      body:not(.sim-desktop) .makers-tabs-mob { display: flex; }
+      body:not(.sim-desktop) .makers-split { display: block; }
+      body:not(.sim-desktop) .makers-col { height: auto; min-height: 0; }
+      body:not(.sim-desktop) .makers-col-head { display: none; }
+      body:not(.sim-desktop) .makers-col-scroll { overflow-y: visible; padding-right: 0; }
+      body:not(.sim-desktop) .makers-col.mob-hidden { display: none; }
+      body:not(.sim-desktop) .compare-table-wrap { display: none; }
+      body:not(.sim-desktop) .compare-cards { display: flex; }
       body:not(.sim-desktop) .term-grid { grid-template-columns: 1fr; gap: 2px; }
       body:not(.sim-desktop) .term-k { margin-top: 8px; }
       body:not(.sim-desktop) .term-k:first-child { margin-top: 0; }
@@ -898,6 +1057,7 @@
         controls: { lang: "EN", themeAuto: "系統", themeLight: "淺色", themeDark: "深色" },
         welcomeTip: "這裡每天自動整理 AI 最新開發資訊，從首頁即可快速瀏覽本週焦點、今日精選與最新模型排行。",
         welcomeDismiss: "知道了",
+        comingSoon: "準備中",
         highlights: "本週焦點",
         dailyPicks: "每日精選",
         chatTop5: "聊天排行前 5 名",
@@ -911,17 +1071,26 @@
         sourceLink: "原文連結",
         contentDate: "內容日期",
         publishedDate: "排行發布日期",
+        rankingScoreNote: "分數來自大量真人投票，越高代表越多人覺得它答得好。",
         arenaAttribution: "資料來源：Arena（lmarena.ai），CC BY 4.0",
         newOnBoard: "新上榜",
         newThisWeek: "本週新加入",
+        makersOverview: "模型與產品",
         models: "模型",
         apps: "產品",
-        devFeatures: "開發功能",
-        chatRankPrefix: "聊天 #",
+        compare: "比較",
+        compareRows: {
+          company: "公司",
+          pricing: "價格",
+          platforms: "在哪裡用",
+          bestFor: "最適合誰",
+          highlight: "一個特色"
+        },
         termWhat: "是什麼",
         termWho: "誰會用到",
         termExample: "一個例子",
         noCategoryItems: "今天這個類別沒有新聞條目。",
+        noAppTypeItems: "目前沒有這個類型的產品。",
         about: {
           title: "關於",
           introTitle: "這是什麼網站",
@@ -931,7 +1100,7 @@
             "<strong>首頁</strong>：精簡版入口，放本週焦點、今天前 3 則每日精選、聊天排行前 5 名，以及這週新加入的產品與術語。",
             "<strong>每日精選</strong>：每天台灣時間早上 7 點更新，挑出最多 10 則重要新聞，並可依 7 個新聞類別篩選。",
             "<strong>模型排行</strong>：每週更新，整理 Arena 的 5 張排行（聊天、AI 代理、程式、畫圖、影片），看各家最新模型的名次變化。",
-            "<strong>各家 AI</strong>：依公司分組，一次看懂每家的模型、產品與開發功能。",
+            "<strong>各家 AI</strong>：依公司分組看各家模型與產品，可依產品類型篩選，也能切到「比較」直接對照同類主流產品。",
             "<strong>AI 術語</strong>：用白話解釋現在 AI 時代常見的新名詞，附上誰會用到與一個例子。"
           ],
           pwaTitle: "加到手機主畫面",
@@ -947,6 +1116,7 @@
         controls: { lang: "繁中", themeAuto: "System", themeLight: "Light", themeDark: "Dark" },
         welcomeTip: "AI All Along automatically gathers the latest AI developments. Start here for weekly highlights, today's top picks, and model rankings.",
         welcomeDismiss: "Got it",
+        comingSoon: "Coming soon",
         highlights: "Highlights",
         dailyPicks: "Daily Picks",
         chatTop5: "Chat Top 5",
@@ -960,17 +1130,26 @@
         sourceLink: "Original source",
         contentDate: "Content date",
         publishedDate: "Published",
+        rankingScoreNote: "Scores come from large-scale human votes—higher means more people preferred its answers.",
         arenaAttribution: "Source: Arena (lmarena.ai), CC BY 4.0",
         newOnBoard: "New",
         newThisWeek: "New this week",
+        makersOverview: "Models & Apps",
         models: "Models",
         apps: "Apps",
-        devFeatures: "Dev Features",
-        chatRankPrefix: "Chat #",
+        compare: "Compare",
+        compareRows: {
+          company: "Company",
+          pricing: "Pricing",
+          platforms: "Where to use",
+          bestFor: "Best for",
+          highlight: "Highlight"
+        },
         termWhat: "What it is",
         termWho: "Who uses it",
         termExample: "Example",
         noCategoryItems: "No news items in this category today.",
+        noAppTypeItems: "No apps in this type yet.",
         about: {
           title: "About",
           introTitle: "What this site is",
@@ -980,7 +1159,7 @@
             "<strong>Home</strong>: A compact entry view with weekly Highlights, today's top 3 Daily Picks, Chat Top 5 Rankings, and newly added apps or terms.",
             "<strong>Daily Picks</strong>: Updated daily at 7:00 AM (Taipei time) with up to 10 curated news items, filterable by 7 categories.",
             "<strong>Rankings</strong>: Updated weekly from Arena across 5 boards (Chat, Agents, Coding, Images, Video).",
-            "<strong>AI Makers</strong>: Grouped by company so you can see each maker's Models, Apps, and Dev Features in one place.",
+            "<strong>AI Makers</strong>: Browse each company's Models and Apps, filter by app type, or switch to Compare for side-by-side comparisons.",
             "<strong>AI Terms</strong>: Plain-language explanations of essential AI terms—what it is, who uses it, and one concrete example."
           ],
           pwaTitle: "Add to Home Screen",
@@ -1002,14 +1181,46 @@
       { id: "funding", zh: "融資投資", en: "Funding" }
     ];
 
+    const APP_TYPES = [
+      { id: "chat", zh: "聊天助理", en: "Chat" },
+      { id: "assistant", zh: "個人助理", en: "Assistant" },
+      { id: "coding", zh: "寫程式", en: "Coding" },
+      { id: "work", zh: "辦公助手", en: "Work" },
+      { id: "research", zh: "搜尋研究", en: "Research" },
+      { id: "creative", zh: "畫圖影片", en: "Creative" }
+    ];
+
+    const PRICING_LABELS = {
+      free: { zh: "可免費用", en: "Free" },
+      paid: { zh: "需付費", en: "Paid" }
+    };
+
+    const PLATFORM_LABELS = {
+      web: { zh: "網頁", en: "Web" },
+      mobile: { zh: "手機 App", en: "Mobile" },
+      desktop: { zh: "電腦程式", en: "Desktop" },
+      terminal: { zh: "終端機", en: "Terminal" },
+      "in-app": { zh: "其他 App 裡", en: "In other apps" }
+    };
+
+    const BOARD_NAMES = {
+      chat: { zh: "聊天", en: "Chat" },
+      agents: { zh: "AI 代理", en: "Agents" },
+      coding: { zh: "程式", en: "Coding" },
+      images: { zh: "畫圖", en: "Images" },
+      video: { zh: "影片", en: "Video" }
+    };
+
     const SOURCE_NAMES = {
-      anthropic: "Anthropic",
-      google: "Google Blog",
-      openai: "OpenAI",
-      ithome: "iThome",
-      theverge: "The Verge",
-      techcrunch: "TechCrunch",
-      reuters: "Reuters"
+      "openai": "OpenAI",
+      "google": "Google Blog",
+      "google-deepmind": "Google DeepMind",
+      "anthropic": "Anthropic",
+      "techcrunch-ai": "TechCrunch AI",
+      "the-verge-ai": "The Verge AI",
+      "ars-technica-ai": "Ars Technica AI",
+      "mit-tech-review-ai": "MIT Technology Review AI",
+      "ithome": "iThome"
     };
 
     /* ============================================================
@@ -1149,7 +1360,7 @@
             published_at: "2026-12-10T08:40:00Z"
           },
           {
-            id: "theverge-2026-12-11-5",
+            id: "the-verge-ai-2026-12-11-5",
             category: "use-cases",
             title: {
               zh: "大型醫院導入 AI 護理交班摘要，每位護理師每天平均省下 35 分鐘文書時間",
@@ -1163,12 +1374,12 @@
               zh: "多家醫學中心公布半年試辦成果，將語音紀錄轉成結構化交班重點後，護理人員花在重複填表的時間明顯下降。院方強調所有醫療紀錄仍須經人工簽核，不讓 AI 直接做臨床決定。",
               en: "A six-month trial across major hospitals showed voice-to-summary handoff tools significantly reduced repetitive charting. Administrators emphasized that every record still requires human sign-off."
             },
-            url: "https://www.theverge.com/",
-            source: "theverge",
+            url: "https://www.theverge.com/ai-artificial-intelligence",
+            source: "the-verge-ai",
             published_at: "2026-12-10T07:15:00Z"
           },
           {
-            id: "reuters-2026-12-11-6",
+            id: "ars-technica-ai-2026-12-11-6",
             category: "companies",
             title: {
               zh: "微軟與多家歐洲電信商合作，擴大企業級在地資料中心 AI 託管服務",
@@ -1182,8 +1393,8 @@
               zh: "微軟宣布與三家歐洲電信集團簽署多年協議，在當地機房直接部署企業專屬的 AI 模型託管環境。此舉回應歐洲企業對資料主權與法規遵循的迫切需求。",
               en: "Microsoft signed multi-year agreements with three European telecom groups to host enterprise AI models inside regional facilities, addressing strict data-residency requirements."
             },
-            url: "https://www.reuters.com/",
-            source: "reuters",
+            url: "https://arstechnica.com/ai/",
+            source: "ars-technica-ai",
             published_at: "2026-12-10T05:50:00Z"
           },
           {
@@ -1206,7 +1417,7 @@
             published_at: "2026-12-10T04:10:00Z"
           },
           {
-            id: "techcrunch-2026-12-11-8",
+            id: "techcrunch-ai-2026-12-11-8",
             category: "funding",
             title: {
               zh: "語音客服新創 Sierra 完成新一輪 2.4 億美元融資，估值突破 60 億美元",
@@ -1220,8 +1431,8 @@
               zh: "主打企業語音與文字客服代理的新創 Sierra 宣布完成 2.4 億美元融資，資金將用於擴展多語言支援與歐洲市場。該公司表示過去一年企業客戶數成長超過兩倍。",
               en: "Enterprise customer-service agent startup Sierra raised $240 million to expand multilingual voice support and European operations after more than doubling its customer base over the past year."
             },
-            url: "https://techcrunch.com/",
-            source: "techcrunch",
+            url: "https://techcrunch.com/category/artificial-intelligence/",
+            source: "techcrunch-ai",
             published_at: "2026-12-10T02:00:00Z"
           }
         ]
@@ -1317,20 +1528,61 @@
             brand: "Claude",
             company: "Anthropic",
             models: [
-              { id: "claude-opus-5-5", name: "Claude Opus 5.5", rank: 1, blurb: { zh: "擅長複雜推論、長文寫作與深度分析的旗艦模型。", en: "Flagship model for deep reasoning, long-form writing, and careful analysis." } },
-              { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", rank: 4, blurb: { zh: "速度與品質均衡，日常問答與寫程式的主力選擇。", en: "Balanced speed and quality for everyday questions and coding." } },
-              { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", rank: 9, blurb: { zh: "反應最快的輕量模型，適合快速摘要與簡單分類。", en: "Fastest lightweight model for quick summaries and classification." } }
+              {
+                id: "claude-opus-5-5",
+                name: "Claude Opus 5.5",
+                ranks: [{ board: "chat", rank: 1 }, { board: "agents", rank: 1 }, { board: "coding", rank: 1 }],
+                blurb: { zh: "擅長複雜推論、長文寫作與深度分析的旗艦模型。", en: "Flagship model for deep reasoning, long-form writing, and careful analysis." }
+              },
+              {
+                id: "claude-sonnet-5-5",
+                name: "Claude Sonnet 5.5",
+                ranks: [{ board: "chat", rank: 4 }, { board: "agents", rank: 4 }, { board: "coding", rank: 2 }],
+                blurb: { zh: "速度與品質均衡，日常問答與寫程式的主力選擇。", en: "Balanced speed and quality for everyday questions and coding." }
+              },
+              {
+                id: "claude-haiku-5-5",
+                name: "Claude Haiku 5.5",
+                ranks: [{ board: "chat", rank: 9 }],
+                blurb: { zh: "反應最快的輕量模型，適合快速摘要與簡單分類。", en: "Fastest lightweight model for quick summaries and classification." }
+              }
             ],
             apps: [
-              { id: "claude", name: "Claude", url: "https://claude.ai/", is_new: false, blurb: { zh: "網頁、桌面與手機都能用的主力對話產品，可上傳文件與專案整理。", en: "Main chat app on web, desktop, and mobile with file uploads and projects." } },
-              { id: "claude-code", name: "Claude Code", url: "https://claude.ai/code", is_new: false, blurb: { zh: "協助寫程式與修改整個專案的終端機開發產品。", en: "Terminal-based coding app that understands and edits full repositories." } },
-              { id: "claude-cowork", name: "Claude Cowork", url: "https://www.anthropic.com/news", is_new: true, blurb: { zh: "直接協助整理電腦資料夾、試算表與文件草稿的桌面助手。", en: "Desktop assistant that organizes local folders, spreadsheets, and drafts." } }
-            ],
-            dev_features: [
-              { id: "anthropic-api", name: "API", term: "api", blurb: { zh: "讓開發者把 Claude 接進自家網站或工作流程的程式介面。", en: "Programmatic interface for embedding Claude into your own apps." } },
-              { id: "anthropic-mcp", name: "MCP", term: "mcp", blurb: { zh: "讓 AI 用統一方式連接外部檔案、行事曆與資料庫的開放協定。", en: "Open protocol connecting AI to external files, calendars, and databases." } },
-              { id: "anthropic-skill", name: "Skill", term: "skill", blurb: { zh: "把常用步驟打包成固定指令集，讓 AI 每次照同一個標準做事。", en: "Reusable instruction packages so AI follows the same workflow every time." } },
-              { id: "anthropic-hook", name: "Hook", term: "hook", blurb: { zh: "在 AI 執行動作前後自動觸發檢查或通知的掛鉤機制。", en: "Automatic triggers that run checks or alerts before and after AI actions." } }
+              {
+                id: "claude",
+                name: "Claude",
+                type: "chat",
+                pricing: "free",
+                platforms: ["web", "mobile", "desktop"],
+                is_new: false,
+                blurb: { zh: "Anthropic 的 AI 聊天助理，擅長寫作、整理長文件和分析資料。", en: "Anthropic's AI chat assistant, good at writing, long documents, and analysis." },
+                compare: {
+                  best_for: { zh: "要寫長文、整理資料的人", en: "People who write and organize long documents" },
+                  highlight: { zh: "長文件理解強，寫作自然", en: "Strong with long documents, natural writing" }
+                }
+              },
+              {
+                id: "claude-code",
+                name: "Claude Code",
+                type: "coding",
+                pricing: "paid",
+                platforms: ["terminal", "desktop"],
+                is_new: false,
+                blurb: { zh: "協助寫程式與直接修改整個專案的開發產品。", en: "Coding app that reads and edits your entire repository." },
+                compare: {
+                  best_for: { zh: "想讓 AI 改整個專案的開發者", en: "Developers who want AI to edit a whole project" },
+                  highlight: { zh: "在終端機裡直接讀懂並修改專案", en: "Reads and edits projects right from the terminal" }
+                }
+              },
+              {
+                id: "claude-cowork",
+                name: "Claude Cowork",
+                type: "work",
+                pricing: "paid",
+                platforms: ["desktop"],
+                is_new: true,
+                blurb: { zh: "直接協助整理電腦資料夾、試算表與文件草稿的桌面助手。", en: "Desktop assistant that organizes local folders, spreadsheets, and drafts." }
+              }
             ]
           },
           {
@@ -1338,19 +1590,77 @@
             brand: "Gemini",
             company: "Google",
             models: [
-              { id: "gemini-4-pro", name: "Gemini 4 Pro", rank: 2, blurb: { zh: "擅長處理超長文件、影片與跨媒體資料的旗艦模型。", en: "Flagship multimodal model built for long documents and video." } },
-              { id: "gemini-4-neon", name: "Gemini 4 Neon", rank: 6, blurb: { zh: "針對複雜規劃與介面設計最佳化的高能力模型。", en: "High-capability model tuned for planning and interface design." } },
-              { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", rank: 10, blurb: { zh: "低延遲輕量模型，適合快速查詢與即時輔助。", en: "Low-latency lightweight model for quick lookups and everyday assistance." } }
+              {
+                id: "gemini-4-pro",
+                name: "Gemini 4 Pro",
+                ranks: [{ board: "chat", rank: 2 }, { board: "agents", rank: 3 }, { board: "coding", rank: 3 }],
+                blurb: { zh: "擅長處理超長文件、影片與跨媒體資料的旗艦模型。", en: "Flagship multimodal model built for long documents and video." }
+              },
+              {
+                id: "imagen-4-ultra",
+                name: "Imagen 4 Ultra",
+                ranks: [{ board: "images", rank: 1 }],
+                blurb: { zh: "畫質細緻、文字排版準確的圖像生成模型。", en: "Image generation model with crisp detail and accurate text rendering." }
+              },
+              {
+                id: "veo-3-5",
+                name: "Veo 3.5",
+                ranks: [{ board: "video", rank: 1 }],
+                blurb: { zh: "能生成自然光影與穩定鏡頭運動的影片模型。", en: "Video model known for natural lighting and steady camera motion." }
+              },
+              {
+                id: "gemini-4-neon",
+                name: "Gemini 4 Neon",
+                ranks: [{ board: "chat", rank: 6 }, { board: "coding", rank: 5 }],
+                blurb: { zh: "針對複雜規劃與介面設計最佳化的高能力模型。", en: "High-capability model tuned for planning and interface design." }
+              },
+              {
+                id: "gemini-4-hydrogen",
+                name: "Gemini 4 Hydrogen",
+                ranks: [{ board: "chat", rank: 10 }],
+                blurb: { zh: "低延遲輕量模型，適合快速查詢與即時輔助。", en: "Low-latency lightweight model for quick lookups and everyday assistance." }
+              }
             ],
             apps: [
-              { id: "gemini-app", name: "Gemini App", url: "https://gemini.google.com/", is_new: false, blurb: { zh: "整合 Gmail、雲端硬碟與搜尋的日常 AI 助手。", en: "Everyday AI assistant connected with Gmail, Drive, and Search." } },
-              { id: "antigravity", name: "Antigravity", url: "https://deepmind.google/", is_new: true, blurb: { zh: "協助規劃、撰寫與在瀏覽器即時驗證網站畫面的開發產品。", en: "Agentic development app for planning, building, and testing web UIs." } },
-              { id: "notebooklm", name: "NotebookLM", url: "https://notebooklm.google.com/", is_new: false, blurb: { zh: "上傳 PDF 或網頁後，自動整理筆記並生成語音對談。", en: "Turns PDFs and web pages into organized notes and audio overviews." } }
-            ],
-            dev_features: [
-              { id: "google-api", name: "API", term: "api", blurb: { zh: "提供免費額度與付費方案，讓開發者呼叫 Gemini 系列模型。", en: "Developer interface with a free tier for calling Gemini models." } },
-              { id: "google-mcp", name: "MCP", term: "mcp", blurb: { zh: "支援以標準協定串接外部資料與自動化工具。", en: "Supports connecting external data sources via the standard protocol." } },
-              { id: "google-skill", name: "Skill", term: "skill", blurb: { zh: "可重複套用的工作技能檔，方便團隊共用固定流程。", en: "Reusable workflow instructions that teams can share across tasks." } }
+              {
+                id: "gemini-app",
+                name: "Gemini App",
+                type: "chat",
+                pricing: "free",
+                platforms: ["web", "mobile"],
+                is_new: false,
+                blurb: { zh: "整合 Gmail、雲端硬碟與搜尋的日常 AI 聊天助理。", en: "Everyday AI chat assistant connected with Gmail, Drive, and Search." },
+                compare: {
+                  best_for: { zh: "常用 Google 服務的人", en: "Heavy Google users" },
+                  highlight: { zh: "和 Gmail、雲端硬碟整合", en: "Works with Gmail and Google Drive" }
+                }
+              },
+              {
+                id: "antigravity",
+                name: "Antigravity",
+                type: "coding",
+                pricing: "free",
+                platforms: ["desktop"],
+                is_new: true,
+                blurb: { zh: "可讓多個 AI 代理人同步規劃、撰寫與驗證網站畫面的開發產品。", en: "Coding app where multiple AI agents plan, build, and verify web UIs together." },
+                compare: {
+                  best_for: { zh: "想同時指揮多個 AI 的開發者", en: "Developers who direct several AIs at once" },
+                  highlight: { zh: "一個畫面管理多個 AI 代理人", en: "Manages several AI agents in one place" }
+                }
+              },
+              {
+                id: "notebooklm",
+                name: "NotebookLM",
+                type: "research",
+                pricing: "free",
+                platforms: ["web", "mobile"],
+                is_new: false,
+                blurb: { zh: "上傳 PDF 或網頁後，自動整理筆記並生成語音對談。", en: "Turns PDFs and web pages into organized notes and audio overviews." },
+                compare: {
+                  best_for: { zh: "要消化多份 PDF 與報告的人", en: "People digesting multiple PDFs and reports" },
+                  highlight: { zh: "只根據你上傳的資料回答，附帶語音對談", en: "Answers strictly from your sources, plus audio overviews" }
+                }
+              }
             ]
           },
           {
@@ -1358,27 +1668,129 @@
             brand: "ChatGPT",
             company: "OpenAI",
             models: [
-              { id: "gpt-5-2", name: "GPT-5.2", rank: 3, blurb: { zh: "功能全面的主力模型，能依問題難度自動調整思考深度。", en: "All-around flagship model with adaptive reasoning depth." } }
+              {
+                id: "gpt-5-2",
+                name: "GPT-5.2",
+                ranks: [{ board: "chat", rank: 3 }, { board: "agents", rank: 2 }, { board: "coding", rank: 4 }],
+                blurb: { zh: "功能全面的主力模型，能依問題難度自動調整思考深度。", en: "All-around flagship model with adaptive reasoning depth." }
+              },
+              {
+                id: "gpt-image-2",
+                name: "GPT Image 2",
+                ranks: [{ board: "images", rank: 2 }],
+                blurb: { zh: "支援口語局部修圖與多輪微調的圖像模型。", en: "Image model supporting conversational edits and iterative refinements." }
+              },
+              {
+                id: "sora-2",
+                name: "Sora 2",
+                ranks: [{ board: "video", rank: 2 }],
+                blurb: { zh: "從文字或圖片生成短片與故事分鏡的影片模型。", en: "Video model that creates short clips and storyboards from text or images." }
+              }
             ],
             apps: [
-              { id: "chatgpt", name: "ChatGPT", url: "https://chatgpt.com/", is_new: false, blurb: { zh: "涵蓋文字對話、語音、上網研究與圖片編修的全方位產品。", en: "All-in-one app for chat, voice, deep research, and image editing." } },
-              { id: "codex", name: "Codex", url: "https://openai.com/codex/", is_new: false, blurb: { zh: "可在雲端背景協助修 bug 與開 PR 的程式開發產品。", en: "Cloud coding assistant that fixes bugs and drafts pull requests." } }
-            ],
-            dev_features: [
-              { id: "openai-api", name: "API", term: "api", blurb: { zh: "讓開發者呼叫 GPT 與影音生成模型的標準程式介面。", en: "Standard interface for calling GPT, image, and video models." } },
-              { id: "openai-mcp", name: "MCP", term: "mcp", blurb: { zh: "支援透過標準協定讓模型安全存取外部系統。", en: "Connects models securely to external tools using the open protocol." } }
+              {
+                id: "chatgpt",
+                name: "ChatGPT",
+                type: "chat",
+                pricing: "free",
+                platforms: ["web", "mobile", "desktop"],
+                is_new: false,
+                blurb: { zh: "涵蓋文字對話、語音、上網研究與圖片編修的全方位聊天助理。", en: "All-in-one chat app for text, voice, research, and image editing." },
+                compare: {
+                  best_for: { zh: "想要文字、語音、圖片一次到位的人", en: "People who want text, voice, and images in one place" },
+                  highlight: { zh: "功能最齊全，語音對話流暢", en: "Most all-around feature set with smooth voice mode" }
+                }
+              },
+              {
+                id: "codex",
+                name: "Codex",
+                type: "coding",
+                pricing: "paid",
+                platforms: ["web", "terminal"],
+                is_new: false,
+                blurb: { zh: "可在雲端背景協助修 bug 與開 PR 的寫程式產品。", en: "Cloud coding app that fixes bugs and drafts pull requests in the background." },
+                compare: {
+                  best_for: { zh: "想把修 bug 交給雲端背景處理的開發者", en: "Developers offloading bug fixes to cloud tasks" },
+                  highlight: { zh: "在雲端沙盒同時平行跑多個任務", en: "Runs multiple tasks in parallel inside cloud sandboxes" }
+                }
+              },
+              {
+                id: "sora",
+                name: "Sora",
+                type: "creative",
+                pricing: "paid",
+                platforms: ["web", "mobile"],
+                is_new: false,
+                blurb: { zh: "用文字描述就能生成短片與分鏡素材的影音創作產品。", en: "Video creation app that turns text prompts into short clips and storyboards." }
+              }
+            ]
+          },
+          {
+            id: "microsoft",
+            brand: "Copilot",
+            company: "Microsoft",
+            models: [],
+            apps: [
+              {
+                id: "microsoft-copilot",
+                name: "Microsoft Copilot",
+                type: "work",
+                pricing: "free",
+                platforms: ["web", "mobile", "desktop"],
+                is_new: false,
+                blurb: { zh: "可搭配 Word、Excel、Outlook 等辦公軟體協助草擬與整理的辦公助手。", en: "Work assistant that pairs with Word, Excel, and Outlook to draft and organize." }
+              },
+              {
+                id: "github-copilot",
+                name: "GitHub Copilot",
+                type: "coding",
+                pricing: "free",
+                platforms: ["desktop", "web"],
+                is_new: false,
+                blurb: { zh: "在寫程式時即時提供建議、幫忙補完程式碼的助手。", en: "Coding helper that suggests and completes code as you write." },
+                compare: {
+                  best_for: { zh: "想邊寫邊得到建議的開發者", en: "Developers who want suggestions as they type" },
+                  highlight: { zh: "直接裝在常用的程式編輯器裡", en: "Built directly into popular code editors" }
+                }
+              }
+            ]
+          },
+          {
+            id: "meta",
+            brand: "Meta AI",
+            company: "Meta",
+            models: [],
+            apps: [
+              {
+                id: "meta-ai",
+                name: "Meta AI",
+                type: "assistant",
+                pricing: "free",
+                platforms: ["web", "mobile", "in-app"],
+                is_new: false,
+                blurb: { zh: "內建在 Messenger、Instagram 與 WhatsApp 裡的個人 AI 助理。", en: "Personal AI assistant built into Messenger, Instagram, and WhatsApp." }
+              }
             ]
           },
           {
             id: "perplexity",
             brand: "Perplexity",
-            company: "Perplexity AI",
+            company: "Perplexity",
             models: [],
             apps: [
-              { id: "perplexity-app", name: "Perplexity", url: "https://www.perplexity.ai/", is_new: false, blurb: { zh: "主打即時查資料並附上每句來源連結的 AI 搜尋產品。", en: "AI answer engine that searches the live web and cites every claim." } }
-            ],
-            dev_features: [
-              { id: "perplexity-api", name: "API", term: "api", blurb: { zh: "讓開發者在自己的產品中加入附出處的即時搜尋問答。", en: "Lets developers embed source-cited live web answers in their apps." } }
+              {
+                id: "perplexity-app",
+                name: "Perplexity",
+                type: "research",
+                pricing: "free",
+                platforms: ["web", "mobile"],
+                is_new: false,
+                blurb: { zh: "會先上網搜尋、再附上每句來源連結回答問題的 AI 搜尋引擎。", en: "AI answer engine that searches the live web and cites every claim." },
+                compare: {
+                  best_for: { zh: "想快速查資料、看來源的人", en: "People who want quick answers with sources" },
+                  highlight: { zh: "每個回答都附上來源連結", en: "Every answer links directly to its sources" }
+                }
+              }
             ]
           }
         ]
@@ -1389,7 +1801,7 @@
         terms: [
           {
             id: "mcp",
-            name: { zh: "MCP（模型上下文協定）", en: "MCP (Model Context Protocol)" },
+            name: "MCP（模型上下文協定）",
             what: { zh: "一種讓 AI 用統一規格連接外部資料與服務的開放協定，就像 AI 世界的 USB-C 接頭。", en: "An open standard that lets AI connect to external data and apps in one consistent way—like USB-C for AI." },
             who: { zh: "想讓 AI 直接讀取自己行事曆、筆記、檔案或公司系統的人與開發者。", en: "People and developers who want AI to read their calendar, notes, files, or internal systems." },
             example: { zh: "接上 Google 日曆的 MCP 後，你可以直接問 AI「我下週三下午哪段時間有空？」，不必自己複製貼上行程。", en: "With a Google Calendar MCP connected, you can ask AI 'When am I free next Wednesday afternoon?' without copying your schedule." },
@@ -1397,34 +1809,34 @@
           },
           {
             id: "skill",
-            name: { zh: "Skill（技能）", en: "Skill" },
+            name: "Skill（技能）",
             what: { zh: "一份寫好規則與步驟的小檔案，讓 AI 遇到特定任務時每次都照同樣的標準完成。", en: "A small file of reusable rules and steps so AI handles a recurring task the same way every time." },
             who: { zh: "常常重複叫 AI 做同一類工作（例如寫週報、排版、審查程式）的使用者。", en: "Anyone who repeatedly asks AI to do the same type of job, such as drafting reports or reviewing code." },
             example: { zh: "把公司的簡報風格存成一個 Skill，之後只要說「用簡報 Skill 整理這份筆記」，AI 就會照固定格式產出。", en: "Save your team's report format as a Skill, then ask AI to organize your notes using that Skill for consistent output." },
             is_new: true
           },
           {
-            id: "api",
-            name: { zh: "API（應用程式介面）", en: "API (Application Programming Interface)" },
-            what: { zh: "讓兩個軟體彼此溝通的窗口。透過 AI 的 API，程式可以在背景自動呼叫 AI，不需要人手動打開網頁輸入。", en: "A doorway that lets two programs talk to each other, allowing software to call AI automatically in the background." },
-            who: { zh: "製作網站、App 或自動化排程的開發者。", en: "Developers building websites, apps, or automated workflows." },
-            example: { zh: "本網站每天早上 7 點自動抓新聞、寫摘要，就是透過 Gemini API 在背景完成。", en: "This site fetches news and writes summaries every morning at 7 AM by calling the Gemini API automatically." },
-            is_new: false
-          },
-          {
             id: "hook",
-            name: { zh: "Hook（掛鉤）", en: "Hook" },
+            name: "Hook（掛鉤）",
             what: { zh: "預先設定在 AI 動作「之前」或「之後」自動執行的小檢查，確保 AI 不會漏掉規則。", en: "An automatic check configured to run right before or after an AI action so important rules are never skipped." },
             who: { zh: "使用 AI 輔助寫程式或自動化流程、想確保安全與格式一致的開發者。", en: "Developers using AI for coding or automation who want guaranteed safety checks and formatting." },
             example: { zh: "設定一個存檔後自動檢查格式與錯字的 Hook，AI 每次改完檔案就會立刻自動跑一次檢查。", en: "Set a Hook that runs a formatter right after AI edits a file so every change stays clean automatically." },
             is_new: false
           },
           {
+            id: "api",
+            name: "API（應用程式介面）",
+            what: { zh: "讓兩個軟體彼此溝通的窗口。透過 AI 的 API，程式可以在背景自動呼叫 AI，不需要人手動打開網頁輸入。", en: "A doorway that lets two programs talk to each other, allowing software to call AI automatically in the background." },
+            who: { zh: "製作網站、App 或自動化排程的開發者。", en: "Developers building websites, apps, or automated workflows." },
+            example: { zh: "本網站每天早上 7 點自動抓新聞、寫摘要，就是透過 Gemini API 在背景完成。", en: "This site fetches news and writes summaries every morning at 7 AM by calling the Gemini API automatically." },
+            is_new: false
+          },
+          {
             id: "agent",
-            name: { zh: "AI 代理（Agent）", en: "AI Agent" },
+            name: "Agent（AI 代理人）",
             what: { zh: "不只回答問題，還能自己拆解步驟、查資料、操作軟體直到把任務做完的 AI。", en: "An AI that doesn't just answer a prompt—it breaks a goal into steps, uses tools, and works until the task is done." },
             who: { zh: "想把一連串繁瑣步驟（例如查資料、整理表格、修改檔案）交給 AI 一次處理的人。", en: "Anyone who wants to hand off multi-step work like researching, organizing sheets, or editing files." },
-            example: { zh: "請 AI 代理幫你比較三家航空的班機時間並整理成表格，它會自己查完再把結果交給你。", en: "Ask an AI agent to compare flight times across three airlines and build a table—it gathers the info and returns the finished comparison." },
+            example: { zh: "請 AI 代理人幫你比較三家航空的班機時間並整理成表格，它會自己查完再把結果交給你。", en: "Ask an AI agent to compare flight times across three airlines and build a table—it gathers the info and returns the finished comparison." },
             is_new: false
           }
         ]
@@ -1442,7 +1854,11 @@
     let currentPage = ["home", "brief", "ranking", "makers", "terms", "about"].includes(params.get("page")) ? params.get("page") : "home";
     let activeCategory = "all";
     let activeBoardId = params.get("board") || "chat";
+    let activeAppType = APP_TYPES.some(a => a.id === params.get("appType")) ? params.get("appType") : "all";
+    let activeMakersMobTab = ["models", "apps", "compare"].includes(params.get("tab")) ? params.get("tab") : "models";
+    let activeMakersView = activeMakersMobTab === "compare" ? "compare" : "overview";
     let showWelcomeTip = params.get("tip") !== "0";
+    let simulateEmpty = params.get("empty") === "1";
     let highlightTargetId = null;
 
     if (params.get("view") === "mobile") {
@@ -1468,11 +1884,34 @@
       return found ? found[lang] : catId;
     }
 
+    function appTypeName(typeId) {
+      const found = APP_TYPES.find(a => a.id === typeId);
+      return found ? found[lang] : typeId;
+    }
+
+    function pricingName(pricingId) {
+      return PRICING_LABELS[pricingId] ? PRICING_LABELS[pricingId][lang] : pricingId;
+    }
+
+    function platformsText(platforms) {
+      const sep = lang === "zh" ? "、" : ", ";
+      return (platforms || []).map(p => (PLATFORM_LABELS[p] ? PLATFORM_LABELS[p][lang] : p)).join(sep);
+    }
+
+    function formatModelRanks(ranks) {
+      const sep = lang === "zh" ? "・" : " · ";
+      return (ranks || []).map(r => {
+        const boardLabel = BOARD_NAMES[r.board] ? BOARD_NAMES[r.board][lang] : r.board;
+        return `${boardLabel} #${r.rank}`;
+      }).join(sep);
+    }
+
     function sourceName(srcId) {
       return SOURCE_NAMES[srcId] || srcId;
     }
 
     function companyTitle(c) {
+      if (c.brand === c.company) return c.brand;
       return lang === "zh" ? `${c.brand}（${c.company}）` : `${c.brand} (${c.company})`;
     }
 
@@ -1484,6 +1923,15 @@
       if (diff > 0) return { cls: "up", text: `+${diff}` };
       if (diff < 0) return { cls: "down", text: `${diff}` };
       return { cls: "same", text: "—" };
+    }
+
+    function renderComingSoon(title) {
+      return `
+        <div class="page-head">
+          <h1 class="page-title">${title}</h1>
+        </div>
+        <p class="coming-soon">${UI[lang].comingSoon}</p>
+      `;
     }
 
     function applyTheme() {
@@ -1508,9 +1956,14 @@
       });
     }
 
-    function navigate(page, targetId = null) {
+    function navigate(page, targetId = null, makersTab = null) {
       currentPage = page;
       highlightTargetId = targetId;
+      if (page === "makers" && makersTab) {
+        activeMakersMobTab = makersTab;
+        activeMakersView = makersTab === "compare" ? "compare" : "overview";
+        if (makersTab === "apps") activeAppType = "all";
+      }
       render();
       if (targetId) {
         requestAnimationFrame(() => {
@@ -1527,6 +1980,8 @@
      * ============================================================ */
     function renderHome() {
       const u = UI[lang];
+      if (simulateEmpty) return renderComingSoon(u.nav.home);
+
       const top3 = DATA.brief.items.slice(0, 3);
       const chatBoard = DATA.ranking.boards.find(b => b.id === "chat") || DATA.ranking.boards[0];
       const chatTop5 = chatBoard.models.slice(0, 5);
@@ -1548,11 +2003,11 @@
             <div>
               <div class="sec-head">
                 <h2 class="sec-title">${u.newAppsWeek}</h2>
-                <button type="button" class="sec-action" data-go="makers">${u.viewAllMakers}</button>
+                <button type="button" class="sec-action" data-go="makers" data-makers-tab="apps">${u.viewAllMakers}</button>
               </div>
               <div>
                 ${newApps.map(({ app, company }) => `
-                  <button type="button" class="mini-item" data-go="makers" data-target="maker-${company.id}">
+                  <button type="button" class="mini-item" data-go="makers" data-makers-tab="apps" data-target="maker-apps-${company.id}">
                     <div class="mini-head">
                       <span class="mini-title">${app.name}</span>
                       <span class="mini-sub">${companyTitle(company)}</span>
@@ -1575,7 +2030,7 @@
                 ${newTerms.map(term => `
                   <button type="button" class="mini-item" data-go="terms" data-target="term-${term.id}">
                     <div class="mini-head">
-                      <span class="mini-title">${t(term.name)}</span>
+                      <span class="mini-title">${term.name}</span>
                     </div>
                     <p class="mini-desc">${t(term.what)}</p>
                   </button>
@@ -1665,6 +2120,8 @@
 
     function renderBrief() {
       const u = UI[lang];
+      if (simulateEmpty || !DATA.brief.items.length) return renderComingSoon(u.dailyPicks);
+
       const filtered = activeCategory === "all"
         ? DATA.brief.items
         : DATA.brief.items.filter(item => item.category === activeCategory);
@@ -1716,6 +2173,8 @@
 
     function renderRanking() {
       const u = UI[lang];
+      if (simulateEmpty || !DATA.ranking.boards.length) return renderComingSoon(u.nav.ranking);
+
       const board = DATA.ranking.boards.find(b => b.id === activeBoardId) || DATA.ranking.boards[0];
       activeBoardId = board.id;
 
@@ -1730,6 +2189,8 @@
             <button type="button" role="tab" aria-selected="${b.id === board.id}" class="board-tab${b.id === board.id ? " active" : ""}" data-board="${b.id}">${t(b.name)}</button>
           `).join("")}
         </div>
+
+        <p class="rank-note">${u.rankingScoreNote}</p>
 
         <div class="rank-list">
           ${board.models.map(m => {
@@ -1755,83 +2216,213 @@
       `;
     }
 
+    function renderCompare() {
+      const u = UI[lang];
+      const rows = u.compareRows;
+      const sections = APP_TYPES.map(type => {
+        const items = [];
+        DATA.tools.companies.forEach(c => {
+          c.apps.forEach(a => {
+            if (a.type === type.id && a.compare) {
+              items.push({ company: c, app: a });
+            }
+          });
+        });
+        return { type, items };
+      }).filter(s => s.items.length >= 2);
+
+      if (sections.length === 0) {
+        return `<p class="coming-soon">${u.comingSoon}</p>`;
+      }
+
+      return `
+        <div class="compare-sections">
+          ${sections.map(({ type, items }) => `
+            <section class="compare-section">
+              <h2 class="compare-type-title">${type[lang]}</h2>
+
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col"></th>
+                      ${items.map(({ app }) => `<th scope="col">${app.name}</th>`).join("")}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">${rows.company}</th>
+                      ${items.map(({ company }) => `<td>${company.company}</td>`).join("")}
+                    </tr>
+                    <tr>
+                      <th scope="row">${rows.pricing}</th>
+                      ${items.map(({ app }) => `<td>${pricingName(app.pricing)}</td>`).join("")}
+                    </tr>
+                    <tr>
+                      <th scope="row">${rows.platforms}</th>
+                      ${items.map(({ app }) => `<td>${platformsText(app.platforms)}</td>`).join("")}
+                    </tr>
+                    <tr>
+                      <th scope="row">${rows.bestFor}</th>
+                      ${items.map(({ app }) => `<td>${t(app.compare.best_for)}</td>`).join("")}
+                    </tr>
+                    <tr>
+                      <th scope="row">${rows.highlight}</th>
+                      ${items.map(({ app }) => `<td>${t(app.compare.highlight)}</td>`).join("")}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="compare-cards" aria-label="${type[lang]}">
+                ${items.map(({ company, app }) => `
+                  <article class="compare-card">
+                    <h3 class="compare-card-title">${app.name}</h3>
+                    <div class="compare-card-row">
+                      <span class="compare-card-k">${rows.company}</span>
+                      <span class="compare-card-v">${company.company}</span>
+                    </div>
+                    <div class="compare-card-row">
+                      <span class="compare-card-k">${rows.pricing}</span>
+                      <span class="compare-card-v">${pricingName(app.pricing)}</span>
+                    </div>
+                    <div class="compare-card-row">
+                      <span class="compare-card-k">${rows.platforms}</span>
+                      <span class="compare-card-v">${platformsText(app.platforms)}</span>
+                    </div>
+                    <div class="compare-card-row">
+                      <span class="compare-card-k">${rows.bestFor}</span>
+                      <span class="compare-card-v">${t(app.compare.best_for)}</span>
+                    </div>
+                    <div class="compare-card-row">
+                      <span class="compare-card-k">${rows.highlight}</span>
+                      <span class="compare-card-v">${t(app.compare.highlight)}</span>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </section>
+          `).join("")}
+        </div>
+      `;
+    }
+
     function renderMakers() {
       const u = UI[lang];
+      if (simulateEmpty || !DATA.tools.companies.length) return renderComingSoon(u.nav.makers);
+
+      const dot = lang === "zh" ? "・" : "·";
+      const modelCompanies = DATA.tools.companies.filter(c => c.models && c.models.length > 0);
+      const appCompanies = DATA.tools.companies
+        .map(c => ({
+          ...c,
+          apps: activeAppType === "all" ? c.apps : c.apps.filter(a => a.type === activeAppType)
+        }))
+        .filter(c => c.apps.length > 0);
+
+      const bodyHtml = activeMakersView === "compare"
+        ? renderCompare()
+        : `
+          <div class="makers-split">
+            <section class="makers-col${activeMakersMobTab !== "models" ? " mob-hidden" : ""}" aria-label="${u.models}">
+              <div class="makers-col-head">
+                <h2 class="makers-col-title">${u.models}</h2>
+              </div>
+              <div class="makers-col-scroll">
+                ${modelCompanies.map(c => `
+                  <div class="maker-group" id="maker-models-${c.id}">
+                    <h3 class="maker-group-title">${companyTitle(c)}</h3>
+                    ${c.models.slice(0, 5).map(m => `
+                      <div class="maker-entry">
+                        <div class="maker-entry-head">
+                          <span>${m.name}</span>
+                          <span class="maker-ranks">${formatModelRanks(m.ranks)}</span>
+                        </div>
+                        <p class="maker-desc">${t(m.blurb)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <section class="makers-col${activeMakersMobTab !== "apps" ? " mob-hidden" : ""}" aria-label="${u.apps}">
+              <div class="makers-col-head">
+                <h2 class="makers-col-title">${u.apps}</h2>
+              </div>
+              <div class="filter-bar makers-col-filter" role="tablist" aria-label="產品類型篩選">
+                <button type="button" class="filter-btn${activeAppType === "all" ? " active" : ""}" data-app-type="all">${u.allCategories}</button>
+                ${APP_TYPES.map(a => `
+                  <button type="button" class="filter-btn${activeAppType === a.id ? " active" : ""}" data-app-type="${a.id}">${a[lang]}</button>
+                `).join("")}
+              </div>
+              <div class="makers-col-scroll">
+                ${appCompanies.length === 0 ? `<p class="sec-meta">${u.noAppTypeItems}</p>` : appCompanies.map(c => `
+                  <div class="maker-group" id="maker-apps-${c.id}">
+                    <h3 class="maker-group-title">${companyTitle(c)}</h3>
+                    ${c.apps.map(a => `
+                      <div class="maker-entry">
+                        <div class="maker-entry-head">
+                          <span>${a.name}</span>
+                          ${a.is_new ? `<span class="new-mark">${u.newThisWeek}</span>` : ""}
+                        </div>
+                        <div class="app-meta">
+                          <span class="app-type-tag">${appTypeName(a.type)}</span>
+                          <span>${pricingName(a.pricing)}</span>
+                          <span class="app-meta-dot" aria-hidden="true">${dot}</span>
+                          <span>${platformsText(a.platforms)}</span>
+                        </div>
+                        <p class="maker-desc">${t(a.blurb)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+          </div>
+        `;
+
       return `
         <div class="page-head">
           <h1 class="page-title">${u.nav.makers}</h1>
           <span class="page-date">${DATA.ranking.week}</span>
         </div>
 
-        <div class="makers-list">
-          ${DATA.tools.companies.map(c => {
-            const hasModels = c.models && c.models.length > 0;
-            return `
-              <section class="maker-block" id="maker-${c.id}">
-                <h2 class="maker-heading">${companyTitle(c)}</h2>
-                <div class="maker-columns${hasModels ? "" : " two-cols"}">
-                  ${hasModels ? `
-                    <div>
-                      <h3 class="maker-subhead">${u.models}</h3>
-                      ${c.models.slice(0, 5).map(m => `
-                        <div class="maker-entry">
-                          <div class="maker-entry-head">
-                            <span>${m.name}</span>
-                            <span class="maker-rank">${u.chatRankPrefix}${m.rank}</span>
-                          </div>
-                          <p class="maker-desc">${t(m.blurb)}</p>
-                        </div>
-                      `).join("")}
-                    </div>
-                  ` : ""}
-
-                  <div>
-                    <h3 class="maker-subhead">${u.apps}</h3>
-                    ${c.apps.map(a => `
-                      <div class="maker-entry">
-                        <div class="maker-entry-head">
-                          <a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.name}</a>
-                          ${a.is_new ? `<span class="new-mark">${u.newThisWeek}</span>` : ""}
-                        </div>
-                        <p class="maker-desc">${t(a.blurb)}</p>
-                      </div>
-                    `).join("")}
-                  </div>
-
-                  <div>
-                    <h3 class="maker-subhead">${u.devFeatures}</h3>
-                    ${c.dev_features.map(f => `
-                      <div class="maker-entry">
-                        <div class="maker-entry-head">
-                          ${f.term
-                            ? `<button type="button" class="term-jump-btn" data-go="terms" data-target="term-${f.term}">${f.name}</button>`
-                            : `<span>${f.name}</span>`}
-                        </div>
-                        <p class="maker-desc">${t(f.blurb)}</p>
-                      </div>
-                    `).join("")}
-                  </div>
-                </div>
-              </section>
-            `;
-          }).join("")}
+        <div class="board-tabs makers-tabs-desk" role="tablist" aria-label="${u.nav.makers}">
+          <button type="button" role="tab" aria-selected="${activeMakersView === "overview"}" class="board-tab${activeMakersView === "overview" ? " active" : ""}" data-makers-desk="overview">${u.makersOverview}</button>
+          <button type="button" role="tab" aria-selected="${activeMakersView === "compare"}" class="board-tab${activeMakersView === "compare" ? " active" : ""}" data-makers-desk="compare">${u.compare}</button>
         </div>
+
+        <div class="board-tabs makers-tabs-mob" role="tablist" aria-label="${u.nav.makers}">
+          <button type="button" role="tab" aria-selected="${activeMakersMobTab === "models"}" class="board-tab${activeMakersMobTab === "models" ? " active" : ""}" data-makers-mob="models">${u.models}</button>
+          <button type="button" role="tab" aria-selected="${activeMakersMobTab === "apps"}" class="board-tab${activeMakersMobTab === "apps" ? " active" : ""}" data-makers-mob="apps">${u.apps}</button>
+          <button type="button" role="tab" aria-selected="${activeMakersMobTab === "compare"}" class="board-tab${activeMakersMobTab === "compare" ? " active" : ""}" data-makers-mob="compare">${u.compare}</button>
+        </div>
+
+        ${bodyHtml}
       `;
     }
 
     function renderTerms() {
       const u = UI[lang];
+      if (simulateEmpty || !DATA.terms.terms.length) return renderComingSoon(u.nav.terms);
+
+      const sortedTerms = [...DATA.terms.terms].sort((a, b) => {
+        if (a.is_new !== b.is_new) return a.is_new ? -1 : 1;
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
+
       return `
         <div class="page-head">
           <h1 class="page-title">${u.nav.terms}</h1>
-          <span class="page-date">${DATA.terms.terms.length} ${lang === "zh" ? "個名詞" : "terms"}</span>
+          <span class="page-date">${sortedTerms.length} ${lang === "zh" ? "個名詞" : "terms"}</span>
         </div>
 
         <div class="terms-list">
-          ${DATA.terms.terms.map(term => `
+          ${sortedTerms.map(term => `
             <article class="term-block${highlightTargetId === "term-" + term.id ? " is-target" : ""}" id="term-${term.id}">
               <div class="term-head">
-                <h2 class="term-name">${t(term.name)}</h2>
+                <h2 class="term-name">${term.name}</h2>
                 ${term.is_new ? `<span class="new-mark">${u.newThisWeek}</span>` : ""}
               </div>
               <div class="term-grid">
@@ -1893,8 +2484,6 @@
         el.textContent = v;
       });
 
-      document.getElementById("desk-brand").classList.toggle("is-home", currentPage === "home");
-      document.getElementById("mob-brand").classList.toggle("is-home", currentPage === "home");
       document.querySelectorAll("[data-page-btn]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.pageBtn === currentPage);
       });
@@ -1915,13 +2504,34 @@
         dismissBtn.onclick = () => { showWelcomeTip = false; render(); };
       }
       main.querySelectorAll("[data-go]").forEach(el => {
-        el.onclick = () => navigate(el.dataset.go, el.dataset.target || null);
+        el.onclick = () => navigate(el.dataset.go, el.dataset.target || null, el.dataset.makersTab || null);
       });
       main.querySelectorAll("[data-cat]").forEach(btn => {
         btn.onclick = () => { activeCategory = btn.dataset.cat; highlightTargetId = null; render(); };
       });
       main.querySelectorAll("[data-board]").forEach(btn => {
         btn.onclick = () => { activeBoardId = btn.dataset.board; render(); };
+      });
+      main.querySelectorAll("[data-makers-desk]").forEach(btn => {
+        btn.onclick = () => {
+          activeMakersView = btn.dataset.makersDesk;
+          if (activeMakersView === "compare") {
+            activeMakersMobTab = "compare";
+          } else if (activeMakersMobTab === "compare") {
+            activeMakersMobTab = "models";
+          }
+          render();
+        };
+      });
+      main.querySelectorAll("[data-makers-mob]").forEach(btn => {
+        btn.onclick = () => {
+          activeMakersMobTab = btn.dataset.makersMob;
+          activeMakersView = activeMakersMobTab === "compare" ? "compare" : "overview";
+          render();
+        };
+      });
+      main.querySelectorAll("[data-app-type]").forEach(btn => {
+        btn.onclick = () => { activeAppType = btn.dataset.appType; render(); };
       });
     }
 
