@@ -71,7 +71,7 @@
 為了讓擁有者一次處理完，第一版要擁有者 merge 的 PR 只出現在開頭和結尾，中間的都自動 merge：
 
 - **開頭**：規則檔 PR（Claude Code）、網站風格設計 PR（Antigravity，改到 `mockups/`）。
-- **結尾**：一個「排程 PR」，把每日、每週、清單提議的 GitHub Actions 設定一次放進去（見 issue「Schedule the daily and weekly content runs」）。各流程的程式本體先在前面的 issue 做好、自動 merge。
+- **結尾**：一個「排程 PR」，把每日、每週、清單提議的 GitHub Actions 設定一次放進去（issue #39）。各流程的程式本體先在前面的 issue 做好、自動 merge。
 - 中間的 issue 不改受保護的路徑；真的需要改時，先在 issue 留言提出，等擁有者決定。
 **產品提議**、**術語提議** 的 PR 會改到 `config/`，所以一定是擁有者決定。
 
