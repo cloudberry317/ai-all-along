@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI All Along</title>
+  <meta name="description" content="AI All Along — 自動更新 AI 最新開發資訊的網站 / AI developments, updated automatically." />
+  <meta name="theme-color" id="theme-color-meta" content="#F3EAE0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AI All Along" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("ai-all-along:theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+      var savedLang = localStorage.getItem("ai-all-along:lang");
+      if (savedLang === "en") {
+        document.documentElement.lang = "en";
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <button type="button" class="skip-link" id="skip-to-content">跳至主要內容</button>
+
+  <!-- Mobile Top Header: site name, lang/theme toggles, About -->
+  <header class="mobile-header">
+    <a href="#/" class="brand" id="mob-brand">
+      <span class="brand-dot" aria-hidden="true"></span><span>AI All Along</span>
+    </a>
+    <div class="mob-ctrls">
+      <button type="button" class="mob-btn" id="mob-lang">EN</button>
+      <button type="button" class="mob-btn" id="mob-theme">系統</button>
+      <a href="#/about" class="mob-btn" id="mob-about" data-page-btn="about" data-i18n="nav.about">關於</a>
+    </div>
+  </header>
+
+  <div class="shell" id="top">
+    <!-- Desktop Left Sidebar: brand -> Home, 5 pages, lang & theme toggles -->
+    <aside class="sidebar">
+      <div>
+        <a href="#/" class="brand" id="desk-brand">
+          <span class="brand-dot" aria-hidden="true"></span><span>AI All Along</span>
+        </a>
+        <p class="brand-tagline" id="side-tagline">自動更新 AI 最新開發資訊</p>
+
+        <nav class="side-nav" id="side-nav" aria-label="主要導覽">
+          <a href="#/brief" data-page-btn="brief">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span data-i18n="nav.brief">每日精選</span>
+          </a>
+          <a href="#/ranking" data-page-btn="ranking">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            <span data-i18n="nav.ranking">模型排行</span>
+          </a>
+          <a href="#/tools" data-page-btn="tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span data-i18n="nav.tools">各家 AI</span>
+          </a>
+          <a href="#/terms" data-page-btn="terms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i18n="nav.terms">AI 術語</span>
+          </a>
+          <a href="#/about" data-page-btn="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span data-i18n="nav.about">關於</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="side-bottom">
+        <div class="side-controls">
+          <button type="button" class="side-ctrl-btn" id="desk-lang">EN</button>
+          <button type="button" class="side-ctrl-btn" id="desk-theme">◐ 系統</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-canvas" id="main-canvas" tabindex="-1">
+      <div id="first-visit-slot" hidden></div>
+      <div id="page-content"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation: 4 main pages -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="行動版導覽">
+    <a href="#/brief" class="mob-tab-btn" data-page-btn="brief">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span data-i18n="nav.brief">每日精選</span>
+    </a>
+    <a href="#/ranking" class="mob-tab-btn" data-page-btn="ranking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span data-i18n="nav.ranking">模型排行</span>
+    </a>
+    <a href="#/tools" class="mob-tab-btn" data-page-btn="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="nav.tools">各家 AI</span>
+    </a>
+    <a href="#/terms" class="mob-tab-btn" data-page-btn="terms">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-i18n="nav.terms">AI 術語</span>
+    </a>
+  </nav>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
