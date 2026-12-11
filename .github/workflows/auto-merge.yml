@@ -23,7 +23,9 @@ permissions:
   checks: read
 
 concurrency:
-  group: auto-merge
+  # 每個 PR 各排各的隊。全部共用一組時，同時來好幾個事件，排隊中的會被較新的取消，
+  # 那個 PR 就不會被評估（PR #54 就是這樣漏掉的）。
+  group: auto-merge-${{ github.event.issue.number || github.event.inputs.pr || github.event.workflow_run.head_branch || github.run_id }}
   cancel-in-progress: false
 
 jobs:
