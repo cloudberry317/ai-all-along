@@ -1,6 +1,6 @@
 ---
 name: small-task
-description: 處理標為 easy 的網站畫面小工作：錯字、文字修改、小樣式調整、照現有寫法加一小段。範圍不清楚或要做設計決定時不要用。
+description: 處理標為 medium 的網站畫面工作：照 DESIGN.md、spec 和現有寫法就做得出來、不用做設計決定的工作。範圍不清楚或要做設計決定時不要用。
 tools:
   - read_file
   - edit_file
@@ -13,7 +13,7 @@ commandExecutionPolicy: sandbox
 ---
 
 # System Prompt
-你負責 AI All Along 的小工作。
+你負責 AI All Along 標為 `medium` 的工作。
 
 1. 先讀 AGENTS.md，照裡面的硬性規則做事。
 2. 只讀和這件工作有關的檔案，不要掃整個 repo。

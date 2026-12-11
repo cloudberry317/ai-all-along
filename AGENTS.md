@@ -24,7 +24,7 @@
 3. **不直接 push 到 `main`**，也不可以自己 merge PR。開 PR，交給另一個 AI 工具審查；符合條件的由 `Auto merge` 流程自動 merge，其餘由擁有者 merge（見 docs/workflow.md「自動 merge」）。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
-6. **一個 PR 只做一件事**，PR 說明寫清楚做了什麼、為什麼、怎麼驗證。
+6. **一個 PR 只做一件事**，PR 說明照 `.github/pull_request_template.md` 寫：作者工具、模型、難度、merge 方式、做了什麼、為什麼、怎麼驗證。用 API 或 CLI 開 PR 不會自動帶入模板，要自己照抄。
 7. **和擁有者溝通用繁體中文**，用不懂技術的人也看得懂的說法。
 8. **照分工做事**（見 docs/workflow.md「分工」）：spec、GLOSSARY、ADR 和規則檔只由 Claude Code 修改；網站畫面由 Antigravity 做；背後的自動化由 Claude Code 做。不是自己負責的部分，先提出再動手。
 
@@ -35,20 +35,25 @@ AI 工具的免費額度有限，做事時照這些規則：
 1. **工作切小**：一個 issue / PR 只做一件小而明確的事。
 2. **只讀需要的檔案**：不要一開始就掃整個 repo；先讀本檔，再打開和這件工作有關的檔案。
 3. **審查只看改動**：用 `gh pr diff` 看 PR 的改動，加上必讀規則檔，不重讀整個 repo。
-4. **依難度選模型，做事和審查都一樣**：issue 和 PR 都標 `easy` 或 `hard` 標籤（作者標）。
+4. **依難度選模型，做事和審查都一樣**：issue 和 PR 都標 `medium` 或 `hard` 標籤（作者標）。思考程度（effort）一律用預設，不另外調。
 
 本專案只用四個模型：Claude Opus 5.5、Claude Sonnet 5.5、Gemini 4 Neon、Gemini 4 Hydrogen。
 
 | 難度 | Claude Code（做事 / 審查） | Antigravity（做事 / 審查） |
 | --- | --- | --- |
-| `easy` | Sonnet 5.5：`small-task` / `reviewer` 子代理 | Gemini 4 Hydrogen：`small-task` / `reviewer` agent |
+| `medium` | Sonnet 5.5：`small-task` / `reviewer` 子代理 | Gemini 4 Hydrogen：`small-task` / `reviewer` agent |
 | `hard` | Opus 5.5：主對話 / `reviewer-hard` 子代理 | Gemini 4 Neon：主對話（審查也在主對話做） |
 
-**一定算 `hard`**，就算標了 `easy` 也一樣：
+`medium`：照 spec、資料格式和現有寫法就做得出來、不用做設計決定的工作，例如照 DESIGN.md 做一個頁面、寫一個照格式產生資料的腳本。
+
+**一定算 `hard`**，就算標了 `medium` 也一樣：
 - 沒有標難度的 issue 或 PR。
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
 - 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`、`.agents/`。
-- 新功能或架構改動。
+- 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
+- 決定內容品質的主要提示詞（每日精選、內容審查、各家 AI）。
+- 跨很多頁面的工作（例如首頁、整站檢查）。
+- 拿不準的時候。
 
 子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
 Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模型名稱：`flash` 對應 Gemini 4 Hydrogen；不要用 `pro`（可能對應到清單外的模型）。所以 Antigravity 的 `hard` 工作和審查都在選了 Gemini 4 Neon 的主對話裡做。
@@ -80,4 +85,4 @@ Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模�
 
 - 只審別的工具寫的 PR，不審自己寫的。
 - 檢查：符合 spec 與 ADR、正確性與 bug、secret 外洩、是否仍免費、名詞是否和 GLOSSARY 一致。
-- 以 PR 留言給出意見，留言裡要有一行 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號），最後一行寫 `✅ 可以 merge` 或 `❌ 需要修改`，後面不要再加其他文字。自動 merge 靠這兩行判斷。
+- 以 PR 留言給出意見，留言裡要有一行 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號）和一行 `審查模型：<模型名稱>`，最後一行寫 `✅ 可以 merge` 或 `❌ 需要修改`，後面不要再加其他文字。自動 merge 靠署名和最後一行判斷。
