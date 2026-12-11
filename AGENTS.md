@@ -35,7 +35,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 1. **工作切小**：一個 issue / PR 只做一件小而明確的事。
 2. **只讀需要的檔案**：不要一開始就掃整個 repo；先讀本檔，再打開和這件工作有關的檔案。
 3. **審查只看改動**：用 `gh pr diff` 看 PR 的改動，加上必讀規則檔，不重讀整個 repo。
-4. **依難度選模型，做事和審查都一樣**：issue 和 PR 都標 `medium` 或 `hard` 標籤（作者標）。思考程度（effort）一律用預設，不另外調。
+4. **依難度選模型，做事和審查都一樣**：issue 和 PR 都標 `medium` 或 `hard` 標籤（作者標）。思考程度（effort）所有模型一律用 `medium`：Claude Code 的子代理寫在設定檔（`effort: medium`），主對話和排程在指令或設定裡選 medium；Antigravity 在主對話或 Automations 的設定裡選，能選的地方都選 medium。
 
 本專案只用四個模型：Claude Opus 5.5、Claude Sonnet 5.5、Gemini 4 Neon、Gemini 4 Hydrogen。
 
@@ -44,12 +44,16 @@ AI 工具的免費額度有限，做事時照這些規則：
 | `medium` | Sonnet 5.5：`small-task` / `reviewer` 子代理 | Gemini 4 Hydrogen：`small-task` / `reviewer` agent |
 | `hard` | Opus 5.5：主對話 / `reviewer-hard` 子代理 | Gemini 4 Neon：主對話（審查也在主對話做） |
 
-第一版的 issue 預設都是 `medium`（擁有者 2026-12-11 決定：照 spec 和 issue 寫好的工作，小模型就夠）。
+`medium`：照 spec、資料格式和現有寫法就做得出來、不用做設計決定的工作，例如照 DESIGN.md 做一個頁面、寫一個照格式產生資料的腳本。
 
 **一定算 `hard`**，就算標了 `medium` 也一樣：
 - 沒有標難度的 issue 或 PR。
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
 - 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`、`.agents/`。
+- 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
+- 決定內容品質的主要提示詞（每日精選、內容審查、各家 AI、本週焦點）。
+- 跨很多頁面或版面複雜的工作（例如首頁、各家 AI 頁、整站檢查）。
+- 拿不準的時候。
 
 子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
 Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模型名稱：`flash` 對應 Gemini 4 Hydrogen；不要用 `pro`（可能對應到清單外的模型）。所以 Antigravity 的 `hard` 工作和審查都在選了 Gemini 4 Neon 的主對話裡做。

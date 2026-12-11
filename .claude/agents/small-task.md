@@ -3,6 +3,7 @@ name: small-task
 description: 處理標為 medium 的工作：照 spec、資料格式和現有寫法就做得出來、不用做設計決定的工作。範圍不清楚或要做設計決定時不要用。
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: claude-sonnet-5-5
+effort: medium
 ---
 
 你負責 AI All Along 標為 `medium` 的工作。
