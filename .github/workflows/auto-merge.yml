@@ -28,7 +28,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      issues: write  # merge 後讓 "Closes #<編號>" 能關閉 issue；衝突時加標籤和留言
+      issues: write  # merge 後關閉 PR 說明寫的 "Closes #<編號>" issue；衝突時加標籤和留言
       actions: write  # 觸發部署
       checks: read
     outputs:

@@ -101,5 +101,15 @@ if ! gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash -f sha="
 fi
 # 記下 merge 了哪些 PR，讓流程接著在 main 上重跑檢查。
 if [ -n "${MERGED_FILE:-}" ]; then echo "$pr" >> "$MERGED_FILE"; fi
+# 用 GITHUB_TOKEN merge 時，GitHub 不會照 "Closes #<編號>" 關閉 issue（#49、#57 都沒關），
+# 所以自己關。失敗只記錄，不影響已完成的 merge。
+body=$(jq -r '.body // ""' <<<"$info")
+for n in $(grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]*:?[[:space:]]+#[0-9]+' <<<"$body" \
+             | grep -oE '[0-9]+$' | sort -un); do
+  if [ "$(gh api "repos/$REPO/issues/$n" --jq 'if .pull_request then "pr" else .state end' 2>/dev/null)" = open ]; then
+    gh api -X PATCH "repos/$REPO/issues/$n" -f state=closed -f state_reason=completed >/dev/null \
+      && log "closed issue #$n" || log "could not close issue #$n"
+  fi
+done
 # 用 GITHUB_TOKEN merge 不會觸發 push 事件，所以手動觸發部署。
 gh workflow run deploy.yml --repo "$REPO" --ref main || log "deploy dispatch failed"
