@@ -1,7 +1,6 @@
-# 各家 AI 清單（Maker List）。2026-12-11 擁有者勾選 8 家公司（不含 Mistral）；開發功能介紹 API、MCP、Skill、Hook、Agent。
+# 各家 AI 清單（Maker List）。2026-12-11 擁有者勾選 8 家公司（不含 Mistral）。
 # 模型不寫在這裡：每週從 Arena 聊天排行依 arena_org 自動取這家公司最好的 5 個模型（ADR 0005）。
 # arena_org：Arena 資料的 organization 欄位寫法；實作時對照資料確認。
-# dev_features：AI 術語的 id；產生介紹時只寫這家公司真的有提供的。
 companies:
   - id: anthropic
     brand: Claude
@@ -10,7 +9,6 @@ companies:
     apps:
       - {id: claude, name: Claude, url: "https://claude.ai/"}
       - {id: claude-code, name: Claude Code, url: "https://claude.com/product/claude-code"}
-    dev_features: [api, mcp, skill, hook, agent]
   - id: google
     brand: Gemini
     company: Google
@@ -19,7 +17,6 @@ companies:
       - {id: gemini, name: Gemini, url: "https://gemini.google.com/"}
       - {id: antigravity, name: Antigravity, url: "https://antigravity.google/"}
       - {id: notebooklm, name: NotebookLM, url: "https://notebooklm.google.com/"}
-    dev_features: [api, mcp, agent]
   - id: openai
     brand: ChatGPT
     company: OpenAI
@@ -28,28 +25,24 @@ companies:
       - {id: chatgpt, name: ChatGPT, url: "https://chatgpt.com/"}
       - {id: codex, name: Codex, url: "https://openai.com/codex/"}
       - {id: sora, name: Sora, url: "https://sora.com/"}
-    dev_features: [api, mcp, agent]
   - id: meta
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
     apps:
       - {id: meta-ai, name: Meta AI, url: "https://www.meta.ai/"}
-    dev_features: [api]
   - id: xai
     brand: Grok
     company: xAI
     arena_org: [xAI]
     apps:
       - {id: grok-app, name: Grok, url: "https://grok.com/"}
-    dev_features: [api]
   - id: deepseek
     brand: DeepSeek
     company: DeepSeek
     arena_org: [DeepSeek]
     apps:
       - {id: deepseek-chat, name: DeepSeek, url: "https://chat.deepseek.com/"}
-    dev_features: [api]
   - id: microsoft
     brand: Copilot
     company: Microsoft
@@ -57,11 +50,9 @@ companies:
     apps:
       - {id: copilot, name: Copilot, url: "https://copilot.microsoft.com/"}
       - {id: github-copilot, name: GitHub Copilot, url: "https://github.com/features/copilot"}
-    dev_features: [mcp, agent]
   - id: perplexity
     brand: Perplexity
     company: Perplexity
     arena_org: [Perplexity]
     apps:
       - {id: perplexity, name: Perplexity, url: "https://www.perplexity.ai/"}
-    dev_features: [api]

@@ -25,7 +25,7 @@ _Avoid_: 本週大事、週報、weekly digest
 _Avoid_: leaderboard、榜單
 
 **各家 AI (AI Makers)**:
-依 **公司** 分組，介紹各家 **模型**、**產品** 與 **開發功能** 的頁面，每週更新一次。
+依 **公司** 分組，介紹各家 **模型** 與 **產品** 的頁面，每週更新一次。
 _Avoid_: 工具介紹、Tool Directory、工具評測、review（會和 **內容審查** 混淆）
 
 **AI 術語 (AI Terms)**:
@@ -85,12 +85,8 @@ _Avoid_: LLM、引擎
 一家 **公司** 推出、讓人直接打開來用的 AI 產品，例如 Claude Code、Gemini App、Antigravity。
 _Avoid_: 工具、Tool、服務
 
-**開發功能 (Dev Feature)**:
-一家 **公司** 提供給開發者或進階使用者、用來延伸 **模型** 或 **產品** 的能力，例如 API、MCP、Skill、Hook。
-_Avoid_: 功能（太籠統）、特色、capability
-
 **各家 AI 清單 (Maker List)**:
-放在 repo 裡、決定 **各家 AI** 要介紹哪些 **公司**、**產品** 與 **開發功能** 的名單（`config/tools.yaml`）。**模型** 不寫在清單裡，每週從排行自動取。
+放在 repo 裡、決定 **各家 AI** 要介紹哪些 **公司** 與 **產品** 的名單（`config/tools.yaml`）。**模型** 不寫在清單裡，每週從排行自動取。
 _Avoid_: 工具清單、Tool List
 
 **術語清單 (Term List)**:

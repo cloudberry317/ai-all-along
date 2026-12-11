@@ -138,19 +138,15 @@
       ],
       "apps": [
         {"id": "claude-code", "name": "Claude Code", "url": "https://…", "blurb": {"zh": "…", "en": "…"}, "is_new": false}
-      ],
-      "dev_features": [
-        {"id": "anthropic-mcp", "name": "MCP", "term": "mcp", "blurb": {"zh": "一句白話說明", "en": "…"}}
       ]
     }
   ]
 }
 ```
 
-- 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。三區的標題是「模型 Models」「產品 Apps」「開發功能 Dev Features」。
+- 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
 - `models` 最多 5 個，從聊天排行自動取，同一個模型的不同思考模式只算一個；`rank` 是它在聊天排行的名次。沒有模型時是空陣列，網站不顯示這一區。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
-- `dev_features[].term` 是 AI 術語的 `id`，網站連到那個名詞；沒有對應就是 `null`。
 - 介紹文字只在項目是新的或有重大更新時重寫，其他沿用上週。
 
 ## AI 術語 `data/terms/latest.json`
@@ -196,7 +192,6 @@ companies:
       - id: claude-code
         name: Claude Code
         url: https://...
-    dev_features: [api, mcp, skill, hook]  # AI 術語的 id
 
 # config/terms.yaml
 terms:

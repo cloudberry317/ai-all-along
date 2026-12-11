@@ -23,8 +23,7 @@
           "brand",
           "company",
           "models",
-          "apps",
-          "dev_features"
+          "apps"
         ],
         "additionalProperties": false,
         "properties": {
@@ -97,42 +96,6 @@
                 },
                 "is_new": {
                   "type": "boolean"
-                }
-              }
-            }
-          },
-          "dev_features": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "name",
-                "term",
-                "blurb"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "pattern": "^[a-z0-9][a-z0-9-]*$"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "term": {
-                  "oneOf": [
-                    {
-                      "type": "string",
-                      "pattern": "^[a-z0-9][a-z0-9-]*$"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "blurb": {
-                  "$ref": "#/$defs/text"
                 }
               }
             }
