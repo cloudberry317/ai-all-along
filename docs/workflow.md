@@ -40,13 +40,13 @@
 1. **開工**：擁有者提出需求（在 Claude 專案、Claude Code 或 Antigravity 裡都可以）。
    如果需求會改變 spec 裡的決定，先更新 spec 或新增 ADR，再寫 code。
 2. **作者開分支**，一個 PR 只做一件事。
-3. **作者開 PR**：說明做了什麼、為什麼、怎麼驗證；把 PR 指派給擁有者。
+3. **作者開 PR**：說明照 `.github/pull_request_template.md`（作者工具、模型、難度、merge 方式、做了什麼、為什麼、怎麼驗證）；把 PR 指派給擁有者。
 4. **審查者審查**：審查者必須是 *另一個* 工具。
    - Claude Code 寫的 PR → Antigravity 審。
    - Antigravity 寫的 PR → Claude Code 審。
    - 審查重點：是否符合 spec 與 ADR、有沒有 bug、有沒有洩漏 secret、是否仍然免費、名詞是否和 GLOSSARY 一致。
    - 審查結果以 PR 留言呈現，留言裡要有一行署名 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號），
-     最後一行寫明結論：`✅ 可以 merge` 或 `❌ 需要修改`。兩個工具共用擁有者的 GitHub 帳號，靠署名分辨是誰審的。
+     再一行 `審查模型：<模型名稱>`，最後一行寫明結論：`✅ 可以 merge` 或 `❌ 需要修改`。兩個工具共用擁有者的 GitHub 帳號，靠署名分辨是誰審的。
 5. **作者修改**：依審查意見修正後再請審查者看一次。
 6. **merge**：
    - 符合下面「自動 merge」條件的 PR，由 GitHub Actions 的 `Auto merge` 流程自動 merge。

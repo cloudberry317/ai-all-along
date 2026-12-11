@@ -24,7 +24,7 @@
 3. **不直接 push 到 `main`**，也不可以自己 merge PR。開 PR，交給另一個 AI 工具審查；符合條件的由 `Auto merge` 流程自動 merge，其餘由擁有者 merge（見 docs/workflow.md「自動 merge」）。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
-6. **一個 PR 只做一件事**，PR 說明寫清楚做了什麼、為什麼、怎麼驗證。
+6. **一個 PR 只做一件事**，PR 說明照 `.github/pull_request_template.md` 寫：作者工具、模型、難度、merge 方式、做了什麼、為什麼、怎麼驗證。用 API 或 CLI 開 PR 不會自動帶入模板，要自己照抄。
 7. **和擁有者溝通用繁體中文**，用不懂技術的人也看得懂的說法。
 8. **照分工做事**（見 docs/workflow.md「分工」）：spec、GLOSSARY、ADR 和規則檔只由 Claude Code 修改；網站畫面由 Antigravity 做；背後的自動化由 Claude Code 做。不是自己負責的部分，先提出再動手。
 
@@ -85,4 +85,4 @@ Antigravity 的 agent 設定檔只能寫 `flash` / `pro` 等級，不能寫模�
 
 - 只審別的工具寫的 PR，不審自己寫的。
 - 檢查：符合 spec 與 ADR、正確性與 bug、secret 外洩、是否仍免費、名詞是否和 GLOSSARY 一致。
-- 以 PR 留言給出意見，留言裡要有一行 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號），最後一行寫 `✅ 可以 merge` 或 `❌ 需要修改`，後面不要再加其他文字。自動 merge 靠這兩行判斷。
+- 以 PR 留言給出意見，留言裡要有一行 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號）和一行 `審查模型：<模型名稱>`，最後一行寫 `✅ 可以 merge` 或 `❌ 需要修改`，後面不要再加其他文字。自動 merge 靠署名和最後一行判斷。
