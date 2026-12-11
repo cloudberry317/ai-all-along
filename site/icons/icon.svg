@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AI All Along">
+  <title>AI All Along</title>
+  <!-- Background: Obsidian Velvet (dark mode surface) -->
+  <rect width="512" height="512" fill="#161513"/>
+
+  <!-- Three interlaced geometric A's (AI All Along) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left A: Dusty Rose -->
+    <path d="M 96 348 L 164 195 L 232 348" stroke="#CC6B84" stroke-width="30"/>
+
+    <!-- Center A cutout (passes over Left A) -->
+    <path d="M 168 348 L 256 150 L 344 348" stroke="#161513" stroke-width="50"/>
+    <!-- Center A: Warm Ivory -->
+    <path d="M 168 348 L 256 150 L 344 348" stroke="#F5F1E8" stroke-width="30"/>
+
+    <!-- Right A cutout (passes over Center A) -->
+    <path d="M 280 348 L 348 195 L 416 348" stroke="#161513" stroke-width="50"/>
+    <!-- Right A: Champagne Gold -->
+    <path d="M 280 348 L 348 195 L 416 348" stroke="#D4AF6A" stroke-width="30"/>
+  </g>
+</svg>

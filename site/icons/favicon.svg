@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AI All Along">
+  <title>AI All Along</title>
+  <style>
+    .bg { fill: #161513; }
+    .a-left { stroke: #CC6B84; }
+    .a-center { stroke: #F5F1E8; }
+    .a-right { stroke: #D4AF6A; }
+    .cut { stroke: #161513; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #161513; }
+    }
+  </style>
+  <!-- Rounded square tile for consistent legibility on light & dark browser tabs -->
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="14"/>
+  <!-- Slightly bolder strokes tuned for 16px and 32px tab sizes -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="a-left" d="M 11 45 L 20 24 L 29 45" stroke-width="5.2"/>
+
+    <path class="cut" d="M 20.5 45 L 32 18 L 43.5 45" stroke-width="8.8"/>
+    <path class="a-center" d="M 20.5 45 L 32 18 L 43.5 45" stroke-width="5.2"/>
+
+    <path class="cut" d="M 35 45 L 44 24 L 53 45" stroke-width="8.8"/>
+    <path class="a-right" d="M 35 45 L 44 24 L 53 45" stroke-width="5.2"/>
+  </g>
+</svg>
