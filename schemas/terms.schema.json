@@ -23,7 +23,8 @@
           "name",
           "what",
           "who",
-          "example"
+          "example",
+          "is_new"
         ],
         "additionalProperties": false,
         "properties": {
@@ -42,6 +43,9 @@
           },
           "example": {
             "$ref": "#/$defs/text"
+          },
+          "is_new": {
+            "type": "boolean"
           }
         }
       }

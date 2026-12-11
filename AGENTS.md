@@ -5,7 +5,7 @@
 
 ## 專案
 
-**AI All Along**（小寫：`ai-all-along`）：一個自動更新的靜態網站，讓沒時間研究 AI 的人每天花約 5 分鐘跟上 AI 的發展。
+**AI All Along**（小寫：`ai-all-along`）：一個自動更新 AI 最新開發資訊的靜態網站，讓沒時間研究 AI 的人也能跟上 AI 的發展。
 擁有者是 Cloudberry，平常用繁體中文溝通。
 
 ## 開工前必讀

@@ -23,8 +23,8 @@
           "brand",
           "company",
           "models",
-          "tools",
-          "features"
+          "apps",
+          "dev_features"
         ],
         "additionalProperties": false,
         "properties": {
@@ -40,6 +40,7 @@
           },
           "models": {
             "type": "array",
+            "maxItems": 5,
             "items": {
               "type": "object",
               "required": [
@@ -61,16 +62,13 @@
                   "$ref": "#/$defs/text"
                 },
                 "rank": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ],
+                  "type": "integer",
                   "minimum": 1
                 }
               }
             }
           },
-          "tools": {
+          "apps": {
             "type": "array",
             "items": {
               "type": "object",
@@ -78,7 +76,8 @@
                 "id",
                 "name",
                 "url",
-                "blurb"
+                "blurb",
+                "is_new"
               ],
               "additionalProperties": false,
               "properties": {
@@ -95,11 +94,14 @@
                 },
                 "blurb": {
                   "$ref": "#/$defs/text"
+                },
+                "is_new": {
+                  "type": "boolean"
                 }
               }
             }
           },
-          "features": {
+          "dev_features": {
             "type": "array",
             "items": {
               "type": "object",

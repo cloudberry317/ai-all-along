@@ -12,11 +12,12 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 # 檔案位置 → schema 名稱
+# data/ 在 content 分支是正式內容；data/sample/ 是開發用的範例（ADR 0007），格式相同。
+KINDS = [("brief", "brief"), ("highlights", "highlights"), ("ranking", "ranking"),
+         ("tools", "tools"), ("terms", "terms")]
 RULES = [
-    ("data/brief/*.json", "brief"),
-    ("data/ranking/*.json", "ranking"),
-    ("data/tools/*.json", "tools"),
-    ("data/terms/*.json", "terms"),
+    *[(f"data/{d}/*.json", n) for d, n in KINDS],
+    *[(f"data/sample/{d}/*.json", n) for d, n in KINDS],
     ("config/sources.yaml", "sources"),
     ("config/tools.yaml", "tool-list"),
     ("config/terms.yaml", "term-list"),
