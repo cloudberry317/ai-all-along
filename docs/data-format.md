@@ -159,7 +159,7 @@
 | 欄位 | id → 中文 / English |
 | --- | --- |
 | `type` | `chat` 聊天助理 Chat、`assistant` 個人助理 Assistant、`coding` 寫程式 Coding、`work` 辦公助手 Work、`research` 搜尋研究 Research、`creative` 畫圖影片 Creative |
-| `pricing` | `free` 免費 Free、`freemium` 有免費方案 Free plan、`paid` 只有付費 Paid |
+| `pricing` | `free` 可免費用 Free（有免費版就算，即使也有付費方案）、`paid` 需付費 Paid |
 | `platforms` | `web` 網頁 Web、`mobile` 手機 App Mobile、`desktop` 電腦程式 Desktop、`terminal` 終端機 Terminal、`in-app` 其他 App 裡 In other apps |
 
 ## AI 術語 `data/terms/latest.json`
@@ -206,7 +206,7 @@ companies:
         name: Claude Code
         url: https://...
         type: coding                       # 產品類型
-        pricing: paid                      # free / freemium / paid
+        pricing: paid                      # free / paid
         platforms: [terminal, desktop]     # 在哪裡用
         compare: true                      # 放進同類比較（每種類型 2–4 個主流產品）
 

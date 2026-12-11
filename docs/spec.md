@@ -103,7 +103,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 搜尋研究 | Research | Perplexity、NotebookLM |
 | 畫圖影片 | Creative | Sora |
 
-- **價格**：免費 (Free)、有免費方案 (Free plan)、只有付費 (Paid)。
+- **價格**：只分兩種，可免費用 (Free) 和需付費 (Paid)。有免費版就算可免費用，即使也有付費方案。不顯示金額。
 - **在哪裡用**（可以多個）：網頁 (Web)、手機 App (Mobile)、電腦程式 (Desktop)、終端機 (Terminal)、其他 App 裡 (In other apps，例如 Messenger)。
 - 產品類型、價格、在哪裡用寫在 **各家 AI 清單**，由擁有者確認，不由 AI 每週猜；有變動時走 **產品提議**。
 

@@ -137,7 +137,6 @@
                 "pricing": {
                   "enum": [
                     "free",
-                    "freemium",
                     "paid"
                   ]
                 },
