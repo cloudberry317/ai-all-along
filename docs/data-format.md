@@ -137,7 +137,8 @@
         {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "blurb": {"zh": "…", "en": "…"}, "rank": 1}
       ],
       "apps": [
-        {"id": "claude-code", "name": "Claude Code", "url": "https://…", "blurb": {"zh": "…", "en": "…"}, "is_new": false}
+        {"id": "claude-code", "name": "Claude Code", "url": "https://…", "type": "coding", "pricing": "paid",
+         "platforms": ["terminal", "desktop"], "blurb": {"zh": "…", "en": "…"}, "is_new": false}
       ]
     }
   ]
@@ -146,8 +147,17 @@
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
 - `models` 最多 5 個，從聊天排行自動取，同一個模型的不同思考模式只算一個；`rank` 是它在聊天排行的名次。沒有模型時是空陣列，網站不顯示這一區。
+- `type`、`pricing`、`platforms` 從 **各家 AI 清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
 - 介紹文字只在項目是新的或有重大更新時重寫，其他沿用上週。
+
+### 產品類型、價格、在哪裡用的 id
+
+| 欄位 | id → 中文 / English |
+| --- | --- |
+| `type` | `chat` 聊天助理 Chat、`social` 社群助理 Social、`coding` 寫程式 Coding、`work` 辦公助手 Work、`research` 搜尋研究 Research、`creative` 畫圖影片 Creative |
+| `pricing` | `free` 免費 Free、`freemium` 有免費方案 Free plan、`paid` 只有付費 Paid |
+| `platforms` | `web` 網頁 Web、`mobile` 手機 App Mobile、`desktop` 電腦程式 Desktop、`terminal` 終端機 Terminal、`in-app` 其他 App 裡 In other apps |
 
 ## AI 術語 `data/terms/latest.json`
 
@@ -192,6 +202,9 @@ companies:
       - id: claude-code
         name: Claude Code
         url: https://...
+        type: coding                       # 產品類型
+        pricing: paid                      # free / freemium / paid
+        platforms: [terminal, desktop]     # 在哪裡用
 
 # config/terms.yaml
 terms:

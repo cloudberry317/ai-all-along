@@ -85,8 +85,12 @@ _Avoid_: LLM、引擎
 一家 **公司** 推出、讓人直接打開來用的 AI 產品，例如 Claude Code、Gemini App、Antigravity。
 _Avoid_: 工具、Tool、服務
 
+**產品類型 (App Type)**:
+**產品** 的分類，共 6 種，依顯示順序：聊天助理 (Chat)、社群助理 (Social)、寫程式 (Coding)、辦公助手 (Work)、搜尋研究 (Research)、畫圖影片 (Creative)。一個產品只標一種。
+_Avoid_: 工具類別、產品分類（和 **新聞類別** 混淆）
+
 **各家 AI 清單 (Maker List)**:
-放在 repo 裡、決定 **各家 AI** 要介紹哪些 **公司** 與 **產品** 的名單（`config/tools.yaml`）。**模型** 不寫在清單裡，每週從排行自動取。
+放在 repo 裡、決定 **各家 AI** 要介紹哪些 **公司** 與 **產品**，以及每個產品的 **產品類型**、價格、在哪裡用的名單（`config/tools.yaml`）。**模型** 不寫在清單裡，每週從排行自動取。
 _Avoid_: 工具清單、Tool List
 
 **術語清單 (Term List)**:

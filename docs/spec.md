@@ -82,7 +82,22 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 - 依 **公司** 分組，標題顯示品牌名，例如「Claude（Anthropic）」。
 - 每家公司底下分兩區：
   - **模型**（Models）：每週自動從 Arena 聊天排行取這家公司名次最好的模型，最多 5 個；同一個模型的不同思考模式只算一個。不到 5 個就照實際顯示，沒有就不顯示這一區。模型旁顯示名次。
-  - **產品**（Apps）：例如 Claude、Claude Code、Gemini App。
+  - **產品**（Apps）：例如 Claude、Claude Code、Gemini App。每個產品顯示：名稱（連到官方網站）、**產品類型**、價格、在哪裡用、一句介紹；這週剛加入的標「本週新加入」。
+- 頁面上方可以依 **產品類型** 篩選，一次看各家同類的產品；篩選時公司分組不變，沒有符合產品的公司就不顯示。
+- **產品類型**（一個產品只標最主要的一種，依顯示順序）：
+
+| 中文 | English | 例子 |
+| --- | --- | --- |
+| 聊天助理 | Chat | ChatGPT、Claude、Gemini App |
+| 社群助理 | Social | 放在社群或通訊軟體裡的 AI，例如 Meta 的 Muse |
+| 寫程式 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot |
+| 辦公助手 | Work | Microsoft Copilot |
+| 搜尋研究 | Research | Perplexity、NotebookLM |
+| 畫圖影片 | Creative | Sora |
+
+- **價格**：免費 (Free)、有免費方案 (Free plan)、只有付費 (Paid)。
+- **在哪裡用**（可以多個）：網頁 (Web)、手機 App (Mobile)、電腦程式 (Desktop)、終端機 (Terminal)、其他 App 裡 (In other apps，例如 Messenger)。
+- 產品類型、價格、在哪裡用寫在 **各家 AI 清單**，由擁有者確認，不由 AI 每週猜；有變動時走 **產品提議**。
 - 要介紹哪些公司、產品，由 repo 內的 **各家 AI 清單** 決定。
 - 不另外列 API、MCP 這類開發者功能（2026-12-11 決定，避免和 **AI 術語** 重複）；這些名詞只在 AI 術語頁解釋。
 - 介紹文字只在項目是新的、或新聞提到它有重大更新時才重寫，其他沿用上週的文字。

@@ -43,7 +43,10 @@
               "required": [
                 "id",
                 "name",
-                "url"
+                "url",
+                "type",
+                "pricing",
+                "platforms"
               ],
               "additionalProperties": false,
               "properties": {
@@ -57,6 +60,37 @@
                 "url": {
                   "type": "string",
                   "pattern": "^https://"
+                },
+                "type": {
+                  "enum": [
+                    "chat",
+                    "social",
+                    "coding",
+                    "work",
+                    "research",
+                    "creative"
+                  ]
+                },
+                "pricing": {
+                  "enum": [
+                    "free",
+                    "freemium",
+                    "paid"
+                  ]
+                },
+                "platforms": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "web",
+                      "mobile",
+                      "desktop",
+                      "terminal",
+                      "in-app"
+                    ]
+                  }
                 }
               }
             }

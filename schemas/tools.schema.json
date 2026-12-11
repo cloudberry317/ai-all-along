@@ -76,7 +76,10 @@
                 "name",
                 "url",
                 "blurb",
-                "is_new"
+                "is_new",
+                "type",
+                "pricing",
+                "platforms"
               ],
               "additionalProperties": false,
               "properties": {
@@ -96,6 +99,37 @@
                 },
                 "is_new": {
                   "type": "boolean"
+                },
+                "type": {
+                  "enum": [
+                    "chat",
+                    "social",
+                    "coding",
+                    "work",
+                    "research",
+                    "creative"
+                  ]
+                },
+                "pricing": {
+                  "enum": [
+                    "free",
+                    "freemium",
+                    "paid"
+                  ]
+                },
+                "platforms": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "web",
+                      "mobile",
+                      "desktop",
+                      "terminal",
+                      "in-app"
+                    ]
+                  }
                 }
               }
             }
