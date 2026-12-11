@@ -1,0 +1,641 @@
+{
+  "generated_at": "2026-12-13T23:40:00Z",
+  "companies": [
+    {
+      "id": "anthropic",
+      "brand": "Claude",
+      "company": "Anthropic",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "blurb": {
+            "zh": "目前最強的 Claude 模型，擅長寫程式與複雜任務。",
+            "en": "Claude's strongest model, great at coding and complex tasks."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 1
+            },
+            {
+              "board": "agents",
+              "rank": 1
+            },
+            {
+              "board": "coding",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "blurb": {
+            "zh": "速度與能力平衡的 Claude 模型，適合日常工作。",
+            "en": "A balanced Claude model for everyday work."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 6
+            },
+            {
+              "board": "agents",
+              "rank": 4
+            },
+            {
+              "board": "coding",
+              "rank": 4
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "Anthropic 的 AI 聊天助理，擅長寫作、整理長文件和分析資料。",
+            "en": "Anthropic's AI chat assistant, good at writing, long documents and analysis."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "要寫長文、整理資料的人",
+              "en": "People who write and organize long documents"
+            },
+            "highlight": {
+              "zh": "長文件理解強，寫作自然",
+              "en": "Strong with long documents, natural writing"
+            }
+          }
+        },
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "type": "coding",
+          "pricing": "paid",
+          "platforms": [
+            "terminal",
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
+            "en": "A coding tool where AI reads and edits your whole code project."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想讓 AI 改整個專案的開發者",
+              "en": "Developers who want AI to change a whole project"
+            },
+            "highlight": {
+              "zh": "在終端機裡直接讀懂並修改專案",
+              "en": "Reads and edits the project right in the terminal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "brand": "Gemini",
+      "company": "Google",
+      "models": [
+        {
+          "id": "veo-4",
+          "name": "Veo 4",
+          "blurb": {
+            "zh": "Google 的影片模型，可以產生帶聲音的短片。",
+            "en": "Google's video model that makes short clips with sound."
+          },
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "blurb": {
+            "zh": "Google 的旗艦模型，什麼都能做，還能看圖、聽音。",
+            "en": "Google's flagship model that handles text, images and audio."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 2
+            },
+            {
+              "board": "agents",
+              "rank": 3
+            },
+            {
+              "board": "coding",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "id": "imagen-5",
+          "name": "Imagen 5",
+          "blurb": {
+            "zh": "Google 的畫圖模型，擅長照片般的真實感。",
+            "en": "Google's image model, strong at photo-realism."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "blurb": {
+            "zh": "Google 的輕量模型，速度快、價格低。",
+            "en": "Google's lightweight model: fast and cheap."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 5
+            },
+            {
+              "board": "coding",
+              "rank": 5
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "blurb": {
+            "zh": "Google 的 AI 聊天助理，可以搭配 Gmail、雲端硬碟等 Google 服務使用。",
+            "en": "Google's AI chat assistant that works with Gmail, Drive and other Google services."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Google 服務的人",
+              "en": "Heavy Google users"
+            },
+            "highlight": {
+              "zh": "和 Gmail、雲端硬碟整合",
+              "en": "Works with Gmail and Google Drive"
+            }
+          }
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity",
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理人同時幫你做事。",
+            "en": "Google's AI coding tool where several AI agents can work for you at once."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想同時指揮多個 AI 的開發者",
+              "en": "Developers who direct several AIs at once"
+            },
+            "highlight": {
+              "zh": "一個畫面管理多個 AI 代理人",
+              "en": "Manages several AI agents in one place"
+            }
+          }
+        },
+        {
+          "id": "notebooklm",
+          "name": "NotebookLM",
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "blurb": {
+            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
+            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
+          },
+          "is_new": true,
+          "compare": {
+            "best_for": {
+              "zh": "想整理自己資料的學生和上班族",
+              "en": "Students and workers organizing their own material"
+            },
+            "highlight": {
+              "zh": "只根據你上傳的資料回答",
+              "en": "Answers only from the sources you upload"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "brand": "ChatGPT",
+      "company": "OpenAI",
+      "models": [
+        {
+          "id": "gpt-image-3",
+          "name": "GPT Image 3",
+          "blurb": {
+            "zh": "OpenAI 的畫圖模型，圖中文字也寫得清楚。",
+            "en": "OpenAI's image model with crisp text inside images."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "id": "gpt-6",
+          "name": "GPT-6",
+          "blurb": {
+            "zh": "OpenAI 的旗艦模型，推理和長任務都很強。",
+            "en": "OpenAI's flagship model, strong at reasoning and long tasks."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 3
+            },
+            {
+              "board": "agents",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "gpt-6-codex",
+          "name": "GPT-6 Codex",
+          "blurb": {
+            "zh": "OpenAI 專門寫程式的模型版本。",
+            "en": "OpenAI's coding-focused model."
+          },
+          "ranks": [
+            {
+              "board": "coding",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "sora-3",
+          "name": "Sora 3",
+          "blurb": {
+            "zh": "OpenAI 的影片模型，畫面連貫自然。",
+            "en": "OpenAI's video model with smooth, coherent scenes."
+          },
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 2
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "OpenAI 的 AI 聊天助理，使用人數最多，功能也最齊全。",
+            "en": "OpenAI's AI chat assistant, the most widely used and most full-featured."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "什麼都想問的人",
+              "en": "People who want to ask anything"
+            },
+            "highlight": {
+              "zh": "功能最齊全，用的人最多",
+              "en": "Most features and most users"
+            }
+          }
+        },
+        {
+          "id": "codex",
+          "name": "Codex",
+          "type": "coding",
+          "pricing": "paid",
+          "platforms": [
+            "terminal",
+            "web",
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理人完成。",
+            "en": "OpenAI's AI coding tool that hands coding tasks to an AI agent."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想把工作整包交給 AI 的開發者",
+              "en": "Developers who hand whole tasks to AI"
+            },
+            "highlight": {
+              "zh": "可以在雲端同時跑多個工作",
+              "en": "Runs several tasks at once in the cloud"
+            }
+          }
+        },
+        {
+          "id": "sora",
+          "name": "Sora",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "blurb": {
+            "zh": "OpenAI 用文字或圖片產生短影片的工具。",
+            "en": "OpenAI's tool for making short videos from text or images."
+          },
+          "is_new": false
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "brand": "Meta AI",
+      "company": "Meta",
+      "models": [
+        {
+          "id": "llama-5",
+          "name": "Llama 5",
+          "blurb": {
+            "zh": "Meta 的開放模型，可以下載後自己架設。",
+            "en": "Meta's open model that you can download and self-host."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 7
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "id": "meta-ai",
+          "name": "Meta AI",
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "in-app"
+          ],
+          "blurb": {
+            "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
+            "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Facebook、Instagram、WhatsApp 的人",
+              "en": "People who already use Facebook, Instagram or WhatsApp"
+            },
+            "highlight": {
+              "zh": "不用另外裝 App，在聊天軟體裡就能問",
+              "en": "No extra app needed: ask right inside your chat apps"
+            }
+          }
+        },
+        {
+          "id": "muse",
+          "name": "Muse",
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "mobile",
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "Meta 的個人 AI 助理 App，可以幫你處理行程、訊息和日常代辦事情。",
+            "en": "Meta's personal AI assistant app that helps with plans, messages and everyday tasks."
+          },
+          "is_new": true,
+          "compare": {
+            "best_for": {
+              "zh": "想要 AI 幫忙安排日常事情的人",
+              "en": "People who want AI help with everyday plans"
+            },
+            "highlight": {
+              "zh": "獨立的 App，專門幫你處理行程和代辦事項",
+              "en": "A standalone app focused on your plans and to-dos"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "brand": "Grok",
+      "company": "xAI",
+      "models": [
+        {
+          "id": "grok-5",
+          "name": "Grok 5",
+          "blurb": {
+            "zh": "xAI 的旗艦模型，可以即時讀取 X 上的內容。",
+            "en": "xAI's flagship model with live access to posts on X."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 4
+            },
+            {
+              "board": "agents",
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "id": "grok-imagine-2",
+          "name": "Grok Imagine 2",
+          "blurb": {
+            "zh": "xAI 的畫圖模型，風格多變。",
+            "en": "xAI's image model with a wide range of styles."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 4
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "id": "grok-app",
+          "name": "Grok",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "blurb": {
+            "zh": "xAI 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
+            "en": "xAI's AI chat assistant with access to real-time posts on X (formerly Twitter)."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想追 X 上即時話題的人",
+              "en": "People who follow real-time topics on X"
+            },
+            "highlight": {
+              "zh": "能看 X 的即時內容",
+              "en": "Sees real-time posts on X"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "brand": "DeepSeek",
+      "company": "DeepSeek",
+      "models": [],
+      "apps": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "blurb": {
+            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
+            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
+          },
+          "is_new": false
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "brand": "Copilot",
+      "company": "Microsoft",
+      "models": [],
+      "apps": [
+        {
+          "id": "copilot",
+          "name": "Copilot",
+          "type": "work",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "blurb": {
+            "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
+            "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
+          },
+          "is_new": false
+        },
+        {
+          "id": "github-copilot",
+          "name": "GitHub Copilot",
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "desktop",
+            "web"
+          ],
+          "blurb": {
+            "zh": "在寫程式時即時提供建議、幫忙完成程式碼的 AI 助手。",
+            "en": "An AI helper that suggests and completes code as you write."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想邊寫邊得到建議的開發者",
+              "en": "Developers who want suggestions as they type"
+            },
+            "highlight": {
+              "zh": "直接裝在常用的程式編輯器裡",
+              "en": "Built into popular code editors"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "brand": "Perplexity",
+      "company": "Perplexity",
+      "models": [],
+      "apps": [
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "blurb": {
+            "zh": "會先上網搜尋、再附上來源回答問題的 AI 搜尋引擎。",
+            "en": "An AI search engine that searches the web and answers with sources."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想快速查資料、看來源的人",
+              "en": "People who want quick answers with sources"
+            },
+            "highlight": {
+              "zh": "每個回答都附上來源連結",
+              "en": "Every answer links its sources"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
