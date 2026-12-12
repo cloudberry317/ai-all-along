@@ -25,13 +25,15 @@
 | 左側欄／柔和區塊底色 | `--sidebar-bg` | `#E9DDD2` |
 | 滑過微底色 | `--tint` | `#DFD0C3` |
 | 主文字（深可可炭） | `--ink` | `#261D20` |
-| 次要文字 | `--ink-secondary` | `#5B4C50` |
-| 輔助說明文字 | `--ink-muted` | `#8A7A7F` |
+| 次要文字 | `--ink-secondary` | `#4A3C40` |
+| 輔助說明文字 | `--ink-muted` | `#65575C` |
 | 極細分隔線 | `--hairline` | `rgba(38, 29, 32, 0.10)` |
-| 主強調色（霧感玫瑰粉） | `--accent` | `#B84D69` |
+| 主強調色（霧感玫瑰粉） | `--accent` | `#9B3650` |
 | 強調淺底（排行 #1 等） | `--accent-soft` | `#EDD6DC` |
 | 強調色底上的反白字 | `--accent-ink` | `#FFFFFF` |
 | 排行上升／下降 | `--up` / `--down` | `#257354` / `#B64242` |
+
+淺色的 `--ink-muted`、`--accent` 和深色的 `--ink-muted` 在 2026-12-12（PR #72）為了符合 WCAG AA 對比度而調深／調亮；淺色 `--ink-secondary` 同時再調深一點，和 `--ink-muted` 拉開層次。
 
 ### 深色模式：黑金（Obsidian & Champagne Gold）
 
@@ -42,7 +44,7 @@
 | 滑過微底色 | `--tint` | `#22201C` |
 | 主文字（象牙白） | `--ink` | `#F5F1E8` |
 | 次要文字 | `--ink-secondary` | `#B9B1A3` |
-| 輔助說明文字 | `--ink-muted` | `#827A6E` |
+| 輔助說明文字 | `--ink-muted` | `#948C7F` |
 | 淡金細分隔線 | `--hairline` | `rgba(212, 175, 106, 0.14)` |
 | 主強調色（低調香檳金） | `--accent` | `#D4AF6A` |
 | 強調淺底（排行 #1 等） | `--accent-soft` | `rgba(212, 175, 106, 0.13)` |
