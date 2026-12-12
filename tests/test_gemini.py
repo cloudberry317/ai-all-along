@@ -74,6 +74,8 @@ def env(monkeypatch):
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
     monkeypatch.delenv("GEMINI_MIN_INTERVAL", raising=False)
     monkeypatch.delenv("GEMINI_USAGE_LOG", raising=False)
+    # 大部分測試只看單一模型的行為；備援模型的測試自己再打開。
+    monkeypatch.setenv("GEMINI_FALLBACK_MODEL", "none")
     clock = FakeClock()
     monkeypatch.setattr(gemini, "_clock", clock.clock)
     monkeypatch.setattr(gemini, "_sleep", clock.sleep)
@@ -212,3 +214,84 @@ def test_usage_is_recorded(env, monkeypatch, tmp_path):
     lines = [json.loads(x) for x in log_file.read_text(encoding="utf-8").splitlines()]
     assert [x["total_tokens"] for x in lines] == [15, 150]
     assert all(SECRET not in x for x in log_file.read_text(encoding="utf-8").splitlines())
+
+
+DAILY = "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+
+
+@pytest.fixture
+def with_fallback(env, monkeypatch):
+    monkeypatch.delenv("GEMINI_FALLBACK_MODEL")
+    return env
+
+
+def model_of(call):
+    return call["url"].rsplit("/models/", 1)[1].split(":")[0]
+
+
+def test_daily_quota_switches_to_fallback(with_fallback):
+    use, clock = with_fallback
+    session = use([quota_error(DAILY), ok({"a": 1})])
+    assert gemini.generate_json("x") == {"a": 1}
+    assert [model_of(c) for c in session.calls] == [gemini.DEFAULT_MODEL, gemini.DEFAULT_FALLBACK_MODEL]
+
+
+def test_exhausted_model_is_skipped_on_later_calls(with_fallback):
+    use, _ = with_fallback
+    session = use([quota_error(DAILY), ok({}), ok({"b": 2})])
+    gemini.generate_json("a")
+    assert gemini.generate_json("b") == {"b": 2}
+    assert model_of(session.calls[-1]) == gemini.DEFAULT_FALLBACK_MODEL
+    assert len(session.calls) == 3
+
+
+def test_both_models_exhausted_raises_quota_error(with_fallback):
+    use, _ = with_fallback
+    session = use([quota_error(DAILY), quota_error(DAILY)])
+    with pytest.raises(gemini.QuotaExhaustedError):
+        gemini.generate_json("a")
+    with pytest.raises(gemini.QuotaExhaustedError):
+        gemini.generate_json("b")  # 不再呼叫 API
+    assert len(session.calls) == 2
+
+
+def test_repeated_server_errors_switch_to_fallback(with_fallback):
+    use, clock = with_fallback
+    unavailable = FakeResponse(503, {"error": {"status": "UNAVAILABLE"}})
+    session = use([unavailable] * gemini.MAX_ATTEMPTS + [ok({"c": 3})])
+    assert gemini.generate_json("x") == {"c": 3}
+    assert model_of(session.calls[-1]) == gemini.DEFAULT_FALLBACK_MODEL
+    assert len(session.calls) == gemini.MAX_ATTEMPTS + 1
+    assert [s for s in clock.sleeps if s >= gemini.BACKOFF_BASE][:3] == [15, 30, 60]
+
+
+def test_server_errors_on_both_models_is_not_quota_error(with_fallback):
+    use, _ = with_fallback
+    session = use([FakeResponse(503, {})] * (2 * gemini.MAX_ATTEMPTS))
+    with pytest.raises(gemini.GeminiError) as info:
+        gemini.generate_json("x")
+    assert not isinstance(info.value, gemini.QuotaExhaustedError)
+    assert len(session.calls) == 2 * gemini.MAX_ATTEMPTS
+
+
+def test_missing_model_switches_without_retry(with_fallback):
+    use, _ = with_fallback
+    session = use([FakeResponse(404, {"error": {"status": "NOT_FOUND"}}), ok({"d": 4})])
+    assert gemini.generate_json("x") == {"d": 4}
+    assert len(session.calls) == 2
+
+
+def test_client_error_does_not_use_fallback(with_fallback):
+    use, _ = with_fallback
+    session = use([FakeResponse(400, {"error": {"status": "INVALID_ARGUMENT"}})])
+    with pytest.raises(gemini.GeminiError):
+        gemini.generate_json("x")
+    assert len(session.calls) == 1
+
+
+def test_fallback_model_from_env(with_fallback, monkeypatch):
+    use, _ = with_fallback
+    monkeypatch.setenv("GEMINI_FALLBACK_MODEL", "gemini-backup")
+    session = use([quota_error(DAILY), ok({})])
+    gemini.generate_json("x")
+    assert model_of(session.calls[-1]) == "gemini-backup"
