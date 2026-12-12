@@ -1,0 +1,173 @@
+"""每週排程的進入點：本週焦點 → 模型排行 → 各家 AI → AI 術語 → 寫檔。
+
+用法：
+    python scripts/run_weekly.py --data-dir <資料夾> [--now 2026-12-13T23:20:00Z]
+
+<資料夾> 是 data 資料夾（排程會指到 content 分支的 data/，見 ADR 0007），會讀寫：
+- `highlights/YYYY-Www.json`、`highlights/latest.json`（讀 `brief/` 過去 7 天的每日精選）
+- `ranking/YYYY-Www.json`、`ranking/latest.json`
+- `tools/latest.json`
+- `terms/latest.json`
+
+每一步各自處理：某一步失敗（Gemini 出錯、額度用完、資料異常、不符合 schema）時，
+那一塊一個檔案都不寫，保留上次的內容，其他步驟照常。
+- 本週焦點一則都沒有（例如還沒有每日精選）時不覆寫，不算失敗。
+- 各家 AI、AI 術語在資料夾裡還沒有檔案時從起始內容（data/seed/）產生，網站才不會停在「準備中」。
+- 模型排行失敗時，各家 AI 的模型沿用上一次的內容。
+
+日期和 ISO 週次一律用台灣時間（Asia/Taipei）算。
+結束碼：0 每一步都成功；1 有步驟失敗（其他步驟的檔案已寫入，排程仍要把它們存起來）；2 每一步都失敗。
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import logging
+import os
+import pathlib
+import sys
+from collections.abc import Callable
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import make_highlights  # noqa: E402
+import make_ranking  # noqa: E402
+import make_terms  # noqa: E402
+import make_tools  # noqa: E402
+from lib import gemini  # noqa: E402
+
+log = logging.getLogger("run_weekly")
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SCHEMAS = ROOT / "schemas"
+
+EXIT_OK, EXIT_PARTIAL, EXIT_ERROR = 0, 1, 2
+
+
+class _Skip(Exception):
+    """這一步沒有新內容可寫（不算失敗）。"""
+
+
+def run_weekly(
+    data_dir,
+    now: dt.datetime | None = None,
+    *,
+    ranking_loader: Callable | None = None,
+    tools_path: pathlib.Path = make_tools.DEFAULT_TOOLS,
+    terms_path: pathlib.Path = make_terms.DEFAULT_TERMS,
+    tools_seed: pathlib.Path = make_tools.DEFAULT_SEED,
+    terms_seed: pathlib.Path = make_terms.DEFAULT_SEED,
+) -> int:
+    """跑一次每週流程；回傳結束碼。"""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    data_dir = pathlib.Path(data_dir)
+    week = make_ranking.tw_week(now)
+    state: dict = {"ranking": None}
+
+    def highlights():
+        items = make_highlights.load_recent_items(data_dir / "brief", now)
+        data = make_highlights.make_highlights(items, now=now)
+        if data is None:
+            raise _Skip("沒有可用的本週焦點")
+        _save(data_dir, "highlights", data, [f"{week}.json", "latest.json"])
+        return len(data["items"])
+
+    def ranking():
+        prev = _read(data_dir / "ranking" / "latest.json")
+        data = make_ranking.make_ranking(loader=ranking_loader, prev_ranking=prev, now=now)
+        _save(data_dir, "ranking", data, [f"{week}.json", "latest.json"])
+        state["ranking"] = data
+        return len(data["boards"])
+
+    def tools():
+        data = make_tools.make_tools(
+            make_tools.load_tool_list(tools_path),
+            ranking=state["ranking"],
+            prev=data_dir / "tools" / "latest.json",
+            seed_path=tools_seed,
+            briefs=make_tools.load_recent_briefs(data_dir / "brief", now),
+            now=now,
+        )
+        if data is None:
+            raise ValueError("各家 AI 清單是空的")
+        _save(data_dir, "tools", data, ["latest.json"])
+        return len(data["companies"])
+
+    def terms():
+        data = make_terms.make_terms(
+            make_terms.load_term_list(terms_path),
+            prev_terms=data_dir / "terms" / "latest.json",
+            seed_path=terms_seed,
+            now=now,
+        )
+        if data is None:
+            raise ValueError("術語清單是空的")
+        _save(data_dir, "terms", data, ["latest.json"])
+        return len(data["terms"])
+
+    steps = [("本週焦點", highlights), ("模型排行", ranking), ("各家 AI", tools), ("AI 術語", terms)]
+    failed = []
+    for name, step in steps:
+        try:
+            count = step()
+            log.info("%s：已寫入（%d 項）", name, count)
+        except _Skip as e:
+            log.warning("%s：%s，保留上次的內容", name, e)
+        except Exception as e:  # 任何失敗都只影響這一塊
+            log.error("%s 失敗，保留上次的內容：%s: %s", name, type(e).__name__, e)
+            failed.append(name)
+
+    if not failed:
+        return EXIT_OK
+    if len(failed) == len(steps):
+        return EXIT_ERROR
+    log.warning("這些步驟失敗：%s", "、".join(failed))
+    return EXIT_PARTIAL
+
+
+def _read(path: pathlib.Path) -> dict | None:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        log.warning("讀不到 %s：%s", path, e)
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _save(data_dir: pathlib.Path, kind: str, data: dict, names: list[str]) -> None:
+    """先檢查 schema，再用暫存檔換名寫入；latest.json 最後寫。"""
+    schema = json.loads((SCHEMAS / f"{kind}.schema.json").read_text(encoding="utf-8"))
+    errors = [e.message for e in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(data)]
+    if errors:
+        raise ValueError(f"{kind} 不符合 schema：" + "；".join(errors[:3]))
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    folder = data_dir / kind
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        tmp = folder / f".{name}.tmp"
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, folder / name)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Run the weekly pipeline: highlights, rankings, AI Makers, AI Terms.")
+    p.add_argument("--data-dir", required=True, help="讀寫的 data 資料夾")
+    p.add_argument("--ranking-input-dir", help="離線測試用：從本機目錄讀 Arena 各子集 <subset>.json")
+    p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")
+    args = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else None
+    loader = make_ranking._load_dir_loader(pathlib.Path(args.ranking_input_dir)) if args.ranking_input_dir else None
+    code = run_weekly(args.data_dir, now, ranking_loader=loader)
+    log.info("Gemini 用量：%s", gemini.usage_summary())
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
