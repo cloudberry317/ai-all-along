@@ -19,7 +19,7 @@ from lib import gemini  # noqa: E402
 NOW = dt.datetime(2026, 12, 13, 23, 20, tzinfo=dt.timezone.utc)
 WEEK = "2026-W51"
 FIXTURES = ROOT / "tests" / "fixtures" / "ranking"
-LOADER = make_ranking._load_dir_loader(FIXTURES)
+LOADER = make_ranking.load_dir_loader(FIXTURES)
 
 
 def text(s):
@@ -153,3 +153,17 @@ def test_cli(fake_gemini, tmp_path):
                             "--now", "2026-12-13T23:20:00Z"])
     assert code == 0
     valid("tools", tmp_path / "tools" / "latest.json")
+
+
+def test_highlights_skipped_and_rest_failing_returns_error(monkeypatch, tmp_path):
+    import make_terms
+    import make_tools
+
+    def broken(subset):
+        raise make_ranking.RankingError("Arena 資料異常")
+
+    monkeypatch.setattr(make_tools, "make_tools", lambda *a, **k: None)
+    monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: None)
+    # 沒有每日精選 → 本週焦點略過（不算失敗），其他三步都失敗 → 一塊都沒寫入
+    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)
+    assert code == run_weekly.EXIT_ERROR

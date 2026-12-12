@@ -39,12 +39,6 @@
   transition: color 0.15s ease;
 }
 
-.highlights-list .teaser {
-  font-size: 13.5px;
-  color: var(--ink-secondary);
-  font-weight: 400;
-}
-
 /* News Items (新聞條目) */
 .news-item {
   padding: 22px 0;

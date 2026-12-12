@@ -119,6 +119,35 @@ export function formatDate(isoDate, lang = "zh") {
   return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
 }
 
+/** ISO 週「2026-W50」→「2026 年第 50 週」/「Week 50, 2026」；格式不對就原樣回傳。 */
+export function formatWeek(isoWeek, lang = "zh") {
+  const m = typeof isoWeek === "string" ? /^(\d{4})-W(\d{2})$/.exec(isoWeek) : null;
+  if (!m) return typeof isoWeek === "string" ? isoWeek : "";
+  const [y, w] = [Number(m[1]), Number(m[2])];
+  return lang === "zh" ? `${y} 年第 ${w} 週` : `Week ${w}, ${y}`;
+}
+
+/** UTC 時間（generated_at）→ 台灣日期的好讀寫法；格式不對就回傳空字串。 */
+export function formatTaipeiDate(isoDateTime, lang = "zh") {
+  const d = typeof isoDateTime === "string" ? new Date(isoDateTime) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  const ymd = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(d);
+  return formatDate(ymd, lang);
+}
+
+/** 只接受 http(s) 網址，其他回傳 null。 */
+export function sanitizeHttpUrl(rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function catName(catId, lang = "zh") {
   const found = CATEGORIES.find((c) => c.id === catId);
   return found ? found[lang] : catId;

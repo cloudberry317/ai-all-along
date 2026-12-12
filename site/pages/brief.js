@@ -49,6 +49,7 @@ export async function render(container, ctx) {
     TEASER_ICON_SVG,
     t,
     formatDate,
+    formatWeek,
     catName,
     sourceName,
   } = ctx.i18n;
@@ -84,7 +85,7 @@ export async function render(container, ctx) {
       <section class="highlights-block">
         <div class="sec-head">
           <h2 class="sec-title">${esc(copy.highlights)}</h2>
-          ${highlights.week ? `<span class="sec-meta">${esc(highlights.week)}</span>` : ""}
+          ${highlights.week ? `<span class="sec-meta">${esc(formatWeek(highlights.week, lang))}</span>` : ""}
         </div>
         <div class="highlights-list">
           ${highlights.items

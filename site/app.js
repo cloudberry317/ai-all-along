@@ -98,7 +98,8 @@ export function parseRoute(hash = window.location.hash) {
 
   const parts = raw.split("/").filter((seg, idx) => idx === 0 || seg !== "");
   const pageCandidate = parts[0] || "";
-  if (!VALID_SLUG_RE.test(pageCandidate)) {
+  if (!VALID_SLUG_RE.test(pageCandidate) || !KNOWN_PAGES.has(pageCandidate)) {
+    // 不認得的網址（例如 #/foo）回到首頁
     return { page: "home", subPath: "", segments: [] };
   }
 
@@ -132,28 +133,35 @@ function getEffectiveTheme() {
   return darkMedia.matches ? "dark" : "light";
 }
 
+// 深淺色按鈕的圖示用 SVG：「◐」等文字符號在某些字型下很小
+const THEME_ICONS = {
+  auto: '<svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
+  light: '<svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>',
+  dark: '<svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+};
+
 function applyTheme() {
   const root = document.documentElement;
   const controls = SHELL_I18N.controls;
 
-  let icon = "◐";
+  let icon = THEME_ICONS.auto;
   let label = t(controls.themeAuto, lang);
   if (themeMode === "auto") {
     root.removeAttribute("data-theme");
   } else if (themeMode === "light") {
     root.setAttribute("data-theme", "light");
-    icon = "☀";
+    icon = THEME_ICONS.light;
     label = t(controls.themeLight, lang);
   } else {
     root.setAttribute("data-theme", "dark");
-    icon = "☾";
+    icon = THEME_ICONS.dark;
     label = t(controls.themeDark, lang);
   }
 
   const deskThemeBtn = document.getElementById("desk-theme");
   const mobThemeBtn = document.getElementById("mob-theme");
   if (deskThemeBtn) {
-    deskThemeBtn.textContent = `${icon} ${label}`;
+    deskThemeBtn.innerHTML = `${icon}<span>${escapeHtml(label)}</span>`;
     deskThemeBtn.setAttribute("aria-label", `${t(controls.themeAria, lang)}: ${label}`);
   }
   if (mobThemeBtn) {

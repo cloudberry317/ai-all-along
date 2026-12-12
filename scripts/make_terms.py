@@ -80,25 +80,7 @@ def load_term_list(path: pathlib.Path = DEFAULT_TERMS) -> list[dict]:
     if not isinstance(raw_terms, list):
         log.warning("術語清單格式不對：%s", path)
         return []
-    terms: list[dict] = []
-    seen: set[str] = set()
-    for row in raw_terms:
-        if not isinstance(row, dict):
-            continue
-        term_id = row.get("id")
-        name = row.get("name")
-        if not isinstance(term_id, str) or not _ID_RE.match(term_id):
-            log.warning("略過不合法的術語 id：%r", term_id)
-            continue
-        if not isinstance(name, str) or not name.strip():
-            log.warning("略過沒有名稱的術語：%s", term_id)
-            continue
-        if term_id in seen:
-            log.warning("略過重複的術語 id：%s", term_id)
-            continue
-        seen.add(term_id)
-        terms.append({"id": term_id, "name": name.strip()})
-    return terms
+    return _normalize_term_list(raw_terms)
 
 
 def load_baseline(
@@ -213,6 +195,7 @@ def make_terms(
 
 
 def _normalize_term_list(raw_terms: list[dict]) -> list[dict]:
+    """檢查術語清單的每一列：id 合法、有名稱、不重複；不合格的略過並記錄警告。"""
     terms: list[dict] = []
     seen: set[str] = set()
     for row in raw_terms:
@@ -221,10 +204,13 @@ def _normalize_term_list(raw_terms: list[dict]) -> list[dict]:
         term_id = row.get("id")
         name = row.get("name")
         if not isinstance(term_id, str) or not _ID_RE.match(term_id):
+            log.warning("略過不合法的術語 id：%r", term_id)
             continue
         if not isinstance(name, str) or not name.strip():
+            log.warning("略過沒有名稱的術語：%s", term_id)
             continue
         if term_id in seen:
+            log.warning("略過重複的術語 id：%s", term_id)
             continue
         seen.add(term_id)
         terms.append({"id": term_id, "name": name.strip()})

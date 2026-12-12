@@ -65,6 +65,7 @@ export async function render(container, ctx) {
     ARENA_SOURCE,
     t,
     formatDate,
+    formatWeek,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const copy = RANKING_COPY[lang];
@@ -150,7 +151,7 @@ export async function render(container, ctx) {
   };
 
   const weekHtml = ranking?.week
-    ? `<span class="page-date">${esc(ranking.week)}</span>`
+    ? `<span class="page-date">${esc(formatWeek(ranking.week, lang))}</span>`
     : "";
 
   const tabsHtml = boards

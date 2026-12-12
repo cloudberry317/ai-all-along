@@ -40,32 +40,71 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-async function networkFirst(request) {
-  try {
-    const res = await fetch(request);
-    if (res.ok) {
-      try {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request.url, res.clone());
-      } catch {
-        // Ignore cache write errors (e.g. storage quota exceeded)
-      }
+const NETWORK_TIMEOUT_MS = 5000; // 網路太慢時先用快取，不讓離線備援等太久
+const MAX_CACHE_ENTRIES = 80; // 快取上限（核心檔案以外，舊的先刪）
+
+async function trimCache(cache) {
+  const keys = await cache.keys();
+  const core = new Set(CORE_ASSETS.map((p) => new URL(p, self.location.href).href));
+  const extra = keys.filter((req) => !core.has(req.url));
+  const overflow = extra.length - MAX_CACHE_ENTRIES;
+  for (let i = 0; i < overflow; i += 1) {
+    await cache.delete(extra[i]);
+  }
+}
+
+async function fetchAndCache(request) {
+  const res = await fetch(request);
+  if (res.ok) {
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request.url, res.clone());
+      await trimCache(cache);
+    } catch {
+      // Ignore cache write errors (e.g. storage quota exceeded)
     }
-    return res;
-  } catch {
+  }
+  return res;
+}
+
+async function offlineFallback(request) {
+  const cached = await caches.match(request.url);
+  if (cached) {
+    return cached;
+  }
+  if (request.mode === "navigate") {
+    const fallback =
+      (await caches.match("./index.html")) ||
+      (await caches.match("./"));
+    if (fallback) {
+      return fallback;
+    }
+  }
+  return Response.error();
+}
+
+async function networkFirst(request) {
+  const network = fetchAndCache(request);
+  let timer;
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(null), NETWORK_TIMEOUT_MS);
+  });
+  try {
+    const first = await Promise.race([network, timeout]);
+    if (first) {
+      return first;
+    }
+    // 網路超過時間還沒回來：有快取就先用快取，網路回來後照樣更新快取
     const cached = await caches.match(request.url);
     if (cached) {
+      network.catch(() => {});
       return cached;
     }
-    if (request.mode === "navigate") {
-      const fallback =
-        (await caches.match("./index.html")) ||
-        (await caches.match("./"));
-      if (fallback) {
-        return fallback;
-      }
-    }
-    return Response.error();
+    return await network;
+  } catch {
+    return offlineFallback(request);
+  } finally {
+    clearTimeout(timer);
   }
 }
 

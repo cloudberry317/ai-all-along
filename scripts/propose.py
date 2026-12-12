@@ -481,6 +481,7 @@ def filter_compare(rows: object, companies: list[dict]) -> list[dict]:
                     "name": name,
                     "mentions": mentions,
                     "reason": reason,
+                    "in_list": app_id_key in apps_by_id,
                 }
             )
         else:  # replace
@@ -626,6 +627,7 @@ def format_issue_body(
                 lines.append(
                     f"- [ ] **加入比較**｜{type_label}（`{item['type']}`）："
                     f"**{item['name']}**（id: `{item['app_id']}`，過去 30 天提到 {item['mentions']} 次）"
+                    + ("" if item.get("in_list", True) else "（尚未在各家 AI 清單，要和產品一起加入）")
                 )
             else:
                 lines.append(
@@ -702,6 +704,37 @@ def propose(
     )
 
 
+def _github_headers(token: str) -> dict:
+    return {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+
+def find_existing_issue(title: str, *, repo: str = DEFAULT_REPO) -> dict | None:
+    """找標題完全相同的清單提議 issue（開著或已關都算），避免同一週重跑時再開一張。"""
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("沒有設定環境變數 GITHUB_TOKEN")
+    url = f"{GITHUB_API_BASE}/repos/{repo}/issues"
+    params = {"state": "all", "labels": "proposal", "per_page": 100}
+    try:
+        resp = _session.get(url, headers=_github_headers(token), params=params, timeout=TIMEOUT)
+    except requests.RequestException as e:
+        raise RuntimeError(f"呼叫 GitHub API 失敗（{type(e).__name__}）") from None
+    if resp.status_code != 200:
+        raise RuntimeError(f"GitHub API 回覆錯誤 {resp.status_code}")
+    try:
+        rows = resp.json()
+    except ValueError:
+        return None
+    for row in rows if isinstance(rows, list) else []:
+        if isinstance(row, dict) and row.get("title") == title and "pull_request" not in row:
+            return row
+    return None
+
+
 def create_github_issue(
     title: str,
     body: str,
@@ -715,11 +748,7 @@ def create_github_issue(
         raise RuntimeError("沒有設定環境變數 GITHUB_TOKEN")
 
     url = f"{GITHUB_API_BASE}/repos/{repo}/issues"
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
+    headers = _github_headers(token)
     payload = {
         "title": title,
         "body": body,
@@ -795,6 +824,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"# {result.title}\n\n{result.body}", end="")
         return 0
 
+    existing = find_existing_issue(result.title, repo=repo)
+    if existing:
+        log.info("這週的清單提議已經有 issue #%s，不再開新的", existing.get("number"))
+        return 0
     issue = create_github_issue(result.title, result.body, repo=repo)
     log.info(
         "已建立清單提議 issue #%s：%s",

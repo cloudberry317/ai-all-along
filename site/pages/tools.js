@@ -63,31 +63,6 @@ function sortRanks(ranks) {
   });
 }
 
-function bindTablistKeyboard(tablist, selector, ctx) {
-  if (!tablist) return;
-  if (typeof ctx?.bindTablist === "function") {
-    ctx.bindTablist(tablist, selector);
-    return;
-  }
-  tablist.addEventListener("keydown", (event) => {
-    const tabs = [...tablist.querySelectorAll(selector)];
-    const idx = tabs.indexOf(document.activeElement);
-    if (idx === -1 || tabs.length === 0) return;
-
-    let nextIdx = -1;
-    if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
-    else if (event.key === "Home") nextIdx = 0;
-    else if (event.key === "End") nextIdx = tabs.length - 1;
-
-    if (nextIdx !== -1) {
-      event.preventDefault();
-      tabs[nextIdx].focus();
-      tabs[nextIdx].click();
-    }
-  });
-}
-
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const {
@@ -99,15 +74,13 @@ export async function render(container, ctx) {
     platformsText,
     formatModelRanks,
     companyTitle,
+    formatTaipeiDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const copy = TOOLS_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.tools, lang);
 
-  const [tools, ranking] = await Promise.all([
-    ctx.fetchData("tools"),
-    ctx.fetchData("ranking"),
-  ]);
+  const tools = await ctx.fetchData("tools");
   if (ctx.isStale()) return;
 
   const companies = Array.isArray(tools?.companies) ? tools.companies.filter(Boolean) : [];
@@ -140,9 +113,9 @@ export async function render(container, ctx) {
   let activeMobTab = savedState.mobTab;
   let activeAppType = savedState.appType;
 
-  const weekHtml = ranking?.week
-    ? `<span class="page-date">${esc(ranking.week)}</span>`
-    : "";
+  // 頁首日期用各家 AI 自己的更新時間（台灣日期），不用模型排行的週次
+  const updatedText = formatTaipeiDate(tools?.generated_at, lang);
+  const weekHtml = updatedText ? `<span class="page-date">${esc(updatedText)}</span>` : "";
 
   const dot = lang === "zh" ? "・" : "·";
 
@@ -435,12 +408,12 @@ export async function render(container, ctx) {
       appsScroll.scrollTop = 0;
     });
 
-    bindTablistKeyboard(filterBar, ".filter-btn[data-app-type]", ctx);
+    if (filterBar) ctx.bindTablist(filterBar, ".filter-btn[data-app-type]");
   };
 
   bindFilterHandlers();
-  bindTablistKeyboard(deskTabs, ".board-tab[data-makers-desk]", ctx);
-  bindTablistKeyboard(mobTabs, ".board-tab[data-makers-mob]", ctx);
+  if (deskTabs) ctx.bindTablist(deskTabs, ".board-tab[data-makers-desk]");
+  if (mobTabs) ctx.bindTablist(mobTabs, ".board-tab[data-makers-mob]");
 
   if (deskTabs && panel) {
     deskTabs.addEventListener("click", (event) => {
