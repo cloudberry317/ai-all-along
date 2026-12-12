@@ -1,0 +1,137 @@
+"""scripts/make_brief.py 的單元測試：不連網，Gemini 用假的回覆。"""
+import datetime as dt
+import json
+import pathlib
+import sys
+
+import pytest
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import make_brief  # noqa: E402
+from lib import gemini  # noqa: E402
+
+# 台灣時間 2026-12-12 07:00（UTC 前一天 23:00）
+NOW = dt.datetime(2026, 12, 11, 23, 0, tzinfo=dt.timezone.utc)
+SCHEMA = json.loads((ROOT / "schemas" / "brief.schema.json").read_text(encoding="utf-8"))
+INFO = {"openai": {"name": "OpenAI", "lang": "en"}, "ithome": {"name": "iThome", "lang": "zh-TW"}}
+
+
+def art(n, source="openai", url=None):
+    return {"title": f"Article {n} {{x}}", "url": url or f"https://example.com/{n}",
+            "source": source, "published": "2026-12-11T10:00:00Z", "summary": f"Summary {n}"}
+
+
+def text(s):
+    return {"zh": f"{s} 中文", "en": f"{s} English"}
+
+
+def row(ref, category="models", **extra):
+    return {"ref": ref, "category": category, "title": text("標題"),
+            "teaser": text("亮點"), "summary": text("摘要"), **extra}
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    calls = []
+
+    def install(reply):
+        def gen(prompt, **kwargs):
+            calls.append({"prompt": prompt, **kwargs})
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        monkeypatch.setattr(gemini, "generate_json", gen)
+        return calls
+    return install
+
+
+def run(articles, reply, fake):
+    calls = fake(reply)
+    return make_brief.make_brief(articles, now=NOW, source_info=INFO), calls
+
+
+def test_output_passes_schema_and_uses_taiwan_date(fake):
+    articles = [art(1), art(2, "ithome"), art(3)]
+    res, calls = run(articles, {"items": [row("a2", "products", related=["a3"]), row("a1")]}, fake)
+    errors = list(Draft202012Validator(SCHEMA, format_checker=FormatChecker()).iter_errors(res.data))
+    assert errors == []
+    assert res.data["date"] == "2026-12-12"
+    assert res.data["generated_at"] == "2026-12-11T23:00:00Z"
+    assert [i["id"] for i in res.data["items"]] == ["ithome-2026-12-12-1", "openai-2026-12-12-1"]
+    first = res.data["items"][0]
+    assert first["url"] == "https://example.com/2" and first["source"] == "ithome"
+    assert first["published_at"] == "2026-12-11T10:00:00Z"
+    # 給內容審查的原文，含同一件事的其他報導
+    assert "Article 2" in res.sources[first["id"]] and "Article 3" in res.sources[first["id"]]
+    assert len(calls) == 1
+    prompt = calls[0]["prompt"]
+    assert "2026-12-12" in prompt and "iThome" in prompt and "Article 1 {x}" in prompt
+    assert "{articles}" not in prompt and calls[0]["schema"] is make_brief.RESPONSE_SCHEMA
+
+
+def test_category_caps_and_max_items(fake):
+    articles = [art(n) for n in range(1, 21)]
+    rows = [row(f"a{n}", "products") for n in range(1, 7)]           # products 只留 4
+    rows += [row(f"a{n}", "models") for n in range(7, 11)]           # models 只留 3
+    rows += [row(f"a{n}", c) for n, c in zip(range(11, 16), make_brief.CATEGORIES[2:])]
+    res, _ = run(articles, {"items": rows}, fake)
+    cats = [i["category"] for i in res.data["items"]]
+    assert cats.count("products") == 4 and cats.count("models") == 3
+    assert len(cats) == 10
+    assert [i["url"] for i in res.data["items"]][:4] == [f"https://example.com/{n}" for n in range(1, 5)]
+
+
+def test_bad_rows_are_skipped(fake):
+    articles = [art(1), art(2), art(3), art(4), art(5, url="http://insecure.example/5")]
+    bad_text = row("a3")
+    bad_text["teaser"] = {"zh": "  ", "en": "x"}
+    rows = [
+        row("a1"),
+        row("a1"),                     # 重複
+        row("a9"),                     # 不存在
+        row("a2", "rumors"),           # 類別不對
+        bad_text,                      # 雙語不完整
+        row("a5"),                     # 不是 https，不會送給 AI
+        "nonsense",
+        row("a4", related=["a1", "a4", "zz"]),
+    ]
+    res, calls = run(articles, {"items": rows}, fake)
+    assert [i["url"] for i in res.data["items"]] == ["https://example.com/1", "https://example.com/4"]
+    assert "insecure" not in calls[0]["prompt"]
+
+
+def test_related_articles_are_not_reused(fake):
+    res, _ = run([art(1), art(2)], {"items": [row("a1", related=["a2"]), row("a2")]}, fake)
+    assert len(res.data["items"]) == 1
+
+
+def test_no_articles_or_no_usable_items_returns_none(fake):
+    calls = fake({"items": []})
+    assert make_brief.make_brief([], now=NOW, source_info=INFO) is None
+    assert calls == []  # 沒有文章就不呼叫 Gemini
+    assert make_brief.make_brief([art(1)], now=NOW, source_info=INFO) is None
+
+
+def test_bad_reply_and_quota_errors_propagate(fake):
+    fake(["not", "a", "dict"])
+    with pytest.raises(gemini.GeminiError):
+        make_brief.make_brief([art(1)], now=NOW, source_info=INFO)
+    fake(gemini.QuotaExhaustedError("daily"))
+    with pytest.raises(gemini.QuotaExhaustedError):
+        make_brief.make_brief([art(1)], now=NOW, source_info=INFO)
+
+
+def test_cli_writes_output(fake, tmp_path):
+    fake({"items": [row("a1")]})
+    src = tmp_path / "articles.json"
+    src.write_text(json.dumps([art(1)]), encoding="utf-8")
+    out = tmp_path / "brief.json"
+    assert make_brief.main(["--articles", str(src), "--now", "2026-12-11T23:00:00Z", "-o", str(out)]) == 0
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["date"] == "2026-12-12" and len(data["items"]) == 1
+
+
+def test_prompt_section_exists():
+    assert "{articles}" in make_brief._prompt()
