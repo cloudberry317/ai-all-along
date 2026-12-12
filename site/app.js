@@ -98,7 +98,8 @@ export function parseRoute(hash = window.location.hash) {
 
   const parts = raw.split("/").filter((seg, idx) => idx === 0 || seg !== "");
   const pageCandidate = parts[0] || "";
-  if (!VALID_SLUG_RE.test(pageCandidate)) {
+  if (!VALID_SLUG_RE.test(pageCandidate) || !KNOWN_PAGES.has(pageCandidate)) {
+    // 不認得的網址（例如 #/foo）回到首頁
     return { page: "home", subPath: "", segments: [] };
   }
 

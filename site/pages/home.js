@@ -43,6 +43,8 @@ export async function render(container, ctx) {
     TEASER_ICON_SVG,
     t,
     formatDate,
+    formatWeek,
+    sanitizeHttpUrl,
     catName,
     sourceName,
     companyTitle,
@@ -63,6 +65,7 @@ export async function render(container, ctx) {
   const highlightItems = Array.isArray(highlights?.items) ? highlights.items : [];
   const briefItems = Array.isArray(brief?.items) ? brief.items : [];
   const top3 = briefItems.slice(0, 3);
+  const briefIds = new Set(briefItems.map((item) => item?.id).filter(Boolean));
 
   const boards = Array.isArray(ranking?.boards) ? ranking.boards : [];
   const chatBoard = boards.find((b) => b && b.id === "chat");
@@ -96,7 +99,7 @@ export async function render(container, ctx) {
     return;
   }
 
-  const pageDateRaw = brief?.date ? formatDate(brief.date, lang) : highlights?.week || "";
+  const pageDateRaw = brief?.date ? formatDate(brief.date, lang) : formatWeek(highlights?.week, lang);
   const pageDateHtml = pageDateRaw
     ? `<span class="page-date">${esc(pageDateRaw)}</span>`
     : "";
@@ -107,18 +110,23 @@ export async function render(container, ctx) {
         <section class="highlights-block">
           <div class="sec-head">
             <h2 class="sec-title">${esc(copy.highlights)}</h2>
-            ${highlights?.week ? `<span class="sec-meta">${esc(highlights.week)}</span>` : ""}
+            ${highlights?.week ? `<span class="sec-meta">${esc(formatWeek(highlights.week, lang))}</span>` : ""}
           </div>
           <div class="highlights-list">
             ${highlightItems
-              .map(
-                (item) => `
-                  <a class="highlight-item" href="#/brief/${encodeURIComponent(item.id || "")}">
+              .map((item) => {
+                const inner = `
                     <h3 class="hl-title">${esc(t(item?.title, lang))}</h3>
-                    <p class="teaser">${TEASER_ICON_SVG}<span>${esc(t(item?.teaser, lang))}</span></p>
-                  </a>
-                `
-              )
+                    <p class="teaser">${TEASER_ICON_SVG}<span>${esc(t(item?.teaser, lang))}</span></p>`;
+                // 今天的每日精選有這則就連到那一則；前幾天的條目直接開原文
+                if (briefIds.has(item?.id)) {
+                  return `<a class="highlight-item" href="#/brief/${encodeURIComponent(item.id)}">${inner}</a>`;
+                }
+                const safeUrl = sanitizeHttpUrl(item?.url);
+                return safeUrl
+                  ? `<a class="highlight-item" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                  : `<div class="highlight-item">${inner}</div>`;
+              })
               .join("")}
           </div>
         </section>
@@ -153,7 +161,7 @@ export async function render(container, ctx) {
       `
       : "";
 
-  const boardCount = boards.length || 5;
+  const boardCount = boards.length;
   const chatTop5Html =
     chatTop5.length > 0
       ? `

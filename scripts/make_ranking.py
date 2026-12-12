@@ -98,6 +98,10 @@ REVIEW_GUIDANCE = (
 )
 
 
+# Gemini 漏回的整理名稱超過這個比例時，整份排行失敗（保留上週）
+MAX_MISSING_NAME_RATIO = 0.5
+
+
 class RankingError(ValueError):
     """Arena 資料集缺失、欄位異常或格式錯誤。"""
 
@@ -284,10 +288,15 @@ def _format_model_names(
         if raw in allowed and isinstance(name, str) and name.strip():
             cleaned[raw] = name.strip()
 
-    for raw in unique_raw_names:
-        if raw not in cleaned:
-            log.warning("Gemini 未回傳 %s 的整理名稱，暫用原名", raw)
-            cleaned[raw] = raw
+    missing = [raw for raw in unique_raw_names if raw not in cleaned]
+    if unique_raw_names and len(missing) > len(unique_raw_names) * MAX_MISSING_NAME_RATIO:
+        # 漏太多就整份失敗、保留上週，免得網站顯示一堆原始代號
+        raise gemini.GeminiError(
+            f"Gemini 漏回 {len(missing)}/{len(unique_raw_names)} 個模型名稱，這週不更新排行"
+        )
+    for raw in missing:
+        log.warning("Gemini 未回傳 %s 的整理名稱，暫用原名", raw)
+        cleaned[raw] = raw
     return cleaned
 
 
@@ -413,7 +422,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Generate weekly AI model rankings from Arena dataset.")
     p.add_argument("--prev", help="上一週排行 JSON 檔路徑（用來比對 previous_rank）")
     p.add_argument("--input-dir", help="離線測試用：從本機目錄讀取各子集 <subset>.json")
-    p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")
+    p.add_argument("--now", help="現在時間（ISO 8601），測試用；沒寫時區時當成 UTC；預設是目前時間")
     p.add_argument("-o", "--output", help="輸出 JSON 檔；省略時印到 stdout")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")

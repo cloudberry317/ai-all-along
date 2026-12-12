@@ -87,8 +87,11 @@ class FakeResponse:
 def fake_github(monkeypatch):
     posts = []
 
-    def install(response=None, exc=None):
+    def install(response=None, exc=None, existing=None):
         class FakeSession:
+            def get(self, url, headers=None, params=None, timeout=None):
+                return FakeResponse(200, existing or [])
+
             def post(self, url, headers=None, json=None, timeout=None):
                 posts.append(
                     {
@@ -724,3 +727,29 @@ def test_prompt_section_placeholders_and_safe_fill():
     )
     assert "Test {date} {briefs_30d}" in filled
     assert "{existing_tools}" not in filled
+
+
+def test_same_week_issue_already_exists_does_not_open_another(
+    tmp_path, monkeypatch, fake_gemini, fake_github
+):
+    brief_dir = tmp_path / "brief"
+    _write_brief(brief_dir, "2026-12-12", [_brief_item("i-1", "Cursor {v2}")])
+    fake_gemini({"apps": [{"id": "cursor", "name": "Cursor", "company": "Anysphere", "type": "coding",
+                           "pricing": "paid", "platforms": ["desktop"], "reason": "本週推出新功能。"}],
+                 "terms": [], "compare": []})
+    posts = fake_github(FakeResponse(201, {"number": 2}),
+                        existing=[{"number": 1, "title": "Weekly list proposals (2026-W50)"}])
+    monkeypatch.setenv("GITHUB_TOKEN", "ghp_x")
+    rc = propose.main(["--brief-dir", str(brief_dir), "--tools", str(ROOT / "config" / "tools.yaml"),
+                       "--terms", str(ROOT / "config" / "terms.yaml"), "--now", NOW_ISO])
+    assert rc == 0
+    assert posts == []
+
+
+def test_compare_add_not_in_list_is_marked():
+    item = {"action": "add", "type": "coding", "app_id": "cursor", "name": "Cursor",
+            "mentions": 3, "reason": "常被提到。", "in_list": False}
+    body = propose.format_issue_body(week="2026-W50", apps=[], terms=[], compare=[item])
+    assert "尚未在各家 AI 清單" in body
+    body = propose.format_issue_body(week="2026-W50", apps=[], terms=[], compare=[{**item, "in_list": True}])
+    assert "尚未在各家 AI 清單" not in body
