@@ -105,10 +105,10 @@ export async function render(container, ctx) {
     : "";
 
   const filterButtonsHtml = [
-    `<button type="button" class="filter-btn active" role="tab" aria-selected="true" data-cat="all">${esc(copy.allCategories)}</button>`,
+    `<button type="button" class="filter-btn active" id="brief-tab-all" role="tab" aria-selected="true" aria-controls="brief-news-list" data-cat="all">${esc(copy.allCategories)}</button>`,
     ...CATEGORIES.map(
       (cat) =>
-        `<button type="button" class="filter-btn" role="tab" aria-selected="false" data-cat="${esc(cat.id)}">${esc(cat[lang])}</button>`
+        `<button type="button" class="filter-btn" id="brief-tab-${esc(cat.id)}" role="tab" aria-selected="false" aria-controls="brief-news-list" data-cat="${esc(cat.id)}">${esc(cat[lang])}</button>`
     ),
   ].join("");
 
@@ -154,7 +154,7 @@ export async function render(container, ctx) {
     <div class="filter-bar" role="tablist" aria-label="${esc(copy.filterAria)}">
       ${filterButtonsHtml}
     </div>
-    <div class="news-list">
+    <div class="news-list" id="brief-news-list" role="tabpanel" aria-labelledby="brief-tab-all">
       ${renderNewsItemsHtml()}
     </div>
   `;
@@ -163,6 +163,7 @@ export async function render(container, ctx) {
   const newsListEl = container.querySelector(".news-list");
 
   if (filterBar && newsListEl) {
+    ctx.bindTablist?.(filterBar, ".filter-btn[data-cat]");
     filterBar.addEventListener("click", (event) => {
       const btn = event.target.closest(".filter-btn[data-cat]");
       if (!btn || !filterBar.contains(btn)) return;
@@ -177,6 +178,7 @@ export async function render(container, ctx) {
         el.setAttribute("aria-selected", isActive ? "true" : "false");
       });
 
+      newsListEl.setAttribute("aria-labelledby", `brief-tab-${activeCategory}`);
       newsListEl.innerHTML = renderNewsItemsHtml();
     });
   }

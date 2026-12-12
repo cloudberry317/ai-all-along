@@ -182,6 +182,7 @@
   padding: 11px 14px;
   border-bottom: 1px solid var(--hairline);
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 .compare-table th:first-child,
@@ -217,6 +218,7 @@
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
+  border-radius: var(--r-md);
   scrollbar-width: none;
 }
 
@@ -240,6 +242,7 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
+  overflow-wrap: break-word;
 }
 
 .compare-card-row {
@@ -259,6 +262,7 @@
 
 .compare-card-v {
   color: var(--ink-secondary);
+  overflow-wrap: break-word;
 }
 
 /* Tablet */

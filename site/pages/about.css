@@ -59,10 +59,19 @@
 .about-link {
   color: var(--ink);
   border-bottom: 1px solid var(--hairline);
+  border-radius: 3px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.about-link:hover {
+.about-link:hover,
+.about-link:focus-visible {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .about-link {
+    display: inline-block;
+    padding: 6px 0;
+  }
 }

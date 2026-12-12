@@ -177,6 +177,7 @@ export async function render(container, ctx) {
   const panel = container.querySelector("#ranking-panel");
 
   if (tabBar && panel) {
+    ctx.bindTablist?.(tabBar, ".board-tab[data-board]");
     tabBar.addEventListener("click", (event) => {
       const btn = event.target.closest(".board-tab[data-board]");
       if (!btn || !tabBar.contains(btn)) return;

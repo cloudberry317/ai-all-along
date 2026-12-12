@@ -63,12 +63,16 @@ function sortRanks(ranks) {
   });
 }
 
-function bindTablistKeyboard(tablist, selector) {
+function bindTablistKeyboard(tablist, selector, ctx) {
   if (!tablist) return;
+  if (typeof ctx?.bindTablist === "function") {
+    ctx.bindTablist(tablist, selector);
+    return;
+  }
   tablist.addEventListener("keydown", (event) => {
     const tabs = [...tablist.querySelectorAll(selector)];
     const idx = tabs.indexOf(document.activeElement);
-    if (idx === -1) return;
+    if (idx === -1 || tabs.length === 0) return;
 
     let nextIdx = -1;
     if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
@@ -282,7 +286,7 @@ export async function render(container, ctx) {
                   </table>
                 </div>
 
-                <div class="compare-cards" role="region" aria-label="${esc(type[lang])}">
+                <div class="compare-cards" tabindex="0" role="region" aria-label="${esc(type[lang])}">
                   ${items
                     .map(
                       ({ company, app }) => `
@@ -323,10 +327,10 @@ export async function render(container, ctx) {
 
   const renderOverviewHtml = () => {
     const filterButtonsHtml = [
-      `<button type="button" class="filter-btn${activeAppType === "all" ? " active" : ""}" role="tab" aria-selected="${activeAppType === "all" ? "true" : "false"}" data-app-type="all">${esc(copy.allTypes)}</button>`,
+      `<button type="button" class="filter-btn${activeAppType === "all" ? " active" : ""}" role="tab" aria-selected="${activeAppType === "all" ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="all">${esc(copy.allTypes)}</button>`,
       ...APP_TYPES.map((a) => {
         const isActive = activeAppType === a.id;
-        return `<button type="button" class="filter-btn${isActive ? " active" : ""}" role="tab" aria-selected="${isActive ? "true" : "false"}" data-app-type="${esc(a.id)}">${esc(a[lang])}</button>`;
+        return `<button type="button" class="filter-btn${isActive ? " active" : ""}" role="tab" aria-selected="${isActive ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="${esc(a.id)}">${esc(a[lang])}</button>`;
       }),
     ].join("");
 
@@ -390,11 +394,13 @@ export async function render(container, ctx) {
       const isActive = btn.dataset.makersDesk === activeView;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
     });
     mobTabs?.querySelectorAll(".board-tab[data-makers-mob]").forEach((btn) => {
       const isActive = btn.dataset.makersMob === activeMobTab;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      btn.setAttribute("tabindex", isActive ? "0" : "-1");
     });
     savedState = {
       view: activeView,
@@ -422,18 +428,19 @@ export async function render(container, ctx) {
         const isActive = el.dataset.appType === activeAppType;
         el.classList.toggle("active", isActive);
         el.setAttribute("aria-selected", isActive ? "true" : "false");
+        el.setAttribute("tabindex", isActive ? "0" : "-1");
       });
 
       appsScroll.innerHTML = renderAppsListHtml();
       appsScroll.scrollTop = 0;
     });
 
-    bindTablistKeyboard(filterBar, ".filter-btn[data-app-type]");
+    bindTablistKeyboard(filterBar, ".filter-btn[data-app-type]", ctx);
   };
 
   bindFilterHandlers();
-  bindTablistKeyboard(deskTabs, ".board-tab[data-makers-desk]");
-  bindTablistKeyboard(mobTabs, ".board-tab[data-makers-mob]");
+  bindTablistKeyboard(deskTabs, ".board-tab[data-makers-desk]", ctx);
+  bindTablistKeyboard(mobTabs, ".board-tab[data-makers-mob]", ctx);
 
   if (deskTabs && panel) {
     deskTabs.addEventListener("click", (event) => {

@@ -340,6 +340,54 @@ async function runFirstVisitHook(ctx) {
   }
 }
 
+function syncTablistFocus(tablist, selector) {
+  const tabs = [...tablist.querySelectorAll(selector)];
+  if (tabs.length === 0) return tabs;
+  let activeIdx = tabs.findIndex(
+    (el) => el.getAttribute("aria-selected") === "true" || el.classList.contains("active")
+  );
+  if (activeIdx === -1) activeIdx = 0;
+  tabs.forEach((el, idx) => {
+    el.setAttribute("tabindex", idx === activeIdx ? "0" : "-1");
+  });
+  return tabs;
+}
+
+export function bindTablist(tablist, selector) {
+  if (!tablist) return;
+  syncTablistFocus(tablist, selector);
+
+  tablist.addEventListener("click", (event) => {
+    const btn = event.target.closest(selector);
+    if (!btn || !tablist.contains(btn)) return;
+    window.requestAnimationFrame(() => syncTablistFocus(tablist, selector));
+  });
+
+  tablist.addEventListener("keydown", (event) => {
+    const tabs = [...tablist.querySelectorAll(selector)];
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1 || tabs.length === 0) return;
+
+    let nextIdx = -1;
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = tabs.length - 1;
+
+    if (nextIdx !== -1) {
+      event.preventDefault();
+      tabs.forEach((el, i) => {
+        el.setAttribute("tabindex", i === nextIdx ? "0" : "-1");
+      });
+      tabs[nextIdx].focus();
+      if (typeof tabs[nextIdx].scrollIntoView === "function") {
+        tabs[nextIdx].scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      tabs[nextIdx].click();
+    }
+  });
+}
+
 /**
  * Context passed to `site/pages/<name>.js` and `site/first-visit.js`:
  * `export async function render(container, ctx) { ... }`
@@ -356,6 +404,7 @@ function buildContext(route, seq) {
     isStale: () => seq !== renderSeq,
     navigate,
     fetchData,
+    bindTablist,
     renderComingSoon,
     comingSoonHtml,
     escapeHtml,
@@ -367,9 +416,17 @@ async function renderCurrentRoute({ preserveScroll = false } = {}) {
   const seq = ++renderSeq;
   const route = parseRoute();
 
+  const pageContainer = document.getElementById("page-content");
+  const firstVisitSlot = document.getElementById("first-visit-slot");
+  const activeEl = document.activeElement;
+  const focusWasInContent = Boolean(
+    activeEl &&
+      ((pageContainer && pageContainer.contains(activeEl)) ||
+        (firstVisitSlot && firstVisitSlot.contains(activeEl)))
+  );
+
   applyShellChrome(route.page);
 
-  const pageContainer = document.getElementById("page-content");
   if (!pageContainer) return;
 
   const [, pageMod] = await Promise.all([
@@ -404,6 +461,18 @@ async function renderCurrentRoute({ preserveScroll = false } = {}) {
     }
   } else {
     renderComingSoon(pageContainer, getPageTitle(route.page));
+  }
+
+  if (focusWasInContent) {
+    const targetEl = pageContainer.querySelector(".is-target");
+    if (targetEl) {
+      if (!targetEl.hasAttribute("tabindex")) {
+        targetEl.setAttribute("tabindex", "-1");
+      }
+      targetEl.focus({ preventScroll: true });
+    } else {
+      document.getElementById("main-canvas")?.focus({ preventScroll: true });
+    }
   }
 
   if (!preserveScroll && !route.subPath) {
