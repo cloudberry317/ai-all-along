@@ -1,0 +1,110 @@
+"""每日排程的進入點：抓新聞 → 產生每日精選 → 內容審查 → 寫檔。
+
+用法：
+    python scripts/run_daily.py --data-dir <資料夾> [--now 2026-12-11T23:00:00Z]
+
+<資料夾> 是含 brief/ 的 data 資料夾（排程會指到 content 分支的 data/，見 ADR 0007）。
+通過內容審查的每日精選寫成 <資料夾>/brief/YYYY-MM-DD.json 和 <資料夾>/brief/latest.json。
+
+日期一律用台灣時間（Asia/Taipei）算，不用系統或 UTC 的日期。
+
+失敗或沒有可發布的內容時一個檔案都不寫（latest.json 維持上一次的內容和日期，網站照舊顯示）：
+- 沒有新聞、AI 沒挑出條目、或審查後一則都沒留下
+- Gemini 失敗（含每日額度用完）、抓新聞或寫檔出錯
+結束碼：0 已寫檔；1 沒有可發布的內容（沒寫檔）；2 出錯（沒寫檔）。
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import logging
+import os
+import pathlib
+import sys
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fetch_news  # noqa: E402
+import make_brief  # noqa: E402
+from lib import gemini, review  # noqa: E402
+
+log = logging.getLogger("run_daily")
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SCHEMA_PATH = ROOT / "schemas" / "brief.schema.json"
+GUIDANCE = "亮點句不可誇大或下結論；摘要只寫原文有的事實；類別要符合內容。"
+
+EXIT_OK, EXIT_NOTHING, EXIT_ERROR = 0, 1, 2
+
+
+def run_daily(data_dir, now: dt.datetime | None = None, *,
+              sources_path: pathlib.Path = fetch_news.DEFAULT_SOURCES) -> int:
+    """跑一次每日流程；回傳結束碼。只有全部成功才寫檔。"""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    data_dir = pathlib.Path(data_dir)
+    date = make_brief.tw_date(now)  # 台灣日期，和 make_brief 用同一個算法
+    try:
+        articles = fetch_news.fetch_recent(data_dir, now=now, sources_path=sources_path)
+        if not articles:
+            log.warning("沒有新聞，保留上一次的每日精選")
+            return EXIT_NOTHING
+        result = make_brief.make_brief(
+            articles, now=now, source_info=make_brief.load_source_info(sources_path))
+        if result is None:
+            log.warning("沒有可用的每日精選，保留上一次的內容")
+            return EXIT_NOTHING
+        reviewed = review.review_items(
+            result.data["items"], kind="每日精選", sources=result.sources, guidance=GUIDANCE)
+        if not reviewed.items:
+            log.warning("內容審查後沒有條目留下，保留上一次的內容")
+            return EXIT_NOTHING
+        brief = {**result.data, "items": reviewed.items}
+        _validate(brief)
+        _write(data_dir, date, brief)
+    except gemini.QuotaExhaustedError as e:
+        log.error("Gemini 每日額度用完，保留上一次的內容：%s", e)
+        return EXIT_ERROR
+    except Exception as e:  # 任何失敗都不能動到 latest.json
+        log.error("每日精選失敗，保留上一次的內容：%s: %s", type(e).__name__, e)
+        return EXIT_ERROR
+    log.info("每日精選 %s 已寫入 %s（%d 則）", date, data_dir / "brief", len(brief["items"]))
+    return EXIT_OK
+
+
+def _validate(brief: dict) -> None:
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    errors = [e.message for e in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(brief)]
+    if errors:
+        raise ValueError("每日精選不符合 schema：" + "；".join(errors[:3]))
+
+
+def _write(data_dir: pathlib.Path, date: str, brief: dict) -> None:
+    """先寫日期檔再寫 latest.json；每個檔案用暫存檔換名，不會留下寫到一半的檔案。"""
+    text = json.dumps(brief, ensure_ascii=False, indent=2) + "\n"
+    folder = data_dir / "brief"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in (f"{date}.json", "latest.json"):
+        tmp = folder / f".{name}.tmp"
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, folder / name)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Run the daily pipeline: fetch, pick, review, write.")
+    p.add_argument("--data-dir", required=True, help="寫入的 data 資料夾（含 brief/）")
+    p.add_argument("--sources", default=str(fetch_news.DEFAULT_SOURCES), help="精選來源清單路徑")
+    p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")
+    args = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else None
+    code = run_daily(args.data_dir, now, sources_path=pathlib.Path(args.sources))
+    log.info("Gemini 用量：%s", gemini.usage_summary())
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
