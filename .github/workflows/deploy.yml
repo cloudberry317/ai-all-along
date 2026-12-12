@@ -1,34 +1,62 @@
 name: Deploy site
 
-# 把 site/ 和 data/ 發布到 GitHub Pages（Settings → Pages 的來源已設為 GitHub Actions）。
+# 把 main 的 site/ 和「只從 content 分支取」的 data/ 一起發布到 GitHub Pages（ADR 0007）。
+# main 上的 data/sample/、data/seed/ 不發布。content 分支還不存在時只發布 site/（網站顯示「準備中」）。
+# Settings → Pages 的來源已設為 GitHub Actions。
+# 每日、每週流程更新 content 後會呼叫這個流程（workflow_call）；GITHUB_TOKEN 推送不會自己觸發它。
 
 on:
   push:
     branches: [main]
-    paths: ["site/**", "data/**"]
+    paths: ["site/**"]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   # 打包和發布分成兩個 job（GitHub 官方範本的寫法）：等打包 job 結束，上傳的檔案才確定查得到。
-  # 之前放在同一個 job，偶爾會出現「No artifacts named "github-pages" were found」。
   build:
     runs-on: ubuntu-latest
+    # 所有部署（這個流程、每日、每週）排同一個隊，一次只跑一個。
+    # 放在 job 上（不放整個流程），被其他流程呼叫時也排同一個隊。
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Get data from the content branch
+        run: |
+          # ls-remote 結束碼：0 有這個分支、2 沒有；其他（例如網路錯誤）直接失敗，
+          # 不要誤當成「沒有分支」而發布一個沒有資料的網站。
+          set +e
+          git ls-remote --exit-code --heads origin content >/dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git fetch --depth=1 origin content
+            mkdir -p _content
+            git --work-tree=_content checkout FETCH_HEAD -- .
+          elif [ "$code" -eq 2 ]; then
+            echo "content 分支還不存在，只發布網站，不放資料"
+          else
+            echo "::error::查不到 content 分支（git ls-remote 結束碼 $code），這次不部署"
+            exit 1
+          fi
       - name: Assemble site
         run: |
           mkdir -p _site
           if [ -d site ]; then cp -r site/. _site/; fi
-          if [ -d data ]; then mkdir -p _site/data && cp -r data/. _site/data/; fi
+          if [ -d _content/data ]; then
+            mkdir -p _site/data
+            cp -r _content/data/. _site/data/
+          fi
           if [ ! -f _site/index.html ]; then
             echo '<!doctype html><meta charset="utf-8"><title>AI All Along</title><p>AI All Along 準備中。</p>' > _site/index.html
           fi
@@ -40,6 +68,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
