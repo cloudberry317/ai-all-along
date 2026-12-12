@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T07:05:39Z",
+  "items": [
+    {
+      "id": "openai-2026-12-12-1",
+      "category": "models",
+      "title": {
+        "zh": "OpenAI 推出新旗艦模型 GPT-6.3 Astra，支援原生影音理解",
+        "en": "OpenAI Unveils New Flagship Model GPT-6.3 Astra with Native Audio and Video Processing"
+      },
+      "teaser": {
+        "zh": "不需先拆解成圖片與逐字稿，新模型能直接感知動態畫面與聲音。",
+        "en": "The model directly understands motion and sound without first converting them into images and transcripts."
+      },
+      "summary": {
+        "zh": "OpenAI 正式發表最新旗艦模型 GPT-6.3 Astra，專門處理最複雜的工作任務。新架構具備原生影音理解能力，擺脫過去須將影音切分成靜態畫面與逐字稿的限制，運作效率與理解表現均有大幅提升。",
+        "en": "OpenAI has officially launched its newest flagship model, GPT-6.3 Astra, designed for demanding workloads. It introduces native audio and video perception, processing media directly rather than breaking it down into still frames and transcripts."
+      },
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "openai",
+      "published_at": "2026-12-11T19:00:00Z"
+    },
+    {
+      "id": "ithome-2026-12-12-1",
+      "category": "products",
+      "title": {
+        "zh": "Google 與三星聯名智慧眼鏡開賣，內建 Gemini 對決 Meta",
+        "en": "Google and Samsung Launch Gemini-Powered Smart Glasses to Challenge Meta"
+      },
+      "teaser": {
+        "zh": "攜手 Gentle Monster 等眼鏡名牌，首波在美韓兩國實體與線上同步登場。",
+        "en": "Partnering with Gentle Monster and Warby Parker, the new wearable hits shelves in the US and Korea."
+      },
+      "summary": {
+        "zh": "Google 宣布與三星合作打造的新款智慧眼鏡正式上市，直接正面迎戰 Meta 的智慧眼鏡。該裝置內建 Gemini 人工智慧助手，並與 Gentle Monster 及 Warby Parker 等知名眼鏡品牌合作，首波於美國與韓國開賣。",
+        "en": "Google and Samsung have launched their new smart glasses powered by the Gemini AI assistant to compete directly with Meta. The glasses are sold through partnerships with fashion eyewear brands Gentle Monster and Warby Parker, debuting in the US and South Korea."
+      },
+      "url": "https://www.ithome.com.tw/news/181230",
+      "source": "ithome",
+      "published_at": "2026-12-11T12:12:55Z"
+    },
+    {
+      "id": "ithome-2026-12-12-2",
+      "category": "safety-policy",
+      "title": {
+        "zh": "駭客濫用 AI 滲透工具大規模攻擊全球，台灣半導體與航運受害",
+        "en": "Hackers Weaponize AI Pentest Tool Across Global Targets, Hitting Taiwan Tech and Shipping"
+      },
+      "teaser": {
+        "zh": "目前已知規模最大的自主 AI 攻擊之一，近 300 個組織受波及。",
+        "en": "One of the largest autonomous AI cyber campaigns to date has impacted nearly 300 organizations worldwide."
+      },
+      "summary": {
+        "zh": "中國駭客組織被揭發濫用 AI 滲透測試工具 ARTEX 進行全球網路間諜活動。受害者已涵蓋近 60 個國家地區與約 290 個組織，包含台灣的半導體與航運業者，資安機構指出這是目前規模最大的 AI 自主攻擊案例之一。",
+        "en": "A state-backed hacking group has expanded global cyber espionage operations using ARTEX, an AI-powered penetration testing framework. The attacks have hit around 290 organizations across 60 countries and regions, including semiconductor and shipping companies in Taiwan."
+      },
+      "url": "https://www.ithome.com.tw/news/181231",
+      "source": "ithome",
+      "published_at": "2026-12-11T12:12:08Z"
+    },
+    {
+      "id": "ithome-2026-12-12-3",
+      "category": "models",
+      "title": {
+        "zh": "微軟 MAI Code 2.1 程式能力大躍進，綜合評測追平 OpenAI",
+        "en": "Microsoft MAI Code 2.1 Scores Double on Coding Benchmark, Matching OpenAI's Flagship"
+      },
+      "teaser": {
+        "zh": "在程式代理指標追平 GPT-6.2，估算任務成本僅需約十分之一。",
+        "en": "Matching GPT-6.2 on the Coding Agent Index, the model is estimated to cost about one-tenth per task."
+      },
+      "summary": {
+        "zh": "第三方評測機構數據顯示，微軟自研程式模型 MAI Code 2.1 在終端機測試表現翻倍，並於程式代理綜合指數取得 53 分，追平 OpenAI GPT-6.2 Astra 最高推理模式。依計費試算，其單項任務成本約僅對手的十分之一。",
+        "en": "Independent AI evaluation firm Artificial Analysis reported that Microsoft's MAI Code 2.1 doubled its terminal benchmark performance. It reached a score of 53 on the Coding Agent Index, matching OpenAI's GPT-6.2 Astra while costing an estimated tenth of the price per task."
+      },
+      "url": "https://www.ithome.com.tw/news/181250",
+      "source": "ithome",
+      "published_at": "2026-12-11T07:12:09Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-12-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Google SynthID 偵測器升級，開始支援 C2PA 內容驗證規格",
+        "en": "Google SynthID Detector Now Checks for C2PA Metadata"
+      },
+      "teaser": {
+        "zh": "不再只認自家浮水印，也能識別業界通用的 AI 生成與編輯標記。",
+        "en": "The tool expands beyond Google's proprietary watermarks to identify industry-standard AI credentials."
+      },
+      "summary": {
+        "zh": "Google 升級旗下的 SynthID 偵測工具，除支援自家的隱形浮水印外，也能辨識業界通用的 C2PA 內容憑證。這讓使用者更容易檢視影音內容是否經過 AI 生成或編輯，並掌握製作歷程的背景資訊。",
+        "en": "Google's SynthID Detector can now read C2PA content credentials alongside Google's proprietary watermarking technology. This enhancement helps identify more AI-generated or modified media and provides clear provenance on how content was produced."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-11T23:13:05Z"
+    },
+    {
+      "id": "ithome-2026-12-12-4",
+      "category": "products",
+      "title": {
+        "zh": "ServiceNow 推出開源協定 CSP，讓不同 AI 代理人共享解題經驗",
+        "en": "ServiceNow Launches Open-Source CSP Protocol for AI Agents to Share Knowledge"
+      },
+      "teaser": {
+        "zh": "將員工與 AI 協同排解疑難的經驗化為通用知識，供各家模型搜尋調用。",
+        "en": "A new framework turns human-AI problem-solving interactions into structured knowledge across different teams and models."
+      },
+      "summary": {
+        "zh": "軟體商 ServiceNow 推出開源的 Craft Sharing Protocol（CSP）協定，旨在把人機協作解決問題的歷史累積轉換為結構化知識庫。不同架構的 AI 代理人與員工皆能查詢此經驗庫，減少重複摸索問題的時間。",
+        "en": "ServiceNow has introduced the open-source Craft Sharing Protocol (CSP) to capture problem-solving insights from human-agent workflows. The protocol allows diverse teams and AI models to search and utilize collective knowledge seamlessly."
+      },
+      "url": "https://www.ithome.com.tw/news/181215",
+      "source": "ithome",
+      "published_at": "2026-12-11T09:12:10Z"
+    },
+    {
+      "id": "google-deepmind-2026-12-12-1",
+      "category": "use-cases",
+      "title": {
+        "zh": "Google DeepMind 發表電網調度 AI，毫秒級緩解壅塞",
+        "en": "Google DeepMind Unveils AI Systems to Ease Power Grid Congestion"
+      },
+      "teaser": {
+        "zh": "透過演算法在數毫秒內動態調配輸電，解決再生能源併網瓶頸。",
+        "en": "Algorithmic controls help grid operators relieve transmission bottlenecks within milliseconds."
+      },
+      "summary": {
+        "zh": "Google DeepMind 推出 CANOS-PST 與 CANOS-Switch 兩套系統，協助電網調度單位在幾毫秒內排解電力傳輸壅塞。這項技術能提升既有輸電設施的承載效率，加速清潔能源併入電網。",
+        "en": "Google DeepMind introduced CANOS-PST and CANOS-Switch, two AI tools engineered to resolve power grid congestion in milliseconds. The systems optimize electrical transmission capacity to accommodate higher volumes of renewable energy."
+      },
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "source": "google-deepmind",
+      "published_at": "2026-12-11T14:59:34Z"
+    },
+    {
+      "id": "ithome-2026-12-12-5",
+      "category": "chips-compute",
+      "title": {
+        "zh": "日本九州電力攜手東芝與 Sony，擬用二手 GPU 打造綠能 AI 資料中心",
+        "en": "Kyushu Electric, Toshiba, and Sony Partner to Build AI Data Centers Using Used GPUs"
+      },
+      "teaser": {
+        "zh": "舊發電廠轉型算力中心，結合退役晶片與異質運算促進資源循環。",
+        "en": "A decommissioned power plant site will be repurposed into an eco-friendly data center using recycled hardware."
+      },
+      "summary": {
+        "zh": "日本九州電力、東芝與 Sony 宣布在鹿兒島舊發電廠址展開 AI 資料中心實證計畫。團隊將利用二手 GPU 與既有設備建立算力基礎設施，並結合電力算力協同調度，驗證兼顧循環經濟與能源效率的新架構。",
+        "en": "Kyushu Electric Power, Toshiba, and Sony Network Communications are studying a next-generation AI data center at a former power plant in Kagoshima. The pilot will evaluate using secondhand GPUs, heterogeneous computing, and power-grid orchestration to foster a circular economy in AI computing."
+      },
+      "url": "https://www.ithome.com.tw/news/181221",
+      "source": "ithome",
+      "published_at": "2026-12-11T10:12:30Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-12-1",
+      "category": "funding",
+      "title": {
+        "zh": "受火箭技術啟發，熱泵新創 Karman 募資 3.2 億美元冷卻 AI 資料中心",
+        "en": "Space-Tech Inspired Cooling Startup Karman Raises $320M for AI Data Centers"
+      },
+      "teaser": {
+        "zh": "單台裝置可轉移 10 百萬瓦熱量，標榜能取代五台傳統冰水機。",
+        "en": "Its 10-megawatt heat pump unit is designed to replace five conventional chillers while saving power."
+      },
+      "summary": {
+        "zh": "專注於高密度散熱的新創 Karman 完成 3.2 億美元募資，技術源自 SpaceX 航太研發經驗。其研發的熱泵單元具備 10 百萬瓦（MW）排熱能力，聲稱可取代五台傳統大型冰水主機並節省 10% 電力消耗。",
+        "en": "Thermal management startup Karman has raised $320 million to scale industrial heat pumps for AI data centers. Inspired by aerospace engineering, its unit can displace 10 megawatts of heat, aiming to replace five standard chillers while reducing energy consumption by 10 percent."
+      },
+      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-11T16:10:27Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-12-2",
+      "category": "safety-policy",
+      "title": {
+        "zh": "面臨用戶反彈，車庫門大廠 Chamberlain 放棄以用戶數據訓練 AI",
+        "en": "Chamberlain Backtracks on Claiming User Data for AI Training After Backlash"
+      },
+      "teaser": {
+        "zh": "原本更新條款要求永久授權，引發隱私抗議後公司決定收回政策。",
+        "en": "The smart-home hardware giant walked back updated terms that claimed perpetual rights to customer data."
+      },
+      "summary": {
+        "zh": "智慧車庫門品牌 Chamberlain 先前在旗下 MyQ 服務條款中新增條款，要求取得用戶所有資料的永久授權以用於訓練人工智慧。此舉引發消費者與隱私專家強烈不滿，促使該公司撤回政策，承諾不擅取用戶數據。",
+        "en": "Garage door manufacturer Chamberlain has reversed controversial changes to its MyQ terms of service following public outcry. The previous update claimed a perpetual license over customer data to train AI models, a policy the company has now scrapped."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-11T09:07:13Z"
+    }
+  ]
+}
