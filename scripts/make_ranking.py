@@ -408,7 +408,7 @@ def make_ranking(
     }
 
 
-def _load_dir_loader(input_dir: pathlib.Path) -> Callable[[str], list[dict]]:
+def load_dir_loader(input_dir: pathlib.Path) -> Callable[[str], list[dict]]:
     def _load(subset: str) -> list[dict]:
         path = input_dir / f"{subset}.json"
         if not path.exists():
@@ -436,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             log.warning("找不到上週排行檔 %s，視為首次產生", prev_path)
 
-    loader = _load_dir_loader(pathlib.Path(args.input_dir)) if args.input_dir else None
+    loader = load_dir_loader(pathlib.Path(args.input_dir)) if args.input_dir else None
     data = make_ranking(loader=loader, prev_ranking=prev_ranking, now=now)
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if args.output:

@@ -16,7 +16,7 @@
 - 模型排行失敗時，各家 AI 的模型沿用上一次的內容。
 
 日期和 ISO 週次一律用台灣時間（Asia/Taipei）算。
-結束碼：0 每一步都成功；1 有步驟失敗（其他步驟的檔案已寫入，排程仍要把它們存起來）；2 每一步都失敗。
+結束碼：0 沒有步驟失敗；1 有步驟失敗、但至少一塊已寫入（排程仍要把它們存起來）；2 有步驟失敗、一塊都沒寫入。
 """
 from __future__ import annotations
 
@@ -111,9 +111,11 @@ def run_weekly(
 
     steps = [("本週焦點", highlights), ("模型排行", ranking), ("各家 AI", tools), ("AI 術語", terms)]
     failed = []
+    written = 0
     for name, step in steps:
         try:
             count = step()
+            written += 1
             log.info("%s：已寫入（%d 項）", name, count)
         except _Skip as e:
             log.warning("%s：%s，保留上次的內容", name, e)
@@ -123,7 +125,8 @@ def run_weekly(
 
     if not failed:
         return EXIT_OK
-    if len(failed) == len(steps):
+    if written == 0:
+        log.error("沒有任何一塊寫入成功：%s 失敗", "、".join(failed))
         return EXIT_ERROR
     log.warning("這些步驟失敗：%s", "、".join(failed))
     return EXIT_PARTIAL
@@ -163,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else None
-    loader = make_ranking._load_dir_loader(pathlib.Path(args.ranking_input_dir)) if args.ranking_input_dir else None
+    loader = make_ranking.load_dir_loader(pathlib.Path(args.ranking_input_dir)) if args.ranking_input_dir else None
     code = run_weekly(args.data_dir, now, ranking_loader=loader)
     log.info("Gemini 用量：%s", gemini.usage_summary())
     return code
