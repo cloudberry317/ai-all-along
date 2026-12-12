@@ -33,10 +33,30 @@
 
 .rank-footnote a {
   border-bottom: 1px solid var(--hairline);
+  border-radius: 3px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.rank-footnote a:hover {
+.rank-footnote a:hover,
+.rank-footnote a:focus-visible {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .rank-footnote a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 0;
+    border-bottom: none;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline);
+    text-underline-offset: 4px;
+  }
+
+  .rank-footnote a:hover,
+  .rank-footnote a:focus-visible {
+    text-decoration-color: var(--accent);
+  }
 }

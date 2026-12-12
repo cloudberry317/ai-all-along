@@ -62,6 +62,7 @@ export async function render(slot, ctx) {
       markDismissed();
       slot.innerHTML = "";
       slot.hidden = true;
+      document.getElementById("main-canvas")?.focus({ preventScroll: true });
     });
   }
 }
