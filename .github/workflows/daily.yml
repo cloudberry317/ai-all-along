@@ -1,0 +1,62 @@
+name: Daily update
+
+# 每日更新：抓新聞 → 每日精選 → 內容審查，結果 commit 到 content 分支，再部署（ADR 0007）。
+# 每天台灣時間約 07:05（UTC 前一天 23:05；分鐘避開整點，GitHub 整點最容易延遲）。也可以手動觸發。
+
+on:
+  schedule:
+    - cron: "5 23 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # 每日、每週都會寫 content 分支，排同一個隊，不會同時推送而衝突。
+    concurrency:
+      group: content
+      cancel-in-progress: false
+    permissions:
+      contents: write  # 寫 content 分支
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Check out the content branch (create it if missing)
+        run: bash scripts/ci/content_branch.sh checkout
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Run the daily pipeline
+        id: run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set +e
+          python scripts/run_daily.py --data-dir content/data
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0 已寫檔；1 沒有可發布的內容（網站照舊顯示上一次的）；2 出錯
+          if [ "$code" -eq 1 ]; then echo "::warning::今天沒有可發布的每日精選，網站照舊顯示上一次的內容"; fi
+      - name: Commit to the content branch
+        id: commit
+        run: bash scripts/ci/content_branch.sh commit "Daily update $(TZ=Asia/Taipei date +%F)"
+      - name: Fail if the pipeline errored
+        if: steps.run.outputs.code == '2'
+        run: |
+          echo "::error::每日更新出錯（見上面 Run the daily pipeline 的紀錄），網站照舊顯示上一次的內容"
+          exit 1
+
+  deploy:
+    needs: update
+    if: ${{ !cancelled() && needs.update.outputs.changed == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
