@@ -1,11 +1,110 @@
 {
-  "generated_at": "2026-12-12T07:22:01Z",
+  "generated_at": "2026-12-12T08:04:36Z",
   "companies": [
     {
       "id": "anthropic",
       "brand": "Claude",
       "company": "Anthropic",
-      "models": [],
+      "models": [
+        {
+          "id": "claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "blurb": {
+            "zh": "Anthropic 推出的創作型模型，擅長敘事與創意寫作，文字風格生動流暢。",
+            "en": "Anthropic's creative model tailored for storytelling and creative writing with engaging expression."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 8
+            },
+            {
+              "board": "agents",
+              "rank": 1
+            },
+            {
+              "board": "coding",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "blurb": {
+            "zh": "Anthropic 旗艦級高階模型，擅長處理複雜邏輯思考、程式編寫與深度分析。",
+            "en": "Anthropic's flagship model specialized in complex reasoning, coding, and in-depth analysis."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 5
+            },
+            {
+              "board": "agents",
+              "rank": 2
+            },
+            {
+              "board": "coding",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "blurb": {
+            "zh": "Anthropic 平衡效能與速度的主力模型，適合日常工作、寫作與程式開發。",
+            "en": "Anthropic's balanced daily-driver model, well-suited for everyday work, writing, and coding."
+          },
+          "ranks": [
+            {
+              "board": "agents",
+              "rank": 5
+            },
+            {
+              "board": "coding",
+              "rank": 4
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5",
+          "name": "Claude Fable 5",
+          "blurb": {
+            "zh": "Anthropic 專為故事創作與創意對話打造的模型，文字表現生動自然。",
+            "en": "Anthropic's model built for narrative storytelling and imaginative conversations with a natural tone."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 6
+            }
+          ]
+        },
+        {
+          "id": "claude-fable-5-1",
+          "name": "Claude Fable 5.1",
+          "blurb": {
+            "zh": "Anthropic 的創意敘事升級版模型，進一步提升情節鋪陳與對話細膩度。",
+            "en": "An updated Claude storytelling model from Anthropic, offering enhanced narrative flow and nuanced dialogue."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 9
+            },
+            {
+              "board": "agents",
+              "rank": 7
+            },
+            {
+              "board": "coding",
+              "rank": 10
+            }
+          ]
+        }
+      ],
       "apps": [
         {
           "id": "claude",
@@ -64,7 +163,94 @@
       "id": "google",
       "brand": "Gemini",
       "company": "Google",
-      "models": [],
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "blurb": {
+            "zh": "Google 的高效能運算模型，專為處理高難度分析與複雜工作流程設計。",
+            "en": "Google's high-performance model built to tackle demanding analysis and complex workflows."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 1
+            },
+            {
+              "board": "agents",
+              "rank": 3
+            },
+            {
+              "board": "coding",
+              "rank": 7
+            }
+          ]
+        },
+        {
+          "id": "gemini-omni-1-2-flash",
+          "name": "Gemini Omni 1.2 Flash",
+          "blurb": {
+            "zh": "Google 的多模態快速模型，能即時整合文字、語音與影像，反應極為靈敏。",
+            "en": "Google's fast multimodal model that seamlessly processes text, audio, and visuals in real time."
+          },
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "blurb": {
+            "zh": "Google 的 Gemini 4 系列模型，兼顧運算效率與邏輯推理，適合多元日常任務。",
+            "en": "A balanced Gemini 4 model from Google, combining computational efficiency and solid reasoning for diverse tasks."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "gemini-omni-1-1-flash",
+          "name": "Gemini Omni 1.1 Flash",
+          "blurb": {
+            "zh": "Google 的輕量級全模態模型，提供迅速且順暢的跨文字、圖片與語音互動體驗。",
+            "en": "Google's lightweight omni model designed for swift, responsive text, image, and voice interactions."
+          },
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "blurb": {
+            "zh": "Google 推出的極速型輕量模型，專注於即時對話回應與低延遲任務處理。",
+            "en": "Google's ultra-lightweight Gemini 4 model focused on low-latency tasks and instant conversation."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 3
+            },
+            {
+              "board": "agents",
+              "rank": 4
+            },
+            {
+              "board": "coding",
+              "rank": 6
+            }
+          ]
+        }
+      ],
       "apps": [
         {
           "id": "gemini",
@@ -146,7 +332,78 @@
       "id": "openai",
       "brand": "ChatGPT",
       "company": "OpenAI",
-      "models": [],
+      "models": [
+        {
+          "id": "gpt-image-2-5-sunburst",
+          "name": "GPT-Image 2.5 Sunburst",
+          "blurb": {
+            "zh": "OpenAI 的圖像生成模型，擅長依據文字描述描繪出色彩豐富且光影細緻的圖片。",
+            "en": "OpenAI's image generation model adept at turning text prompts into vibrant pictures with rich lighting."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "id": "gpt-image-2-6-sunburst",
+          "name": "GPT-Image 2.6 Sunburst",
+          "blurb": {
+            "zh": "OpenAI 升級版的圖像生成模型，進一步強化了畫面細節呈現與提示詞掌握度。",
+            "en": "An upgraded OpenAI image generation model featuring enhanced detail fidelity and prompt following."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "gpt-6-2-astra",
+          "name": "GPT-6.2 Astra",
+          "blurb": {
+            "zh": "OpenAI 的先進旗艦大型語言模型，具備強大的跨領域理解與深度推理能力。",
+            "en": "OpenAI's advanced flagship language model offering deep cross-domain understanding and reasoning capabilities."
+          },
+          "ranks": [
+            {
+              "board": "coding",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "id": "gpt-image-2-5-flare",
+          "name": "GPT-Image 2.5 Flare",
+          "blurb": {
+            "zh": "OpenAI 的圖像生成模型，著重於動態視覺構圖與特殊光影效果呈現。",
+            "en": "OpenAI's image model focused on dynamic visual compositions and stylized lighting effects."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "id": "gpt-image-2",
+          "name": "GPT-Image 2",
+          "blurb": {
+            "zh": "OpenAI 的新一代圖像生成模型，能精準根據文字提示創作出自然逼真的影像。",
+            "en": "OpenAI's modern image generation model designed to create realistic, visually pleasing imagery from text prompts."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 4
+            }
+          ]
+        }
+      ],
       "apps": [
         {
           "id": "chatgpt",
@@ -221,7 +478,36 @@
       "id": "meta",
       "brand": "Meta AI",
       "company": "Meta",
-      "models": [],
+      "models": [
+        {
+          "id": "muse-wonder",
+          "name": "Muse Wonder",
+          "blurb": {
+            "zh": "Meta 旗下的多模態生成模型，專注於豐富多元的創意視覺生成與設計。",
+            "en": "Meta's multimodal generative model designed for versatile creative visuals and concept design."
+          },
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 4
+            }
+          ]
+        },
+        {
+          "id": "muse-video",
+          "name": "Muse Video",
+          "blurb": {
+            "zh": "Meta 推出的影片生成模型，能根據文字描述直接生成動態流暢的短片內容。",
+            "en": "Meta's video generation model capable of turning text prompts into smooth and engaging short video clips."
+          },
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 9
+            }
+          ]
+        }
+      ],
       "apps": [
         {
           "id": "meta-ai",
@@ -280,7 +566,36 @@
       "id": "xai",
       "brand": "Grok",
       "company": "xAI",
-      "models": [],
+      "models": [
+        {
+          "id": "grok-imagine-video-1-5",
+          "name": "Grok Imagine Video 1.5",
+          "blurb": {
+            "zh": "xAI 推出的影片生成模型，能將文字指令轉換為流暢且生動的動態影像。",
+            "en": "xAI's video generation model that transforms text prompts into fluid, dynamic video footage."
+          },
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "id": "grok-imagine-image-2-0",
+          "name": "Grok Imagine Image 2.0",
+          "blurb": {
+            "zh": "xAI 的新版圖像生成模型，提供更高的畫面清晰度與更忠於文字描述的繪圖成果。",
+            "en": "xAI's updated image generation model offering sharper resolution and faithful visual interpretations of text prompts."
+          },
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 9
+            }
+          ]
+        }
+      ],
       "apps": [
         {
           "id": "grok-app",
