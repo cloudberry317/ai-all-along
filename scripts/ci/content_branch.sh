@@ -12,7 +12,14 @@ BRANCH=content
 
 case "${1:-}" in
   checkout)
-    if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+    # ls-remote 結束碼：0 有這個分支、2 沒有；其他（例如網路錯誤）直接失敗，不要誤建新分支。
+    code=0
+    git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null || code=$?
+    if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+      echo "查不到 content 分支（git ls-remote 結束碼 $code）" >&2
+      exit 1
+    fi
+    if [ "$code" -eq 0 ]; then
       git fetch --depth=1 origin "$BRANCH"
       git worktree add -B "$BRANCH" "$DIR" FETCH_HEAD
     else

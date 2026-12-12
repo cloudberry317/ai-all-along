@@ -33,12 +33,21 @@ jobs:
           persist-credentials: false
       - name: Get data from the content branch
         run: |
-          if git ls-remote --exit-code --heads origin content >/dev/null; then
+          # ls-remote 結束碼：0 有這個分支、2 沒有；其他（例如網路錯誤）直接失敗，
+          # 不要誤當成「沒有分支」而發布一個沒有資料的網站。
+          set +e
+          git ls-remote --exit-code --heads origin content >/dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
             git fetch --depth=1 origin content
             mkdir -p _content
             git --work-tree=_content checkout FETCH_HEAD -- .
-          else
+          elif [ "$code" -eq 2 ]; then
             echo "content 分支還不存在，只發布網站，不放資料"
+          else
+            echo "::error::查不到 content 分支（git ls-remote 結束碼 $code），這次不部署"
+            exit 1
           fi
       - name: Assemble site
         run: |
