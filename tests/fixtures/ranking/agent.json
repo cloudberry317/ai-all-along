@@ -3,48 +3,48 @@
     "rank": 1,
     "model_name": "agent-subcat-only",
     "organization": "TestOrg",
-    "rating": 1499,
     "category": "agent_coding",
-    "leaderboard_publish_date": "2026-12-09"
+    "leaderboard_publish_date": "2026-12-09",
+    "score": 0.1499
   },
   {
     "rank": 1,
     "model_name": "claude-opus-5-5-thinking",
     "organization": "Anthropic",
-    "rating": 1420,
     "category": "overall",
-    "leaderboard_publish_date": "2026-12-09"
+    "leaderboard_publish_date": "2026-12-09",
+    "score": 0.142
   },
   {
     "rank": 2,
     "model_name": "gpt-6",
     "organization": "OpenAI",
-    "rating": 1405,
     "category": "overall",
-    "leaderboard_publish_date": "2026-12-09"
+    "leaderboard_publish_date": "2026-12-09",
+    "score": 0.1405
   },
   {
     "rank": 3,
     "model_name": "gemini-4-neon",
     "organization": "Google",
-    "rating": 1398,
     "category": "overall",
-    "leaderboard_publish_date": "2026-12-09"
+    "leaderboard_publish_date": "2026-12-09",
+    "score": 0.1398
   },
   {
     "rank": 4,
     "model_name": "claude-sonnet-5-5",
     "organization": "Anthropic",
-    "rating": 1380,
     "category": "overall",
-    "leaderboard_publish_date": "2026-12-09"
+    "leaderboard_publish_date": "2026-12-09",
+    "score": 0.138
   },
   {
     "rank": 5,
     "model_name": "grok-5",
     "organization": "xAI",
-    "rating": 1362,
     "category": "overall",
-    "leaderboard_publish_date": "2026-12-09"
+    "leaderboard_publish_date": "2026-12-09",
+    "score": 0.1362
   }
 ]
