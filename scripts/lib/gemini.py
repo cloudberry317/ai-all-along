@@ -13,13 +13,18 @@
 - 限速：兩次呼叫之間至少間隔 GEMINI_MIN_INTERVAL 秒（預設 6 秒，約每分鐘 10 次以內）。
 - 要求固定 JSON 回覆（responseMimeType = application/json，可再給 schema），回傳解析好的 JSON。
 - 重試：每分鐘額度、伺服器錯誤、網路錯誤、回覆不是 JSON 時，等一下再試，最多 MAX_ATTEMPTS 次。
-- 每日額度用完（429 且是「每日」的額度）直接丟 QuotaExhaustedError，不重試。
+- 每日額度用完（429 且是「每日」的額度）不再重試同一個模型。
+- 備援模型：主要模型每日額度用完、重試後仍失敗（例如一直過載 503），或模型不存在（404）時，
+  同一個請求改用備援模型（GEMINI_FALLBACK_MODEL）再試一輪。免費額度是每個模型分開算的。
+  某個模型這次執行已經用完每日額度，之後的請求就直接用另一個，不再浪費時間。
+  兩個模型都用完才丟 QuotaExhaustedError。
 - 記錄每次用量（token 數），可用 usage_summary() 取得總計；
   設了 GEMINI_USAGE_LOG 時，每次呼叫另外寫一行 JSON 到那個檔案。
 
 環境變數：
 - GEMINI_API_KEY（必要）：放在 GitHub Secrets。
 - GEMINI_MODEL（選用）：預設 DEFAULT_MODEL。免費層的模型和額度常變動，換模型只要改這個變數。
+- GEMINI_FALLBACK_MODEL（選用）：備援模型，預設 DEFAULT_FALLBACK_MODEL；設成 "none" 可以關掉備援。
 - GEMINI_MIN_INTERVAL（選用）：兩次呼叫的最短間隔秒數。
 - GEMINI_USAGE_LOG（選用）：用量記錄檔路徑（JSON Lines）。
 """
@@ -38,11 +43,13 @@ log = logging.getLogger("gemini")
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 # 永遠指向最新 Flash 模型的別名；Flash 是免費層額度較多的系列。
 DEFAULT_MODEL = "gemini-flash-latest"
+# 備援：最新 Flash-Lite 的別名，和 Flash 分開算免費額度。
+DEFAULT_FALLBACK_MODEL = "gemini-flash-lite-latest"
 DEFAULT_MIN_INTERVAL = 6.0
 MAX_ATTEMPTS = 4
 TIMEOUT = 120  # 秒；一次寫 10 則可能要比較久
-BACKOFF_BASE = 10.0  # 秒；第 n 次重試等 BACKOFF_BASE * 2**(n-1)，或照伺服器給的 retryDelay
-BACKOFF_MAX = 90.0
+BACKOFF_BASE = 15.0  # 秒；第 n 次重試等 BACKOFF_BASE * 2**(n-1)（15、30、60），或照伺服器給的 retryDelay
+BACKOFF_MAX = 120.0
 
 
 class GeminiError(RuntimeError):
@@ -71,6 +78,7 @@ class Usage:
 
 _usage: list[Usage] = []
 _last_call: float | None = None
+_exhausted: set[str] = set()  # 這次執行已經用完每日額度的模型
 
 # 測試時可以換掉
 _session = requests.Session()
@@ -94,7 +102,11 @@ def generate_json(
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise GeminiError("沒有設定環境變數 GEMINI_API_KEY")
-    model = model or os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
+    primary = model or os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
+    models = [primary]
+    fallback = _fallback_model()
+    if fallback and fallback != primary:
+        models.append(fallback)
 
     body: dict = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -108,9 +120,43 @@ def generate_json(
     if schema:
         body["generationConfig"]["responseSchema"] = schema
 
-    url = f"{API_BASE}/models/{model}:generateContent"
     headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
 
+    available = [m for m in models if m not in _exhausted]
+    if not available:
+        raise QuotaExhaustedError(f"Gemini 每日免費額度已用完（{'、'.join(models)}）")
+    errors: list[str] = []
+    quota_hit = False
+    for i, name in enumerate(available):
+        try:
+            return _call_model(name, headers, body)
+        except QuotaExhaustedError as e:
+            _exhausted.add(name)
+            quota_hit = True
+            errors.append(f"{name}：{e}")
+        except _ModelUnavailable as e:
+            errors.append(f"{name}：{e}")
+        if i + 1 < len(available):
+            log.warning("Gemini 模型 %s 不能用（%s），改用備援模型 %s", name, errors[-1], available[i + 1])
+    summary = "；".join(errors)
+    if quota_hit and all(m in _exhausted for m in models):
+        raise QuotaExhaustedError(f"Gemini 每日免費額度已用完：{summary}")
+    raise GeminiError(summary)
+
+
+class _ModelUnavailable(GeminiError):
+    """這個模型重試後仍失敗，或模型不存在；可以改用備援模型。"""
+
+
+def _fallback_model() -> str:
+    raw = os.environ.get("GEMINI_FALLBACK_MODEL")
+    if raw is None or not raw.strip():
+        return DEFAULT_FALLBACK_MODEL
+    return "" if raw.strip().lower() == "none" else raw.strip()
+
+
+def _call_model(model: str, headers: dict, body: dict):
+    url = f"{API_BASE}/models/{model}:generateContent"
     started = _clock()
     last_error = ""
     for attempt in range(1, MAX_ATTEMPTS + 1):
@@ -129,7 +175,7 @@ def generate_json(
             continue
         _record(model, meta, _clock() - started, attempt)
         return result
-    raise GeminiError(f"Gemini 重試 {MAX_ATTEMPTS} 次仍失敗：{last_error}")
+    raise _ModelUnavailable(f"Gemini 重試 {MAX_ATTEMPTS} 次仍失敗：{last_error}")
 
 
 def usage_summary() -> dict:
@@ -183,6 +229,8 @@ def _post(url: str, headers: dict, body: dict) -> dict:
         raise _Retryable(f"超過每分鐘額度（429 {status}）", _retry_delay(error))
     if resp.status_code >= 500:
         raise _Retryable(f"伺服器錯誤 {resp.status_code} {status}")
+    if resp.status_code == 404:  # 模型改名或下架：不重試，改用備援模型
+        raise _ModelUnavailable(f"找不到模型（404 {status}）：{message}")
     raise GeminiError(f"Gemini 回覆錯誤 {resp.status_code} {status}：{message}")
 
 
@@ -259,4 +307,5 @@ def _record(model: str, meta: dict, seconds: float, attempts: int) -> None:
 def _reset_for_tests() -> None:
     global _last_call
     _usage.clear()
+    _exhausted.clear()
     _last_call = None
