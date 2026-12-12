@@ -53,6 +53,11 @@ BOARDS = [
     {"id": "video", "name": {"zh": "影片", "en": "Video"}, "subset": "text_to_video"},
 ]
 
+# 分數欄位：大部分子集是 Elo 的 rating（取整數）；agent 子集沒有 rating，
+# 改用 score（Arena Agent 的 IPS 分數，不是 Elo，保留兩位小數）。
+SCORE_FIELDS = {"agent": ("score", 2)}
+DEFAULT_SCORE_FIELD = ("rating", 0)
+
 REQUIRED_FIELDS = (
     "rank",
     "model_name",
@@ -169,6 +174,10 @@ def _parse_rating(value: Any, subset: str) -> int | float:
     return value
 
 
+def _round_score(value: int | float, digits: int) -> int | float:
+    return int(round(value)) if digits == 0 else round(float(value), digits)
+
+
 def _parse_publish_date(value: Any, subset: str) -> str:
     if isinstance(value, dt.datetime):
         return value.date().isoformat()
@@ -195,7 +204,9 @@ def _parse_publish_date(value: Any, subset: str) -> str:
 def _parse_row(row: Mapping[str, Any], subset: str) -> dict[str, Any]:
     if not isinstance(row, Mapping):
         raise RankingError(f"子集 {subset} 的資料列格式異常")
-    for field in REQUIRED_FIELDS:
+    score_field, digits = SCORE_FIELDS.get(subset, DEFAULT_SCORE_FIELD)
+    required = tuple(score_field if f == "rating" else f for f in REQUIRED_FIELDS)
+    for field in required:
         if field not in row or row[field] is None:
             raise RankingError(f"子集 {subset} 缺少必要欄位 {field}")
 
@@ -211,7 +222,7 @@ def _parse_row(row: Mapping[str, Any], subset: str) -> dict[str, Any]:
         "rank": _parse_rank(row["rank"], subset),
         "raw_name": raw_name.strip(),
         "organization": org.strip(),
-        "rating": _parse_rating(row["rating"], subset),
+        "rating": _round_score(_parse_rating(row[score_field], subset), digits),
         "published": _parse_publish_date(row["leaderboard_publish_date"], subset),
     }
 

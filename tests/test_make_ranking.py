@@ -349,3 +349,24 @@ def test_too_many_missing_names_fails_instead_of_showing_raw_codes(fake_gemini):
     fake_gemini([format_reply(keep)])
     with pytest.raises(gemini.GeminiError, match="漏回"):
         make_ranking.make_ranking(subsets, now=NOW)
+
+
+def test_agent_board_uses_score_and_other_boards_round_rating(fake_gemini):
+    subsets = load_fixtures()
+    subsets["text_style_control"][0]["rating"] = 1500.4  # 真實資料的 rating 有小數
+    raws = all_unique_raw_names(subsets)
+    fake_gemini([format_reply(raws), review_verdicts(raws)])
+    data = make_ranking.make_ranking(subsets, now=NOW)
+    agents = next(b for b in data["boards"] if b["id"] == "agents")
+    chat = next(b for b in data["boards"] if b["id"] == "chat")
+    assert all(isinstance(m["rating"], float) and round(m["rating"], 2) == m["rating"] for m in agents["models"])
+    assert all(isinstance(m["rating"], int) for m in chat["models"])
+
+
+def test_agent_board_missing_score_raises():
+    subsets = load_fixtures()
+    for row in subsets["agent"]:
+        row.pop("score")
+        row["rating"] = 1400  # agent 子集要讀 score，有 rating 也不算
+    with pytest.raises(make_ranking.RankingError, match="agent 缺少必要欄位 score"):
+        make_ranking.make_ranking(subsets, now=NOW)
