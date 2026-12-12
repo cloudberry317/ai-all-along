@@ -13,18 +13,19 @@ on:
 
 permissions: {}
 
-concurrency:
-  # 全部共用一組排隊，一次只 merge 一個 PR，不會兩個同時 merge 而打架。
-  # 排隊中的執行可能被較新的取消，所以每次都掃所有開著的 PR（不只觸發這次的那個），不會漏掉。
-  group: auto-merge
-  cancel-in-progress: false
-
 jobs:
   evaluate:
     if: >-
       github.event_name != 'issue_comment' ||
       (github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner)
     runs-on: ubuntu-latest
+    # 全部共用一組排隊，一次只 merge 一個 PR，不會兩個同時 merge 而打架。
+    # 排隊中的執行可能被較新的取消，所以每次都掃所有開著的 PR（不只觸發這次的那個），不會漏掉。
+    # 排隊放在 job（不放整個流程）：和 PR 無關的留言（例如 issue 留言）這個 job 會被略過，
+    # 就不會進隊伍把排隊中、真正要判斷的執行擠掉。
+    concurrency:
+      group: auto-merge
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
@@ -59,7 +60,7 @@ jobs:
   # 所以 merge 後在最新的 main 上重跑同樣的檢查。這個 job 只有讀取權限。
   recheck-main:
     needs: evaluate
-    if: always() && needs.evaluate.outputs.merged != ''
+    if: ${{ !cancelled() && needs.evaluate.outputs.merged != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -84,7 +85,7 @@ jobs:
   # main 重跑檢查失敗時開一張 needs-owner issue。只有開 issue 的權限。
   report-broken-main:
     needs: [evaluate, recheck-main]
-    if: always() && needs.recheck-main.result == 'failure'
+    if: ${{ !cancelled() && needs.recheck-main.result == 'failure' }}
     runs-on: ubuntu-latest
     permissions:
       issues: write
