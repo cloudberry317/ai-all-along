@@ -1,0 +1,66 @@
+{
+  "week": "2026-W50",
+  "generated_at": "2026-12-12T07:08:22Z",
+  "items": [
+    {
+      "id": "openai-2026-12-12-1",
+      "date": "2026-12-12",
+      "category": "models",
+      "title": {
+        "zh": "OpenAI 推出新旗艦模型 GPT-6.3 Astra，支援原生影音理解",
+        "en": "OpenAI Unveils New Flagship Model GPT-6.3 Astra with Native Audio and Video Processing"
+      },
+      "teaser": {
+        "zh": "不需先拆解成圖片與逐字稿，新模型能直接感知動態畫面與聲音。",
+        "en": "The model directly understands motion and sound without first converting them into images and transcripts."
+      },
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "openai"
+    },
+    {
+      "id": "ithome-2026-12-12-1",
+      "date": "2026-12-12",
+      "category": "products",
+      "title": {
+        "zh": "Google 與三星聯名智慧眼鏡開賣，內建 Gemini 對決 Meta",
+        "en": "Google and Samsung Launch Gemini-Powered Smart Glasses to Challenge Meta"
+      },
+      "teaser": {
+        "zh": "攜手 Gentle Monster 等眼鏡名牌，首波在美韓兩國實體與線上同步登場。",
+        "en": "Partnering with Gentle Monster and Warby Parker, the new wearable hits shelves in the US and Korea."
+      },
+      "url": "https://www.ithome.com.tw/news/181230",
+      "source": "ithome"
+    },
+    {
+      "id": "ithome-2026-12-12-2",
+      "date": "2026-12-12",
+      "category": "safety-policy",
+      "title": {
+        "zh": "駭客濫用 AI 滲透工具大規模攻擊全球，台灣半導體與航運受害",
+        "en": "Hackers Weaponize AI Pentest Tool Across Global Targets, Hitting Taiwan Tech and Shipping"
+      },
+      "teaser": {
+        "zh": "目前已知規模最大的自主 AI 攻擊之一，近 300 個組織受波及。",
+        "en": "One of the largest autonomous AI cyber campaigns to date has impacted nearly 300 organizations worldwide."
+      },
+      "url": "https://www.ithome.com.tw/news/181231",
+      "source": "ithome"
+    },
+    {
+      "id": "the-verge-ai-2026-12-12-2",
+      "date": "2026-12-12",
+      "category": "safety-policy",
+      "title": {
+        "zh": "面臨用戶反彈，車庫門大廠 Chamberlain 放棄以用戶數據訓練 AI",
+        "en": "Chamberlain Backtracks on Claiming User Data for AI Training After Backlash"
+      },
+      "teaser": {
+        "zh": "原本更新條款要求永久授權，引發隱私抗議後公司決定收回政策。",
+        "en": "The smart-home hardware giant walked back updated terms that claimed perpetual rights to customer data."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+      "source": "the-verge-ai"
+    }
+  ]
+}
