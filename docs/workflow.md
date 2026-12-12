@@ -72,6 +72,14 @@
 - **和 `main` 有衝突**（包括別的 PR 剛 merge 造成的）：流程不 merge，在 PR 加上 `needs-owner` 並留言說明（Claude Code 的定時輪會推播通知擁有者）。作者合併最新的 `main`、解決衝突後重新審查；擁有者拿掉 `needs-owner` 後照常自動 merge。
 - **merge 後 `main` 的檢查失敗**（兩個 PR 各自通過、合在一起才壞掉）：流程在最新的 `main` 上重跑「PR checks」同樣的檢查，失敗就開一張標 `needs-owner` 的 issue。重跑檢查的步驟只有讀取權限。
 
+### 自動檢查沒跑
+
+PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
+
+1. **不可以改寫已推送的 commit，也不可以強制推送**（`--amend` 後再推、rebase 後再推、`-f`、`--force`、`--force-with-lease`、`+分支` 都不行）。
+2. 先看 PR 是不是和 `main` 有衝突（有衝突時 GitHub 不會跑檢查）：把最新的 `main` merge 進分支、解決衝突後推送，新的 commit 會觸發檢查。
+3. 沒有衝突還是沒跑：在 PR 留言「自動檢查沒有啟動」、加 `needs-owner`，停手。擁有者可以在 PR 頁面按關閉再重新打開，讓檢查重跑。
+
 ### 要擁有者 merge 的 PR 集中在頭尾
 
 為了讓擁有者一次處理完，第一版要擁有者 merge 的 PR 只出現在開頭和結尾，中間的都自動 merge：

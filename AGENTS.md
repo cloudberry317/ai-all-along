@@ -21,7 +21,7 @@
 
 1. **全部免費**：不可以加入需要付費的服務、套件或 API。用免費方案時，在 PR 說明額度限制。
 2. **不改 spec 就不改方向**：需求和 spec 或 ADR 衝突時，先問擁有者；決定後更新 spec 或新增 ADR，再寫 code。
-3. **不直接 push 到 `main`**，也不可以自己 merge PR。開 PR，交給另一個 AI 工具審查；符合條件的由 `Auto merge` 流程自動 merge，其餘由擁有者 merge（見 docs/workflow.md「自動 merge」）。
+3. **不直接 push 到 `main`**，也不可以自己 merge PR。已經推上去的 commit 不可以改寫（不用 `--amend`、rebase 後再推），也不可以強制推送（`-f`、`--force`、`--force-with-lease`、`+分支` 都不行）；自動檢查沒跑時，見 docs/workflow.md「自動檢查沒跑」。開 PR，交給另一個 AI 工具審查；符合條件的由 `Auto merge` 流程自動 merge，其餘由擁有者 merge（見 docs/workflow.md「自動 merge」）。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
 6. **一個 PR 只做一件事**，PR 說明照 `.github/pull_request_template.md` 寫：作者工具、模型、難度、merge 方式、做了什麼、為什麼、怎麼驗證。用 API 或 CLI 開 PR 不會自動帶入模板，要自己照抄。

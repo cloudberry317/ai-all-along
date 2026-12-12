@@ -2,9 +2,9 @@
 name: small-task
 description: 處理標為 medium 的網站畫面工作：照 DESIGN.md、spec 和現有寫法就做得出來、不用做設計決定的工作。範圍不清楚或要做設計決定時不要用。
 tools:
-  - read_file
+  - view_file
+  - create_file
   - edit_file
-  - write_file
   - run_command
 mainAgent: true
 subagent: true
