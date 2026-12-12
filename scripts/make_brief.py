@@ -111,7 +111,7 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
         source_info = load_source_info()
 
     by_ref = {f"a{n}": a for n, a in enumerate(articles, 1)
-              if a.get("url", "").startswith("https://") and a.get("title")}
+              if (a.get("url") or "").startswith("https://") and a.get("title")}
     if not by_ref:
         log.info("沒有可用的文章")
         return None
@@ -158,8 +158,9 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str) -> tuple[list[d
             log.info("跳過 %s：%s 已滿 %d 則", row["ref"], category, CATEGORY_CAP[category])
             continue
         article = by_ref[row["ref"]]
-        related = [r for r in row.get("related") or [] if isinstance(r, str) and r in by_ref
-                   and r != row["ref"] and r not in used]
+        related = list(dict.fromkeys(
+            r for r in row.get("related") or [] if isinstance(r, str) and r in by_ref
+            and r != row["ref"] and r not in used))
         used.add(row["ref"])
         used.update(related)  # 報導同一件事的不再當成另一則
         per_category[category] = per_category.get(category, 0) + 1
