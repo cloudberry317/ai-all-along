@@ -72,11 +72,15 @@ def test_full_run_writes_valid_files_with_taiwan_date(env):
     assert not list((d / "brief").glob(".*.tmp"))
 
 
-def test_naive_now_and_other_timezone_use_taiwan_date(env):
+@pytest.mark.parametrize("now", [
+    dt.datetime(2026, 12, 12, 17, 0, tzinfo=dt.timezone.utc),             # UTC
+    dt.datetime(2026, 12, 12, 17, 0),                                      # 沒有時區：當成 UTC
+    dt.datetime(2026, 12, 13, 2, 0, tzinfo=dt.timezone(dt.timedelta(hours=9))),  # 其他時區
+])
+def test_naive_now_and_other_timezone_use_taiwan_date(env, now):
     d, state = env
-    # UTC 12-12 17:00 = 台灣 12-13 01:00
+    # 三種寫法都是 UTC 12-12 17:00 = 台灣 12-13 01:00
     state["replies"] = [pick("a1"), verdict("openai-2026-12-13-1")]
-    now = dt.datetime(2026, 12, 12, 17, 0, tzinfo=dt.timezone.utc)
     assert run_daily.run_daily(d, now) == 0
     assert latest(d)["date"] == "2026-12-13"
     assert (d / "brief" / "2026-12-13.json").is_file()

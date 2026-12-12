@@ -41,12 +41,6 @@
   transition: color 0.15s ease;
 }
 
-.highlights-list .teaser {
-  font-size: 13.5px;
-  color: var(--ink-secondary);
-  font-weight: 400;
-}
-
 /* Home Middle Split (Desktop: Daily Picks Top 3 + Chat Top 5) */
 .home-split {
   display: grid;

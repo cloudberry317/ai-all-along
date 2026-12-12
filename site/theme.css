@@ -394,6 +394,26 @@ a:focus-visible,
   max-width: 60ch;
 }
 
+/* 深淺色按鈕的圖示 */
+#desk-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* 本週焦點裡的亮點句（首頁和每日精選頁共用） */
+.highlights-list .teaser {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
 .teaser-icon {
   width: 14px;
   height: 14px;

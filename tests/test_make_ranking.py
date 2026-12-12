@@ -340,3 +340,12 @@ def test_cli_writes_output(fake_gemini, tmp_path):
     assert errors == []
     assert written["week"] == "2026-W51"
     assert written["boards"][0]["models"][0]["previous_rank"] == 3
+
+
+def test_too_many_missing_names_fails_instead_of_showing_raw_codes(fake_gemini):
+    subsets = load_fixtures()
+    raws = all_unique_raw_names(subsets)
+    keep = raws[: len(raws) // 3]  # Gemini 只回了三分之一
+    fake_gemini([format_reply(keep)])
+    with pytest.raises(gemini.GeminiError, match="漏回"):
+        make_ranking.make_ranking(subsets, now=NOW)

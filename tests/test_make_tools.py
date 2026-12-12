@@ -231,3 +231,17 @@ def test_cli_writes_valid_file(fake_gemini, tmp_path):
                             "-o", str(out)])
     assert code == 0
     validate_schema(json.loads(out.read_text(encoding="utf-8")))
+
+
+def test_old_app_newly_compared_keeps_blurb_when_gemini_fails(monkeypatch):
+    def boom(prompt, **kw):
+        raise gemini.GeminiError("down")
+
+    monkeypatch.setattr(gemini, "generate_json", boom)
+    tools = make_tools.load_tool_list(TOOLS_YAML)
+    sora = next(a for a in tools[2]["apps"] if a["id"] == "sora")
+    sora["compare"] = True  # 起始內容裡 Sora 沒有比較文字
+    data = make_tools.make_tools(tools, ranking=None, prev=None, seed_path=SEED_PATH, now=NOW)
+    validate_schema(data)
+    app = next(a for a in company(data, "openai")["apps"] if a["id"] == "sora")
+    assert app["blurb"] and "compare" not in app

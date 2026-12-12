@@ -120,7 +120,7 @@
 }
 ```
 
-- `boards` 依顯示順序：`chat` 聊天、`agents` AI 代理、`coding` 做網頁（Web Apps；id 沿用舊名不改）、`images` 畫圖、`video` 影片。某張排行讀不到時可以缺，但順序不變。
+- `boards` 依顯示順序：`chat` 聊天、`agents` AI 代理、`coding` 做網頁（Web Apps；id 沿用舊名不改）、`images` 畫圖、`video` 影片。5 張都要有、順序不變；任何一張讀不到或格式異常時，整份排行這週不更新，網站照舊顯示上週的（ADR 0005）。
 - 每張 `models` 最多 10 個，依 `rank` 排序。`name` 是 AI 整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
 - `previous_rank` 是上週名次，上週沒有就是 `null`（網站顯示「新上榜」）。
 - `published` 是 Arena 這張排行的發布日期，網站要顯示。出處標示規則見 ADR 0005。

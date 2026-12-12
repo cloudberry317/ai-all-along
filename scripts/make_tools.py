@@ -279,9 +279,13 @@ def make_tools(
             if "compare" in a:
                 best_for = (new or {}).get("best_for") or a["compare"]["best_for"]
                 highlight = (new or {}).get("highlight") or a["compare"]["highlight"]
-                if best_for is None or highlight is None:
-                    blurb = None
-                app["compare"] = {"best_for": best_for, "highlight": highlight}
+                if best_for is not None and highlight is not None:
+                    app["compare"] = {"best_for": best_for, "highlight": highlight}
+                elif not a["_old"]:
+                    blurb = None  # 新產品要等比較文字一起寫好才放
+                else:
+                    # 舊產品剛加入比較、這週文字沒寫成：介紹照放，比較下週再補
+                    log.warning("產品 %s 還沒有比較文字，這週先不放進同類比較", a["id"])
             if blurb is None:
                 log.warning("產品 %s 沒有完整的介紹文字，這週先不放", a["id"])
                 continue

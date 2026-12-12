@@ -6,9 +6,6 @@
     .a-center { stroke: #F5F1E8; }
     .a-right { stroke: #D4AF6A; }
     .cut { stroke: #161513; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #161513; }
-    }
   </style>
   <!-- Rounded square tile for consistent legibility on light & dark browser tabs -->
   <rect class="bg" x="2" y="2" width="60" height="60" rx="14"/>
