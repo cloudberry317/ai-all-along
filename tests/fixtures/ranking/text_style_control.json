@@ -1,0 +1,106 @@
+[
+  {
+    "rank": 1,
+    "model_name": "hard-only-model",
+    "organization": "TestOrg",
+    "rating": 1599,
+    "category": "hard_prompts",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 12,
+    "model_name": "phi-5",
+    "organization": "Microsoft",
+    "rating": 1390,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 1,
+    "model_name": "claude-opus-5-5-thinking",
+    "organization": "Anthropic",
+    "rating": 1500,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 2,
+    "model_name": "gemini-4-neon",
+    "organization": "Google",
+    "rating": 1495,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 3,
+    "model_name": "gpt-6",
+    "organization": "OpenAI",
+    "rating": 1488,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 4,
+    "model_name": "grok-5",
+    "organization": "xAI",
+    "rating": 1470,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 5,
+    "model_name": "gemini-4-hydrogen",
+    "organization": "Google",
+    "rating": 1462,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 6,
+    "model_name": "claude-sonnet-5-5",
+    "organization": "Anthropic",
+    "rating": 1455,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 7,
+    "model_name": "llama-5-instruct",
+    "organization": "Meta",
+    "rating": 1440,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 8,
+    "model_name": "qwen-4-max",
+    "organization": "Alibaba",
+    "rating": 1432,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 9,
+    "model_name": "mistral-large-4",
+    "organization": "Mistral",
+    "rating": 1420,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 10,
+    "model_name": "deepseek-v4",
+    "organization": "DeepSeek",
+    "rating": 1410,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 11,
+    "model_name": "command-a",
+    "organization": "Cohere",
+    "rating": 1400,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  }
+]

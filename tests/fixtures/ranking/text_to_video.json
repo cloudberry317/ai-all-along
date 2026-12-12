@@ -1,0 +1,42 @@
+[
+  {
+    "rank": 1,
+    "model_name": "veo-4",
+    "organization": "Google",
+    "rating": 1330,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-07"
+  },
+  {
+    "rank": 2,
+    "model_name": "sora-3",
+    "organization": "OpenAI",
+    "rating": 1322,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-07"
+  },
+  {
+    "rank": 3,
+    "model_name": "kling-3",
+    "organization": "Kuaishou",
+    "rating": 1315,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-07"
+  },
+  {
+    "rank": 4,
+    "model_name": "hailuo-3",
+    "organization": "MiniMax",
+    "rating": 1300,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-07"
+  },
+  {
+    "rank": 5,
+    "model_name": "wan-3",
+    "organization": "Alibaba",
+    "rating": 1288,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-07"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "rank": 1,
+    "model_name": "gpt-image-3",
+    "organization": "OpenAI",
+    "rating": 1250,
+    "leaderboard_publish_date": "2026-12-08"
+  },
+  {
+    "rank": 2,
+    "model_name": "imagen-5",
+    "organization": "Google",
+    "rating": 1244,
+    "leaderboard_publish_date": "2026-12-08"
+  },
+  {
+    "rank": 3,
+    "model_name": "flux-3-pro",
+    "organization": "Black Forest Labs",
+    "rating": 1238,
+    "leaderboard_publish_date": "2026-12-08"
+  },
+  {
+    "rank": 4,
+    "model_name": "grok-imagine-2",
+    "organization": "xAI",
+    "rating": 1225,
+    "leaderboard_publish_date": "2026-12-08"
+  },
+  {
+    "rank": 5,
+    "model_name": "seedream-5",
+    "organization": "ByteDance",
+    "rating": 1210,
+    "leaderboard_publish_date": "2026-12-08"
+  }
+]

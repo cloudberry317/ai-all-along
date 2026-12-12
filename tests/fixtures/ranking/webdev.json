@@ -1,0 +1,50 @@
+[
+  {
+    "rank": 1,
+    "model_name": "claude-opus-5-5-thinking",
+    "organization": "Anthropic",
+    "rating": 1510,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 2,
+    "model_name": "gpt-6-codex",
+    "organization": "OpenAI",
+    "rating": 1498,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 3,
+    "model_name": "gemini-4-neon",
+    "organization": "Google",
+    "rating": 1490,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 4,
+    "model_name": "claude-sonnet-5-5",
+    "organization": "Anthropic",
+    "rating": 1476,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 5,
+    "model_name": "gemini-4-hydrogen",
+    "organization": "Google",
+    "rating": 1450,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  },
+  {
+    "rank": 6,
+    "model_name": "qwen-4-coder",
+    "organization": "Alibaba",
+    "rating": 1441,
+    "category": "overall",
+    "leaderboard_publish_date": "2026-12-10"
+  }
+]
