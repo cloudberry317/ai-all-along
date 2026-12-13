@@ -1,17 +1,38 @@
 name: Daily update
 
 # 每日更新：抓新聞 → 每日精選 → 內容審查，結果 commit 到 content 分支，再部署（ADR 0007）。
-# 每天台灣時間約 07:05（UTC 前一天 23:05；分鐘避開整點，GitHub 整點最容易延遲）。也可以手動觸發。
+# 每天台灣時間約 06:47，07:47 再排一次備用（= UTC 前一天 22:47、23:47）。
+# GitHub 的排程不保證會跑（忙的時候可能漏掉），所以排兩次；第一次成功了，備用那次會自動跳過。
+# 分鐘避開整點，GitHub 整點最容易延遲。也可以手動觸發。
 
 on:
   schedule:
-    - cron: "5 23 * * *"
+    - cron: "47 22 * * *"
+    - cron: "47 23 * * *"  # 備用
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
+  # 第二個排程是備用：今天／本週已經成功過就跳過（手動觸發一律執行）。
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # 查這個 workflow 之前的執行紀錄
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if this day's update already succeeded
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/already_done.sh daily.yml day
+
   update:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     # 每日、每週都會寫 content 分支，排同一個隊，不會同時推送而衝突。
     concurrency:

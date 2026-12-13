@@ -2,17 +2,38 @@ name: Weekly update
 
 # 每週更新：本週焦點 → 模型排行 → 各家 AI → AI 術語，結果 commit 到 content 分支，再部署；
 # 另外跑清單提議（scripts/propose.py），有提議時開一張 issue 給擁有者勾選。
-# 每週一台灣時間約 07:35（= UTC 週日 23:35，所以 cron 的星期是 0）。也可以手動觸發。
+# 每週一台灣時間約 08:17，09:17 再排一次備用（= UTC 週一 00:17、01:17，所以 cron 的星期是 1）。
+# 排在每日更新的兩次（06:47、07:47）之後，避免同時用 Gemini 額度。
+# GitHub 的排程不保證會跑，所以排兩次；第一次成功了，備用那次會自動跳過。也可以手動觸發。
 
 on:
   schedule:
-    - cron: "35 23 * * 0"
+    - cron: "17 0 * * 1"
+    - cron: "17 1 * * 1"  # 備用
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
+  # 第二個排程是備用：今天／本週已經成功過就跳過（手動觸發一律執行）。
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # 查這個 workflow 之前的執行紀錄
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if this week's update already succeeded
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/already_done.sh weekly.yml week
+
   update:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     concurrency:
       group: content
