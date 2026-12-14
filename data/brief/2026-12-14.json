@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T03:47:18Z",
+  "items": [
+    {
+      "id": "ithome-2026-12-14-1",
+      "category": "products",
+      "title": {
+        "zh": "安碁資訊推出 AI 紅隊安全評估與演練服務",
+        "en": "Acer Cyber Security Launches AI Red Teaming and Security Assessment Services"
+      },
+      "teaser": {
+        "zh": "台灣資安大廠安碁資訊推出 AI 紅隊演練服務，協助企業提早找出 AI 系統的潛在漏洞。",
+        "en": "Taiwan's Acer Cyber Security has rolled out AI red teaming services to help enterprises uncover vulnerabilities in AI systems."
+      },
+      "summary": {
+        "zh": "隨著人工智慧普及帶來新的資安風險，台灣資安廠商安碁資訊擴大檢測布局，推出 AI 紅隊安全評估與輔助演練服務。紅隊演練指的是透過模擬駭客攻擊手法來檢驗防禦能力，這項新服務能協助企業化被動為主動，及早縮小 AI 應用的受攻擊面。",
+        "en": "As the widespread adoption of AI introduces new cybersecurity threats, Taiwan-based Acer Cyber Security launched AI red teaming evaluation and simulation services. By simulating hacker attacks to test system resilience, the new offering helps enterprises proactively uncover weaknesses and reduce their attack surface."
+      },
+      "url": "https://www.ithome.com.tw/news/181251",
+      "source": "ithome",
+      "published_at": "2026-12-13T06:12:05Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-14-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Anthropic 調查近 50 萬用戶：大家最期盼的是 AI 安全",
+        "en": "Anthropic Survey of Nearly 500,000 Users Finds AI Safety Is Top Priority"
+      },
+      "teaser": {
+        "zh": "Anthropic 調查了約 49 萬名 Claude 用戶，發現使用者對這家公司最大的期待是落實 AI 安全。",
+        "en": "Anthropic surveyed roughly 490,000 Claude users and found that AI safety was their top request for the company."
+      },
+      "summary": {
+        "zh": "AI 開發商 Anthropic 向 49 萬多名 Claude 與 Claude Code 用戶進行問卷調查，探討人工智慧如何影響其生活及對該公司的期待。調查結果顯示，用戶對該公司最大的要求是 AI 安全。",
+        "en": "Anthropic surveyed over 490,000 Claude and Claude Code users about how AI affects their lives and what they want from the company. The results revealed that users' biggest request for the company is AI safety."
+      },
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-13T19:33:17Z"
+    }
+  ]
+}

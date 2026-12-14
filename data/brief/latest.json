@@ -1,63 +1,44 @@
 {
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T02:54:53Z",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T03:47:18Z",
   "items": [
     {
-      "id": "techcrunch-ai-2026-12-13-1",
-      "category": "safety-policy",
+      "id": "ithome-2026-12-14-1",
+      "category": "products",
       "title": {
-        "zh": "前 OpenAI 與 Anthropic 安全團隊員工聯手推動立法，呼籲放緩前沿 AI 開發",
-        "en": "Former OpenAI and Anthropic Safety Insiders Urge Lawmakers to Regulate Frontier AI"
+        "zh": "安碁資訊推出 AI 紅隊安全評估與演練服務",
+        "en": "Acer Cyber Security Launches AI Red Teaming and Security Assessment Services"
       },
       "teaser": {
-        "zh": "多位前頂尖實驗室安全專家走向國會，直指市場競爭壓力正削弱各大機構對 AI 安全的把關。",
-        "en": "Former safety personnel from top labs are turning to lawmakers, warning that competitive pressures have undermined AI safety efforts."
+        "zh": "台灣資安大廠安碁資訊推出 AI 紅隊演練服務，協助企業提早找出 AI 系統的潛在漏洞。",
+        "en": "Taiwan's Acer Cyber Security has rolled out AI red teaming services to help enterprises uncover vulnerabilities in AI systems."
       },
       "summary": {
-        "zh": "曾任職於 OpenAI 與 Anthropic 的多名前安全團隊成員正積極遊說立法者，呼籲透過立法規範減緩前沿 AI 的研發節奏。他們指出，各大實驗室之間白熱化的商業競爭，已使內部原有的安全評估與風險防護機制遭到邊緣化。",
-        "en": "Former safety staff from OpenAI and Anthropic are urging lawmakers to pass legislation that slows frontier AI development. The insiders warn that fierce commercial rivalries among major labs have compromised internal safeguards designed to ensure model safety."
+        "zh": "隨著人工智慧普及帶來新的資安風險，台灣資安廠商安碁資訊擴大檢測布局，推出 AI 紅隊安全評估與輔助演練服務。紅隊演練指的是透過模擬駭客攻擊手法來檢驗防禦能力，這項新服務能協助企業化被動為主動，及早縮小 AI 應用的受攻擊面。",
+        "en": "As the widespread adoption of AI introduces new cybersecurity threats, Taiwan-based Acer Cyber Security launched AI red teaming evaluation and simulation services. By simulating hacker attacks to test system resilience, the new offering helps enterprises proactively uncover weaknesses and reduce their attack surface."
       },
-      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "url": "https://www.ithome.com.tw/news/181251",
+      "source": "ithome",
+      "published_at": "2026-12-13T06:12:05Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-14-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Anthropic 調查近 50 萬用戶：大家最期盼的是 AI 安全",
+        "en": "Anthropic Survey of Nearly 500,000 Users Finds AI Safety Is Top Priority"
+      },
+      "teaser": {
+        "zh": "Anthropic 調查了約 49 萬名 Claude 用戶，發現使用者對這家公司最大的期待是落實 AI 安全。",
+        "en": "Anthropic surveyed roughly 490,000 Claude users and found that AI safety was their top request for the company."
+      },
+      "summary": {
+        "zh": "AI 開發商 Anthropic 向 49 萬多名 Claude 與 Claude Code 用戶進行問卷調查，探討人工智慧如何影響其生活及對該公司的期待。調查結果顯示，用戶對該公司最大的要求是 AI 安全。",
+        "en": "Anthropic surveyed over 490,000 Claude and Claude Code users about how AI affects their lives and what they want from the company. The results revealed that users' biggest request for the company is AI safety."
+      },
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
       "source": "techcrunch-ai",
-      "published_at": "2026-12-12T18:00:00Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-13-1",
-      "category": "safety-policy",
-      "title": {
-        "zh": "OpenAI 公布 ChatGPT 耗電數據，遭質疑淡化資料中心環境負擔",
-        "en": "OpenAI Discloses ChatGPT Energy Numbers, Facing Scrutiny Over Environmental Impact"
-      },
-      "teaser": {
-        "zh": "OpenAI 稱每次查詢僅耗電 0.33 瓦時，但外界批評此類比喻忽略了資料中心對在地環境的整體消耗。",
-        "en": "OpenAI reports that a single ChatGPT query uses just 0.33 watt-hours, but critics argue the metric obscures the true environmental toll of data centers."
-      },
-      "summary": {
-        "zh": "OpenAI 在最新技術報告中公布，單次 ChatGPT 提問的中位數耗電量為 0.33 瓦時，大約相當於看 15 秒電視。然而評論指出，這類零星日常比喻忽略了大型資料中心在電力供應與冷卻水資源上對周遭社區造成的長期龐大負擔。",
-        "en": "OpenAI revealed in a new technical report that a median ChatGPT query consumes about 0.33 watt-hours of energy, roughly equivalent to 15 seconds of television viewing. However, observers caution that using simplified everyday analogies masks the severe cumulative strain data centers place on local power grids and water supplies."
-      },
-      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-12T17:24:57Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-13-2",
-      "category": "use-cases",
-      "title": {
-        "zh": "資安研究人員用復古電玩誘餌，成功瓦解 AI 自動化網路攻擊",
-        "en": "Researchers Distract AI Cyberattack Agents Using Retro Video Games"
-      },
-      "teaser": {
-        "zh": "實驗發現，在系統漏洞旁放置俄羅斯方塊等小遊戲，竟能讓負責發動攻擊的 AI 代理分心停手。",
-        "en": "Experiments reveal that placing retro games like Tetris in an AWS environment can successfully lure autonomous AI attack agents off course."
-      },
-      "summary": {
-        "zh": "資安業者 Tracebit 在實驗中證實，復古小遊戲能成為抵禦 AI 網路攻擊的新型防禦誘餌。研究人員指示多款 AI 代理（Agent）針對有漏洞的雲端環境進行滲透測試時，在路徑中暗藏了以《俄羅斯方塊》與《太空侵略者》為範本的遊戲代碼，成功吸引 AI 代理沉迷其中並中斷攻擊任務。",
-        "en": "Security firm Tracebit demonstrated that classic video games can effectively derail automated AI cyberattacks. When researchers tasked AI agents with assessing a vulnerable cloud environment, the agents encountered roadblocking decoys modeled on Tetris and Space Invaders, becoming sidetracked and abandoning their attack objectives."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-12T19:13:02Z"
+      "published_at": "2026-12-13T19:33:17Z"
     }
   ]
 }
