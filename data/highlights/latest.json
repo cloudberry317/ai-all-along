@@ -1,6 +1,6 @@
 {
-  "week": "2026-W50",
-  "generated_at": "2026-12-12T08:04:36Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-14T03:57:26Z",
   "items": [
     {
       "id": "openai-2026-12-12-1",
@@ -26,25 +26,25 @@
         "en": "Google and Samsung Launch Gemini-Powered Smart Glasses to Challenge Meta"
       },
       "teaser": {
-        "zh": "攜手 Gentle Monster 與 Warby Parker 等眼鏡品牌，首波於美國與韓國開賣。",
-        "en": "Partnering with Gentle Monster and Warby Parker, the new wearable debuts in the US and Korea."
+        "zh": "攜手 Gentle Monster 等眼鏡名牌，首波在美韓兩國實體與線上同步登場。",
+        "en": "Partnering with Gentle Monster and Warby Parker, the new wearable hits shelves in the US and Korea."
       },
       "url": "https://www.ithome.com.tw/news/181230",
       "source": "ithome"
     },
     {
-      "id": "ithome-2026-12-12-2",
+      "id": "ithome-2026-12-12-3",
       "date": "2026-12-12",
-      "category": "safety-policy",
+      "category": "models",
       "title": {
-        "zh": "駭客濫用 AI 滲透工具大規模攻擊全球，台灣半導體與航運受害",
-        "en": "Hackers Weaponize AI Pentest Tool Across Global Targets, Hitting Taiwan Tech and Shipping"
+        "zh": "微軟 MAI Code 2.1 程式能力大躍進，綜合評測追平 OpenAI",
+        "en": "Microsoft MAI Code 2.1 Scores Double on Coding Benchmark, Matching OpenAI's Flagship"
       },
       "teaser": {
-        "zh": "目前已知規模最大的自主 AI 攻擊之一，近 300 個組織受波及。",
-        "en": "One of the largest autonomous AI cyber campaigns to date has impacted nearly 300 organizations worldwide."
+        "zh": "在程式代理指標追平 GPT-6.2，估算任務成本僅需約十分之一。",
+        "en": "Matching GPT-6.2 on the Coding Agent Index, the model is estimated to cost about one-tenth per task."
       },
-      "url": "https://www.ithome.com.tw/news/181231",
+      "url": "https://www.ithome.com.tw/news/181250",
       "source": "ithome"
     },
     {

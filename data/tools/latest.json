@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:04:36Z",
+  "generated_at": "2026-12-14T03:57:26Z",
   "companies": [
     {
       "id": "anthropic",
@@ -42,7 +42,7 @@
             },
             {
               "board": "agents",
-              "rank": 2
+              "rank": 3
             },
             {
               "board": "coding",
@@ -60,7 +60,7 @@
           "ranks": [
             {
               "board": "agents",
-              "rank": 5
+              "rank": 8
             },
             {
               "board": "coding",
@@ -178,7 +178,7 @@
             },
             {
               "board": "agents",
-              "rank": 3
+              "rank": 5
             },
             {
               "board": "coding",
@@ -386,20 +386,6 @@
             {
               "board": "images",
               "rank": 3
-            }
-          ]
-        },
-        {
-          "id": "gpt-image-2",
-          "name": "GPT-Image 2",
-          "blurb": {
-            "zh": "OpenAI 的新一代圖像生成模型，能精準根據文字提示創作出自然逼真的影像。",
-            "en": "OpenAI's modern image generation model designed to create realistic, visually pleasing imagery from text prompts."
-          },
-          "ranks": [
-            {
-              "board": "images",
-              "rank": 4
             }
           ]
         }
