@@ -1,44 +1,196 @@
 {
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T03:47:18Z",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T09:58:18Z",
   "items": [
     {
-      "id": "ithome-2026-12-14-1",
-      "category": "products",
+      "id": "ithome-2026-12-16-1",
+      "category": "use-cases",
       "title": {
-        "zh": "安碁資訊推出 AI 紅隊安全評估與演練服務",
-        "en": "Acer Cyber Security Launches AI Red Teaming and Security Assessment Services"
+        "zh": "數發部公布智慧政府五年計畫，AI 將跨入申辦引導與個人化主動通知",
+        "en": "Taiwan Unveils 5-Year Smart Government Plan to Expand AI Public Services"
       },
       "teaser": {
-        "zh": "台灣資安大廠安碁資訊推出 AI 紅隊演練服務，協助企業提早找出 AI 系統的潛在漏洞。",
-        "en": "Taiwan's Acer Cyber Security has rolled out AI red teaming services to help enterprises uncover vulnerabilities in AI systems."
+        "zh": "台灣智慧政府升級，未來 AI 不只能回答問題，還能主動提醒補助與帶你辦流程。",
+        "en": "Taiwan plans to expand government AI beyond chatbots to guide citizen applications and send personalized notifications."
       },
       "summary": {
-        "zh": "隨著人工智慧普及帶來新的資安風險，台灣資安廠商安碁資訊擴大檢測布局，推出 AI 紅隊安全評估與輔助演練服務。紅隊演練指的是透過模擬駭客攻擊手法來檢驗防禦能力，這項新服務能協助企業化被動為主動，及早縮小 AI 應用的受攻擊面。",
-        "en": "As the widespread adoption of AI introduces new cybersecurity threats, Taiwan-based Acer Cyber Security launched AI red teaming evaluation and simulation services. By simulating hacker attacks to test system resilience, the new offering helps enterprises proactively uncover weaknesses and reduce their attack surface."
+        "zh": "數位發展部公布 2026 至 2030 年「智慧政府數位化精進發展計畫」，將攜手 16 個部會把 AI 融入公共服務與內部行政。未來民眾申辦各項業務時，將有智慧櫃檯引導操作，並透過智慧秘書主動接收專屬的福利資格與進度提醒。",
+        "en": "Taiwan's Ministry of Digital Affairs announced a 2026–2030 digital government initiative across 16 ministries to integrate AI into citizen services and administrative workflows. The plan aims to evolve public-facing AI from simple text chatbots into interactive counters that guide administrative applications and provide proactive, personalized notifications."
       },
-      "url": "https://www.ithome.com.tw/news/181251",
+      "url": "https://www.ithome.com.tw/news/181400",
       "source": "ithome",
-      "published_at": "2026-12-13T06:12:05Z"
+      "published_at": "2026-12-16T05:12:05Z"
     },
     {
-      "id": "techcrunch-ai-2026-12-14-1",
-      "category": "safety-policy",
+      "id": "the-verge-ai-2026-12-16-1",
+      "category": "products",
       "title": {
-        "zh": "Anthropic 調查近 50 萬用戶：大家最期盼的是 AI 安全",
-        "en": "Anthropic Survey of Nearly 500,000 Users Finds AI Safety Is Top Priority"
+        "zh": "Google 免費開放 Mac 版 Gemini 電腦操作功能",
+        "en": "Google Brings Free Gemini Computer Use to macOS"
       },
       "teaser": {
-        "zh": "Anthropic 調查了約 49 萬名 Claude 用戶，發現使用者對這家公司最大的期待是落實 AI 安全。",
-        "en": "Anthropic surveyed roughly 490,000 Claude users and found that AI safety was their top request for the company."
+        "zh": "不用付費也能讓 AI 幫你操作電腦，macOS 版 Gemini 現已免費支援背景執行任務。",
+        "en": "Google's macOS Gemini app now lets you hand off repetitive desktop chores to AI at no extra cost."
       },
       "summary": {
-        "zh": "AI 開發商 Anthropic 向 49 萬多名 Claude 與 Claude Code 用戶進行問卷調查，探討人工智慧如何影響其生活及對該公司的期待。調查結果顯示，用戶對該公司最大的要求是 AI 安全。",
-        "en": "Anthropic surveyed over 490,000 Claude and Claude Code users about how AI affects their lives and what they want from the company. The results revealed that users' biggest request for the company is AI safety."
+        "zh": "Google 宣布在 macOS 版本的 Gemini 應用程式中，免費向用戶開放電腦操作（computer use）功能。這項功能可在背景視窗中自動幫忙處理瑣碎重複的任務，例如從 PDF 擷取規格填寫網頁表單，使用者還能在對話視窗內隨時查看即時操作畫面。",
+        "en": "Google has made its computer use capability freely available in the Gemini app for macOS. The feature operates in a background window to handle tedious desktop tasks—like extracting details from PDFs to fill web forms—while letting users monitor actions through a live preview."
       },
-      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-15T21:45:14Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-16-1",
+      "category": "products",
+      "title": {
+        "zh": "Claude 支援自然語言即時生成手機桌面小工具",
+        "en": "Claude Adds On-the-Fly Widget Creation for iOS and Android"
+      },
+      "teaser": {
+        "zh": "只要用一句話描述需求，Claude 就能直接在手機桌面替你打造專屬小工具。",
+        "en": "Mobile users can now build custom home screen widgets simply by describing what they need to Claude."
+      },
+      "summary": {
+        "zh": "Anthropic 為 iOS 和 Android 版 Claude 帶來了小工具（Widget）生成功能。使用者只要用自然語言向 Claude 描述想要的小工具樣式與用途，模型就會在手機桌面上迅速建立並套用該工具，大幅提升行動端的操作彈性。",
+        "en": "Anthropic introduced a new feature allowing iOS and Android users to create home screen widgets with Claude. By simply describing the desired functionality in plain language, Claude will generate and place a working custom widget directly onto the user's mobile screen."
+      },
+      "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
       "source": "techcrunch-ai",
-      "published_at": "2026-12-13T19:33:17Z"
+      "published_at": "2026-12-15T12:24:20Z"
+    },
+    {
+      "id": "google-deepmind-2026-12-16-1",
+      "category": "models",
+      "title": {
+        "zh": "Google 發表音樂生成模型 Lyria 4，主打如共製人般的精準控制",
+        "en": "Google Unveils Lyria 4 Music Model for Granular Creative Co-Production"
+      },
+      "teaser": {
+        "zh": "生成音樂不再只能靠運氣摸彩，新模型讓創作者在產出前先自訂樂曲架構與分段細節。",
+        "en": "Google's new music generation model lays out track structures first, giving creators direct control over sections, instruments, and lyrics."
+      },
+      "summary": {
+        "zh": "Google DeepMind 發表最新音樂生成模型 Lyria 4，將生成流程轉變為類似音樂製作人的協同創作模式。模型會在生成音訊前先規劃包含前奏、主歌、副歌與尾奏的時間軸大綱，使用者能單獨針對特定段落的樂器編排、風格或歌詞進行局部微調，而不必重新生成整首歌曲。",
+        "en": "Google DeepMind introduced Lyria 4, an advanced music generation model designed to function like a creative co-producer. Instead of generating an entire track in one pass, Lyria 4 outlines song sections with timestamps beforehand, allowing creators to adjust specific instruments, lyrics, or styles without altering the rest of the song."
+      },
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "source": "google-deepmind",
+      "published_at": "2026-12-15T18:01:30Z"
+    },
+    {
+      "id": "ithome-2026-12-16-2",
+      "category": "use-cases",
+      "title": {
+        "zh": "南韓推出「全民 AI」免費公共服務，導入 AI 代理人代辦政府手續",
+        "en": "South Korea Launches Free AI for All Service with Autonomous Public Agents"
+      },
+      "teaser": {
+        "zh": "結合政府資源與民間技術，南韓民眾現在能透過聊天軟體或電話，讓 AI 代理人代辦公務和買車票。",
+        "en": "South Korea introduces a nationwide initiative offering free AI agents that help citizens apply for benefits and book transit."
+      },
+      "summary": {
+        "zh": "南韓政府正式啟動「全民 AI」（AI for All）民生服務，由官方出資與民間業者合作，提供民眾免費使用生成式 AI 與 AI 代理人。這項服務串接了政府與民間資訊系統，民眾能透過通訊軟體、簡訊甚至電話，直接委託 AI 代為申辦官方證明、查詢補助資格或預訂火車票。",
+        "en": "South Korea has rolled out its \"AI for All\" initiative, teaming up with private tech firms to provide citizens free access to AI tools. The service integrates AI agents with public and private databases, allowing everyday residents to apply for official documents, check social benefit eligibility, and book train tickets via messaging apps, SMS, or phone calls."
+      },
+      "url": "https://www.ithome.com.tw/news/181394",
+      "source": "ithome",
+      "published_at": "2026-12-16T05:12:34Z"
+    },
+    {
+      "id": "google-2026-12-16-1",
+      "category": "models",
+      "title": {
+        "zh": "Google 推出 Gemini Decision 2 決策模型，強化代理人任務分流",
+        "en": "Google Releases Gemini Decision 2 to Power Complex Agent Routing"
+      },
+      "teaser": {
+        "zh": "Google 打造專為 AI 代理人設計的決策大腦，大幅縮短延遲並提升多步驟工具挑選能力。",
+        "en": "Google's Gemini Decision 2 frontier model enhances tool selection and multi-step reasoning for autonomous agents."
+      },
+      "summary": {
+        "zh": "Google 發布專為 AI 代理人任務打造的第二代決策模型 Gemini Decision 2。新模型著重於多模態資料判讀與多步驟推理，能協助代理人更精準地挑選外部工具並分流複雜任務，在基準評測中取得領先成績，同時將 API 延遲縮短至 120 至 170 毫秒。",
+        "en": "Google announced Gemini Decision 2, a frontier model optimized for autonomous decision-making and agent routing. Built to handle multimodal inputs and complex multi-step reasoning, it improves tool selection accuracy while reducing end-to-end API latency down to 120–170 milliseconds."
+      },
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "source": "google",
+      "published_at": "2026-12-15T21:00:00Z"
+    },
+    {
+      "id": "ithome-2026-12-16-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "微軟為 Office 文件導入 Copilot 生成標記以因應歐盟監管",
+        "en": "Microsoft Adds AI Provenance Markers to Copilot Office Files"
+      },
+      "teaser": {
+        "zh": "為了符合歐盟 AI 法案新規，微軟開始為所有 Copilot 生成與修改的 Office 檔案標上溯源識別。",
+        "en": "Microsoft 365 Copilot will now watermark generated and edited Office documents to comply with the EU AI Act."
+      },
+      "summary": {
+        "zh": "微軟宣布針對 Microsoft 365 Copilot 產出或編輯的 Office 文件加入 AI 溯源識別標記。此項舉措旨在遵循歐盟《人工智慧法案》（AI Act）中關於透明度與內容標示的法規要求，讓企業與使用者能清楚分辨文件內容是否含有 AI 生成成分。",
+        "en": "Microsoft announced that Microsoft 365 Copilot will embed provenance markers into Office files generated or modified by the assistant. The move is designed to satisfy the European Union's AI Act requirements, helping organizations and users clearly identify machine-generated content."
+      },
+      "url": "https://www.ithome.com.tw/news/181386",
+      "source": "ithome",
+      "published_at": "2026-12-16T02:12:58Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-16-2",
+      "category": "products",
+      "title": {
+        "zh": "Meta 推出 Windows 版 Muse 桌面應用程式",
+        "en": "Meta Rolls Out Windows App for Muse AI Agent"
+      },
+      "teaser": {
+        "zh": "繼 Mac 版本之後，Meta 將其 AI 代理人 Muse 正式上架微軟應用程式商店。",
+        "en": "Meta's popular Muse AI agent arrives on Windows, expanding its presence beyond the Mac desktop app."
+      },
+      "summary": {
+        "zh": "Meta 正式在微軟應用程式商店（Microsoft Store）上架了其 AI 代理人 Muse 的 Windows 桌面版本。這是繼數月前釋出 Mac 版之後，Meta 進一步擴大桌面端布局的動作，讓更多電腦用戶能直接在作業系統中使用 Muse 的助理功能。",
+        "en": "Meta has launched a dedicated Windows application for its Muse AI agent, available through the Microsoft Store. Following the earlier rollout of its macOS version, the release expands Meta's desktop footprint, giving Windows users direct access to the conversational agent."
+      },
+      "url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-15T18:46:25Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-16-3",
+      "category": "companies",
+      "title": {
+        "zh": "紐約時報與 Google 簽署多年 AI 內容授權協議",
+        "en": "The New York Times Inks Multiyear AI Licensing Deal with Google"
+      },
+      "teaser": {
+        "zh": "傳統新聞巨頭與科技巨頭達成合作，Google 獲准使用紐時報導訓練模型並提供摘要。",
+        "en": "The New York Times agreed to license its content to Google for AI training and product summaries."
+      },
+      "summary": {
+        "zh": "《紐約時報》宣布與 Google 達成一項多年期的內容授權協議。依據協議規範，Google 獲准使用該報的新聞報導來訓練旗下 AI 模型，並可在各項 AI 搜尋與摘要產品中呈現新聞摘錄，這標誌著新聞出版商與科技巨頭在版權合作上的新里程碑。",
+        "en": "The New York Times announced a multiyear licensing agreement with Google. The deal allows Google to train its artificial intelligence models on the publisher's journalistic archives and display article summaries and excerpts across its consumer AI platforms."
+      },
+      "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-15T21:09:49Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-16-2",
+      "category": "chips-compute",
+      "title": {
+        "zh": "輝達據報暫停向中國出貨部分 AI 晶片",
+        "en": "Nvidia Reportedly Halts Shipments of Certain AI Chips to China"
+      },
+      "teaser": {
+        "zh": "儘管合乎現行法規，外媒報導輝達已主動暫緩部分 AI 晶片運往中國市場。",
+        "en": "Nvidia is reportedly pausing deliveries of select AI chips to China despite being legally permitted under export controls."
+      },
+      "summary": {
+        "zh": "據科技媒體報導，晶片大廠輝達（Nvidia）已暫停向中國市場出貨數款特定 AI 晶片。值得注意的是，這些產品原本仍在美國現行出口管制法規的允許銷售範圍內，暫停原因與後續調整仍有待進一步觀察。",
+        "en": "Nvidia is pausing shipments of several AI chip models bound for China, according to reports. The freeze comes even though the hardware is technically compliant with current U.S. export-control regulations, signaling ongoing caution in global tech trade."
+      },
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-15T15:11:14Z"
     }
   ]
 }
