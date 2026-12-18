@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T01:46:42Z",
+  "items": [
+    {
+      "id": "ithome-2026-12-18-1",
+      "category": "products",
+      "title": {
+        "zh": "Google 發布全雙工模型 Gemini Live Duplex 1，支援同步看、聽、講",
+        "en": "Google releases Gemini Live Duplex 1, a full-duplex model for simultaneous see, hear, and speak interactions"
+      },
+      "teaser": {
+        "zh": "Google 推出全新的 Gemini Live Duplex 1 模型，具備同時看、聽、講的全雙工互動能力。",
+        "en": "Google has launched Gemini Live Duplex 1, a new full-duplex model capable of simultaneous seeing, hearing, and speaking."
+      },
+      "summary": {
+        "zh": "Google 發布首個全雙工模型 Gemini Live Duplex 1，能同時看、聽與講，讓使用者與人工智慧互動時更加流暢。此外，Google 同步在全球推出語音對話模型 Gemini Live 1。",
+        "en": "Google has released its first full-duplex model, Gemini Live Duplex 1, capable of seeing, hearing, and speaking simultaneously for smoother interactions. Additionally, Google rolled out the Gemini Live 1 voice conversation model globally."
+      },
+      "url": "https://www.ithome.com.tw/news/181422",
+      "source": "ithome",
+      "published_at": "2026-12-17T12:12:38Z"
+    },
+    {
+      "id": "ithome-2026-12-18-2",
+      "category": "use-cases",
+      "title": {
+        "zh": "臺灣生成式人工智慧使用率首度突破五成，數位落差延伸至付費與人機協作",
+        "en": "Taiwan's generative AI usage rate exceeds 50% for the first time, with digital divide shifting to paid tools and human-AI collaboration"
+      },
+      "teaser": {
+        "zh": "根據最新報告，臺灣成年民眾的生成式人工智慧使用率首度超過五成，每天使用的比例約占四分之一。",
+        "en": "According to a new report, generative AI usage among adults in Taiwan has surpassed 50% for the first time."
+      },
+      "summary": {
+        "zh": "財團法人臺灣網路資訊中心（TWNIC）公布 2026 年網路報告，臺灣成年民眾生成式人工智慧使用率從去年升至 52.45%，每天使用的民眾占 23.80%。隨著網路普及，數位落差已延伸至誰有能力負擔進階付費工具及人機協作能力。",
+        "en": "The Taiwan Network Information Center (TWNIC) released its 2026 report showing that generative AI usage among Taiwanese adults rose to 52.45%. As the internet becomes ubiquitous, the digital divide is now shifting toward affordability of advanced paid tools and human-AI collaboration skills."
+      },
+      "url": "https://www.ithome.com.tw/news/181448",
+      "source": "ithome",
+      "published_at": "2026-12-17T04:12:14Z"
+    },
+    {
+      "id": "ithome-2026-12-18-3",
+      "category": "chips-compute",
+      "title": {
+        "zh": "臺北榮總啟用「北榮二號雲」，採 16 張輝達 B300 晶片打造雙雲分工架構",
+        "en": "Taipei Veterans General Hospital launches 'Taipei VGH Cloud 2' powered by 16 Nvidia B300 GPUs"
+      },
+      "teaser": {
+        "zh": "臺北榮總正式啟用採 16 張 Nvidia B300 晶片的「北榮二號雲」，打造雙雲架構分工 AI 研發與臨床應用。",
+        "en": "Taipei Veterans General Hospital has officially launched Cloud 2, built with 16 Nvidia B300 GPUs to divide tasks between AI research and clinical applications."
+      },
+      "summary": {
+        "zh": "因應院內人工智慧研發與臨床應用需求增加，臺北榮總啟用採用 16 張輝達（Nvidia）B300 晶片的「北榮二號雲」。未來將與一號雲採取雙雲架構分工，由一號雲支援日常臨床應用，二號雲專責大型模型訓練，兩者共用 4.2 PB 儲存池。",
+        "en": "To meet growing demands for AI research and clinical use, Taipei Veterans General Hospital unveiled its Cloud 2 featuring 16 Nvidia B300 GPUs. The hospital will use a dual-cloud architecture where Cloud 1 supports routine clinical applications and Cloud 2 handles large-scale model training, sharing a 4.2 PB storage pool."
+      },
+      "url": "https://www.ithome.com.tw/news/181456",
+      "source": "ithome",
+      "published_at": "2026-12-17T06:12:42Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-18-1",
+      "category": "products",
+      "title": {
+        "zh": "Anthropic 旗下人工智慧助理 Claude 桌面版新增快速寫作功能，支援跨應用程式語音輸入",
+        "en": "Claude desktop app adds quick write feature to dictate text directly into other apps"
+      },
+      "teaser": {
+        "zh": "Claude 桌面應用程式推出測試版快速寫作功能，讓使用者能透過語音直接在其他軟體中輸入文字。",
+        "en": "The Claude desktop app has introduced a quick write beta feature that lets users dictate text directly into other applications."
+      },
+      "summary": {
+        "zh": "Anthropic 推出的 Claude 桌面應用程式新增快速寫作（quick write）測試版功能。開啟設定後，使用者只要在 Windows、Mac 或 Linux 的其他應用程式文字欄位中說話，人工智慧便會直接將語音轉換為文字輸入，免去手動複製貼上的麻煩。",
+        "en": "Anthropic's Claude desktop app now features a quick write beta function. Once enabled in settings, users can click a text field in other apps on Windows, Mac, or Linux and have AI type out text as they speak, eliminating the need to copy and paste."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-17T18:12:25Z"
+    },
+    {
+      "id": "ithome-2026-12-18-4",
+      "category": "products",
+      "title": {
+        "zh": "Adobe 推出一鍵停用生成式人工智慧功能，率先支援 Photoshop 與 Lightroom",
+        "en": "Adobe introduces a one-click toggle to disable generative AI, starting with Photoshop and Lightroom"
+      },
+      "teaser": {
+        "zh": "Adobe 宣布在 Creative Cloud 應用程式中新增一鍵停用生成式人工智慧功能的選項。",
+        "en": "Adobe has announced a new option to disable all generative AI features across its Creative Cloud applications with a single click."
+      },
+      "summary": {
+        "zh": "Adobe 宣布將於 Creative Cloud 旗下軟體新增一鍵停用所有生成式人工智慧功能的選項，率先支援 Photoshop 與 Lightroom。明年起，這項功能也將陸續擴及 Illustrator、InDesign、Premiere 及 After Effects 等其他創作軟體。",
+        "en": "Adobe announced it will add a one-click option to turn off all generative AI features in Creative Cloud apps, starting with Photoshop and Lightroom. Next year, the option will expand to other creative software like Illustrator, InDesign, Premiere, and After Effects."
+      },
+      "url": "https://www.ithome.com.tw/news/181415",
+      "source": "ithome",
+      "published_at": "2026-12-17T11:12:13Z"
+    },
+    {
+      "id": "ithome-2026-12-18-5",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Meta 攜手臺灣刑事警察局與國際執法機構，切斷東南亞詐騙園區非法網路",
+        "en": "Meta partners with Taiwan Criminal Investigation Bureau and international agencies to disrupt scam compounds in Southeast Asia"
+      },
+      "teaser": {
+        "zh": "Meta 公布跨國打詐成果，會同臺灣警方與多國執法機關切斷緬甸多處詐騙園區的非法網路連線。",
+        "en": "Meta announced the results of a joint disruption operation with police in Taiwan and other nations, cutting illegal network connections to scam compounds."
+      },
+      "summary": {
+        "zh": "為了打擊東南亞地區的跨國詐騙集團，Meta 公布第五次聯合打詐行動週成果。此次由泰國警方反網路詐騙中心攜手 Meta、美國聯邦調查局（FBI）及臺灣等 13 個國家與地區的執法機關合作，成功切斷緬甸 40 處詐騙園區的非法網路連線。",
+        "en": "To combat cross-border syndicates in Southeast Asia, Meta shared the results of its fifth Joint Disruption Week. Hosted by Thai police with Meta, the FBI, and law enforcement from 13 countries and regions including Taiwan, the operation cut illegal internet connections to 40 scam compounds in Myanmar."
+      },
+      "url": "https://www.ithome.com.tw/news/181453",
+      "source": "ithome",
+      "published_at": "2026-12-17T05:12:04Z"
+    },
+    {
+      "id": "ithome-2026-12-18-6",
+      "category": "safety-policy",
+      "title": {
+        "zh": "美國四州檢察長聯手控告多家人工智慧業者，要求建立獨立安全監督機制",
+        "en": "Four US state attorneys general sue major AI companies, demanding independent safety oversight"
+      },
+      "teaser": {
+        "zh": "美國四州檢察長聯手控告多家主要人工智慧業者，要求建立具法律約束力的獨立安全監督機制。",
+        "en": "Attorneys general from four US states have jointly sued major AI firms, asking for legally binding independent safety oversight."
+      },
+      "summary": {
+        "zh": "美國新墨西哥州、羅德島州、肯塔基州及新罕布夏州的檢察長聯手控告 9 家主要人工智慧業者。他們要求建立具法律約束力的獨立安全監督機制，並聲請初步禁制令，要求部分業者在證明模型具備合理安全性之前，暫停訓練與發布高風險的新模型。",
+        "en": "The attorneys general of New Mexico, Rhode Island, Kentucky, and New Hampshire filed a joint lawsuit against nine major AI companies. They are seeking a legally binding independent safety oversight mechanism and a preliminary injunction to halt training and release of high-risk models until safety is proven."
+      },
+      "url": "https://www.ithome.com.tw/news/181421",
+      "source": "ithome",
+      "published_at": "2026-12-17T12:12:41Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-18-1",
+      "category": "models",
+      "title": {
+        "zh": "法國新創 Mistral 發表兩款全新開源模型，瞄準中國開源人工智慧的主導地位",
+        "en": "French startup Mistral targets China's open AI dominance with two new models"
+      },
+      "teaser": {
+        "zh": "法國人工智慧新創 Mistral 推出兩款小型且高效的開源模型，性能足以匹敵中國競爭對手。",
+        "en": "French AI startup Mistral has released two smaller, highly capable open models that rival Chinese competitors in performance and efficiency."
+      },
+      "summary": {
+        "zh": "法國人工智慧新創 Mistral 發表兩款規模較小、高效能的開放權重模型。這兩款模型在性能與效率上足以匹敵中國競爭對手，顯示該公司正積極角逐人工智慧領域的領先地位。",
+        "en": "French AI startup Mistral has released two smaller, highly capable open-weight models designed to rival Chinese competitors in performance and efficiency as the company aims for frontier AI leadership."
+      },
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-17T18:29:37Z"
+    },
+    {
+      "id": "ithome-2026-12-18-7",
+      "category": "companies",
+      "title": {
+        "zh": "報告顯示人工智慧訓練爬蟲請求量逼近搜尋爬蟲，Claude 成為請求量最大的代理人",
+        "en": "Report shows AI training crawler requests near search crawlers, with Claude leading AI agents"
+      },
+      "teaser": {
+        "zh": "雲端基礎設施業者 Cloudflare 公布年度報告指出，人工智慧訓練爬蟲的網路請求量已逼近搜尋爬蟲。",
+        "en": "Cloudflare's annual report reveals that AI training crawlers are closely approaching search crawlers in web request volume."
+      },
+      "summary": {
+        "zh": "網路基礎設施業者 Cloudflare 公布年度網路觀測報告，今年 11 月人工智慧訓練爬蟲占已驗證機器人網路請求量的 17.5%，與搜尋爬蟲的 18.5% 差距僅 1 個百分點。其中 Anthropic 的 Claude 在 9 月超越 ChatGPT，成為網頁請求量最大的代理人。",
+        "en": "Cloudflare's annual report showed that in November, AI training crawlers accounted for 17.5% of verified bot web requests, just 1 percentage point behind search crawlers at 18.5%. Anthropic's Claude also surpassed ChatGPT in September to become the AI agent with the highest web request volume."
+      },
+      "url": "https://www.ithome.com.tw/news/181418",
+      "source": "ithome",
+      "published_at": "2026-12-17T12:12:02Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-18-2",
+      "category": "use-cases",
+      "title": {
+        "zh": "金融機構紛紛發出警示：若授權人工智慧代理人動用資金，消費者須自行承擔責任",
+        "en": "Financial institutions warn customers they are responsible if AI agents misuse their money"
+      },
+      "teaser": {
+        "zh": "多家大型銀行紛紛向客戶發出警告，若授權人工智慧代理人存取帳戶資金，銀行將不負賠償責任。",
+        "en": "Major banks have issued warnings to customers, stating they will not cover losses if users give AI agents access to their accounts."
+      },
+      "summary": {
+        "zh": "花旗銀行、美國銀行及摩根大通等多家金融機構近期紛紛警告客戶，若允許人工智慧代理人存取個人帳戶與資金，後果將由使用者自行負責。隨著代理人應用普及，各大銀行開始在政策中新增相關免責條款。",
+        "en": "Over recent months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have warned customers not to expect compensation if they grant AI agents access to their accounts. As users increasingly use agents for daily tasks, banks are updating their policies accordingly."
+      },
+      "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-17T13:30:00Z"
+    }
+  ]
+}
