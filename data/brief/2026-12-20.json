@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T01:26:36Z",
+  "items": [
+    {
+      "id": "ithome-2026-12-20-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "安碁資訊推出 AI 紅隊安全評估，應對新興資安風險",
+        "en": "Acer Cyber Security Launches AI Red Team Assessment to Address Emerging Threats"
+      },
+      "teaser": {
+        "zh": "面對 AI 驅動的攻擊手法與模型自身風險，台灣資安業者推出新檢測服務。",
+        "en": "Facing AI-driven attacks and model vulnerabilities, the Taiwanese security firm introduces new assessment services."
+      },
+      "summary": {
+        "zh": "安碁資訊近期推出進階紅隊演練暨 AI 紅隊安全評估服務。該公司回顧了當前 AI 應用面臨的風險與 AI 驅動攻擊的發展趨勢，並說明 AI 紅隊演練能夠解決的問題，藉此說明擴展相關業務的原因與分析 AI 如何改變資安檢測能力。",
+        "en": "Acer Cyber Security recently launched an advanced red teaming and AI red team security assessment service. The company reviewed the risks facing current AI applications and the trends of AI-driven attacks, explaining how AI changes security assessment capabilities and the problems AI red teaming can solve to clarify its business expansion."
+      },
+      "url": "https://www.ithome.com.tw/news/181489",
+      "source": "ithome",
+      "published_at": "2026-12-19T02:12:38Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-20-1",
+      "category": "use-cases",
+      "title": {
+        "zh": "美國航管人員投訴 FAA 倉促導入 AI 系統造成混亂",
+        "en": "FAA Whistleblower Warns AI Rollout Leaves Air Traffic Controllers Confused"
+      },
+      "teaser": {
+        "zh": "美國聯邦航空總署內部吹哨者指出，急躁上線的 SMART AI 系統讓航管人員備感困擾。",
+        "en": "A whistleblower inside the FAA reports that the rushed rollout of the SMART AI tool is frustrating air traffic controllers."
+      },
+      "summary": {
+        "zh": "一名美國聯邦航空總署（FAA）的航管人員出面爆料，指出名為 SMART 的 AI 輔助系統過於倉促整合至工作流程中。這項變更讓許多前線航管人員感到混亂與挫折，引發外界對關鍵飛航安全系統導入新技術時缺乏充分配套的擔憂。",
+        "en": "A Federal Aviation Administration (FAA) air traffic controller has voiced concerns that the hasty integration of an AI tool called SMART has left frontline controllers confused and frustrated. The critique highlights growing scrutiny over how rapidly new automation is introduced into safety-critical aviation operations without adequate preparation."
+      },
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-19T20:43:28Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-20-2",
+      "category": "companies",
+      "title": {
+        "zh": "Anthropic 限制 AI 安全研究政策引發業界打壓對手質疑",
+        "en": "Anthropic Faces Backlash Over AI Research Restrictions"
+      },
+      "teaser": {
+        "zh": "Anthropic 祭出新的研究存取限制，引來外界質疑究竟是考量安全還是壓制對手。",
+        "en": "Anthropic's new limits on external AI research have drawn criticism over whether safety or competition is the real motive."
+      },
+      "summary": {
+        "zh": "AI 新創 Anthropic 近期調整了其模型的研究存取政策，引發學界與產業熱議。儘管 Anthropic 表示此舉是基於安全考量並預期這項決定不會受到歡迎，但批評者質疑這些限制實際上削弱了外部研究者評估與比較技術的能力。",
+        "en": "AI startup Anthropic has sparked debate after restricting certain research access to its models. While the company stated that the safety measure was expected to be unpopular, critics question whether the limits serve primarily to protect AI safety or to hinder external research and competition."
+      },
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-19T20:05:57Z"
+    }
+  ]
+}
