@@ -1,0 +1,66 @@
+{
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T05:49:21Z",
+  "items": [
+    {
+      "id": "openai-2026-12-19-1",
+      "date": "2026-12-19",
+      "category": "products",
+      "title": {
+        "zh": "OpenAI 推出 GPT-Live-1.2，ChatGPT 支援即時視訊對話",
+        "en": "OpenAI Introduces GPT-Live-1.2 with Real-Time Video Chat in ChatGPT"
+      },
+      "teaser": {
+        "zh": "透過手機鏡頭分享周遭畫面，ChatGPT 就能即時邊看邊聊。",
+        "en": "Users can now share live camera feeds with ChatGPT to have real-time, interactive conversations about what it sees."
+      },
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "openai"
+    },
+    {
+      "id": "the-verge-ai-2026-12-16-1",
+      "date": "2026-12-16",
+      "category": "products",
+      "title": {
+        "zh": "Google 免費開放 Mac 版 Gemini 電腦操作功能",
+        "en": "Google Brings Free Gemini Computer Use to macOS"
+      },
+      "teaser": {
+        "zh": "不用付費也能讓 AI 幫你操作電腦，macOS 版 Gemini 現已免費支援背景執行任務。",
+        "en": "Google's macOS Gemini app now lets you hand off repetitive desktop chores to AI at no extra cost."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+      "source": "the-verge-ai"
+    },
+    {
+      "id": "ithome-2026-12-19-2",
+      "date": "2026-12-19",
+      "category": "products",
+      "title": {
+        "zh": "Claude 大幅強化語音功能，支援跨應用程式寫作與即時口譯",
+        "en": "Anthropic Upgrades Claude Voice Mode with Cross-App Writing and Live Translation"
+      },
+      "teaser": {
+        "zh": "桌面版可直接語音指揮寫作，行動版同步加入即時語音雙向翻譯。",
+        "en": "Claude adds desktop voice dictation across apps and a live two-way voice translation feature on mobile."
+      },
+      "url": "https://www.ithome.com.tw/news/181466",
+      "source": "ithome"
+    },
+    {
+      "id": "ithome-2026-12-18-4",
+      "date": "2026-12-18",
+      "category": "products",
+      "title": {
+        "zh": "Adobe 推出一鍵停用生成式人工智慧功能，率先支援 Photoshop 與 Lightroom",
+        "en": "Adobe introduces a one-click toggle to disable generative AI, starting with Photoshop and Lightroom"
+      },
+      "teaser": {
+        "zh": "Adobe 宣布在 Creative Cloud 應用程式中新增一鍵停用生成式人工智慧功能的選項。",
+        "en": "Adobe has announced a new option to disable all generative AI features across its Creative Cloud applications with a single click."
+      },
+      "url": "https://www.ithome.com.tw/news/181415",
+      "source": "ithome"
+    }
+  ]
+}
