@@ -1,63 +1,63 @@
 {
-  "date": "2026-12-20",
-  "generated_at": "2026-12-20T01:26:36Z",
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T01:33:32Z",
   "items": [
     {
-      "id": "ithome-2026-12-20-1",
-      "category": "safety-policy",
+      "id": "the-verge-ai-2026-12-21-1",
+      "category": "models",
       "title": {
-        "zh": "安碁資訊推出 AI 紅隊安全評估，應對新興資安風險",
-        "en": "Acer Cyber Security Launches AI Red Team Assessment to Address Emerging Threats"
+        "zh": "OpenAI 宣稱解開千禧年大獎數學難題",
+        "en": "OpenAI Claims to Have Solved a Millennium Prize Math Problem"
       },
       "teaser": {
-        "zh": "面對 AI 驅動的攻擊手法與模型自身風險，台灣資安業者推出新檢測服務。",
-        "en": "Facing AI-driven attacks and model vulnerabilities, the Taiwanese security firm introduces new assessment services."
+        "zh": "OpenAI 宣稱其 AI 解開了困擾數學家數十年的難題，若經核實確認，將成為 AI 發展的重大突破。",
+        "en": "OpenAI claims its AI has solved a challenge that has eluded mathematicians for decades, a feat that would mark a major milestone if verified."
       },
       "summary": {
-        "zh": "安碁資訊近期推出進階紅隊演練暨 AI 紅隊安全評估服務。該公司回顧了當前 AI 應用面臨的風險與 AI 驅動攻擊的發展趨勢，並說明 AI 紅隊演練能夠解決的問題，藉此說明擴展相關業務的原因與分析 AI 如何改變資安檢測能力。",
-        "en": "Acer Cyber Security recently launched an advanced red teaming and AI red team security assessment service. The company reviewed the risks facing current AI applications and the trends of AI-driven attacks, explaining how AI changes security assessment capabilities and the problems AI red teaming can solve to clarify its business expansion."
+        "zh": "OpenAI 表示旗下人工智慧系統已成功解開一項著名的「千禧年大獎難題」，這項重大挑戰長年未被破解。若該成果最終獲學術界核實確認，將象徵 AI 在科學探索與抽象數學領域邁出關鍵的一步。",
+        "en": "OpenAI announced that its AI has solved one of the Millennium Prize problems, a category of mathematical challenges that have baffled researchers for decades. If verified by peer review, the achievement marks a major milestone in AI's capacity for complex scientific reasoning."
       },
-      "url": "https://www.ithome.com.tw/news/181489",
-      "source": "ithome",
-      "published_at": "2026-12-19T02:12:38Z"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-20T11:59:15Z"
     },
     {
-      "id": "techcrunch-ai-2026-12-20-1",
+      "id": "techcrunch-ai-2026-12-21-1",
+      "category": "chips-compute",
+      "title": {
+        "zh": "美國參議院通過新版晶片出口管制法案",
+        "en": "US Senate Passes New Chip Export Controls"
+      },
+      "teaser": {
+        "zh": "美國持續加強對先進運算技術的出口限制，法案將送交眾議院表決。",
+        "en": "The US tightens restrictions on advanced computing tech as the bill heads to the House."
+      },
+      "summary": {
+        "zh": "美國參議院已表決通過針對半導體與先進晶片的新出口管制法案，進一步規範高階運算硬體的流通。該法案預計近期由聯邦眾議院接續審議，持續牽動全球晶片產業鏈的佈局。",
+        "en": "The US Senate has passed legislation establishing stricter export controls on advanced semiconductor chips. The bill will move to the House of Representatives for review, further influencing the global semiconductor supply chain."
+      },
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-20T21:05:06Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-21-2",
       "category": "use-cases",
       "title": {
-        "zh": "美國航管人員投訴 FAA 倉促導入 AI 系統造成混亂",
-        "en": "FAA Whistleblower Warns AI Rollout Leaves Air Traffic Controllers Confused"
+        "zh": "在 AI 助攻下，印度占星 App 下載量超越交友軟體",
+        "en": "Boosted by AI, Astrology Apps Overtake Dating Apps in India"
       },
       "teaser": {
-        "zh": "美國聯邦航空總署內部吹哨者指出，急躁上線的 SMART AI 系統讓航管人員備感困擾。",
-        "en": "A whistleblower inside the FAA reports that the rushed rollout of the SMART AI tool is frustrating air traffic controllers."
+        "zh": "結合人工智慧運算的占星應用程式在印度爆紅，年度下載量翻倍成長。",
+        "en": "AI-powered astrology apps are booming in India, with annual downloads more than doubling."
       },
       "summary": {
-        "zh": "一名美國聯邦航空總署（FAA）的航管人員出面爆料，指出名為 SMART 的 AI 輔助系統過於倉促整合至工作流程中。這項變更讓許多前線航管人員感到混亂與挫折，引發外界對關鍵飛航安全系統導入新技術時缺乏充分配套的擔憂。",
-        "en": "A Federal Aviation Administration (FAA) air traffic controller has voiced concerns that the hasty integration of an AI tool called SMART has left frontline controllers confused and frustrated. The critique highlights growing scrutiny over how rapidly new automation is introduced into safety-critical aviation operations without adequate preparation."
+        "zh": "統計顯示，印度占星相關軟體在今年前 11 個月的下載量年增超過 100%，而同期交友軟體下載量則下滑 15%。各家占星服務藉由導入人工智慧提供即時客製化解析，吸引大量尋求生活指引的用戶。",
+        "en": "Downloads of astrology apps in India grew by over 100% year over year between January and November, while dating apps declined by 15%. Astrology platforms have integrated AI to provide personalized readings, drawing in large numbers of users seeking guidance."
       },
-      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
       "source": "techcrunch-ai",
-      "published_at": "2026-12-19T20:43:28Z"
-    },
-    {
-      "id": "techcrunch-ai-2026-12-20-2",
-      "category": "companies",
-      "title": {
-        "zh": "Anthropic 限制 AI 安全研究政策引發業界打壓對手質疑",
-        "en": "Anthropic Faces Backlash Over AI Research Restrictions"
-      },
-      "teaser": {
-        "zh": "Anthropic 祭出新的研究存取限制，引來外界質疑究竟是考量安全還是壓制對手。",
-        "en": "Anthropic's new limits on external AI research have drawn criticism over whether safety or competition is the real motive."
-      },
-      "summary": {
-        "zh": "AI 新創 Anthropic 近期調整了其模型的研究存取政策，引發學界與產業熱議。儘管 Anthropic 表示此舉是基於安全考量並預期這項決定不會受到歡迎，但批評者質疑這些限制實際上削弱了外部研究者評估與比較技術的能力。",
-        "en": "AI startup Anthropic has sparked debate after restricting certain research access to its models. While the company stated that the safety measure was expected to be unpopular, critics question whether the limits serve primarily to protect AI safety or to hinder external research and competition."
-      },
-      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "source": "techcrunch-ai",
-      "published_at": "2026-12-19T20:05:57Z"
+      "published_at": "2026-12-21T01:00:00Z"
     }
   ]
 }

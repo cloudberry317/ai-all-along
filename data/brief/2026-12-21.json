@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T01:33:32Z",
+  "items": [
+    {
+      "id": "the-verge-ai-2026-12-21-1",
+      "category": "models",
+      "title": {
+        "zh": "OpenAI 宣稱解開千禧年大獎數學難題",
+        "en": "OpenAI Claims to Have Solved a Millennium Prize Math Problem"
+      },
+      "teaser": {
+        "zh": "OpenAI 宣稱其 AI 解開了困擾數學家數十年的難題，若經核實確認，將成為 AI 發展的重大突破。",
+        "en": "OpenAI claims its AI has solved a challenge that has eluded mathematicians for decades, a feat that would mark a major milestone if verified."
+      },
+      "summary": {
+        "zh": "OpenAI 表示旗下人工智慧系統已成功解開一項著名的「千禧年大獎難題」，這項重大挑戰長年未被破解。若該成果最終獲學術界核實確認，將象徵 AI 在科學探索與抽象數學領域邁出關鍵的一步。",
+        "en": "OpenAI announced that its AI has solved one of the Millennium Prize problems, a category of mathematical challenges that have baffled researchers for decades. If verified by peer review, the achievement marks a major milestone in AI's capacity for complex scientific reasoning."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-20T11:59:15Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-21-1",
+      "category": "chips-compute",
+      "title": {
+        "zh": "美國參議院通過新版晶片出口管制法案",
+        "en": "US Senate Passes New Chip Export Controls"
+      },
+      "teaser": {
+        "zh": "美國持續加強對先進運算技術的出口限制，法案將送交眾議院表決。",
+        "en": "The US tightens restrictions on advanced computing tech as the bill heads to the House."
+      },
+      "summary": {
+        "zh": "美國參議院已表決通過針對半導體與先進晶片的新出口管制法案，進一步規範高階運算硬體的流通。該法案預計近期由聯邦眾議院接續審議，持續牽動全球晶片產業鏈的佈局。",
+        "en": "The US Senate has passed legislation establishing stricter export controls on advanced semiconductor chips. The bill will move to the House of Representatives for review, further influencing the global semiconductor supply chain."
+      },
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-20T21:05:06Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-21-2",
+      "category": "use-cases",
+      "title": {
+        "zh": "在 AI 助攻下，印度占星 App 下載量超越交友軟體",
+        "en": "Boosted by AI, Astrology Apps Overtake Dating Apps in India"
+      },
+      "teaser": {
+        "zh": "結合人工智慧運算的占星應用程式在印度爆紅，年度下載量翻倍成長。",
+        "en": "AI-powered astrology apps are booming in India, with annual downloads more than doubling."
+      },
+      "summary": {
+        "zh": "統計顯示，印度占星相關軟體在今年前 11 個月的下載量年增超過 100%，而同期交友軟體下載量則下滑 15%。各家占星服務藉由導入人工智慧提供即時客製化解析，吸引大量尋求生活指引的用戶。",
+        "en": "Downloads of astrology apps in India grew by over 100% year over year between January and November, while dating apps declined by 15%. Astrology platforms have integrated AI to provide personalized readings, drawing in large numbers of users seeking guidance."
+      },
+      "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-21T01:00:00Z"
+    }
+  ]
+}
