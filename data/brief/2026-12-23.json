@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T02:56:16Z",
+  "items": [
+    {
+      "id": "ithome-2026-12-23-1",
+      "category": "products",
+      "title": {
+        "zh": "亞馬遜打破封鎖政策，首度與第三方AI購物代理人合作",
+        "en": "Amazon breaks blocking policy to partner with third-party AI shopping agent"
+      },
+      "teaser": {
+        "zh": "亞馬遜首次允許外部AI購物助理存取其電商平台，讓用戶能透過第三方服務直接取得商品推薦。",
+        "en": "Amazon is allowing an external AI assistant to access its platform for the first time, letting users get product recommendations."
+      },
+      "summary": {
+        "zh": "亞馬遜宣布透過旗下Alexa for Shopping與個人AI助理Instinct合作，打破過去封鎖外部AI代理人的政策。目前已開放給美國所有Instinct用戶，能直接在平台上取得亞馬遜的商品推薦。",
+        "en": "Amazon announced a partnership with personal AI assistant Instinct via Alexa for Shopping, reversing its previous policy of blocking external AI agents. The integration is now available to US Instinct users for direct product recommendations."
+      },
+      "url": "https://www.ithome.com.tw/news/181567",
+      "source": "ithome",
+      "published_at": "2026-12-22T03:12:05Z"
+    },
+    {
+      "id": "techcrunch-ai-2026-12-23-1",
+      "category": "products",
+      "title": {
+        "zh": "Cognition 將 AI 寫程式代理人 Devin 推上 iPhone 與 iPad",
+        "en": "Cognition brings its AI coding agent Devin to iPhone and iPad"
+      },
+      "teaser": {
+        "zh": "軟體開發者現在可以透過行動裝置指派任務、審查合併請求，不必隨時坐在電腦前。",
+        "en": "Software developers can now assign tasks and review pull requests from their mobile devices without sitting at a computer."
+      },
+      "summary": {
+        "zh": "開發商 Cognition 推出了 Devin 寫程式代理人的行動版應用程式。開發者現在能在 iPhone 和 iPad 上委派寫程式任務、檢視並合併程式碼。",
+        "en": "Developer Cognition has launched mobile apps for its Devin coding agent. Developers can now delegate tasks, review code, and merge updates directly from their iPhones and iPads."
+      },
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-22T16:41:50Z"
+    },
+    {
+      "id": "ithome-2026-12-23-2",
+      "category": "products",
+      "title": {
+        "zh": "微軟推出 Copilot Study and Learn 代理人，引導學生思考而非直接給答案",
+        "en": "Microsoft introduces Copilot Study and Learn agent to guide students instead of giving direct answers"
+      },
+      "teaser": {
+        "zh": "微軟針對中學生及成人推出學習專用代理人，主打引導式思考，避免學生直接拿解答。",
+        "en": "Microsoft has launched a learning-focused agent for students and adults designed to guide thinking rather than provide direct solutions."
+      },
+      "summary": {
+        "zh": "微軟針對中學以上與成人學習者推出 Copilot Study and Learn 代理人。它不會直接提供作業解答，而是透過引導方式協助使用者思考，適用於各種學科。",
+        "en": "Microsoft released the Copilot Study and Learn agent for secondary school students and adults. It avoids giving direct homework answers, instead guiding users through problem-solving across various subjects."
+      },
+      "url": "https://www.ithome.com.tw/news/181557",
+      "source": "ithome",
+      "published_at": "2026-12-22T12:12:43Z"
+    },
+    {
+      "id": "openai-2026-12-23-1",
+      "category": "products",
+      "title": {
+        "zh": "OpenAI 推出全新金融服務專用 ChatGPT，搭載 GPT-6.3 Astra 模型",
+        "en": "OpenAI launches new ChatGPT for Financial Services powered by GPT-6.3 Astra"
+      },
+      "teaser": {
+        "zh": "新版 ChatGPT 針對金融業強化推理與搜尋能力，並加入公司篩選與擴充數據工具。",
+        "en": "The new ChatGPT version strengthens reasoning and search for finance professionals, adding screening tools and expanded data."
+      },
+      "summary": {
+        "zh": "OpenAI 推出了專為金融服務設計的 ChatGPT，採用 GPT-6.3 Astra 模型。新版本具備更強的金融推理與搜尋能力，並內建公司篩選工具與擴充的金融數據。",
+        "en": "OpenAI has rolled out a new ChatGPT tailored for financial services using the GPT-6.3 Astra model. It features improved financial reasoning, search, company screening tools, and expanded data."
+      },
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "openai",
+      "published_at": "2026-12-22T19:00:00Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-23-1",
+      "category": "models",
+      "title": {
+        "zh": "Meta 的 Muse AI 代理人新增互通功能，可在背景互相溝通合作",
+        "en": "Meta's Muse AI agents gain interoperability to communicate and collaborate in the background"
+      },
+      "teaser": {
+        "zh": "Meta 讓個人的 Muse 代理人能與親友的代理人互聯，在背景協助協調與交換資訊。",
+        "en": "Meta now allows personal Muse agents to connect with those of family and friends, coordinating and sharing information in the background."
+      },
+      "summary": {
+        "zh": "Meta 為旗下 Muse 代理人推出 Muse 網路，讓個人使用的代理人能夠與親友或同事的代理人互相溝通。它們能在背景協調並交換資訊，確保雙方掌握相同進度。",
+        "en": "Meta introduced the Muse Network, allowing personal Muse agents to communicate with those of friends, family, and colleagues. They can coordinate and exchange information in the background to keep everyone aligned."
+      },
+      "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-22T10:41:22Z"
+    },
+    {
+      "id": "google-2026-12-23-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Google DeepMind 建立安全監督代理人，使 Gemini 提示詞遭注入風險大減",
+        "en": "Google DeepMind builds security oversight agent, significantly cutting prompt injection risks for Gemini"
+      },
+      "teaser": {
+        "zh": "Google 透過新增的安全監督代理人，成功將 Gemini 面臨的提示詞注入攻擊減少近三倍。",
+        "en": "Google has added a security oversight agent that reduces prompt injection attacks on Gemini by nearly threefold."
+      },
+      "summary": {
+        "zh": "Google DeepMind 開發了一款安全監督代理人，專門用來即時監控並防範 AI 代理人的安全風險。這項技術使 Gemini 遭遇提示詞注入攻擊的次數減少了將近三倍。",
+        "en": "Google DeepMind has developed a security oversight agent designed to monitor and prevent AI safety risks in real-time, cutting prompt injection attacks on Gemini by nearly three times."
+      },
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+      "source": "google",
+      "published_at": "2026-12-22T14:30:00Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-23-2",
+      "category": "use-cases",
+      "title": {
+        "zh": "Google 坦承 AI 搜尋功能讓造訪外部網站的人數「大幅減少」",
+        "en": "Google admits AI search features are causing website traffic to drop significantly"
+      },
+      "teaser": {
+        "zh": "Google 內部文件與代表指出，AI 搜尋功能的普及正直接減少引導至原始發布網站的流量。",
+        "en": "Internal posts and representatives from Google indicate that AI search features are actively reducing click-through traffic to publisher websites."
+      },
+      "summary": {
+        "zh": "Google 官方在一篇先前發布的雲端網誌中坦承，隨著 AI 搜尋功能的推出，透過搜尋結果點擊進入原始新聞和內容網站的人數已經「大幅減少」，對傳統發布商流量造成影響。",
+        "en": "Google representatives acknowledged in a cloud blog post that AI-powered search features are actively reducing the number of people clicking through to original publisher websites and sources."
+      },
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-22T13:27:18Z"
+    },
+    {
+      "id": "ithome-2026-12-23-3",
+      "category": "companies",
+      "title": {
+        "zh": "Ivanti 雲端 IT 服務平臺遭 AI 攻擊而全面停擺，部分憑證已被盜用",
+        "en": "Ivanti cloud IT service platform shuts down entirely following AI-driven cyberattack"
+      },
+      "teaser": {
+        "zh": "Ivanti 因雲端平臺遭到自動化 AI 攻擊而暫停所有服務，並通報部分客戶憑證外洩。",
+        "en": "Ivanti has suspended all cloud ITSM services after an automated AI attack compromised its environment and leaked customer credentials."
+      },
+      "summary": {
+        "zh": "Ivanti 旗下的雲端 IT 服務管理平臺遭到攻擊者利用 AI 工具自動化入侵。由於部分遭竊的整合憑證已被用來登入客戶環境，Ivanti 決定全面暫停雲端服務以控制災情。",
+        "en": "Ivanti's cloud IT service management platform was breached by attackers using automated AI tools. With some stolen credentials already used to access customer environments, Ivanti has suspended all cloud services to contain the incident."
+      },
+      "url": "https://www.ithome.com.tw/news/181570",
+      "source": "ithome",
+      "published_at": "2026-12-22T04:12:54Z"
+    },
+    {
+      "id": "ithome-2026-12-23-4",
+      "category": "chips-compute",
+      "title": {
+        "zh": "歐盟研議資料中心最低效能標準，科技巨頭紛紛提出 PUE 與 WUE 建議",
+        "en": "EU discusses minimum performance standards for data centers as tech giants submit recommendations"
+      },
+      "teaser": {
+        "zh": "歐盟正著手制定資料中心效能法規，Google、微軟與 AWS 各自提交 PUE 與用水效率建議。",
+        "en": "The EU is drafting data center performance standards, prompting Google, Microsoft, and AWS to submit PUE and water efficiency guidelines."
+      },
+      "summary": {
+        "zh": "歐盟執委會正研議資料中心最低效能標準並預計於 2027 年提出草案。Google、AWS 及微軟等業者均表態支持，並針對能源使用效率（PUE）與用水效率（WUE）的監管標準提出建議。",
+        "en": "The European Commission is developing minimum performance standards for data centers, targeting a legislative draft for 2027. Google, AWS, and Microsoft have submitted recommendations regarding PUE and water usage effectiveness."
+      },
+      "url": "https://www.ithome.com.tw/news/181568",
+      "source": "ithome",
+      "published_at": "2026-12-22T03:12:31Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-23-3",
+      "category": "funding",
+      "title": {
+        "zh": "Grammarly 母公司針對 AI 專家審查功能涉嫌侵權一案達成和解",
+        "en": "Grammarly parent company settles lawsuit over unauthorized use of experts in AI feature"
+      },
+      "teaser": {
+        "zh": "Grammarly 母公司同意支付數百萬美元，與指控其 AI 功能擅用專家名義的作者達成集體訴訟和解。",
+        "en": "Grammarly's parent company has agreed to a multi-million dollar settlement in a class-action lawsuit over its AI feature using experts' names without permission."
+      },
+      "summary": {
+        "zh": "Grammarly 的母公司 Superhuman 同意支付 300 萬至 350 萬美元，以解決一項關於 AI「專家審查」功能的集體訴訟。該功能先前被指控未經許可便使用媒體工作者與專家的姓名。",
+        "en": "Superhuman, the parent company of Grammarly, has agreed to pay between $3 million and $3.5 million to settle a class-action lawsuit alleging its AI \"Expert Review\" feature used staff and expert names without permission."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-22T22:54:35Z"
+    }
+  ]
+}
