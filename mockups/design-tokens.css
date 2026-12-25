@@ -1,9 +1,10 @@
-/* 封面故事的共用色票，和 site/theme.css 開頭同步。用法見 DESIGN.md。 */
+/* 區塊版的共用色票，和 site/theme.css 開頭同步。用法見 DESIGN.md。 */
 :root {
   color-scheme: light;
-  --canvas: #FFFFFF;
-  --band: #F2F4F7;
-  --tint: #E8EBF0;
+  --canvas: #EBEEF3;
+  --block: #FFFFFF;
+  --band: #F1F3F7;
+  --tint: #DFE3EA;
   --ink: #16171B;
   --ink-secondary: #3D414A;
   --ink-muted: #5D626C;
@@ -13,19 +14,23 @@
   --up: #14713F;
   --down: #B3341F;
 
-  --r-sm: 6px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-full: 999px;
+  --gap: 14px;
   --pad: 40px;
   --content: 1160px;
-  --font-sans: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Masthead Serif", "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-sans: "Site Latin", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-head: "Site Latin", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --canvas: #121317;
-    --band: #1A1C21;
-    --tint: #282B33;
+    --canvas: #0D0E11;
+    --block: #1B1D23;
+    --band: #272A32;
+    --tint: #343842;
     --ink: #F4F5F7;
     --ink-secondary: #CDD1D9;
     --ink-muted: #A5ABB6;
@@ -39,9 +44,10 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #121317;
-  --band: #1A1C21;
-  --tint: #282B33;
+  --canvas: #0D0E11;
+  --block: #1B1D23;
+  --band: #272A32;
+  --tint: #343842;
   --ink: #F4F5F7;
   --ink-secondary: #CDD1D9;
   --ink-muted: #A5ABB6;

@@ -6,16 +6,15 @@ import { LOGOS, LOGO_SHAPES } from "./logos.js";
 
 /**
  * 排行資料的 organization（Arena 的小寫代號）→ 顯示名稱與圖示。沒列到的顯示原本的代號。
- * product 是讀者比較熟悉的產品名（例如很多人知道 ChatGPT，不知道 OpenAI）。
  */
 const ORGANIZATIONS = {
-  openai: { name: "OpenAI", product: "ChatGPT", logo: "openai" },
-  google: { name: "Google", product: "Gemini", logo: "gemini" },
-  anthropic: { name: "Anthropic", product: "Claude", logo: "claude" },
-  meta: { name: "Meta", product: "Meta AI", logo: "meta" },
-  xai: { name: "xAI", product: "Grok", logo: "xai" },
+  openai: { name: "OpenAI", logo: "openai" },
+  google: { name: "Google", logo: "gemini" },
+  anthropic: { name: "Anthropic", logo: "claude" },
+  meta: { name: "Meta", logo: "meta" },
+  xai: { name: "SpaceXSI (xAI)", logo: "xai" },
   microsoft: { name: "Microsoft", logo: "microsoft" },
-  "microsoft-ai": { name: "Microsoft", product: "Copilot", logo: "microsoft" },
+  "microsoft-ai": { name: "Microsoft", logo: "microsoft" },
   bytedance: { name: "ByteDance", logo: "bytedance" },
   alibaba: { name: "Alibaba", logo: "alibaba" },
   kling: { name: "Kling", logo: "kling" },
@@ -71,9 +70,6 @@ const PALETTES = {
   funding: { bg: "#1B6A43", art: "#FFE07A", ink: "#FFFFFF" },
 };
 
-/** 沒有圖示的公司在排行長條用的顏色。 */
-const NEUTRAL_BAR = "#8A90A0";
-
 /** 新聞類別的圖案（自己畫的 24×24 外形）。 */
 const CATEGORY_SHAPES = {
   // 四格 App 圖示
@@ -95,7 +91,7 @@ const TITLE_PATTERNS = [
   ["google", /Google|DeepMind/i],
   ["meta", /\bMeta\b|\bMuse\b/],
   ["microsoft", /Microsoft|Copilot|微軟/i],
-  ["xai", /\bGrok\b|\bxAI\b/],
+  ["xai", /\bGrok\b|\bxAI\b|\bSpaceXSI\b/],
   ["amazon", /Amazon|\bAWS\b|亞馬遜/i],
   ["nvidia", /NVIDIA|輝達/i],
   ["apple", /\bApple\b|蘋果/],
@@ -122,54 +118,34 @@ function coverKey(item) {
   return CATEGORY_SHAPES[item?.category] ? item.category : "models";
 }
 
-export function coverColors(item) {
-  return PALETTES[coverKey(item)];
-}
-
 /** 放在 style="" 裡的封面底色和文字色。 */
 export function coverStyle(item) {
-  const { bg, ink } = coverColors(item);
+  const { bg, ink } = PALETTES[coverKey(item)];
   return `background:${bg};color:${ink}`;
 }
 
-function mix(from, to, amount) {
-  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const [a, b] = [rgb(from), rgb(to)];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * amount)).join(",")})`;
-}
-
-/** 清單裡的小圖：淡色底加原色圖示。同心輪廓只留給封面，小尺寸會糊。 */
-export function newsThumb(item) {
+/** 新聞主角的小圖示：公司原色圖示，或新聞類別圖案。 */
+export function newsIcon(item) {
   const logo = newsLogo(item);
-  const { bg } = coverColors(item);
-  const shape = logo
+  return logo
     ? logoSvg(logo)
-    : `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true">${(CATEGORY_SHAPES[item?.category] || CATEGORY_SHAPES.models)
+    : `<svg class="logo logo-category" viewBox="0 0 24 24" aria-hidden="true">${(CATEGORY_SHAPES[item?.category] || CATEGORY_SHAPES.models)
         .map((d) => `<path fill="currentColor" fill-rule="evenodd" d="${d}"/>`)
         .join("")}</svg>`;
-  return `<span class="thumb${logo ? "" : " thumb-category"}" style="--thumb:${bg}">${shape}</span>`;
 }
 
-/** 封面圖案：主角圖示，加上往外擴散的五圈輪廓。 */
+/** 清單裡的小圖：素色底加圖示。 */
+export function newsThumb(item) {
+  return `<span class="thumb">${newsIcon(item)}</span>`;
+}
+
+/** 封面圖案：主角圖示放大，單色。 */
 export function coverArt(item) {
   const key = coverKey(item);
-  const { bg, art } = PALETTES[key];
   const shape = (LOGO_SHAPES[key] || CATEGORY_SHAPES[key])
     .map((d) => `<path fill-rule="evenodd" d="${d}"/>`)
     .join("");
-  const rings = [
-    [17, 0.07],
-    [12.5, 0.14],
-    [8.5, 0.23],
-    [5, 0.35],
-    [2.2, 0],
-  ]
-    .map(([width, amount]) => {
-      const color = mix(bg, art, amount);
-      return `<g fill="${color}" stroke="${color}" stroke-width="${width}">${shape}</g>`;
-    })
-    .join("");
-  return `<svg class="cover-art" viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true">${rings}<g fill="${art}">${shape}</g></svg>`;
+  return `<svg class="cover-art" viewBox="0 0 24 24" fill="${PALETTES[key].art}" aria-hidden="true">${shape}</svg>`;
 }
 
 export function organizationInfo(id) {
@@ -181,19 +157,9 @@ export function organizationColors(id) {
   return PALETTES[organizationInfo(id).logo] || { bg: "var(--ink)", ink: "var(--canvas)" };
 }
 
-/** 排行長條的顏色；黑色圖示的公司改用文字色，深色模式才看得到。 */
-export function organizationColor(id) {
-  const { logo } = organizationInfo(id);
-  if (logo === "xai") return "var(--ink)";
-  return PALETTES[logo]?.bg || NEUTRAL_BAR;
-}
-
-/** 「OpenAI（ChatGPT）」：公司名加上讀者熟悉的產品名。 */
-export function organizationLabel(id, lang = "zh") {
-  const { name, product } = organizationInfo(id);
-  if (!product) return name;
-  return lang === "zh" ? `${name}（${product}）` : `${name} (${product})`;
-}
+/** 可展開區塊右側的箭頭。 */
+export const CHEVRON =
+  '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 /** 每次畫圖示都換一組漸層編號：同編號的圖示若有一個被隱藏，另一個會畫不出來。 */
 let logoCount = 0;

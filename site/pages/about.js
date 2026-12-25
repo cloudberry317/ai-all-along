@@ -5,7 +5,7 @@ const ABOUT_COPY = {
       "AI All Along 是一個會自動更新 AI 最新開發資訊的網站，讓沒有時間研究 AI 的人也能掌握現況。",
     aiTitle: "內容如何產生",
     aiBody:
-      "新聞摘要、介紹與名詞解釋由 AI 撰寫，再由另一個 AI 對照原文審查，沒有人工逐則確認，仍可能有誤。重要資訊請以各則新聞附上的原文為準。",
+      "新聞由 AI 撰寫，再由另一個 AI 對照原文審查，沒有人工逐則確認，仍可能有誤。產品介紹、模型定位與名詞解釋由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
     guideTitle: "各頁內容",
     guideItems: [
       {
@@ -36,7 +36,7 @@ const ABOUT_COPY = {
     pwaAndroidDesc: "點右上角選單，選擇「加到主畫面」或「安裝應用程式」。",
     sourceTitle: "更新頻率與資料來源",
     scheduleBody:
-      "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行、公司與產品、名詞解釋每週一更新。按「更新」可以取得網站上最新發布的內容。",
+      "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行每週一更新；產品介紹與名詞解釋有變動時更新。按「更新」可以取得網站上最新發布的內容。",
   },
   en: {
     introTitle: "What this site is",
@@ -44,7 +44,7 @@ const ABOUT_COPY = {
       "AI All Along automatically updates with the latest AI developments so anyone—even without time to follow AI closely—can stay up to date at a glance.",
     aiTitle: "How the content is made",
     aiBody:
-      "AI writes the summaries, introductions and definitions, and a second AI checks them against the source. No person reviews each item, so mistakes are possible. For anything important, rely on the original article linked from each story.",
+      "AI writes the news, and a second AI checks it against the source. No person reviews each story, so mistakes are possible. App introductions, model descriptions and definitions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
     guideTitle: "How to read each page",
     guideItems: [
       {
@@ -75,7 +75,7 @@ const ABOUT_COPY = {
     pwaAndroidDesc: "Open the top-right menu, then choose Add to Home screen or Install app.",
     sourceTitle: "Schedule & Attribution",
     scheduleBody:
-      "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings, Companies and Glossary are updated every Monday. Select Refresh to get the latest published content.",
+      "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings are updated every Monday; app introductions and definitions are updated when something changes. Select Refresh to get the latest published content.",
   },
 };
 
@@ -98,25 +98,25 @@ export async function render(_container, ctx) {
       <h1 class="page-title">${esc(t(SHELL_I18N.nav.about, lang))}</h1>
     </div>
     <div class="about-body">
-      <section class="about-sec">
-        <h2>${esc(copy.introTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.introTitle)}</h2>
         <p>${esc(copy.introBody)}</p>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.aiTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.aiTitle)}</h2>
         <p>${esc(copy.aiBody)}</p>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.guideTitle)}</h2>
+      <section class="block about-sec about-wide">
+        <h2 class="block-title">${esc(copy.guideTitle)}</h2>
         <ul>${guideHtml}</ul>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.pwaTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.pwaTitle)}</h2>
         <p><strong>${esc(copy.pwaIosLabel)}</strong>${sep}${esc(copy.pwaIosDesc)}</p>
         <p><strong>${esc(copy.pwaAndroidLabel)}</strong>${sep}${esc(copy.pwaAndroidDesc)}</p>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.sourceTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.sourceTitle)}</h2>
         <p>${esc(copy.scheduleBody)}</p>
         <p><a class="about-link" href="${esc(ARENA_SOURCE.url)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
       </section>

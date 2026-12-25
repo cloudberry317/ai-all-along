@@ -183,7 +183,7 @@ export function rankDelta(model, lang = "zh") {
   }
   const diff = Number(previous) - Number(model.rank);
   if (!Number.isFinite(diff) || diff === 0) {
-    return { cls: "same", html: lang === "zh" ? "持平" : "No change" };
+    return { cls: "same", html: `<span aria-hidden="true">–</span><span class="sr-only">${lang === "zh" ? "持平" : "No change"}</span>` };
   }
   const n = Math.abs(diff);
   const spoken = lang === "zh" ? `${diff > 0 ? "上升" : "下降"} ${n} 名` : `${diff > 0 ? "Up" : "Down"} ${n}`;

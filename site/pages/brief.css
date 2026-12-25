@@ -1,116 +1,69 @@
-/* 每日精選 */
+/* 每日精選：一則一塊，點開看摘要和原文 */
 
 .brief-expired {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   padding: 12px 18px;
-  background: var(--band);
+  border-radius: var(--r-lg);
+  background: var(--block);
 }
 
 .news-item {
+  scroll-margin: 16px 0 90px;
+}
+
+.news-item + .news-item {
+  margin-top: 12px;
+}
+
+.news-item summary {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-  padding: 26px 0;
-  border-top: 1px solid var(--hairline);
-  scroll-margin-top: 24px;
+  grid-template-columns: 68px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 20px 14px 14px;
 }
 
 .news-item .thumb {
-  font-size: 64px;
+  font-size: 38px;
 }
 
-.news-item .cat-label {
-  font-size: 14px;
-}
-
-.news-item .news-headline {
-  margin: 2px 0 8px;
-  font-size: 24px;
-  line-height: 1.4;
-}
-
-.teaser {
-  max-width: 44em;
-  font-size: 16px;
-  font-weight: 700;
+.news-body {
+  max-width: 46em;
+  padding: 2px 20px 20px 100px;
 }
 
 .news-summary {
-  max-width: 44em;
-  margin: 6px 0 10px;
+  margin-bottom: 14px;
   font-size: 16px;
   line-height: 1.8;
   color: var(--ink-secondary);
 }
 
-.news-link {
-  display: inline-block;
-  padding: 6px 0;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--ink-muted);
-  text-underline-offset: 4px;
-}
-
-.news-link:hover {
-  text-decoration-thickness: 2px;
-}
-
 /* 從首頁點進來的那一則 */
 .news-item.is-target {
-  margin: 0 -20px;
-  padding: 26px 20px;
-  background: var(--band);
-  outline: none;
+  outline: 2px solid var(--ink);
 }
 
 .brief-focus {
-  margin-top: 40px;
-  padding-top: 40px;
-  border-top: 3px solid var(--ink);
+  margin-top: 34px;
 }
 
 @media (max-width: 760px) {
-  /* 小圖只和標題並排，內文用整個寬度 */
-  .news-item {
-    display: block;
-    padding: 20px 0;
+  .news-item summary {
+    grid-template-columns: 56px minmax(0, 1fr) 18px;
+    gap: 14px;
+    padding: 12px 14px 12px 12px;
   }
 
   .news-item .thumb {
-    float: left;
-    width: 64px;
-    margin: 4px 14px 12px 0;
-  }
-
-  .news-item .cat-label,
-  .news-item .news-headline {
-    display: block;
-    overflow: hidden;
-  }
-
-  .news-item .teaser,
-  .news-item .news-summary {
-    clear: both;
-  }
-
-  .news-item.is-target {
-    margin: 0 -10px;
-    padding: 20px 10px;
-  }
-
-  .news-item .thumb {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .news-item .news-headline {
-    font-size: 20px;
+    font-size: 16.5px;
   }
 
-  .brief-focus {
-    margin-top: 24px;
-    padding-top: 26px;
+  .news-body {
+    padding: 2px 16px 18px;
   }
 }

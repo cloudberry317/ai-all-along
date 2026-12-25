@@ -8,7 +8,7 @@ const STORAGE_THEME_KEY = "ai-all-along:theme";
 const VALID_SLUG_RE = /^[a-z][a-z0-9-]*$/;
 const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "about"]);
 const THEME_MODES = ["auto", "light", "dark"];
-const THEME_COLORS = { light: "#FFFFFF", dark: "#121317" };
+const THEME_COLORS = { light: "#EBEEF3", dark: "#0D0E11" };
 
 let lang = readStoredValue(STORAGE_LANG_KEY, ["zh", "en"], "zh");
 let themeMode = readStoredValue(STORAGE_THEME_KEY, THEME_MODES, "auto");
@@ -297,19 +297,14 @@ function applyTheme() {
     themeBtn.innerHTML = `${icon}<span class="theme-label">${escapeHtml(label)}</span>`;
     themeBtn.setAttribute("aria-label", `${t(controls.themeAria, lang)}: ${label}`);
   }
-  syncCover();
+  syncThemeColor();
 }
 
-/** 首頁的封面會延伸到頂部列底下：頂部列和手機狀態列的顏色跟著當天封面走。 */
-function syncCover() {
-  const cover = document.querySelector("#page-content .cover");
-  const root = document.documentElement;
-  root.classList.toggle("has-cover", Boolean(cover));
-  if (cover) root.style.setProperty("--cover-ink", cover.dataset.ink);
-  else root.style.removeProperty("--cover-ink");
+/** 手機狀態列的顏色跟著淺色／深色。 */
+function syncThemeColor() {
   document
     .getElementById("theme-color-meta")
-    ?.setAttribute("content", cover ? cover.dataset.bg : THEME_COLORS[getEffectiveTheme()]);
+    ?.setAttribute("content", THEME_COLORS[getEffectiveTheme()]);
 }
 
 function getPageTitle(page) {
@@ -580,6 +575,9 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
         el.scrollLeft,
       ])
     : [];
+  const keepOpen = isRefresh
+    ? [...(pageContainer?.querySelectorAll("details[open][id]") ?? [])].map((el) => el.id)
+    : [];
 
   applyShellChrome(route.page);
 
@@ -619,7 +617,13 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
     renderComingSoon(pageContainer, getPageTitle(route.page));
   }
 
-  syncCover();
+  syncThemeColor();
+
+  // 先恢復展開的區塊，捲動位置才會對
+  for (const id of keepOpen) {
+    const el = document.getElementById(id);
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  }
 
   for (const [name, top, left] of keepScroll) {
     const el = pageContainer.querySelector(`[data-keep-scroll="${name}"]`);

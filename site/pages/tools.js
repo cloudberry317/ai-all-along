@@ -11,6 +11,10 @@ const TOOLS_COPY = {
     compare: "比較",
     newThisWeek: "本週新增",
     officialSite: "官方網站",
+    appType: "類型",
+    recentUpdates: "最近更新",
+    moreModels: (n) => `其他 ${n} 個模型`,
+    close: "關閉",
     noModels: "目前沒有上榜的模型。",
     noAppTypeItems: "目前沒有這個類型的產品。",
     modelsListAria: "各家公司模型列表",
@@ -33,6 +37,10 @@ const TOOLS_COPY = {
     compare: "Compare",
     newThisWeek: "New this week",
     officialSite: "Official site",
+    appType: "Type",
+    recentUpdates: "Recent updates",
+    moreModels: (n) => (n === 1 ? "1 more model" : `${n} more models`),
+    close: "Close",
     noModels: "No ranked models yet.",
     noAppTypeItems: "No apps in this type yet.",
     modelsListAria: "Models by company",
@@ -54,15 +62,17 @@ let savedState = {
   appType: "all",
 };
 
-function sortRanks(ranks) {
-  if (!Array.isArray(ranks)) return [];
-  return [...ranks].sort((a, b) => {
-    const ia = BOARD_ORDER.indexOf(a?.board);
-    const ib = BOARD_ORDER.indexOf(b?.board);
-    const oa = ia === -1 ? BOARD_ORDER.length : ia;
-    const ob = ib === -1 ? BOARD_ORDER.length : ib;
-    return oa - ob;
-  });
+const MODELS_SHOWN = 3;
+
+/** 目前打開細節的產品。 */
+let openAppId = "";
+let sheetScroll = 0;
+
+/** 這個模型名次最好的一張排行；同名次時照排行的顯示順序。 */
+function bestRank(ranks) {
+  if (!Array.isArray(ranks)) return null;
+  const order = (r) => (BOARD_ORDER.includes(r.board) ? BOARD_ORDER.indexOf(r.board) : BOARD_ORDER.length);
+  return ranks.filter(Boolean).sort((a, b) => a.rank - b.rank || order(a) - order(b))[0] || null;
 }
 
 export async function render(container, ctx) {
@@ -75,20 +85,17 @@ export async function render(container, ctx) {
     pricingName,
     platformsText,
     formatModelRanks,
-    companyTitle,
     formatTaipeiDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
-  const { sanitizeHttpUrl, spaced } = ctx.i18n;
-  const { logoSvg, appLogoKey, organizationInfo } = ctx.brand;
+  const { sanitizeHttpUrl, spaced, phraseHtml, formatDate } = ctx.i18n;
+  const { logoSvg, appLogoKey, organizationInfo, CHEVRON } = ctx.brand;
   const copy = TOOLS_COPY[lang];
-  const companyHead = (c) =>
-    `<h3 class="maker-group-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<span>${esc(companyTitle(c, lang))}</span></h3>`;
   // 只有資料裡有官方網址的產品才顯示；開新分頁
-  const siteLink = (app) => {
+  const siteLink = (app, className = "site-link") => {
     const url = sanitizeHttpUrl(app?.url);
     return url && url.startsWith("https://")
-      ? `<a class="site-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.officialSite)}<span class="sr-only"> ${esc(app.name)}</span></a>`
+      ? `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.officialSite)}<span class="sr-only"> ${esc(app.name)}</span></a>`
       : "";
   };
   const pageTitle = t(SHELL_I18N.nav.tools, lang);
@@ -146,77 +153,91 @@ export async function render(container, ctx) {
       return `<p class="sec-meta">${esc(copy.noModels)}</p>`;
     }
 
-    return modelCompanies
+    const modelHtml = (m) => {
+      const best = bestRank(m?.ranks);
+      const position = t(m?.positioning, lang);
+      return `
+        <li class="model-row">
+          <span class="model-name">${esc(m?.name)}</span>
+          ${best ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
+          ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
+        </li>`;
+    };
+
+    return `<div class="company-blocks">${modelCompanies
       .map((c) => {
-        const models = c.models.slice(0, 5);
+        const models = c.models.filter(Boolean).slice(0, 5);
+        const rest = models.slice(MODELS_SHOWN);
         return `
-          <div class="maker-group" id="maker-models-${esc(c.id)}">
-            ${companyHead(c)}
-            ${models
-              .map((m) => {
-                const sorted = sortRanks(m?.ranks);
-                const ranksText = sorted.length > 0 ? formatModelRanks(sorted, lang) : "";
-                return `
-                  <div class="maker-entry">
-                    <div class="maker-entry-head">
-                      <span>${esc(m?.name)}</span>
-                      ${ranksText ? `<span class="maker-ranks">${esc(ranksText)}</span>` : ""}
-                    </div>
-                    <p class="maker-desc">${esc(spaced(t(m?.blurb, lang)))}</p>
-                  </div>
-                `;
-              })
-              .join("")}
-          </div>
-        `;
+          <section class="block company-block" id="maker-models-${esc(c.id)}">
+            <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<span>${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}</span></h3>
+            <ul class="model-list">${models.slice(0, MODELS_SHOWN).map(modelHtml).join("")}</ul>
+            ${
+              rest.length
+                ? `<details class="model-more" id="more-models-${esc(c.id)}"><summary>${esc(copy.moreModels(rest.length))}${CHEVRON}</summary><ul class="model-list">${rest.map(modelHtml).join("")}</ul></details>`
+                : ""
+            }
+          </section>`;
       })
-      .join("");
+      .join("")}</div>`;
   };
 
   const renderAppsListHtml = () => {
-    const appCompanies = companies
-      .map((c) => {
-        const allApps = Array.isArray(c.apps) ? c.apps.filter(Boolean) : [];
-        const filtered =
-          activeAppType === "all"
-            ? allApps
-            : allApps.filter((a) => a.type === activeAppType);
-        return { company: c, apps: filtered };
-      })
-      .filter((entry) => entry.apps.length > 0);
+    const entries = companies.flatMap((c) =>
+      (Array.isArray(c.apps) ? c.apps.filter(Boolean) : [])
+        .filter((a) => activeAppType === "all" || a.type === activeAppType)
+        .map((a) => ({ company: c, app: a }))
+    );
 
-    if (appCompanies.length === 0) {
+    if (entries.length === 0) {
       return `<p class="sec-meta">${esc(copy.noAppTypeItems)}</p>`;
     }
 
-    return appCompanies
-      .map(({ company: c, apps }) => `
-        <div class="maker-group" id="maker-apps-${esc(c.id)}">
-          ${companyHead(c)}
-          ${apps
-            .map((a) => {
-              const platText = platformsText(a?.platforms, lang);
-              return `
-                <div class="maker-entry maker-app">
-                  <div class="maker-entry-head">
-                    ${logoSvg(appLogoKey(a?.id, c.id), a?.name)}
-                    <span>${esc(a?.name)}</span>
-                    ${a?.is_new === true ? `<span class="new-mark">${esc(copy.newThisWeek)}</span>` : ""}
-                  </div>
-                  <div class="app-meta">
-                    <span class="app-type-tag">${esc(appTypeName(a?.type, lang))}</span>
-                    <span>${esc(pricingName(a?.pricing, lang))}</span>
-                    ${platText ? `<span>${esc(platText)}</span>` : ""}
-                  </div>
-                  <p class="maker-desc">${esc(spaced(t(a?.blurb, lang)))}</p>
-                  ${siteLink(a)}
-                </div>
-              `;
-            })
-            .join("")}
+    return `<div class="app-tiles">${entries
+      .map(
+        ({ company: c, app: a }) => `
+          <button type="button" class="block app-tile" data-app-id="${esc(a.id)}" aria-haspopup="dialog">
+            ${logoSvg(appLogoKey(a.id, c.id), a.name)}
+            <span class="app-tile-name">${esc(a.name)}</span>
+            <span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span>
+            ${a.is_new === true ? `<span class="new-mark">${esc(copy.newThisWeek)}</span>` : ""}
+          </button>`
+      )
+      .join("")}</div>`;
+  };
+
+  /** 點產品後從下方打開的細節。 */
+  const sheetHtml = ({ company: c, app: a }) => {
+    const updates = Array.isArray(a.updates) ? a.updates.filter((u) => t(u?.title, lang)) : [];
+    const updateHtml = (u) => {
+      const url = sanitizeHttpUrl(u.url);
+      const title = esc(spaced(t(u.title, lang)));
+      return `<li><time datetime="${esc(u.date)}">${esc(formatDate(u.date, lang))}</time>${
+        url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span>${title}</span>`
+      }</li>`;
+    };
+    return `
+      <div class="sheet-head">
+        ${logoSvg(appLogoKey(a.id, c.id), a.name)}
+        <div>
+          <h2 class="sheet-title" id="app-sheet-title">${esc(a.name)}</h2>
+          <p class="sheet-company">${esc(c.company)}</p>
         </div>
-      `)
-      .join("");
+        <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(copy.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
+      <dl class="sheet-facts">
+        ${[
+          [copy.appType, appTypeName(a.type, lang)],
+          [copy.compareRows.pricing, pricingName(a.pricing, lang)],
+          [copy.compareRows.platforms, platformsText(a.platforms, lang)],
+        ]
+          .filter(([, value]) => value)
+          .map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`)
+          .join("")}
+      </dl>
+      ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
+      ${siteLink(a, "pill-link")}`;
   };
 
   const renderCompareHtml = () => {
@@ -244,9 +265,9 @@ export async function render(container, ctx) {
           .map(
             ({ type, items }) => `
               <section class="compare-section">
-                <h2 class="compare-type-title">${esc(type[lang])}</h2>
+                <h2 class="sec-title compare-type-title">${esc(type[lang])}</h2>
 
-                <div class="compare-table-wrap" tabindex="0" role="region" aria-label="${esc(type[lang])}">
+                <div class="block compare-table-wrap" tabindex="0" role="region" aria-label="${esc(type[lang])}">
                   <table class="compare-table">
                     <thead>
                       <tr>
@@ -288,7 +309,7 @@ export async function render(container, ctx) {
                   ${items
                     .map(
                       ({ company, app }) => `
-                        <article class="compare-card">
+                        <article class="block compare-card">
                           <h3 class="compare-card-title">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span>${esc(app.name)}</span></h3>
                           <div class="compare-card-row">
                             <span class="compare-card-k">${esc(rows.company)}</span>
@@ -382,11 +403,42 @@ export async function render(container, ctx) {
     <div id="makers-panel">
       ${renderBodyHtml()}
     </div>
+    <dialog class="sheet" aria-labelledby="app-sheet-title"></dialog>
   `;
 
   const deskTabs = container.querySelector(".makers-tabs-desk");
   const mobTabs = container.querySelector(".makers-tabs-mob");
   const panel = container.querySelector("#makers-panel");
+
+  const sheet = container.querySelector(".sheet");
+  sheet.addEventListener("scroll", () => {
+    sheetScroll = sheet.scrollTop;
+  });
+  const openSheet = (id, scrollTop = 0) => {
+    const company = companies.find((c) => c.apps?.some((a) => a?.id === id));
+    if (!company) return;
+    sheet.innerHTML = sheetHtml({ company, app: company.apps.find((a) => a?.id === id) });
+    sheet.showModal();
+    sheet.scrollTop = scrollTop;
+    sheetScroll = scrollTop;
+    openAppId = id;
+  };
+  panel.addEventListener("click", (event) => {
+    const id = event.target.closest(".app-tile")?.dataset.appId;
+    if (id) openSheet(id);
+  });
+  sheet.addEventListener("close", () => {
+    // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
+    panel.querySelector(`.app-tile[data-app-id="${CSS.escape(openAppId)}"]`)?.focus();
+    openAppId = "";
+  });
+  // 看到一半時資料更新而重畫：把同一個產品的細節再打開
+  if (ctx.isRefresh && openAppId) openSheet(openAppId, sheetScroll);
+  else openAppId = "";
+  // 按關閉鍵或點視窗外面都能關掉
+  sheet.addEventListener("click", (event) => {
+    if (event.target === sheet || event.target.closest("[data-close-sheet]")) sheet.close();
+  });
 
   const syncTabStates = () => {
     deskTabs?.querySelectorAll(".board-tab[data-makers-desk]").forEach((btn) => {
