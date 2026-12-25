@@ -150,7 +150,7 @@
     {
       "id": "coding",
       "name": {
-        "zh": "做網頁",
+        "zh": "網頁製作",
         "en": "Web Apps"
       },
       "published": "2026-12-10",
@@ -208,7 +208,7 @@
     {
       "id": "images",
       "name": {
-        "zh": "畫圖",
+        "zh": "圖像生成",
         "en": "Images"
       },
       "published": "2026-12-08",
@@ -258,7 +258,7 @@
     {
       "id": "video",
       "name": {
-        "zh": "影片",
+        "zh": "影片生成",
         "en": "Video"
       },
       "published": "2026-12-07",

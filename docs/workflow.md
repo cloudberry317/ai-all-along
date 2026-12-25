@@ -33,7 +33,7 @@
 2026-12-25 起由 Claude 自己 merge（擁有者決定，見 ADR 0009）。下面全部成立才可以：
 
 1. 這項修改是擁有者要求或同意的。
-2. 最新一則審查結論是 `✅ 可以 merge`，之後沒有再推新的 commit。
+2. 最新一則審查結論是 `✅ 可以 merge`，之後沒有再推新的 commit；merge 時用 `sha` 指定審查過的 commit。
 3. `PR checks` 已經跑完而且通過（GitHub 不會擋還沒跑完的 PR，要自己確認）。
 4. 沒有 `needs-owner` 標籤。
 
@@ -43,7 +43,7 @@
 - 新增、移除或改寫 **產品**、**名詞** 的文字（見 ADR 0008）。
 - 放寬 merge、審查或權限的規則。
 
-merge 後看一次部署紀錄和正式網站，確認真的上線。
+merge 後看一次 `main` 上的 `PR checks`、部署紀錄和正式網站，確認真的上線。
 
 ### 自動檢查沒跑
 
@@ -74,7 +74,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 - GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日、每週流程都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
 - 產品的事實資料、**最近更新** 和模型的 **定位** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`、`config/model-positioning.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這些檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新** 和 **定位**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
 - 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。
-- **公司與產品** 和 **名詞解釋** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。每週更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Weekly update（Actions → Weekly update → Run workflow），不用等到週一。
+- **公司與產品** 和 **名詞解釋** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。每週更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/model-series.yaml`、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Weekly update（Actions → Weekly update → Run workflow），不用等到週一。
 - 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
 
@@ -96,7 +96,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 git checkout aac0170 -- .agents .github/workflows/auto-merge.yml .github/workflows/skills-sync.yml scripts/ci/auto_merge.sh
 ```
 
-再把 `.claude/skills/` 目前的內容複製到 `.agents/skills/`，並用 `git show aac0170:docs/workflow.md` 參考當時的分工、互審和排程規則。
+再把 `.claude/skills/` 目前的內容複製到 `.agents/skills/`，並用 `git show aac0170:docs/workflow.md` 參考當時的分工、互審和排程規則。同一個 PR 也要改回 AGENTS.md 和本檔的分工，並新增一則 ADR 取代 ADR 0009。
 
 ## 規則檔
 
