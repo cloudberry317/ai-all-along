@@ -420,6 +420,7 @@ export async function render(container, ctx) {
     sheet.innerHTML = sheetHtml({ company, app: company.apps.find((a) => a?.id === id) });
     sheet.showModal();
     sheet.scrollTop = scrollTop;
+    sheetScroll = scrollTop;
     openAppId = id;
   };
   panel.addEventListener("click", (event) => {

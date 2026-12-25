@@ -147,6 +147,7 @@
   flex-direction: column;
   align-items: flex-start;
   min-height: 148px;
+  scroll-margin-block: 6px;
   padding: 18px;
   border: none;
   text-align: left;
