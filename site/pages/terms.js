@@ -1,14 +1,14 @@
 const TERMS_COPY = {
   zh: {
     countUnit: "個名詞",
-    newThisWeek: "本週新加入",
+    newMark: "新",
     termWho: "適用對象",
     termExample: "應用實例",
   },
   en: {
     countUnitSingular: "term",
     countUnitPlural: "terms",
-    newThisWeek: "New this week",
+    newMark: "New",
     termWho: "Relevant to",
     termExample: "Example",
   },
@@ -66,7 +66,7 @@ export async function render(container, ctx) {
       const idAttr = termId ? ` id="term-${esc(termId)}"` : "";
       const newMarkHtml =
         term?.is_new === true
-          ? `<span class="new-mark">${esc(copy.newThisWeek)}</span>`
+          ? `<span class="new-mark">${esc(copy.newMark)}</span>`
           : "";
 
       return `
