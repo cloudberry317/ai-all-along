@@ -117,6 +117,17 @@ updates:
         zh: "可以使用新模型 GPT-6.3 Astra（付費方案，陸續開放）"
         en: "The new GPT-6.3 Astra model is available (paid plans, rolling out)"
       url: "https://help.openai.com/en/articles/20001354"
+  dots:
+    - date: "2026-12-02"
+      title:
+        zh: "開放給 Plus 方案，並在全球推出（付費方案）"
+        en: "Now on the Plus plan and available worldwide (paid plans)"
+      url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    - date: "2026-09-29"
+      title:
+        zh: "推出 Dots，會在背景持續處理交辦的工作（先開放 Pro 和 Business Premium 方案）"
+        en: "Dots launches: it keeps working on your tasks in the background (Pro and Business Premium first)"
+      url: "https://openai.com/index/introducing-dots/"
   meta-ai:
     - date: "2026-12-16"
       title:

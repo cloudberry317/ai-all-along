@@ -32,12 +32,13 @@ companies:
     apps:
       - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://chatgpt.com/", compare: true}
       - {id: codex, name: Codex, type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://openai.com/codex/", compare: true}
+      - {id: dots, name: Dots, type: assistant, pricing: paid, platforms: [web, mobile, desktop], url: "https://chatgpt.com/features/dots", compare: true}
   - id: meta
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
     apps:
-      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/", compare: true}
+      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/"}
       - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [web, mobile, desktop], url: "https://muse.ai/", compare: true}
   - id: xai
     brand: Grok
