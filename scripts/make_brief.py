@@ -159,18 +159,22 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
     for row in rows:
         if len(items) >= MAX_ITEMS:
             break
-        problem = _check_row(row, by_ref, used, recent_ids)
+        problem = _check_row(row, by_ref, used)
         if problem:
             log.info("跳過一則：%s", problem)
+            continue
+        related = list(dict.fromkeys(
+            r for r in row.get("related") or [] if isinstance(r, str) and r in by_ref
+            and r != row["ref"] and r not in used))
+        if _is_old_news(row, recent_ids):
+            log.info("跳過 %s：前幾天報過了（%s），沒有新進展", row["ref"], row["repeat_of"])
+            used.update([row["ref"], *related])  # 報導同一件舊聞的其他文章也不要
             continue
         category = row["category"]
         if per_category.get(category, 0) >= CATEGORY_CAP[category]:
             log.info("跳過 %s：%s 已滿 %d 則", row["ref"], category, CATEGORY_CAP[category])
             continue
         article = by_ref[row["ref"]]
-        related = list(dict.fromkeys(
-            r for r in row.get("related") or [] if isinstance(r, str) and r in by_ref
-            and r != row["ref"] and r not in used))
         used.add(row["ref"])
         used.update(related)  # 報導同一件事的不再當成另一則
         per_category[category] = per_category.get(category, 0) + 1
@@ -193,7 +197,7 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
     return items, sources
 
 
-def _check_row(row, by_ref: dict[str, dict], used: set[str], recent_ids: set[str]) -> str:
+def _check_row(row, by_ref: dict[str, dict], used: set[str]) -> str:
     """回傳這則的問題；沒問題回傳空字串。"""
     if not isinstance(row, dict):
         return "格式不對"
@@ -206,15 +210,20 @@ def _check_row(row, by_ref: dict[str, dict], used: set[str], recent_ids: set[str
         return f"{ref} 的新聞類別不對：{row.get('category')!r}"
     if not re.match(r"^[a-z0-9][a-z0-9-]*$", by_ref[ref].get("source", "")):
         return f"{ref} 的來源 id 不對"
-    # 只認清單裡有的代號：AI 有時用「無」「none」表示沒有重複
-    repeat_of, whats_new = row.get("repeat_of"), row.get("whats_new")
-    if isinstance(repeat_of, str) and repeat_of.strip() in recent_ids and not (
-            isinstance(whats_new, str) and whats_new.strip()):
-        return f"{ref} 前幾天報過了（{repeat_of}），也沒有新進展"
     for key in ("title", "teaser", "summary"):
         if _text(row.get(key)) is None:
             return f"{ref} 的 {key} 不是完整的中英文"
     return ""
+
+
+def _is_old_news(row: dict, recent_ids: set[str]) -> bool:
+    """AI 標成前幾天報過、又沒寫出新進展的，就是舊聞。"""
+    # 只認清單裡有的代號：AI 有時用「無」「none」表示沒有重複
+    refs = re.findall(r"r\d+", str(row.get("repeat_of") or "").lower())
+    if not recent_ids.intersection(refs):
+        return False
+    whats_new = str(row.get("whats_new") or "").strip(" 。.-「」").lower()
+    return whats_new in {"", "無", "沒有", "無新進展", "沒有新進展", "none", "n/a", "null"}
 
 
 def _text(value) -> dict | None:

@@ -178,16 +178,20 @@ def load_seen_urls(data_dir: pathlib.Path, now: dt.datetime) -> set[str]:
 
 
 def load_recent_items(data_dir: pathlib.Path, now: dt.datetime) -> list[dict]:
-    """過去 7 天（不含今天）報過的事：[{"date", "title", "teaser"}…]（中文），新的在前。
+    """過去 7 天（不含今天）報過的事：[{"date", "title", "teaser", "summary"}…]（中文），新的在前。
 
     給 make_brief 比對用：同一件事換一家媒體報導時網址不同，只看網址擋不住。
+    要附摘要：標題寫白話後，產品型號常常只留在摘要裡。
     """
     out = []
     for date, item in _history(data_dir, now):
-        title, teaser = item.get("title"), item.get("teaser")
-        if isinstance(title, dict) and isinstance(title.get("zh"), str) and title["zh"].strip():
-            out.append({"date": date, "title": title["zh"],
-                        "teaser": (teaser.get("zh") or "") if isinstance(teaser, dict) else ""})
+        row = {"date": date}
+        for key in ("title", "teaser", "summary"):
+            value = item.get(key)
+            zh = value.get("zh") if isinstance(value, dict) else None
+            row[key] = zh.strip() if isinstance(zh, str) else ""
+        if row["title"]:
+            out.append(row)
     return out
 
 

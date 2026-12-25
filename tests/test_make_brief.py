@@ -137,7 +137,8 @@ def test_prompt_section_exists():
     assert "{articles}" in make_brief._prompt()
 
 
-RECENT = [{"date": "2026-12-11", "title": "前一天的 {articles} 新聞", "teaser": "前一天的亮點"}]
+RECENT = [{"date": "2026-12-11", "title": "前一天的 {articles} 新聞", "teaser": "前一天的亮點",
+           "summary": "前一天的摘要，型號 GPT-Live-1.2"}]
 
 
 def test_recent_items_go_into_the_prompt(fake):
@@ -145,6 +146,7 @@ def test_recent_items_go_into_the_prompt(fake):
     make_brief.make_brief([art(1)], now=NOW, source_info=INFO, recent=RECENT)
     prompt = calls[0]["prompt"]
     assert '"id": "r1"' in prompt and "2026-12-11" in prompt and "前一天的亮點" in prompt
+    assert "GPT-Live-1.2" in prompt.split("文章：")[0]
     assert "前一天的 {articles} 新聞" in prompt  # 標題裡的大括號不會被換掉
     assert "{recent}" not in prompt
 
@@ -157,13 +159,20 @@ def test_repeat_without_new_development_is_skipped(fake):
         row("a4", repeat_of="r1", whats_new="今天正式在台灣開放"),
         row("a5", repeat_of="", whats_new=""),
         row("a6", repeat_of="無", whats_new=""),  # 不是清單裡的代號，當成沒有重複
+        row("a7", repeat_of="[R1]", whats_new="無"),
     ]
     calls = fake({"items": rows})
-    res = make_brief.make_brief([art(n) for n in range(1, 7)], now=NOW, source_info=INFO, recent=RECENT)
+    res = make_brief.make_brief([art(n) for n in range(1, 8)], now=NOW, source_info=INFO, recent=RECENT)
     assert len(calls) == 1
     assert [i["url"] for i in res.data["items"]] == [f"https://example.com/{n}" for n in (4, 5, 6)]
     # 只給程式檢查用的欄位不會寫進資料檔
     assert not {"repeat_of", "whats_new"} & set(res.data["items"][0])
+
+
+def test_other_reports_of_old_news_are_skipped_too(fake):
+    fake({"items": [row("a1", related=["a2"], repeat_of="r1", whats_new=""), row("a2"), row("a3")]})
+    res = make_brief.make_brief([art(1), art(2), art(3)], now=NOW, source_info=INFO, recent=RECENT)
+    assert [i["url"] for i in res.data["items"]] == ["https://example.com/3"]
 
 
 def test_cli_reads_recent_from_data_dir(fake, tmp_path):
