@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-25T07:07:53Z",
+  "generated_at": "2026-12-25T08:22:02Z",
   "terms": [
     {
       "id": "agent",
-      "name": "Agent（AI 代理人）",
+      "name": "Agent（AI 代理）",
       "what": {
         "zh": "不只回答問題，還會自己規劃步驟、使用工具，把一件事做完的 AI。",
         "en": "AI that doesn't just answer but plans steps and uses tools to finish a task."
@@ -13,7 +13,7 @@
         "en": "Anyone who wants to hand a whole task to AI."
       },
       "example": {
-        "zh": "請 AI 代理人「訂下週五台北的餐廳」，它會自己查、比較，再幫你訂位。",
+        "zh": "請 AI 代理「訂下週五台北的餐廳」，它會自己查、比較，再幫你訂位。",
         "en": "Ask an agent to \"book a Taipei restaurant next Friday\" and it searches, compares and books."
       },
       "is_new": false
@@ -47,8 +47,8 @@
         "en": "People who want to know which AI is best right now."
       },
       "example": {
-        "zh": "本站的「模型排行」就是用 Arena 的投票結果，每週更新。",
-        "en": "This site's Rankings page uses Arena's votes, updated weekly."
+        "zh": "本站的「模型排行」採用 Arena 的資料，多數來自真人投票，每週更新。",
+        "en": "This site's Rankings page uses Arena data, mostly from human votes, updated weekly."
       },
       "is_new": false
     },
