@@ -96,7 +96,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 git checkout aac0170 -- .agents .github/workflows/auto-merge.yml .github/workflows/skills-sync.yml scripts/ci/auto_merge.sh
 ```
 
-再把 `.claude/skills/` 目前的內容複製到 `.agents/skills/`，並用 `git show aac0170:docs/workflow.md` 參考當時的分工、互審和排程規則。AGENTS.md、本檔和 ADR 0009 的分工也要在同一個 PR 改回。
+再把 `.claude/skills/` 目前的內容複製到 `.agents/skills/`，並用 `git show aac0170:docs/workflow.md` 參考當時的分工、互審和排程規則。同一個 PR 也要改回 AGENTS.md 和本檔的分工，並新增一則 ADR 取代 ADR 0009。
 
 ## 規則檔
 
