@@ -188,7 +188,7 @@ def _parse_row(row: Mapping[str, Any], subset: str) -> dict[str, Any]:
     }
 
 
-def _process_board(board: dict, raw_rows: Iterable[Mapping[str, Any]]) -> tuple[str, list[dict]]:
+def _process_board(board: dict, raw_rows: Iterable[Mapping[str, Any]], limit: int | None) -> tuple[str, list[dict]]:
     subset = board["subset"]
     rows = list(raw_rows)
     if not rows:
@@ -201,7 +201,7 @@ def _process_board(board: dict, raw_rows: Iterable[Mapping[str, Any]]) -> tuple[
     parsed = [_parse_row(row, subset) for row in overall]
     published = max(r["published"] for r in parsed)
     parsed.sort(key=lambda r: (r["rank"], -r["rating"], r["raw_name"]))
-    top = one_per_model(parsed)[:MAX_MODELS]
+    top = one_per_model(parsed)[:limit]
     return published, top
 
 
@@ -346,10 +346,12 @@ def make_ranking(
     loader: Callable[[str], Iterable[Mapping[str, Any]]] | None = None,
     prev_ranking: dict | None = None,
     now: dt.datetime | None = None,
+    limit: int | None = MAX_MODELS,
 ) -> dict:
     """從 Arena 各子集產生符合 schemas/ranking.schema.json 的每週模型排行。
 
     RankingError 直接往外丟，讓呼叫端保留上一週的資料，不產生錯誤內容。
+    limit=None 時每張排行列出全部的模型（公司與產品用），網站的排行檔用 top_models() 再取前 10 名。
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
@@ -369,7 +371,7 @@ def make_ranking(
         else:
             raise RankingError(f"缺少子集資料：{subset}")
 
-        published, top_models = _process_board(board, raw_rows)
+        published, top_models = _process_board(board, raw_rows, limit)
         board_entries.append((board, published, top_models))
 
     boards_out = []
@@ -403,6 +405,11 @@ def make_ranking(
         "source": dict(SOURCE),
         "boards": boards_out,
     }
+
+
+def top_models(ranking: dict, limit: int = MAX_MODELS) -> dict:
+    """每張排行只留前 limit 名。"""
+    return {**ranking, "boards": [{**b, "models": b["models"][:limit]} for b in ranking["boards"]]}
 
 
 def load_dir_loader(input_dir: pathlib.Path) -> Callable[[str], list[dict]]:

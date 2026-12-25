@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model-series.schema.json",
+  "type": "object",
+  "required": ["replaced", "names"],
+  "additionalProperties": false,
+  "properties": {
+    "replaced": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "names": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["series", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "series": {"type": "string", "minLength": 1},
+          "version": {"type": "number", "minimum": 0}
+        }
+      }
+    }
+  }
+}

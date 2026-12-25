@@ -199,7 +199,7 @@ def _rows(*items):
 def test_each_model_once_with_highest_effort_then_top10():
     rows = _rows((1, "A (High)"), (2, "B (Medium)"), (3, "A (Max)"), (3, "C"), (5, "D (720p)"), (6, "D (1080p)"),
                  *((n, f"Model {n}") for n in range(7, 16)))
-    _, top = make_ranking._process_board({"subset": "webdev"}, rows)
+    _, top = make_ranking._process_board({"subset": "webdev"}, rows, 10)
     # A 只留 Max（雖然 High 名次比較好），先合併再取 10 名，名次重新排、同名次維持同名次
     assert [(m["rank"], m["raw_name"]) for m in top[:4]] == [
         (1, "B (Medium)"), (2, "A (Max)"), (2, "C"), (4, "D (720p)")]

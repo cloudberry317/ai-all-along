@@ -84,9 +84,10 @@ def run_weekly(
     def ranking():
         skip_if_done("ranking")
         prev = _previous_ranking(data_dir / "ranking", week)
-        data = make_ranking.make_ranking(loader=ranking_loader, prev_ranking=prev, now=now)
+        full = make_ranking.make_ranking(loader=ranking_loader, prev_ranking=prev, now=now, limit=None)
+        data = make_ranking.top_models(full)
         _save(data_dir, "ranking", data, [f"{week}.json", "latest.json"])
-        state["ranking"] = data
+        state["ranking"] = full
         return len(data["boards"])
 
     def tools():
@@ -97,6 +98,9 @@ def run_weekly(
         listed = {a.get("id") for c in make_tools.load_tool_list(tools_path) for a in c.get("apps") or []}
         if not behind and listed <= {a.get("id") for a in _apps(before)}:
             skip_if_done("tools")
+        if rk and rk is not state["ranking"]:
+            # 排行這週稍早已寫好，但檔案裡只有前 10 名；挑模型要重讀完整名單，讀不到就讓這一步失敗、下次再試
+            rk = make_ranking.make_ranking(loader=ranking_loader, now=now, limit=None)
         data = make_tools.make_tools(
             make_tools.load_tool_list(tools_path),
             ranking=rk,

@@ -16,6 +16,8 @@ const TOOLS_COPY = {
     allModels: "查看全部模型",
     modelsBy: (brand) => `${brand} 模型`,
     close: "關閉",
+    modelKinds: { language: "語言", image: "圖像", video: "影片" },
+    previousModels: "前一代",
     noModels: "目前沒有上榜的模型。",
     noAppTypeItems: "目前沒有這個類型的產品。",
     modelsListAria: "各家公司模型列表",
@@ -43,6 +45,8 @@ const TOOLS_COPY = {
     allModels: "See all models",
     modelsBy: (brand) => `${brand} models`,
     close: "Close",
+    modelKinds: { language: "Language", image: "Image", video: "Video" },
+    previousModels: "Previous versions",
     noModels: "No ranked models yet.",
     noAppTypeItems: "No apps in this type yet.",
     modelsListAria: "Models by company",
@@ -64,7 +68,9 @@ let savedState = {
   appType: "all",
 };
 
-const MODELS_SHOWN = 3;
+/** 公司區塊放幾個模型：語言 3 個，圖像、影片各 1 個（2026-12-25 擁有者決定）。 */
+const MODELS_SHOWN = { language: 3, image: 1, video: 1 };
+const MODEL_KINDS = Object.keys(MODELS_SHOWN);
 
 /** 目前打開細節的產品或公司：{ kind: "app" | "maker", id }。 */
 let openItem = null;
@@ -83,13 +89,25 @@ function sortRanks(ranks) {
 /** 公司區塊標出的那一張排行：上了主要排行就標主要排行，否則標名次最好的。 */
 const shownRank = (ranks) => sortRanks(ranks)[0] || null;
 
-/** 一家公司的模型：先列上了主要排行的（依名次），不夠再用其他排行的最好名次補。和 make_tools.py 的挑法相同。 */
+/** 模型的排法：先列上了主要排行的（依名次），再依其他排行的最好名次。和 make_tools.py 相同。 */
 function sortModels(models) {
   const key = (m) => {
     const r = shownRank(m.ranks);
     return r ? (r.board === MAIN_BOARD ? 0 : 1000) + r.rank : Infinity;
   };
   return models.filter(Boolean).sort((a, b) => key(a) - key(b) || 0);
+}
+
+/** 模型的種類；舊資料沒有 kind，從上榜的排行看。 */
+function modelKind(m) {
+  if (MODEL_KINDS.includes(m.kind)) return m.kind;
+  const board = shownRank(m.ranks)?.board;
+  return board === "images" ? "image" : board === "video" ? "video" : "language";
+}
+
+/** 一家公司的現行模型，依種類分組。 */
+function currentModels(models, kind) {
+  return sortModels(models).filter((m) => m.previous !== true && modelKind(m) === kind);
 }
 
 export async function render(container, ctx) {
@@ -163,14 +181,14 @@ export async function render(container, ctx) {
   const brandHtml = (c) =>
     `${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}`;
 
-  /** 公司區塊只標一張排行；公司的細節裡列出每一張。 */
-  const modelHtml = (m, allRanks = false) => {
+  /** 公司區塊只標一張排行；公司的細節裡列出每一張。label 是圖像、影片模型前面的種類。 */
+  const modelHtml = (m, { allRanks = false, label = "" } = {}) => {
     const best = shownRank(m?.ranks);
     const ranks = allRanks && best ? formatModelRanks(sortRanks(m.ranks), lang) : "";
-    const position = t(m?.positioning, lang);
+    const position = m?.previous === true ? "" : t(m?.positioning, lang);
     return `
       <li class="model-row">
-        <span class="model-name">${esc(m?.name)}</span>
+        <span class="model-name">${label ? `<span class="model-kind">${esc(label)}</span><span>${esc(m?.name)}</span>` : esc(m?.name)}</span>
         ${best && !allRanks ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
         ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
         ${ranks ? `<span class="model-ranks">${esc(ranks)}</span>` : ""}
@@ -188,11 +206,17 @@ export async function render(container, ctx) {
 
     return `<div class="company-blocks">${modelCompanies
       .map((c) => {
-        const models = sortModels(c.models).slice(0, MODELS_SHOWN);
+        const [languageRows, ...mediaRows] = MODEL_KINDS.map((kind) =>
+          currentModels(c.models, kind)
+            .slice(0, MODELS_SHOWN[kind])
+            .map((m) => modelHtml(m, { label: kind === "language" ? "" : copy.modelKinds[kind] }))
+            .join("")
+        );
+        const lists = [languageRows, mediaRows.join("")].filter(Boolean);
         return `
           <section class="block company-block" id="maker-models-${esc(c.id)}">
             <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<button type="button" class="company-open" data-maker-id="${esc(c.id)}" aria-haspopup="dialog">${brandHtml(c)}<span class="sr-only"> ${esc(copy.allModels)}</span></button>${CHEVRON}</h3>
-            <ul class="model-list">${models.map((m) => modelHtml(m)).join("")}</ul>
+            ${lists.map((rows) => `<ul class="model-list">${rows}</ul>`).join("")}
           </section>`;
       })
       .join("")}</div>`;
@@ -232,10 +256,23 @@ export async function render(container, ctx) {
         <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(copy.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>`;
 
-  /** 點公司後打開的細節：這家公司的全部模型。 */
-  const makerSheetHtml = (c) => `
+  /** 點公司後打開的細節：全部的現行模型依種類分組，被取代的放在最後的「前一代」。 */
+  const makerSheetHtml = (c) => {
+    const groups = [
+      ...MODEL_KINDS.map((kind) => [copy.modelKinds[kind], currentModels(c.models, kind)]),
+      [copy.previousModels, sortModels(c.models).filter((m) => m.previous === true)],
+    ];
+    return `
       ${sheetHeadHtml(logoSvg(organizationInfo(c.id).logo, c.brand), copy.modelsBy(c.brand), c.company)}
-      <ul class="model-list">${sortModels(c.models).map((m) => modelHtml(m, true)).join("")}</ul>`;
+      ${groups
+        .filter(([, models]) => models.length > 0)
+        .map(
+          ([title, models]) => `
+      <h3 class="model-group">${esc(title)}</h3>
+      <ul class="model-list">${models.map((m) => modelHtml(m, { allRanks: true })).join("")}</ul>`
+        )
+        .join("")}`;
+  };
 
   /** 點產品後從下方打開的細節。 */
   const appSheetHtml = ({ company: c, app: a }) => {

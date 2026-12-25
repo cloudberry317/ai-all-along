@@ -84,6 +84,32 @@
   list-style: none;
 }
 
+/* 圖像、影片模型和上面的語言模型隔開一點 */
+.model-list + .model-list {
+  margin-top: 10px;
+}
+
+/* 名稱太長時，第二行對齊名稱，不縮到「圖像」下面 */
+.model-name:has(.model-kind) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.model-kind {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.model-group {
+  margin: 20px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
 /* 名稱和名次一行，定位在下面用整塊的寬度 */
 .model-row {
   display: grid;
