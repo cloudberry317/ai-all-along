@@ -132,46 +132,6 @@
   text-decoration-thickness: 2px;
 }
 
-.app-updates {
-  margin-top: 8px;
-  padding: 12px 14px;
-  background: var(--band);
-}
-
-.app-updates-title {
-  margin: 0;
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-.app-updates ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.app-updates li {
-  margin-top: 6px;
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
-.app-updates time {
-  display: block;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.app-updates a {
-  text-decoration: underline;
-  text-decoration-color: var(--hairline);
-  text-underline-offset: 4px;
-}
-
-.app-updates a:hover {
-  text-decoration-thickness: 2px;
-}
-
 /* 比較 */
 .compare-section + .compare-section {
   margin-top: 52px;

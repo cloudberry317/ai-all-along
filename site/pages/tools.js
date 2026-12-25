@@ -11,7 +11,6 @@ const TOOLS_COPY = {
     compare: "比較",
     newThisWeek: "本週新增",
     officialSite: "官方網站",
-    recentUpdates: "最近更新",
     noModels: "目前沒有上榜的模型。",
     noAppTypeItems: "目前沒有這個類型的產品。",
     modelsListAria: "各家公司模型列表",
@@ -34,7 +33,6 @@ const TOOLS_COPY = {
     compare: "Compare",
     newThisWeek: "New this week",
     officialSite: "Official site",
-    recentUpdates: "Recent updates",
     noModels: "No ranked models yet.",
     noAppTypeItems: "No apps in this type yet.",
     modelsListAria: "Models by company",
@@ -79,7 +77,6 @@ export async function render(container, ctx) {
     formatModelRanks,
     companyTitle,
     formatTaipeiDate,
-    formatDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const { sanitizeHttpUrl, spaced } = ctx.i18n;
@@ -93,27 +90,6 @@ export async function render(container, ctx) {
     return url && url.startsWith("https://")
       ? `<a class="site-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.officialSite)}<span class="sr-only"> ${esc(app.name)}</span></a>`
       : "";
-  };
-  // 標題連到官方公告；沒有合格網址時只顯示文字
-  const updatesHtml = (app) => {
-    const updates = Array.isArray(app?.updates) ? app.updates.filter((u) => t(u?.title, lang)) : [];
-    if (updates.length === 0) return "";
-    return `
-      <div class="app-updates">
-        <h4 class="app-updates-title">${esc(copy.recentUpdates)}<span class="sr-only"> ${esc(app.name)}</span></h4>
-        <ul>
-          ${updates
-            .map((u) => {
-              const url = sanitizeHttpUrl(u.url);
-              const title = esc(spaced(t(u.title, lang)));
-              return `<li><time datetime="${esc(u.date)}">${esc(formatDate(u.date, lang))}</time>${
-                url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span>${title}</span>`
-              }</li>`;
-            })
-            .join("")}
-        </ul>
-      </div>
-    `;
   };
   const pageTitle = t(SHELL_I18N.nav.tools, lang);
 
@@ -234,7 +210,6 @@ export async function render(container, ctx) {
                   </div>
                   <p class="maker-desc">${esc(spaced(t(a?.blurb, lang)))}</p>
                   ${siteLink(a)}
-                  ${updatesHtml(a)}
                 </div>
               `;
             })
