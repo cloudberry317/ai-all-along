@@ -516,7 +516,7 @@ function focusSelector(el) {
 function showLoading(container, page) {
   shownPage = page;
   const tip = document.getElementById("first-visit-slot");
-  if (tip) tip.hidden = true; // 只屬於首頁；回首頁時 first-visit.js 會再顯示
+  if (tip && page !== "home") tip.hidden = true; // 提示只屬於首頁
   container.innerHTML = `
     <div class="page-head"><h1 class="page-title">${escapeHtml(getPageTitle(page))}</h1></div>
     <p class="sec-meta" role="status">${escapeHtml(t(SHELL_I18N.loading, lang))}</p>`;
