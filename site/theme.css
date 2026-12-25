@@ -633,12 +633,12 @@ details[open] > summary .chevron {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .cover {
-    filter: brightness(0.9);
+    background-image: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
   }
 }
 
 :root[data-theme="dark"] .cover {
-  filter: brightness(0.9);
+  background-image: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
 }
 
 @media (max-width: 1060px) {

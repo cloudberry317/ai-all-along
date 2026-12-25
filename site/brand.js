@@ -121,7 +121,7 @@ function coverKey(item) {
 /** 放在 style="" 裡的封面底色和文字色。 */
 export function coverStyle(item) {
   const { bg, ink } = PALETTES[coverKey(item)];
-  return `background:${bg};color:${ink}`;
+  return `background-color:${bg};color:${ink}`;
 }
 
 /** 新聞主角的小圖示：公司原色圖示，或新聞類別圖案。 */

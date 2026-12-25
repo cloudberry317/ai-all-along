@@ -19,6 +19,7 @@ let dataBasePrefix = "./data";
 const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms"];
 const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
 const REFRESH_NOTE_MS = 4000;
+const LOADING_DELAY_MS = 120;
 const FETCH_TIMEOUT_MS = 12000; // 比 sw.js 的 5 秒長，讓一般讀取先有機會退回快取
 
 const dataCache = new Map();
@@ -29,7 +30,7 @@ let refreshNote = "";
 let pageKinds = new Set(); // 目前頁面用到哪些資料
 let refreshNoteTimer = 0;
 
-const loadedCssPages = new Map();
+let shownPage = ""; // 畫面上目前是哪一頁的內容
 
 const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -381,47 +382,6 @@ export function renderComingSoon(container, title = "") {
   container.innerHTML = comingSoonHtml(title);
 }
 
-async function loadPageCss(page) {
-  for (const [key, link] of loadedCssPages.entries()) {
-    link.disabled = key !== page;
-  }
-
-  if (loadedCssPages.has(page)) {
-    return;
-  }
-
-  await new Promise((resolve) => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = `./pages/${page}.css`;
-    link.dataset.pageCss = page;
-
-    let settled = false;
-    const finish = (ok) => {
-      if (settled) return;
-      settled = true;
-      if (ok) {
-        loadedCssPages.set(page, link);
-      } else {
-        link.remove();
-      }
-      resolve();
-    };
-
-    const timer = window.setTimeout(() => finish(true), 1500);
-    link.addEventListener("load", () => {
-      window.clearTimeout(timer);
-      finish(true);
-    });
-    link.addEventListener("error", () => {
-      window.clearTimeout(timer);
-      finish(false);
-    });
-
-    document.head.appendChild(link);
-  });
-}
-
 async function loadPageModule(page) {
   // 失敗不記住：斷線時打不開的頁面，恢復連線後要能再試
   try {
@@ -553,6 +513,20 @@ function focusSelector(el) {
   return attr ? `${el.localName}[${attr.name}="${CSS.escape(attr.value)}"]` : "";
 }
 
+function showLoading(container, page) {
+  shownPage = "";
+  container.innerHTML = `
+    <div class="page-head"><h1 class="page-title">${escapeHtml(getPageTitle(page))}</h1></div>
+    <p class="sec-meta" role="status">${escapeHtml(t(SHELL_I18N.loading, lang))}</p>`;
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/** 第一頁畫好後，先把其他頁的程式和內容準備好：切換時不用等網路，更新時間正確，離線也看得到。 */
+function warmUpPages() {
+  KNOWN_PAGES.forEach((page) => loadPageModule(page));
+  DATA_KINDS.forEach((kind) => fetchData(kind));
+}
+
 async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } = {}) {
   const seq = ++renderSeq;
   pageKinds = new Set();
@@ -583,10 +557,15 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
 
   if (!pageContainer) return;
 
-  const [, pageMod] = await Promise.all([
-    loadPageCss(route.page),
-    loadPageModule(route.page),
-  ]);
+  // 網路慢、新頁面還沒好時，先換成新頁面的標題，不讓上一頁留在畫面上
+  const loadingTimer =
+    shownPage && shownPage !== route.page
+      ? window.setTimeout(() => {
+          if (seq === renderSeq) showLoading(pageContainer, route.page);
+        }, LOADING_DELAY_MS)
+      : 0;
+
+  const pageMod = await loadPageModule(route.page);
   if (seq !== renderSeq) return;
 
   const ctx = buildContext(route, seq, isRefresh);
@@ -617,6 +596,8 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
     renderComingSoon(pageContainer, getPageTitle(route.page));
   }
 
+  window.clearTimeout(loadingTimer);
+  shownPage = route.page;
   syncThemeColor();
 
   // 先恢復展開的區塊，捲動位置才會對
@@ -723,5 +704,4 @@ function bindEvents() {
 
 bindEvents();
 registerServiceWorkerIfPresent();
-// 畫完第一頁就把其他頁的資料也讀好：更新時間才正確，離線時也看得到
-renderCurrentRoute({ preserveScroll: true }).then(() => Promise.all(DATA_KINDS.map(fetchData)));
+renderCurrentRoute({ preserveScroll: true }).then(warmUpPages);

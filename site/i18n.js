@@ -26,6 +26,10 @@ export const SHELL_I18N = {
     themeDark: { zh: "深色", en: "Dark" },
     themeAria: { zh: "切換深淺色主題", en: "Switch theme" },
   },
+  loading: {
+    zh: "載入中",
+    en: "Loading",
+  },
   comingSoon: {
     zh: "準備中",
     en: "Coming soon",
