@@ -88,7 +88,7 @@ _Avoid_: 做網頁（舊名）、程式、Coding（和 **產品類型** 的「�
 ### 公司與產品
 
 **公司 (Company)**:
-開發 **模型** 或 **產品** 的組織，例如 Anthropic、Google；在網站上以讀者熟悉的品牌名標示，例如「Claude」，旁邊小字寫公司名「Anthropic」。
+開發 **模型** 或 **產品** 的組織，例如 Anthropic、Google；在網站上寫公司名，下面放讀者熟悉的 **產品** 圖示和名稱，例如「Claude」。
 _Avoid_: 品牌、廠商、vendor
 
 **模型 (Model)**:

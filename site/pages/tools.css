@@ -130,7 +130,6 @@
   line-height: 1.35;
   text-align: left;
   color: var(--ink-secondary);
-  overflow-wrap: anywhere;
 }
 
 .app-icon .logo {
@@ -143,7 +142,7 @@
   left: 42px;
 }
 
-.app-icon:hover span {
+.app-icon:hover > span:not(.new-mark) {
   color: var(--ink);
 }
 
@@ -169,6 +168,10 @@
 
 .sheet-app summary .logo {
   font-size: 34px;
+}
+
+.sheet-app summary:focus-visible {
+  outline-offset: 4px;
 }
 
 .sheet-app-name {
@@ -404,5 +407,17 @@
 
   .company-blocks {
     columns: 1;
+  }
+}
+
+/* 最窄的手機：四個一樣寬的格子放不下長名稱，改成照名稱的寬度排 */
+@media (max-width: 359px) {
+  .app-icons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .app-icon {
+    font-size: 12.5px;
   }
 }

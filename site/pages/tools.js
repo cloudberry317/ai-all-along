@@ -90,7 +90,7 @@ export async function render(container, ctx) {
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const { sanitizeHttpUrl, spaced, phraseHtml, formatDate } = ctx.i18n;
-  const { logoSvg, appLogoKey, organizationInfo, CHEVRON } = ctx.brand;
+  const { logoSvg, appLogoKey, CHEVRON } = ctx.brand;
   const copy = TOOLS_COPY[lang];
   // 只有資料裡有官方網址的產品才顯示；開新分頁
   const siteLink = (app, className = "site-link") => {
@@ -187,7 +187,7 @@ export async function render(container, ctx) {
         .map(
           (a) => `
       <details class="sheet-app" name="sheet-app" id="sheet-app-${esc(a.id)}"${a.id === openApp ? " open" : ""}>
-        <summary>${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="sheet-app-name">${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}</span><span class="sheet-app-type">${esc(appTypeName(a.type, lang))}</span>${CHEVRON}</summary>
+        <summary id="sheet-app-${esc(a.id)}-title">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="sheet-app-name">${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}</span><span class="sheet-app-type">${esc(appTypeName(a.type, lang))}</span>${CHEVRON}</summary>
         ${appBodyHtml(a)}
       </details>`
         )
@@ -336,6 +336,21 @@ export async function render(container, ctx) {
     const button = event.target.closest("[data-open]");
     if (button) sheet.open(button.dataset.open, button);
   });
+
+  // 一次只展開一個產品：上面的收起來後，按下的那一列可能跑到標題後面，把它捲回來
+  let tapped = null;
+  sheet.element.addEventListener("click", (event) => {
+    tapped = event.target.closest(".sheet-app > summary")?.parentElement ?? null;
+  });
+  sheet.element.addEventListener(
+    "toggle",
+    ({ target }) => {
+      if (target !== tapped || !target.open) return;
+      const headBottom = sheet.element.querySelector(".sheet-head").getBoundingClientRect().bottom;
+      sheet.element.scrollTop -= Math.max(0, headBottom - target.getBoundingClientRect().top);
+    },
+    true // toggle 事件不會往上傳
+  );
 
   ctx.bindTablist(tabs, ".board-tab");
   tabs.addEventListener("click", (event) => {
