@@ -23,7 +23,7 @@
 5. 有給 polish 時，通過但還能更好的條目（例如太長）跟著第 3 步一起重寫；改不好就用原本通過的版本，不會拿掉。
 
 AI 回覆裡沒有提到的條目一律當作不通過。每日額度用完（gemini.QuotaExhaustedError）
-直接往外丟，讓呼叫端保留上一次的內容。
+直接往外丟，讓呼叫端保留上一次的內容；只剩潤飾還沒做時例外，照原本通過的版本發布。
 """
 from __future__ import annotations
 
@@ -114,16 +114,20 @@ def review_items(
     if to_fix:
         todo = {i["id"]: problems.get(i["id"], []) + ([notes[i["id"]]] if i["id"] in notes else [])
                 for i in to_fix}
+        candidates = None
         try:
             rewrites = _rewrite(to_fix, todo, kind, sources, guidance, text_fields)
             candidates = [rewrites[i["id"]] for i in to_fix if i["id"] in rewrites]
             second = _review(candidates, kind, sources, guidance) if candidates else {}
         except gemini.GeminiError as e:
-            if problems:
+            # 沒通過的條目還等著這次的結果，才往外丟；只是想改得更好的，改不成就照原本的發布
+            if problems and (candidates is None or any(c["id"] in problems for c in candidates)):
                 raise
-            # 全部都已經通過，只是想改得更好：改不成就照原本的發布
             log.warning("潤飾失敗，用原本通過的版本：%s", e)
             candidates, second = [], {}
+        # 潤飾後反而更長的不採用
+        candidates = [c for c in candidates
+                      if c["id"] in problems or _text_size(c) < _text_size(by_id[c["id"]])]
         rewritten_ids = {c["id"] for c in candidates}
         for item_id in problems:
             if item_id not in rewritten_ids:
@@ -240,6 +244,11 @@ def _rewrite(items, problems, kind, sources, guidance, text_fields=()) -> dict[s
         if merged is not None:
             out[row["id"]] = merged
     return out
+
+
+def _text_size(item: dict) -> int:
+    """雙語文字的總長度。"""
+    return sum(len(v["zh"]) + len(v["en"]) for v in item.values() if _is_bilingual(v))
 
 
 def _is_bilingual(value) -> bool:
