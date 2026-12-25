@@ -120,13 +120,13 @@ updates:
   dots:
     - date: "2026-12-02"
       title:
-        zh: "開放給 Plus 方案，並在全球推出（付費方案）"
-        en: "Now on the Plus plan and available worldwide (paid plans)"
+        zh: "開放給 Plus 方案，並在全球陸續推出（付費方案）"
+        en: "Rolling out to the Plus plan and worldwide (paid plans)"
       url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
     - date: "2026-09-29"
       title:
-        zh: "推出 Dots，會在背景持續處理交辦的工作（先開放 Pro 和 Business Premium 方案）"
-        en: "Dots launches: it keeps working on your tasks in the background (Pro and Business Premium first)"
+        zh: "推出 Dots，會在背景持續處理交辦的工作（先開放 Pro、Business Premium 和 Enterprise 方案）"
+        en: "Dots launches: it keeps working on your tasks in the background (Pro, Business Premium and Enterprise first)"
       url: "https://openai.com/index/introducing-dots/"
   meta-ai:
     - date: "2026-12-16"

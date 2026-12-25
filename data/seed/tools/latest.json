@@ -279,14 +279,14 @@
           ],
           "url": "https://chatgpt.com/features/dots",
           "blurb": {
-            "zh": "ChatGPT 裡的個人 AI 助理，連接信箱、行事曆等 App 後，會追蹤待辦事項、整理每天的重點，也能留意商品降價、草擬訊息。手機上只能用 App，不支援手機瀏覽器。",
-            "en": "The personal AI assistant inside ChatGPT. Once connected to your email, calendar and other apps, it tracks follow-ups, briefs you each day, watches for price drops and drafts messages. On phones it works only in the app."
+            "zh": "ChatGPT 裡的個人 AI 助理，連接信箱、行事曆等 App 後，會追蹤待辦事項、整理每天的重點，也能留意商品降價、草擬訊息。需要 Plus 以上的方案，手機上只能用 App。",
+            "en": "The personal AI assistant inside ChatGPT. Once connected to your email, calendar and other apps, it tracks follow-ups, briefs you each day, watches for price drops and drafts messages. Needs a Plus plan or higher; on phones it works only in the app."
           },
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想把長期追蹤的事交給 AI 的 ChatGPT 付費用戶",
-              "en": "Paid ChatGPT users who want to hand off ongoing tasks"
+              "zh": "想把長期追蹤的事交給 AI 的 ChatGPT Plus 以上用戶",
+              "en": "ChatGPT Plus (or higher) users who want to hand off ongoing tasks"
             },
             "highlight": {
               "zh": "有自己的雲端電腦，使用者的電腦關機後也能繼續工作",
