@@ -11,23 +11,6 @@
   scroll-margin: 16px 0 90px;
 }
 
-/* 四種柔和的顏色輪流，相鄰的名詞看得出分界；顏色沒有分類的意思 */
-.term-block {
-  background: var(--tone-1);
-}
-
-.term-block:nth-child(4n + 2) {
-  background: var(--tone-2);
-}
-
-.term-block:nth-child(4n + 3) {
-  background: var(--tone-3);
-}
-
-.term-block:nth-child(4n) {
-  background: var(--tone-4);
-}
-
 .term-block.is-target {
   outline: 2px solid var(--ink);
 }
@@ -57,7 +40,6 @@
   font-weight: 800;
   line-height: 1.35;
   overflow-wrap: anywhere;
-  word-break: keep-all; /* 中文名稱整段換行，不拆開 */
 }
 
 .term-what {
