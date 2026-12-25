@@ -75,7 +75,7 @@ def test_each_series_keeps_only_the_newest_as_current():
     ranking = {"boards": [
         board("agents", [(1, "Claude Fable 5.2", "Anthropic"), (2, "Claude Opus 5.5", "Anthropic"),
                          (3, "Claude Opus 5.6", "Anthropic"), (4, "Claude Opus 5", "Anthropic"),
-                         (5, "Claude Pro 4.9", "Anthropic")]),
+                         (5, "Claude Pro 3.9", "Anthropic")]),
         board("chat", [(12, "Claude Sonnet 5.6", "Anthropic"), (300, "Claude Opus 3", "Anthropic"),
                        (90, "Claude Tiny 5", "Anthropic")]),
         board("images", [(1, "GPT-Image-2.5 Flare", "Anthropic"), (2, "GPT-Image-2.6 Flare", "Anthropic"),
@@ -85,9 +85,27 @@ def test_each_series_keeps_only_the_newest_as_current():
     assert [(m["name"], m["kind"]) for m in models if not m.get("previous")] == [
         ("Claude Fable 5.2", "language"), ("Claude Opus 5.6", "language"),
         ("GPT-Image-2.6 Flare", "image"), ("Claude Sonnet 5.6", "language")]
-    # 前一代：緊接的上一版、整個系列停在舊的大版本、官方說已淘汰的；更舊的和名次太後面的不列
+    # 前一代：緊接的上一版、官方說已淘汰的；更舊的、落後兩個大版本的系列和名次太後面的不列
     assert [m["name"] for m in models if m.get("previous")] == [
-        "Claude Opus 5.5", "Claude Pro 4.9", "GPT-Image-2.5 Flare", "GPT-Image-2"]
+        "Claude Opus 5.5", "GPT-Image-2.5 Flare", "GPT-Image-2"]
+
+
+def test_a_new_major_version_does_not_retire_other_series():
+    ranking = {"boards": [board("agents", [(1, "Claude Opus 6", "Anthropic"), (2, "Claude Fable 5.2", "Anthropic"),
+                                           (3, "Claude Opus 5.6", "Anthropic"), (4, "Claude Sonnet 5.6", "Anthropic")])]}
+    models = make_tools.pick_models(ranking, ["anthropic"])
+    assert [(m["name"], m.get("previous", False)) for m in models] == [
+        ("Claude Opus 6", False), ("Claude Fable 5.2", False), ("Claude Sonnet 5.6", False), ("Claude Opus 5.6", True)]
+
+
+def test_released_model_beats_its_own_preview():
+    ranking = {"boards": [
+        board("chat", [(1, "Gemini 4 Neon Preview", "Google")]),
+        board("agents", [(6, "Gemini 4 Neon", "Google"), (9, "Gemini 3.9 Neon", "Google")]),
+    ]}
+    models = make_tools.pick_models(ranking, ["google"])
+    assert [(m["name"], m.get("previous", False)) for m in models] == [
+        ("Gemini 4 Neon", False), ("Gemini 3.9 Neon", True)]
 
 
 def test_newest_version_is_listed_even_when_only_the_old_one_ranks_high():

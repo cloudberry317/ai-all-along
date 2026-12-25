@@ -4,6 +4,8 @@
 # replaced：官方已列為淘汰或說明被取代，但系列名稱不同的模型。
 replaced:
   - GPT-Image-2  # developers.openai.com/api/docs/models/gpt-image-2 標示 Deprecated
+  - Gemini 3.8 Flash  # Google 說 Gemini 4 Hydrogen 是 3.8 Flash 的升級（blog.google …/introducing-gemini-4-hydrogen/）
+  - Gemini 3.1 Pro Preview  # Google 的 Gemini 4 Neon 指南寫怎麼從 3.1 Pro 換過去（docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon）
 # names：Arena 用的名稱和官方系列名稱不同時，指定它的系列和版本。
 names:
   Gemini 3.1 Flash Image: {series: Gemini Nano Banana, version: 2}  # 就是 Nano Banana 2

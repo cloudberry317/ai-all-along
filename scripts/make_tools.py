@@ -94,7 +94,10 @@ def base_name(name: str) -> str:
     return re.sub(r"-\d{8}$", "", re.sub(r"\s+", " ", _PAREN_RE.sub("", name)).strip())
 
 
+# 版本當小數比：Grok 4.20 就是 4.2。哪天出現 5.10 這種第十版，寫進 config/model-series.yaml 的 names。
 _VERSION_RE = re.compile(r"(?<![\w.])v?(\d+(?:\.\d+)?)(?![\w.])", re.I)
+
+_PREVIEW_RE = re.compile(r"\b(?:preview|beta)\b", re.I)
 
 
 def split_version(name: str, names: dict | None = None) -> tuple[str, float | None]:
@@ -106,7 +109,7 @@ def split_version(name: str, names: dict | None = None) -> tuple[str, float | No
     match = _VERSION_RE.search(text)
     if match:
         text = text[:match.start()] + text[match.end():]
-    series = re.sub(r"\b(?:preview|beta)\b", "", text.lower())
+    series = _PREVIEW_RE.sub("", text.lower())
     return " ".join(series.split()), float(match[1]) if match else None
 
 
@@ -168,11 +171,14 @@ def pick_models(ranking: dict | None, arena_org: list[str], series: dict | None 
 
     current, previous = [], []
     for models in groups.values():
-        models.sort(key=lambda m: m["version"] or 0, reverse=True)
-        newest, older = models[0], models[1:2]
-        outdated = newest["version"] is not None and int(newest["version"]) < newest_major[newest["family"]]
-        if outdated or newest["name"] in (series.get("replaced") or []):
-            previous += [newest] if listed(newest) else []  # 整個系列都被新的一代取代
+        # 同一版有正式版和預覽版時只留正式版
+        models.sort(key=lambda m: (m["version"] or 0, not _PREVIEW_RE.search(m["name"])), reverse=True)
+        newest = models[0]
+        older = [m for m in models if m["version"] != newest["version"]][:1]
+        if newest["version"] is not None and newest_major[newest["family"]] - int(newest["version"]) >= 2:
+            continue  # 整個系列落後兩個大版本以上，太舊了
+        if newest["name"] in (series.get("replaced") or []):
+            previous += [newest] if listed(newest) else []
         elif any(listed(m) for m in [newest, *older]):
             current.append(newest)
             previous += [m for m in older if listed(m)]

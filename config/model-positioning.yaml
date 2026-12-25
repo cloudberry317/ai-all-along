@@ -44,6 +44,10 @@ positioning:
     zh: "最精準的做圖模型，好控制細節"
     en: "Most precise image model, with more control"
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  gemini-3-1-flash-lite-image:
+    zh: "反應最快、低成本，適合大量做圖"
+    en: "Very fast, low-cost images at high volume"
+    url: "https://ai.google.dev/gemini-api/docs/models"
   gemini-omni-1-2-flash:
     zh: "快速、低成本，適合大量製作影片"
     en: "Fast, low-cost video making at scale"
