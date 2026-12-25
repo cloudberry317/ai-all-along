@@ -131,7 +131,7 @@ export async function render(container, ctx) {
                     <span class="logo-tile">${logoSvg(org.logo, org.name)}</span>
                     <h3>${esc(base)}</h3>
                     <span class="top-model-org">${esc(organizationLabel(m.organization, lang))} <span class="r-delta ${delta.cls}">${delta.html}</span></span>
-                    <span class="r-score">${esc(copy.points(m.rating))}</span>
+                    <span class="r-score">${m.rating == null ? "" : esc(copy.points(m.rating))}</span>
                   </li>`;
               })
               .join("")}

@@ -27,7 +27,7 @@ const ORGANIZATIONS = {
   perplexity: { name: "Perplexity", logo: "perplexity" },
 };
 
-/** 各家 AI 清單的產品 id → 圖示。沒列到的用公司圖示。 */
+/** 公司與產品清單的產品 id → 圖示。沒列到的用公司圖示。 */
 const APP_LOGOS = {
   chatgpt: "openai",
   codex: "codex",
@@ -173,7 +173,7 @@ export function coverArt(item) {
 }
 
 export function organizationInfo(id) {
-  return ORGANIZATIONS[id] || { name: String(id ?? ""), logo: null };
+  return ORGANIZATIONS[String(id ?? "").toLowerCase()] || { name: String(id ?? ""), logo: null };
 }
 
 /** 第一名色塊用的整組顏色；沒有配色的公司用中性色。 */
@@ -202,7 +202,7 @@ let logoCount = 0;
 export function logoSvg(key, fallbackName = "") {
   if (!LOGOS[key]) {
     const letter = Array.from(String(fallbackName).trim())[0] || "";
-    return `<span class="logo logo-letter" aria-hidden="true">${letter.replace(/[<>&"']/g, "").toUpperCase()}</span>`;
+    return `<span class="logo logo-letter" aria-hidden="true"><span>${letter.replace(/[<>&"']/g, "").toUpperCase()}</span></span>`;
   }
   return `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}</svg>`;
 }

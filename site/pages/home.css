@@ -1,9 +1,10 @@
 /* 首頁：封面故事 */
 
 .cover {
+  --cover-h: clamp(560px, calc(100svh - 90px), 760px);
   position: relative;
   overflow: hidden;
-  min-height: clamp(560px, calc(100svh - 90px), 760px);
+  min-height: var(--cover-h);
   order: -1; /* 第一次開啟的提示排在封面後面 */
 }
 
@@ -13,7 +14,8 @@
 
 .cover > .cover-art {
   position: absolute;
-  width: clamp(380px, 37vw, 500px);
+  /* 視窗矮的時候跟著縮小，不壓到頁首的按鈕 */
+  width: min(clamp(380px, 37vw, 500px), calc(var(--cover-h) - 150px));
   right: max(var(--pad), calc((100vw - var(--content)) / 2 - 20px));
   bottom: 74px;
 }
@@ -24,6 +26,10 @@
   justify-self: start;
   max-width: min(640px, 52vw);
   padding: 210px 0 48px;
+}
+
+.cover-story:focus-visible {
+  outline-offset: -4px;
 }
 
 .cover-meta,

@@ -439,7 +439,7 @@ a:focus-visible,
   line-height: 1;
 }
 
-.logo-letter::first-letter {
+.logo-letter > span {
   font-size: 0.6em;
 }
 

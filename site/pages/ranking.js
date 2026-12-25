@@ -95,7 +95,7 @@ export async function render(container, ctx) {
           <p class="r-comp">${esc(organizationLabel(m.organization, lang))}</p>
         </div>
         <span class="r-delta ${delta.cls}">${delta.html}</span>
-        <span class="r-score">${esc(m.rating)}</span>
+        <span class="r-score">${esc(m.rating ?? "")}</span>
         <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%;background:${organizationColor(m.organization)}"></span></span>
       </li>`;
   };

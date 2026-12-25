@@ -68,9 +68,9 @@
 }
 ```
 
-- `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 3 則。
+- `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 7 則（第一則是 **封面故事**）。
 - `source` 是精選來源清單裡的 `id`。
-- 網站上 `teaser` 前面用小圖示標示，不顯示「亮點句」字樣。
+- 網站上 `teaser` 用粗體標示，不顯示「亮點句」字樣。
 
 ## 本週焦點 `data/highlights/*.json`
 
@@ -165,8 +165,8 @@
 | 欄位 | id → 中文 / English |
 | --- | --- |
 | `type` | `chat` 聊天助理 Chat、`assistant` 個人助理 Assistant、`coding` 程式開發 Coding、`work` 辦公助手 Work、`research` 搜尋研究 Research、`creative` 影像創作 Creative |
-| `pricing` | `free` 可免費用 Free（有免費版就算，即使也有付費方案）、`paid` 需付費 Paid |
-| `platforms` | `web` 網頁 Web、`mobile` 手機 App Mobile、`desktop` 電腦程式 Desktop、`terminal` 終端機 Terminal、`in-app` 其他 App 裡 In other apps |
+| `pricing` | `free` 提供免費版 Free plan（有免費版就算，即使也有付費方案）、`paid` 付費 Paid |
+| `platforms` | `web` 網頁版 Web、`mobile` 手機 App Mobile、`desktop` 電腦版 Desktop、`terminal` 終端機 Terminal、`in-app` 內建於其他 App Built into other apps |
 
 ## 名詞解釋 `data/terms/latest.json`
 

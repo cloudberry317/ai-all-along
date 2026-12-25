@@ -87,7 +87,7 @@ export async function render(container, ctx) {
   // 只有資料裡有官方網址的產品才顯示；開新分頁
   const siteLink = (app) => {
     const url = sanitizeHttpUrl(app?.url);
-    return url
+    return url && url.startsWith("https://")
       ? `<a class="site-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.officialSite)}<span class="sr-only"> ${esc(app.name)}</span></a>`
       : "";
   };
@@ -132,7 +132,7 @@ export async function render(container, ctx) {
   );
   if (!usedTypes.some((type) => type.id === activeAppType)) activeAppType = "all";
 
-  // 頁首日期用各家 AI 自己的更新時間（台灣日期），不用模型排行的週次
+  // 頁首日期用這一頁自己的更新時間（台灣日期），不用模型排行的週次
   const updatedText = formatTaipeiDate(tools?.generated_at, lang);
   const weekHtml = updatedText ? `<span class="page-date">${esc(updatedText)}</span>` : "";
 
