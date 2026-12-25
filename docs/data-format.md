@@ -143,7 +143,7 @@
       "brand": "Claude",
       "company": "Anthropic",
       "models": [
-        {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "blurb": {"zh": "…", "en": "…"},
+        {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "kind": "language",
          "ranks": [{"board": "chat", "rank": 1}, {"board": "coding", "rank": 3}]}
       ],
       "apps": [
@@ -166,7 +166,7 @@
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
 - 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
-- 模型的 `blurb` 由程式依 `ranks` 寫，不由 AI 寫；網站改用 `positioning` 後不再顯示它。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
+- 2026-12-26 以前的資料，模型還有不再使用的 `blurb`；下次每週更新就會拿掉。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
 
 ### 產品類型、價格、支援平台的 id
 

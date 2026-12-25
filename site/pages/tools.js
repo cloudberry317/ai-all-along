@@ -57,15 +57,6 @@ function keyRank(ranks) {
   return list.find((r) => r.board === MAIN_BOARD) || list.sort((a, b) => a.rank - b.rank || order(a) - order(b))[0] || null;
 }
 
-/** 模型的排法：先列上了主要排行的（依名次），再依其他排行的最好名次。和 make_tools.py 相同。 */
-function sortModels(models) {
-  const key = (m) => {
-    const r = keyRank(m.ranks);
-    return r ? (r.board === MAIN_BOARD ? 0 : 1000) + r.rank : Infinity;
-  };
-  return models.filter(Boolean).sort((a, b) => key(a) - key(b) || 0);
-}
-
 /** 模型的種類；舊資料沒有 kind，從上榜的排行看。 */
 function modelKind(m) {
   if (MODEL_KINDS.includes(m.kind)) return m.kind;
@@ -75,7 +66,7 @@ function modelKind(m) {
 
 /** 一家公司的現行模型，依種類分組。 */
 function currentModels(models, kind) {
-  return sortModels(models).filter((m) => m.previous !== true && modelKind(m) === kind);
+  return models.filter((m) => m.previous !== true && modelKind(m) === kind);
 }
 
 export async function render(container, ctx) {
@@ -179,7 +170,7 @@ export async function render(container, ctx) {
     const models = c.models ?? [];
     const groups = [
       ...MODEL_KINDS.map((kind) => [copy.modelKinds[kind], currentModels(models, kind)]),
-      [copy.previousModels, sortModels(models).filter((m) => m.previous === true)],
+      [copy.previousModels, models.filter((m) => m.previous === true)],
     ];
     return `
       ${sheetHeadHtml("", esc(c.company), "", lang)}

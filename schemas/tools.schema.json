@@ -45,7 +45,6 @@
               "required": [
                 "id",
                 "name",
-                "blurb",
                 "ranks"
               ],
               "additionalProperties": false,

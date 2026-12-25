@@ -252,16 +252,6 @@ export function parseRoute(hash = window.location.hash) {
   };
 }
 
-export function navigate(target) {
-  const clean = String(target || "").replace(/^#?\/?/, "");
-  const nextHash = !clean || clean === "home" ? "#/" : `#/${clean}`;
-  if (window.location.hash === nextHash) {
-    renderCurrentRoute({ preserveScroll: false });
-  } else {
-    window.location.hash = nextHash;
-  }
-}
-
 function getEffectiveTheme() {
   if (themeMode === "light" || themeMode === "dark") return themeMode;
   return darkMedia.matches ? "dark" : "light";
@@ -337,7 +327,7 @@ function applyShellChrome(activePage) {
   updateStamp();
 }
 
-export function comingSoonHtml(title = "") {
+function comingSoonHtml(title = "") {
   const safeTitle = title ? escapeHtml(title) : "";
   const message = failedKinds.size > 0 ? SHELL_I18N.loadFailed : SHELL_I18N.comingSoon;
   return `
@@ -382,15 +372,14 @@ async function runFirstVisitHook(ctx) {
   const mod = await loadFirstVisitModule();
   if (ctx.isStale()) return;
 
-  const fn = mod && (typeof mod.render === "function" ? mod.render : typeof mod.default === "function" ? mod.default : null);
-  if (!fn) {
+  if (!mod) {
     slot.innerHTML = "";
     slot.hidden = true;
     return;
   }
 
   try {
-    await fn(slot, ctx);
+    await mod.render(slot, ctx);
   } catch (err) {
     console.error("Failed to render first-visit tip:", err);
     slot.innerHTML = "";
@@ -454,14 +443,10 @@ function buildContext(route, seq, isRefresh) {
   return {
     isRefresh, // 同一頁因為資料更新而重畫：頁面要保留篩選、不要再捲到指定條目
     page: route.page,
-    subPath: route.subPath,
     segments: route.segments,
     lang,
     themeMode,
-    effectiveTheme: getEffectiveTheme(),
-    isSample: isSampleMode(),
     isStale: () => seq !== renderSeq,
-    navigate,
     loadFailed: (kind) => failedKinds.has(dataCacheKey(kind)),
     fetchData: (kind) => {
       if (seq === renderSeq) pageKinds.add(kind);
@@ -469,7 +454,6 @@ function buildContext(route, seq, isRefresh) {
     },
     bindTablist,
     renderComingSoon,
-    comingSoonHtml,
     escapeHtml,
     i18n,
     brand,
@@ -551,21 +535,10 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
   await runFirstVisitHook(ctx);
   if (seq !== renderSeq) return;
 
-  const renderFn =
-    pageMod &&
-    (typeof pageMod.render === "function"
-      ? pageMod.render
-      : typeof pageMod.default === "function"
-        ? pageMod.default
-        : null);
-
-  if (renderFn) {
+  if (pageMod) {
     try {
-      const output = await renderFn(pageContainer, ctx);
+      await pageMod.render(pageContainer, ctx);
       if (seq !== renderSeq) return;
-      if (typeof output === "string") {
-        pageContainer.innerHTML = output;
-      }
     } catch (err) {
       console.error(`Failed to render page "${route.page}":`, err);
       if (seq !== renderSeq) return;
@@ -644,12 +617,9 @@ function registerServiceWorkerIfPresent() {
   });
   window.addEventListener("load", async () => {
     try {
-      const res = await fetch("./sw.js", { method: "HEAD", cache: "no-store" });
-      if (res.ok) {
-        await navigator.serviceWorker.register("./sw.js", { scope: "./" });
-      }
+      await navigator.serviceWorker.register("./sw.js", { scope: "./" });
     } catch {
-      // sw.js not created yet or registration unavailable
+      // Registration unavailable: the site still works online
     }
   });
 }
@@ -733,21 +703,6 @@ function bindEvents() {
   });
 }
 
-/** 剛上新版時，手機可能還留著舊的 index.html，裡面沒有各頁樣式的連結：補上。 */
-function ensurePageStyles() {
-  for (const page of KNOWN_PAGES) {
-    const href = `./pages/${page}.css`;
-    if (document.querySelector(`link[href="${href}"]`)) continue;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = href;
-    document.head.append(link);
-  }
-}
-
-ensurePageStyles();
-// 舊的 index.html 還有這兩個鍵，現在改到設定頁
-document.querySelectorAll("#lang-btn, #theme-btn").forEach((btn) => btn.remove());
 bindEvents();
 registerServiceWorkerIfPresent();
 renderCurrentRoute({ scrollTop: savedScroll() }).then(warmUpPages);

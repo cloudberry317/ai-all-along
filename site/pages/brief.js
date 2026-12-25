@@ -29,7 +29,7 @@ export async function render(container, ctx) {
     const story = (Array.isArray(highlights?.items) ? highlights.items : []).find((item) => item?.id === wanted);
     if (story) stories.unshift(story);
   }
-  const expired = wanted && !ctx.isRefresh && !stories.some((item) => item.id === wanted);
+  const expired = wanted && !ctx.isRefresh && !ctx.loadFailed("highlights") && !stories.some((item) => item.id === wanted);
 
   container.innerHTML = `
     <div class="page-head">

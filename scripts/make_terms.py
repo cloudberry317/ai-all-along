@@ -21,6 +21,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from lib import bilingual  # noqa: E402
+
 log = logging.getLogger("make_terms")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -84,7 +87,7 @@ def make_terms(
     all_terms: list[dict] = []
     for entry in configured:
         text = texts.get(entry["id"]) or {}
-        parts = {k: _text(text.get(k)) for k in ("what", "who", "example")}
+        parts = {k: bilingual.clean(text.get(k)) for k in ("what", "who", "example")}
         if None in parts.values():
             log.warning("術語 %s 還沒有完整的解釋（data/seed/terms/latest.json），先不放", entry["id"])
             continue
@@ -121,15 +124,6 @@ def _normalize_term_list(raw_terms: list[dict]) -> list[dict]:
         seen.add(term_id)
         terms.append({"id": term_id, "name": name.strip()})
     return terms
-
-
-def _text(value) -> dict[str, str] | None:
-    if not isinstance(value, dict):
-        return None
-    zh, en = value.get("zh"), value.get("en")
-    if not (isinstance(zh, str) and zh.strip() and isinstance(en, str) and en.strip()):
-        return None
-    return {"zh": zh.strip(), "en": en.strip()}
 
 
 def main(argv: list[str] | None = None) -> int:

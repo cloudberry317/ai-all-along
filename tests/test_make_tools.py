@@ -127,7 +127,7 @@ def test_first_run_uses_approved_texts(tmp_path):
         assert company(data, c["id"])["apps"] == c["apps"]
     anthropic = company(data, "anthropic")
     assert [m["id"] for m in anthropic["models"]] == ["claude-opus-5-5", "claude-sonnet-5-5"]
-    assert anthropic["models"][0]["blurb"]["zh"].startswith("Anthropic 的模型，最擅長")
+    assert "blurb" not in anthropic["models"][0]
     assert company(data, "perplexity")["models"] == []
     google = company(data, "google")
     assert [m["name"] for m in google["models"]][:2] == ["Gemini 4 Neon", "Veo 4"]  # 上了 AI 代理排行的優先
@@ -191,26 +191,15 @@ def test_compare_removed_when_list_drops_it():
     assert "compare" not in company(data, "anthropic")["apps"][0]
 
 
-def test_model_blurb_only_says_what_the_rankings_show():
-    ranks = [{"board": "chat", "rank": 6}, {"board": "agents", "rank": 1}, {"board": "coding", "rank": 3}]
-    assert make_tools.model_blurb("Anthropic", ranks) == {
-        "zh": "Anthropic 的模型，最擅長自己一步步完成工作，也擅長做網頁和小 App、聊天和回答問題。",
-        "en": "A model from Anthropic, strongest at finishing multi-step tasks on its own; "
-              "also good at building web pages and apps, as well as chat and Q&A.",
-    }
-    assert make_tools.model_blurb("Meta", [{"board": "video", "rank": 1}]) == {
-        "zh": "Meta 的模型，擅長用文字產生影片。", "en": "A model from Meta, good at making videos from text."}
-
-
-def test_old_ai_written_model_blurbs_are_replaced():
+def test_unused_blurb_in_old_data_is_removed_when_ranking_is_missing():
     prev = {"companies": [{"id": "anthropic", "apps": [], "models": [{
-        "id": "claude-fable-5-2", "name": "Claude Fable 5.2",
-        "blurb": {"zh": "擅長敘事與創意寫作", "en": "Creative storyteller"},
+        "id": "claude-fable-5-2", "name": "Claude Fable 5.2", "blurb": text("old"),
         "ranks": [{"board": "agents", "rank": 1}]}]}]}
-    for ranking in (None, {"boards": [board("agents", [(1, "Claude Fable 5.2 (Max)", "anthropic")])]}):
-        data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=ranking, prev=prev,
-                                     seed_path=SEED_PATH, now=NOW)
-        assert company(data, "anthropic")["models"][0]["blurb"]["zh"] == "Anthropic 的模型，擅長自己一步步完成工作。"
+    data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=None, prev=prev,
+                                 seed_path=SEED_PATH, now=NOW)
+    validate_schema(data)
+    assert company(data, "anthropic")["models"] == [
+        {"id": "claude-fable-5-2", "name": "Claude Fable 5.2", "ranks": [{"board": "agents", "rank": 1}]}]
 
 
 def test_microsoft_models_use_arena_org_name():

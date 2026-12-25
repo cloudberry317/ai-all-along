@@ -20,11 +20,7 @@ const CORE_ASSETS = [
   ]),
   "./manifest.webmanifest",
   "./icons/favicon.svg",
-  "./icons/favicon-32.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -32,7 +28,8 @@ self.addEventListener("install", (event) => {
     caches
       .open(CACHE_NAME)
       .then((cache) =>
-        cache.addAll(CORE_ASSETS.map((path) => new Request(path, { cache: "reload" })))
+        // no-cache：和伺服器確認版本，頁面剛下載過、沒有變的檔案不用再下載一次
+        cache.addAll(CORE_ASSETS.map((path) => new Request(path, { cache: "no-cache" })))
       )
       .then(() => self.skipWaiting())
   );

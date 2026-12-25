@@ -13,8 +13,6 @@
   緊接的上一版標 `previous`（網站放在「前一代」）。只挑名次夠前面的系列（LISTED_RANKS），太舊的不列。
   名稱看不出來的例外寫在 config/model-series.yaml。同一模型的不同思考模式只算一個。
   讀不到排行時，模型沿用上一次的內容。
-- **模型介紹**由程式依它上榜的排行寫（擅長聊天、畫圖…），不交給 AI：排行資料只有名稱和名次，
-  AI 沒有別的根據，只會照名字亂猜（例如把 Fable 寫成「擅長說故事」）。
 - **產品**：type、pricing、platforms、url、compare 從清單照抄；上一次沒有的產品標 is_new。
 """
 from __future__ import annotations
@@ -28,6 +26,9 @@ import re
 import sys
 
 import yaml
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from lib import bilingual  # noqa: E402
 
 log = logging.getLogger("make_tools")
 
@@ -193,28 +194,6 @@ def pick_models(ranking: dict | None, arena_org: list[str], series: dict | None 
     return [{k: m[k] for k in ("id", "name", "kind", "ranks")} | mark for m, mark in picked][:MAX_MODELS]
 
 
-# 每張排行比的是什麼，寫模型介紹用。排在前面的（名次最好的）是強項。
-_STRENGTHS = {
-    "chat": ("聊天和回答問題", "chat and Q&A"),
-    "agents": ("自己一步步完成工作", "finishing multi-step tasks on its own"),
-    "coding": ("做網頁和小 App", "building web pages and apps"),
-    "images": ("用文字產生圖片", "making images from text"),
-    "video": ("用文字產生影片", "making videos from text"),
-}
-
-
-def model_blurb(company: str, ranks: list[dict]) -> dict[str, str]:
-    """依上榜的排行寫一句模型介紹；名次最好的排前面。"""
-    ordered = sorted(ranks, key=lambda r: (r["rank"], BOARD_ORDER.index(r["board"])))
-    zh, en = zip(*(_STRENGTHS[r["board"]] for r in ordered))
-    if len(zh) == 1:  # 只上一張榜，看不出是不是最強項
-        return {"zh": f"{company} 的模型，擅長{zh[0]}。", "en": f"A model from {company}, good at {en[0]}."}
-    return {
-        "zh": f"{company} 的模型，最擅長{zh[0]}，也擅長{'、'.join(zh[1:])}。",
-        "en": f"A model from {company}, strongest at {en[0]}; also good at {', as well as '.join(en[1:])}.",
-    }
-
-
 # ---------- 主流程 ----------
 
 def make_tools(
@@ -249,14 +228,14 @@ def make_tools(
             picked = [m for m in old_models if isinstance(m, dict) and m.get("ranks")]
         else:
             picked = pick_models(ranking, cfg.get("arena_org") or [], series)
-        models = [{**m, "blurb": model_blurb(cfg["company"], m["ranks"])} for m in picked]
+        models = [{k: v for k, v in m.items() if k != "blurb"} for m in picked]  # 舊資料有已經不用的 blurb
 
         apps = []
         for a in cfg.get("apps") or []:
             if not _valid_app(a):
                 continue
             text = texts.get(a["id"]) or {}
-            blurb = _text(text.get("blurb"))
+            blurb = bilingual.clean(text.get("blurb"))
             if blurb is None:
                 log.warning("產品 %s 還沒有介紹文字（data/seed/tools/latest.json），先不放", a["id"])
                 continue
@@ -273,7 +252,7 @@ def make_tools(
                 app["url"] = a["url"]
             if a.get("compare") is True:
                 compare = text.get("compare") or {}
-                best_for, highlight = _text(compare.get("best_for")), _text(compare.get("highlight"))
+                best_for, highlight = bilingual.clean(compare.get("best_for")), bilingual.clean(compare.get("highlight"))
                 if best_for and highlight:
                     app["compare"] = {"best_for": best_for, "highlight": highlight}
                 else:
@@ -308,15 +287,6 @@ def _valid_app(a) -> bool:
 def _valid_url(value) -> bool:
     """官網連結只收 https 網址；不合格就不放，網站不顯示官網按鈕。"""
     return isinstance(value, str) and re.fullmatch(r"https://[^\s/]+(/\S*)?", value) is not None
-
-
-def _text(value) -> dict[str, str] | None:
-    if not isinstance(value, dict):
-        return None
-    zh, en = value.get("zh"), value.get("en")
-    if not (isinstance(zh, str) and zh.strip() and isinstance(en, str) and en.strip()):
-        return None
-    return {"zh": zh.strip(), "en": en.strip()}
 
 
 def main(argv: list[str] | None = None) -> int:

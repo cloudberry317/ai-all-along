@@ -30,7 +30,6 @@ const ORGANIZATIONS = {
 const APP_LOGOS = {
   chatgpt: "openai",
   codex: "codex",
-  sora: "sora",
   claude: "claude",
   "claude-code": "claudecode",
   gemini: "gemini",
