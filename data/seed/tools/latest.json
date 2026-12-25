@@ -266,6 +266,33 @@
               "en": "Runs several tasks at once in the cloud"
             }
           }
+        },
+        {
+          "id": "dots",
+          "name": "Dots",
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://chatgpt.com/features/dots",
+          "blurb": {
+            "zh": "ChatGPT 裡的個人 AI 助理，連接信箱、行事曆等 App 後，會追蹤待辦事項、整理每天的重點，也能留意商品降價、草擬訊息。需要 Plus 以上的方案，手機上只能用 App。",
+            "en": "The personal AI assistant inside ChatGPT. Once connected to your email, calendar and other apps, it tracks follow-ups, briefs you each day, watches for price drops and drafts messages. Needs a Plus plan or higher; on phones it works only in the app."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想把長期追蹤的事交給 AI 的 ChatGPT Plus 以上用戶",
+              "en": "ChatGPT Plus (or higher) users who want to hand off ongoing tasks"
+            },
+            "highlight": {
+              "zh": "有自己的雲端電腦，使用者的電腦關機後也能繼續工作",
+              "en": "Has its own cloud computer, so it keeps working when yours is off"
+            }
+          }
         }
       ]
     },
@@ -290,17 +317,7 @@
             "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
             "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
           },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "常用 Facebook、Instagram、WhatsApp 的人",
-              "en": "People who already use Facebook, Instagram or WhatsApp"
-            },
-            "highlight": {
-              "zh": "不用另外裝 App，在聊天軟體裡就能問",
-              "en": "No extra app needed: ask right inside your chat apps"
-            }
-          }
+          "is_new": false
         },
         {
           "id": "muse",
