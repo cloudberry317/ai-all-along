@@ -5,7 +5,7 @@
 
 做的事：
 - 從 Hugging Face `lmarena-ai/leaderboard-dataset`（split="latest"）讀取 5 個子集：
-  chat (`text_style_control`)、agents (`agent`)、coding (`webdev`；顯示名稱為「做網頁 / Web Apps」)、
+  chat (`text_style_control`)、agents (`agent`)、coding (`webdev`；顯示名稱為「網頁製作 / Web Apps」)、
   images (`text_to_image`)、video (`text_to_video`)。
 - 只取 `overall` 總榜類別（沒有 `category` 欄位或只有單一總榜類別時直接取該總榜），檢查必要欄位。
 - **同一個模型只留一筆**：Arena 把同一個模型的不同思考程度分開排（Max、High…），這裡只留思考程度最高的，
@@ -46,12 +46,12 @@ SOURCE = {
 }
 
 # 5 張排行的固定顯示順序與對應 Arena 子集（GLOSSARY.md、ADR 0005）
-# coding 的 id 沿用舊名不改，但網站與資料的顯示名稱固定為「做網頁 / Web Apps」。
+# coding 的 id 沿用舊名不改，但網站與資料的顯示名稱固定為「網頁製作 / Web Apps」。
 BOARDS = [
     {"id": "chat", "name": {"zh": "聊天", "en": "Chat"}, "subset": "text_style_control"},
     {"id": "agents", "name": {"zh": "AI 代理", "en": "Agents"}, "subset": "agent"},
-    {"id": "coding", "name": {"zh": "做網頁", "en": "Web Apps"}, "subset": "webdev"},
-    {"id": "images", "name": {"zh": "畫圖", "en": "Images"}, "subset": "text_to_image"},
+    {"id": "coding", "name": {"zh": "網頁製作", "en": "Web Apps"}, "subset": "webdev"},
+    {"id": "images", "name": {"zh": "圖像生成", "en": "Images"}, "subset": "text_to_image"},
     {"id": "video", "name": {"zh": "影片", "en": "Video"}, "subset": "text_to_video"},
 ]
 

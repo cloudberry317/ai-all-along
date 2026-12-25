@@ -66,10 +66,10 @@ def test_output_passes_schema_and_board_order_and_top10():
         "license": "CC BY 4.0",
     }
 
-    # 5 張排行固定順序與 coding 改名為「做網頁 / Web Apps」
+    # 5 張排行固定順序與 coding 的顯示名稱「網頁製作 / Web Apps」
     assert [b["id"] for b in data["boards"]] == ["chat", "agents", "coding", "images", "video"]
     coding_board = data["boards"][2]
-    assert coding_board["name"] == {"zh": "做網頁", "en": "Web Apps"}
+    assert coding_board["name"] == {"zh": "網頁製作", "en": "Web Apps"}
 
     # 只取 overall 且最多前 10 名；不含其他細項類別
     chat_board = data["boards"][0]

@@ -744,7 +744,6 @@ details[open] > summary .chevron {
 
 .r-delta.up { color: var(--up); }
 .r-delta.down { color: var(--down); }
-.r-delta.same { color: var(--ink-muted); font-weight: 400; }
 .r-delta.new { color: var(--ink); }
 /* 「GPT-Live-1.2」這類名稱不在連字號處斷行 */
 .keep { white-space: nowrap; }

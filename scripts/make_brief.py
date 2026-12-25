@@ -35,7 +35,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fetch_news  # noqa: E402
-from lib import gemini  # noqa: E402
+from lib import bilingual, gemini  # noqa: E402
 
 log = logging.getLogger("make_brief")
 
@@ -187,9 +187,9 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
         item = {
             "id": item_id,
             "category": category,
-            "title": _text(row["title"]),
-            "teaser": _text(row["teaser"]),
-            "summary": _text(row["summary"]),
+            "title": bilingual.clean(row["title"]),
+            "teaser": bilingual.clean(row["teaser"]),
+            "summary": bilingual.clean(row["summary"]),
             "url": article["url"],
             "source": src,
         }
@@ -214,7 +214,7 @@ def _check_row(row, by_ref: dict[str, dict], used: set[str]) -> str:
     if not re.match(r"^[a-z0-9][a-z0-9-]*$", by_ref[ref].get("source", "")):
         return f"{ref} 的來源 id 不對"
     for key in ("title", "teaser", "summary"):
-        if _text(row.get(key)) is None:
+        if bilingual.clean(row.get(key)) is None:
             return f"{ref} 的 {key} 不是完整的中英文"
     return ""
 
@@ -244,15 +244,6 @@ def _is_old_news(row: dict, recent_ids: set[str]) -> bool:
         return False
     whats_new = str(row.get("whats_new") or "").strip(" 。.-「」").lower()
     return whats_new in {"", "無", "沒有", "無新進展", "沒有新進展", "none", "n/a", "null"}
-
-
-def _text(value) -> dict | None:
-    if not isinstance(value, dict):
-        return None
-    zh, en = value.get("zh"), value.get("en")
-    if not (isinstance(zh, str) and zh.strip() and isinstance(en, str) and en.strip()):
-        return None
-    return {"zh": zh.strip(), "en": en.strip()}
 
 
 def _source_text(article: dict, related: list[dict]) -> str:
