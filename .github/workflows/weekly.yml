@@ -2,20 +2,21 @@ name: Weekly update
 
 # 每週更新：本週焦點 → 模型排行 → 各家 AI → AI 術語，結果 commit 到 content 分支，再部署；
 # 另外跑清單提議（scripts/propose.py），有提議時開一張 issue 給擁有者勾選。
-# 每週一台灣時間約 08:17，09:17 再排一次備用（= UTC 週一 00:17、01:17，所以 cron 的星期是 1）。
-# 排在每日更新的兩次（06:47、07:47）之後，避免同時用 Gemini 額度。
-# GitHub 的排程不保證會跑，所以排兩次；第一次成功了，備用那次會自動跳過。也可以手動觸發。
+# 每週一早上更新。和每日更新一樣，因為 GitHub 的排程會遲到或漏掉，所以排很多次；
+# 真正會跑的是「06:00 以後、本週還沒更新成功」的第一次，其他的自動跳過（scripts/ci/already_done.sh）。
+# 比每日更新晚一小時，讓當天的每日精選先好。週二再排兩次，週一整天都失敗時補上。也可以手動觸發。
 
 on:
   schedule:
-    - cron: "17 0 * * 1"
-    - cron: "17 1 * * 1"  # 備用
+    - cron: "41 19-23 * * 0"     # 台灣週一 03:41–07:41，每小時一次（UTC 還是週日）
+    - cron: "41 0,2,4,7 * * 1"   # 台灣週一 08:41、10:41、12:41、15:41
+    - cron: "41 0,4 * * 2"       # 台灣週二 08:41、12:41
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  # 第二個排程是備用：今天／本週已經成功過就跳過（手動觸發一律執行）。
+  # 先快速判斷要不要跑，不用跑的就不進下面的隊伍（手動觸發一律執行）。
   check:
     runs-on: ubuntu-latest
     permissions:
@@ -25,11 +26,11 @@ jobs:
       run: ${{ steps.check.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if this week's update already succeeded
+      - name: Decide whether this slot should run
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/ci/already_done.sh weekly.yml week
+        run: bash scripts/ci/already_done.sh weekly.yml week 6
 
   update:
     needs: check
@@ -39,6 +40,7 @@ jobs:
       group: content
       cancel-in-progress: false
     permissions:
+      actions: read  # 查之前的執行紀錄
       contents: write  # 寫 content 分支
       issues: write    # 開清單提議 issue
     outputs:
@@ -47,14 +49,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+      # 遲到的排程可能擠在一起：排隊時前一次可能剛更新好，所以輪到自己時再確認一次。
+      - name: Check again now that it is this run's turn
+        id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/already_done.sh weekly.yml week 6
       - name: Check out the content branch (create it if missing)
+        if: steps.recheck.outputs.run == 'true'
         run: bash scripts/ci/content_branch.sh checkout
       - uses: actions/setup-python@v5
+        if: steps.recheck.outputs.run == 'true'
         with:
           python-version: "3.12"
       - name: Install
+        if: steps.recheck.outputs.run == 'true'
         run: pip install -r requirements.txt
       - name: Run the weekly pipeline
+        if: steps.recheck.outputs.run == 'true'
         id: run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -65,9 +77,11 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           # 0 全部成功；1 有步驟失敗（其他步驟已寫入，照樣 commit）；2 全部失敗
       - name: Commit to the content branch
+        if: steps.recheck.outputs.run == 'true'
         id: commit
         run: bash scripts/ci/content_branch.sh commit "Weekly update $(TZ=Asia/Taipei date +%G-W%V)"
       - name: Propose list additions
+        if: steps.recheck.outputs.run == 'true'
         id: propose
         continue-on-error: true
         env:
@@ -76,7 +90,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python scripts/propose.py --brief-dir content/data/brief
       - name: Fail if any step errored
-        if: steps.run.outputs.code != '0' || steps.propose.outcome == 'failure'
+        if: steps.recheck.outputs.run == 'true' && (steps.run.outputs.code != '0' || steps.propose.outcome == 'failure')
         run: |
           echo "::error::每週更新有步驟失敗（結束碼 ${{ steps.run.outputs.code }}，清單提議 ${{ steps.propose.outcome }}）；成功的部分已發布，失敗的部分網站照舊顯示上一次的內容"
           exit 1

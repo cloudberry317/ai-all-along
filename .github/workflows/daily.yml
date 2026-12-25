@@ -1,20 +1,21 @@
 name: Daily update
 
 # 每日更新：抓新聞 → 每日精選 → 內容審查，結果 commit 到 content 分支，再部署（ADR 0007）。
-# 每天台灣時間約 06:47，07:47 再排一次備用（= UTC 前一天 22:47、23:47）。
-# GitHub 的排程不保證會跑（忙的時候可能漏掉），所以排兩次；第一次成功了，備用那次會自動跳過。
+# 目標是台灣時間早上 7 點前更新好。GitHub 的排程常常晚 3–5 小時才開始，偶爾更久或整個漏掉，
+# 所以從台灣時間 01:11 起排很多次；真正會跑的是「05:00 以後、今天還沒更新成功」的第一次，
+# 其他的幾秒內就自動跳過（scripts/ci/already_done.sh）。Gemini 忙線而失敗時，後面的排程會再試。
 # 分鐘避開整點，GitHub 整點最容易延遲。也可以手動觸發。
 
 on:
   schedule:
-    - cron: "47 22 * * *"
-    - cron: "47 23 * * *"  # 備用
+    - cron: "11 17-23 * * *"     # 台灣 01:11–07:11，每小時一次
+    - cron: "11 0,2,4,7 * * *"   # 台灣 08:11、10:11、12:11、15:11
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  # 第二個排程是備用：今天／本週已經成功過就跳過（手動觸發一律執行）。
+  # 先快速判斷要不要跑，不用跑的就不進下面的隊伍（手動觸發一律執行）。
   check:
     runs-on: ubuntu-latest
     permissions:
@@ -24,11 +25,11 @@ jobs:
       run: ${{ steps.check.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if this day's update already succeeded
+      - name: Decide whether this slot should run
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/ci/already_done.sh daily.yml day
+        run: bash scripts/ci/already_done.sh daily.yml day 5
 
   update:
     needs: check
@@ -39,6 +40,7 @@ jobs:
       group: content
       cancel-in-progress: false
     permissions:
+      actions: read  # 查之前的執行紀錄
       contents: write  # 寫 content 分支
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
@@ -46,14 +48,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+      # 遲到的排程可能擠在一起：排隊時前一次可能剛更新好，所以輪到自己時再確認一次。
+      - name: Check again now that it is this run's turn
+        id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/already_done.sh daily.yml day 5
       - name: Check out the content branch (create it if missing)
+        if: steps.recheck.outputs.run == 'true'
         run: bash scripts/ci/content_branch.sh checkout
       - uses: actions/setup-python@v5
+        if: steps.recheck.outputs.run == 'true'
         with:
           python-version: "3.12"
       - name: Install
+        if: steps.recheck.outputs.run == 'true'
         run: pip install -r requirements.txt
       - name: Run the daily pipeline
+        if: steps.recheck.outputs.run == 'true'
         id: run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -65,6 +77,7 @@ jobs:
           # 0 已寫檔；1 沒有可發布的內容（網站照舊顯示上一次的）；2 出錯
           if [ "$code" -eq 1 ]; then echo "::warning::今天沒有可發布的每日精選，網站照舊顯示上一次的內容"; fi
       - name: Commit to the content branch
+        if: steps.recheck.outputs.run == 'true'
         id: commit
         run: bash scripts/ci/content_branch.sh commit "Daily update $(TZ=Asia/Taipei date +%F)"
       - name: Fail if the pipeline errored
