@@ -2,6 +2,8 @@
 # 模型不寫在這裡：每週從 Arena 的 5 張排行依 arena_org 一起挑這家公司最好的 5 個模型（ADR 0005）。
 # 產品的 type（產品類型）、pricing（價格）、platforms（在哪裡用）：2026-12-11 由 Claude 依當時所知填寫，請擁有者確認；id 見 docs/data-format.md。
 # compare: true 表示放進同類比較（每種類型 2–4 個主流產品），2026-12-11 Claude 建議，請擁有者確認。
+# url（官網連結）：產品的官方網頁，只填 https 開頭的官方網址；網站的官網按鈕用它（2026-12-25 擁有者決定加上）。
+# 2026-12-25 擁有者同意：拿掉已停止服務的 Sora、Gemini 補上電腦程式、Codex 改成可免費用。
 # arena_org：Arena 資料的 organization 欄位寫法；實作時對照資料確認。
 companies:
   - id: anthropic
@@ -9,53 +11,52 @@ companies:
     company: Anthropic
     arena_org: [Anthropic]
     apps:
-      - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
-      - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [terminal, desktop], compare: true}
+      - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://claude.ai/", compare: true}
+      - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [terminal, desktop], url: "https://claude.com/product/claude-code", compare: true}
   - id: google
     brand: Gemini
     company: Google
     arena_org: [Google]
     apps:
-      - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile], compare: true}
-      - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [desktop], compare: true}
-      - {id: notebooklm, name: NotebookLM, type: research, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://gemini.google.com/", compare: true}
+      - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [desktop], url: "https://antigravity.google/", compare: true}
+      - {id: notebooklm, name: NotebookLM, type: research, pricing: free, platforms: [web, mobile], url: "https://notebooklm.google.com/", compare: true}
   - id: openai
     brand: ChatGPT
     company: OpenAI
     arena_org: [OpenAI]
     apps:
-      - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], compare: true}
-      - {id: codex, name: Codex, type: coding, pricing: paid, platforms: [terminal, web, desktop], compare: true}
-      - {id: sora, name: Sora, type: creative, pricing: free, platforms: [web, mobile]}
+      - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://chatgpt.com/", compare: true}
+      - {id: codex, name: Codex, type: coding, pricing: free, platforms: [terminal, web, desktop], url: "https://openai.com/codex/", compare: true}
   - id: meta
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
     apps:
-      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app], compare: true}
-      - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [mobile, desktop], compare: true}
+      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/", compare: true}
+      - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [mobile, desktop], url: "https://muse.ai/", compare: true}
   - id: xai
     brand: Grok
     company: xAI
     arena_org: [xAI]
     apps:
-      - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], url: "https://grok.com/", compare: true}
   - id: deepseek
     brand: DeepSeek
     company: DeepSeek
     arena_org: [DeepSeek]
     apps:
-      - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile]}
+      - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile], url: "https://chat.deepseek.com/"}
   - id: microsoft
     brand: Copilot
     company: Microsoft
     arena_org: [Microsoft, microsoft-ai]  # Arena 實際寫 microsoft-ai（2026-12-25 對照資料）
     apps:
-      - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop]}
-      - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [desktop, web], compare: true}
+      - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop], url: "https://copilot.microsoft.com/"}
+      - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [desktop, web], url: "https://github.com/features/copilot", compare: true}
   - id: perplexity
     brand: Perplexity
     company: Perplexity
     arena_org: [Perplexity]
     apps:
-      - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile], compare: true}
+      - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile], url: "https://www.perplexity.ai/", compare: true}

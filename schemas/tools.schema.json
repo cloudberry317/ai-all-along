@@ -149,6 +149,10 @@
                     ]
                   }
                 },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s/]+(/\\S*)?$"
+                },
                 "compare": {
                   "type": "object",
                   "required": [

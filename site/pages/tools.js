@@ -313,7 +313,7 @@ export async function render(container, ctx) {
           <div class="makers-col-head">
             <h2 class="makers-col-title">${esc(copy.models)}</h2>
           </div>
-          <div class="makers-col-scroll" tabindex="0" role="region" aria-label="${esc(copy.modelsListAria)}">
+          <div class="makers-col-scroll" data-keep-scroll="models" tabindex="0" role="region" aria-label="${esc(copy.modelsListAria)}">
             ${renderModelsColumnHtml()}
           </div>
         </section>
@@ -325,7 +325,7 @@ export async function render(container, ctx) {
           <div class="filter-bar makers-col-filter" role="tablist" aria-label="${esc(copy.filterAria)}">
             ${filterButtonsHtml}
           </div>
-          <div class="makers-col-scroll" id="makers-apps-scroll" tabindex="0" role="region" aria-label="${esc(copy.appsListAria)}">
+          <div class="makers-col-scroll" data-keep-scroll="apps" id="makers-apps-scroll" tabindex="0" role="region" aria-label="${esc(copy.appsListAria)}">
             ${renderAppsListHtml()}
           </div>
         </section>

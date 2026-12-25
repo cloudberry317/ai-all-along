@@ -17,6 +17,8 @@ const BRIEF_COPY = {
   },
 };
 
+let lastCategory = "all"; // 資料更新後重畫時，保留讀者選的類別
+
 function sanitizeHttpUrl(rawUrl) {
   if (typeof rawUrl !== "string") return null;
   const trimmed = rawUrl.trim();
@@ -72,8 +74,9 @@ export async function render(container, ctx) {
   const hasHighlights =
     highlights && Array.isArray(highlights.items) && highlights.items.length > 0;
 
-  let activeCategory = "all";
-  let highlightTargetId = resolveTargetId(ctx.segments, items);
+  let activeCategory = ctx.isRefresh ? lastCategory : "all";
+  lastCategory = activeCategory;
+  let highlightTargetId = ctx.isRefresh ? null : resolveTargetId(ctx.segments, items);
 
   const dateText = brief.date ? formatDate(brief.date, lang) : "";
   const dateHtml = dateText
@@ -106,12 +109,14 @@ export async function render(container, ctx) {
     : "";
 
   const filterButtonsHtml = [
-    `<button type="button" class="filter-btn active" id="brief-tab-all" role="tab" aria-selected="true" aria-controls="brief-news-list" data-cat="all">${esc(copy.allCategories)}</button>`,
-    ...CATEGORIES.map(
-      (cat) =>
-        `<button type="button" class="filter-btn" id="brief-tab-${esc(cat.id)}" role="tab" aria-selected="false" aria-controls="brief-news-list" data-cat="${esc(cat.id)}">${esc(cat[lang])}</button>`
-    ),
-  ].join("");
+    { id: "all", [lang]: copy.allCategories },
+    ...CATEGORIES,
+  ]
+    .map((cat) => {
+      const isActive = cat.id === activeCategory;
+      return `<button type="button" class="filter-btn${isActive ? " active" : ""}" id="brief-tab-${esc(cat.id)}" role="tab" aria-selected="${isActive ? "true" : "false"}" aria-controls="brief-news-list" data-cat="${esc(cat.id)}">${esc(cat[lang])}</button>`;
+    })
+    .join("");
 
   const renderNewsItemsHtml = () => {
     const filtered =
@@ -152,10 +157,10 @@ export async function render(container, ctx) {
       ${dateHtml}
     </div>
     ${highlightsHtml}
-    <div class="filter-bar" role="tablist" aria-label="${esc(copy.filterAria)}">
+    <div class="filter-bar" data-keep-scroll="brief-filter" role="tablist" aria-label="${esc(copy.filterAria)}">
       ${filterButtonsHtml}
     </div>
-    <div class="news-list" id="brief-news-list" role="tabpanel" aria-labelledby="brief-tab-all">
+    <div class="news-list" id="brief-news-list" role="tabpanel" aria-labelledby="brief-tab-${esc(activeCategory)}">
       ${renderNewsItemsHtml()}
     </div>
   `;
@@ -171,6 +176,7 @@ export async function render(container, ctx) {
 
       const nextCat = btn.dataset.cat || "all";
       activeCategory = nextCat;
+      lastCategory = nextCat;
       highlightTargetId = null;
 
       filterBar.querySelectorAll(".filter-btn[data-cat]").forEach((el) => {
