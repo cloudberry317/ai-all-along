@@ -119,7 +119,11 @@ function coverKey(item) {
 
 /** 放在 style="" 裡的封面底色和文字色。 */
 export function coverStyle(item) {
-  const { bg, ink } = PALETTES[coverKey(item)];
+  return paletteStyle(coverKey(item));
+}
+
+function paletteStyle(key) {
+  const { bg, ink } = PALETTES[key];
   return `background-color:${bg};color:${ink}`;
 }
 
@@ -140,7 +144,10 @@ export function newsThumb(item) {
 
 /** 封面圖案：主角圖示放大，單色。 */
 export function coverArt(item) {
-  const key = coverKey(item);
+  return paletteArt(coverKey(item));
+}
+
+function paletteArt(key) {
   const shape = (LOGO_SHAPES[key] || CATEGORY_SHAPES[key])
     .map((d) => `<path fill-rule="evenodd" d="${d}"/>`)
     .join("");
@@ -149,6 +156,12 @@ export function coverArt(item) {
 
 export function organizationInfo(id) {
   return ORGANIZATIONS[String(id ?? "").toLowerCase()] || { name: String(id ?? ""), logo: null };
+}
+
+/** 公司頁最上面的大色塊：和封面同一套代表色與圖案；還沒有代表色的公司用「公司動態」的。 */
+export function companyCover(id) {
+  const key = [id, organizationInfo(id).logo].find((k) => PALETTES[k]) ?? "companies";
+  return { style: paletteStyle(key), art: paletteArt(key) };
 }
 
 /** 可展開區塊右側的箭頭。 */
