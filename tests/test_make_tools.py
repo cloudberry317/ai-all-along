@@ -80,7 +80,7 @@ def test_first_run_uses_approved_texts(tmp_path):
     assert anthropic["models"][0]["blurb"]["zh"].startswith("Anthropic 的模型，最擅長")
     assert company(data, "perplexity")["models"] == []
     google = company(data, "google")
-    assert [m["name"] for m in google["models"]][:2] == ["Veo 4", "Gemini 4 Neon"]  # 影片 #1 比聊天 #2 好
+    assert [m["name"] for m in google["models"]][:2] == ["Gemini 4 Neon", "Veo 4"]  # 上了 AI 代理排行的優先
 
 
 def test_rerun_with_last_output_changes_nothing():
