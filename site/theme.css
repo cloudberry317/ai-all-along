@@ -775,22 +775,18 @@ details[open] > summary .chevron {
     padding: 14px 16px 16px;
   }
 
-  .tile .news-headline {
-    margin-top: 0;
-  }
-
   .tile > .logo {
     font-size: 26px;
   }
 
   .tile .news-headline {
+    margin-top: 0;
     font-size: 15px;
   }
 
   .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child {
     flex-direction: row;
     align-items: center;
-    min-height: 0;
   }
 
   .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child .news-headline {
