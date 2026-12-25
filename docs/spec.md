@@ -79,6 +79,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 影片生成 | Video | Text-to-Video |
 
 - **網頁製作** 比的是「請 AI 用一句話做出網頁或小 App，看誰做得好」，不是一般寫程式；這張排行上方加一句白話說明，例如「請 AI 做出網頁或小 App，看誰做得好」。AI 自己動手寫程式、完成多步驟工作的能力看 **AI 代理** 這張。
+- 每個模型在一張排行只列一次：Arena 把同一個模型的不同思考程度分開排，這裡只取思考程度最高的那一筆，再重新排名次（2026-12-25 擁有者決定）。所以名次可能和 Arena 網站不同。
 - 每張顯示前 10 名，不滿 10 名就照實際顯示。每一名顯示模型名稱、公司、分數、和上週比的升降。
 - 排行上方放一句說明分數的意思，例如「分數來自大量真人投票，越高代表越多人認為成果較佳」。**AI 代理** 的分數不是投票，是 Arena 依實際使用紀錄計算的「淨提升」，要另外說明，也不能和其他排行比較。
 - 模型名稱由 AI 整理成好懂的寫法，模式或思考程度放括號、保留英文原樣，例如「Claude Opus 5.5 (thinking)」。原始名稱仍存在資料檔。
@@ -103,7 +104,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 個人助理 | Assistant | 幫你代辦事情的 AI 代理人，常放在社群或通訊軟體裡，例如 Meta 的 Muse、Grok bot |
 | 程式開發 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot |
 | 辦公助手 | Work | Microsoft Copilot |
-| 搜尋研究 | Research | Perplexity、NotebookLM |
+| 搜尋研究 | Research | Perplexity、Gemini Notebook（舊名 NotebookLM） |
 | 影像創作 | Creative | 目前清單沒有這一類的產品（Sora 已停止服務，2026-12-25 移除） |
 
 - **價格**：只分兩種，提供免費版 (Free plan) 和付費 (Paid)。有免費版就算「提供免費版」，即使也有付費方案。不顯示金額。
