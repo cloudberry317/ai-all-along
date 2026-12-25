@@ -11,8 +11,11 @@ const TOOLS_COPY = {
     officialSite: "官方網站",
     recentUpdates: "最近更新",
     seeAll: "的產品與全部模型",
-    modelKinds: { language: "語言模型", image: "圖像模型", video: "影片模型" },
-    previousModels: "前一代模型",
+    apps: "產品",
+    models: "模型",
+    modelKinds: { image: "圖像", video: "影片" },
+    previousModels: "前一代模型：",
+    listSeparator: "、",
     compareRows: {
       company: "公司",
       pricing: "價格",
@@ -29,8 +32,11 @@ const TOOLS_COPY = {
     officialSite: "Official site",
     recentUpdates: "Recent updates",
     seeAll: "apps and all models",
-    modelKinds: { language: "Language models", image: "Image models", video: "Video models" },
-    previousModels: "Previous models",
+    apps: "Apps",
+    models: "Models",
+    modelKinds: { image: "Image", video: "Video" },
+    previousModels: "Previous models: ",
+    listSeparator: ", ",
     compareRows: {
       company: "Company",
       pricing: "Pricing",
@@ -105,12 +111,13 @@ export async function render(container, ctx) {
   // 網址有指定分頁時照做；沒有指定，或只是資料更新而重畫，就留在原本的分頁
   if (seg && !ctx.isRefresh) view = seg === "compare" ? "compare" : "companies";
 
-  /** 一個模型：名稱和一行定位。 */
+  /** 一個模型：名稱和一行定位；圖像、影片模型在右邊標種類。 */
   const modelHtml = (m) => {
-    const position = m?.previous === true ? "" : t(m?.positioning, lang);
+    const position = t(m?.positioning, lang);
+    const kind = copy.modelKinds[modelKind(m)];
     return `
       <li class="model-row">
-        <span class="model-name">${esc(m?.name)}</span>
+        <span class="model-name">${esc(m?.name)}${kind ? ` <span class="model-kind">${esc(kind)}</span>` : ""}</span>
         ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
       </li>`;
   };
@@ -168,29 +175,28 @@ export async function render(container, ctx) {
    */
   const companySheetHtml = (c, openApp = "") => {
     const models = c.models ?? [];
-    const groups = [
-      ...MODEL_KINDS.map((kind) => [copy.modelKinds[kind], currentModels(models, kind)]),
-      [copy.previousModels, models.filter((m) => m.previous === true)],
-    ];
+    const current = MODEL_KINDS.flatMap((kind) => currentModels(models, kind));
+    const previous = models.filter((m) => m.previous === true).map((m) => m.name);
+    const apps = appsOf(c)
+      .map(
+        (a) => `
+        <details class="sheet-app" name="sheet-app" id="sheet-app-${esc(a.id)}"${a.id === openApp ? " open" : ""}>
+          <summary id="sheet-app-${esc(a.id)}-title">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span><span class="sheet-app-name">${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}</span><span class="sheet-app-type">${esc(appTypeName(a.type, lang))}</span></span>${CHEVRON}</summary>
+          ${appBodyHtml(a)}
+        </details>`
+      )
+      .join("");
     return `
       ${sheetHeadHtml("", esc(c.company), "", lang)}
-      ${appsOf(c)
-        .map(
-          (a) => `
-      <details class="sheet-app" name="sheet-app" id="sheet-app-${esc(a.id)}"${a.id === openApp ? " open" : ""}>
-        <summary id="sheet-app-${esc(a.id)}-title">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="sheet-app-name">${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}</span><span class="sheet-app-type">${esc(appTypeName(a.type, lang))}</span>${CHEVRON}</summary>
-        ${appBodyHtml(a)}
-      </details>`
-        )
-        .join("")}
-      ${groups
-        .filter(([, list]) => list.length > 0)
-        .map(
-          ([title, list]) => `
-      <h3 class="model-group">${esc(title)}</h3>
-      <ul class="model-list">${list.map(modelHtml).join("")}</ul>`
-        )
-        .join("")}`;
+      ${apps ? `<section class="block sheet-block"><h3 class="block-title">${esc(copy.apps)}</h3>${apps}</section>` : ""}
+      ${
+        current.length || previous.length
+          ? `<section class="block sheet-block"><h3 class="block-title">${esc(copy.models)}</h3>
+        ${current.length ? `<ul class="model-list">${current.map(modelHtml).join("")}</ul>` : ""}
+        ${previous.length ? `<p class="model-previous">${esc(copy.previousModels)}${previous.map((name) => `<span>${esc(name)}</span>`).join(copy.listSeparator)}</p>` : ""}
+      </section>`
+          : ""
+      }`;
   };
 
   const renderCompareHtml = () => {
