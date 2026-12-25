@@ -11,7 +11,7 @@ export const SHELL_I18N = {
     ranking: { zh: "模型排行", en: "Rankings" },
     tools: { zh: "公司與產品", en: "Companies" },
     terms: { zh: "名詞解釋", en: "Glossary" },
-    about: { zh: "關於", en: "About" },
+    settings: { zh: "設定", en: "Settings" },
   },
   navAria: {
     primary: { zh: "主要導覽", en: "Primary navigation" },
@@ -19,17 +19,12 @@ export const SHELL_I18N = {
     skipToContent: { zh: "跳至主要內容", en: "Skip to main content" },
   },
   controls: {
-    switchToOtherLang: { zh: "EN", en: "繁中" },
-    langAria: { zh: "EN，切換為英文", en: "繁中, switch to Traditional Chinese" },
-    themeAuto: { zh: "系統", en: "System" },
+    language: { zh: "語言", en: "Language" },
+    appearance: { zh: "外觀", en: "Appearance" },
+    lastUpdate: { zh: "上次更新", en: "Last updated" },
+    themeAuto: { zh: "跟隨系統", en: "System" },
     themeLight: { zh: "淺色", en: "Light" },
     themeDark: { zh: "深色", en: "Dark" },
-    themeNotes: {
-      auto: { zh: "跟隨系統的深淺色", en: "Theme follows your device" },
-      light: { zh: "已切換為淺色", en: "Light theme" },
-      dark: { zh: "已切換為深色", en: "Dark theme" },
-    },
-    themeAria: { zh: "切換深淺色主題", en: "Switch theme" },
   },
   loading: {
     zh: "載入中",

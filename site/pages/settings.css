@@ -1,0 +1,173 @@
+/* 設定：App 資訊、語言與外觀、關於本站 */
+
+.settings-body {
+  display: grid;
+  gap: var(--gap);
+  width: 100%;
+  max-width: 720px;
+}
+
+.set-app {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+}
+
+.set-app img {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+
+.set-app p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.set-group {
+  padding: 8px 22px;
+}
+
+.set-group-title {
+  padding: 12px 0 4px;
+}
+
+.set-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 60px;
+  margin: 0;
+  padding: 10px 0;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* legend 預設不參與 flex 排列 */
+.set-row > legend {
+  float: left;
+  padding: 0;
+}
+
+.set-value {
+  font-weight: 400;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.set-options {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--r-full);
+  background: var(--band);
+}
+
+.set-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.set-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.set-option span {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: var(--r-full);
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.set-option input:checked + span {
+  background: var(--ink);
+  color: var(--canvas);
+  font-weight: 700;
+}
+
+.set-option input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.set-about > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.set-about h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.set-about-body {
+  max-width: 44em;
+  padding: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.set-about-body p + p,
+.set-about-body li + li {
+  margin-top: 8px;
+}
+
+.set-about-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.set-about-body strong {
+  color: var(--ink);
+}
+
+.set-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .settings-body {
+    gap: 12px;
+  }
+
+  .set-app {
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .set-app img {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+
+  .set-group {
+    padding: 6px 18px;
+  }
+
+  .set-option span {
+    padding: 0 12px;
+  }
+}
