@@ -44,7 +44,7 @@ def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]],
             facts = cfg_apps.get(app["id"])
             if facts is None:
                 continue
-            app = {k: v for k, v in app.items() if k != "updates"}
+            app = {k: v for k, v in app.items() if k not in ("updates", "url")}
             app.update({k: facts[k] for k in APP_FIELDS if k in facts})
             recent = sorted(updates.get(app["id"]) or [], key=lambda u: u["date"], reverse=True)
             if recent:
