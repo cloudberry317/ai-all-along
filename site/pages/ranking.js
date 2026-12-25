@@ -1,9 +1,17 @@
-const BOARD_ORDER = ["chat", "agents", "coding", "images", "video"];
+const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const RANK_SOURCE_LIMIT = 10;
+
+/**
+ * 長條的起點：AI 代理的 0 分是所有參評模型的平均；其他排行是 Elo 分數，從 1000 分起算。
+ * 起點寫在清單上方，長條長度才不會讓人誤會差距。
+ */
+const barBase = (boardId) => (boardId === "agents" ? 0 : 1000);
 
 const RANKING_COPY = {
   zh: {
     boardTabsAria: "排行類別",
+    leadAgents: "分數代表工作表現，0 分是模型的平均。",
+    leadVotes: "分數來自真人投票，長條從 1000 分起算。",
     voteNote: "分數來自大量真人投票，越高代表越多人認為成果較佳。",
     boardNotes: {
       agents:
@@ -11,12 +19,14 @@ const RANKING_COPY = {
       coding: "評比內容為依一句需求製作網頁或小型 App 的成果。AI 自行撰寫程式、完成多步驟工作的能力請見「AI 代理」。",
     },
     howTitle: "分數說明",
-    legend: "▲▼ 是和上週相比的名次變化，– 是持平。",
+    legend: "▲▼ 是和上週相比的名次變化，沒有標示代表持平。",
     publishedPrefix: "排行發布日期：",
     noModels: "這張排行目前沒有資料。",
   },
   en: {
     boardTabsAria: "Ranking categories",
+    leadAgents: "Scores show how well tasks get done; 0 is the average model.",
+    leadVotes: "Scores come from human votes; bars start at 1000.",
     voteNote: "Scores come from large-scale human votes; higher means more people preferred the result.",
     boardNotes: {
       agents:
@@ -24,7 +34,7 @@ const RANKING_COPY = {
       coding: "Compares web pages or small apps built from a single request. For writing code and multi-step work, see Agents.",
     },
     howTitle: "About the scores",
-    legend: "▲▼ show the change in rank since last week; – means no change.",
+    legend: "▲▼ show the change in rank since last week; no mark means no change.",
     publishedPrefix: "Published: ",
     noModels: "No ranking data for this board yet.",
   },
@@ -44,7 +54,7 @@ export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, formatWeek, sanitizeHttpUrl, splitModelName, rankDelta } =
     ctx.i18n;
-  const { logoSvg, organizationInfo, organizationColors } = ctx.brand;
+  const { logoSvg, organizationInfo } = ctx.brand;
   const esc = ctx.escapeHtml;
   const copy = RANKING_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.ranking, lang);
@@ -71,35 +81,32 @@ export async function render(container, ctx) {
   const sourceUrl = sanitizeHttpUrl(ranking?.source?.url) || ARENA_SOURCE.url;
   const boardLabel = (board) => t(BOARD_NAMES[board.id] || board.name, lang);
 
-  /** 前三名各一塊，第一名用公司代表色；第四名以後收成一張清單。 */
-  const podiumHtml = (m, index) => {
+  /** 每個模型同一種排法；長條是分數，最長的是這張排行的最高分。 */
+  const rowHtml = (m, board, top) => {
     const org = organizationInfo(m.organization);
     const delta = rankDelta(m, lang);
-    const colors = organizationColors(m.organization);
-    const style = index === 0 ? ` style="background:${colors.bg};color:${colors.ink}"` : "";
-    return `
-      <li class="block podium${index === 0 ? " podium-first" : ""}"${style}>
-        <span class="podium-top"><span class="r-num">${esc(m.rank)}</span><span class="logo-tile">${logoSvg(org.logo, org.name)}</span></span>
-        <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
-        <span class="podium-foot"><span class="r-score">${esc(m.rating ?? "")}</span><span class="r-delta ${delta.cls}">${delta.html}</span></span>
-      </li>`;
-  };
-
-  const rowHtml = (m) => {
-    const org = organizationInfo(m.organization);
-    const delta = rankDelta(m, lang);
+    const base = barBase(board.id);
+    const rating = Number(m.rating);
+    const width = top > base && Number.isFinite(rating) ? Math.max(0, Math.min(100, ((rating - base) / (top - base)) * 100)) : 0;
+    const score = board.id === "agents" && Number.isFinite(rating) ? rating.toFixed(2) : m.rating ?? "";
     return `
       <li class="rank-row">
         <span class="r-num">${esc(m.rank)}</span>
         ${logoSvg(org.logo, org.name)}
-        <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
-        <span class="r-delta ${delta.cls}">${delta.html}</span>
-        <span class="r-score">${esc(m.rating ?? "")}</span>
+        <div class="r-main">
+          <div class="r-line">
+            <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
+            ${delta.cls === "same" ? "" : `<span class="r-delta ${delta.cls}">${delta.html}</span>`}
+          </div>
+          <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%"></span></span>
+        </div>
+        <span class="r-score">${esc(score)}</span>
       </li>`;
   };
 
   const renderPanelHtml = (board) => {
     const models = Array.isArray(board.models) ? board.models.filter(Boolean).slice(0, RANK_SOURCE_LIMIT) : [];
+    const top = Math.max(...models.map((m) => Number(m.rating)).filter(Number.isFinite));
     const notes = board.id === "agents" ? [copy.boardNotes.agents] : [copy.voteNote, copy.boardNotes[board.id]];
     const published = board.published ? `${copy.publishedPrefix}${formatDate(board.published, lang)}` : "";
 
@@ -107,8 +114,8 @@ export async function render(container, ctx) {
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<ol class="podiums">${models.slice(0, 3).map(podiumHtml).join("")}</ol>
-             ${models.length > 3 ? `<ol class="block rank-list" start="4">${models.slice(3).map(rowHtml).join("")}</ol>` : ""}`
+          : `<p class="rank-lead">${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}</p>
+             <ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
       }
       <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
@@ -133,7 +140,7 @@ export async function render(container, ctx) {
       <h1 class="page-title">${esc(pageTitle)}</h1>
       ${ranking.week ? `<span class="page-date">${esc(formatWeek(ranking.week, lang))}</span>` : ""}
     </div>
-    <div class="board-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
+    <div class="board-tabs rank-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}
     </div>
     <div id="ranking-panel" role="tabpanel" aria-labelledby="board-tab-${esc(activeBoardId)}">
