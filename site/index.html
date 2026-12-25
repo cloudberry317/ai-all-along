@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="./pages/ranking.css" />
   <link rel="stylesheet" href="./pages/tools.css" />
   <link rel="stylesheet" href="./pages/terms.css" />
-  <link rel="stylesheet" href="./pages/about.css" />
+  <link rel="stylesheet" href="./pages/settings.css" />
   <!-- 標題用的中文粗黑體：Google Fonts 只下載頁面用到的字；載不到就用系統字，不影響閱讀 -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;800&display=swap" media="print" onload="this.media='all'" />
@@ -47,20 +47,17 @@
   <button type="button" class="skip-link" id="skip-to-content">跳至主要內容</button>
 
   <header class="site-head" id="site-head">
-    <a href="#/" class="brand" id="brand">AI All Along</a>
+    <a href="#/" class="brand" id="brand"><img class="brand-icon" src="./icons/favicon.svg" width="30" height="30" alt="" />AI All Along</a>
     <nav class="head-nav" id="head-nav" aria-label="主要導覽">
       <a href="#/brief" data-page-btn="brief" data-i18n="nav.brief">每日精選</a>
       <a href="#/ranking" data-page-btn="ranking" data-i18n="nav.ranking">模型排行</a>
       <a href="#/tools" data-page-btn="tools" data-i18n="nav.tools">公司與產品</a>
       <a href="#/terms" data-page-btn="terms" data-i18n="nav.terms">名詞解釋</a>
-      <a href="#/about" data-page-btn="about" data-i18n="nav.about">關於</a>
     </nav>
     <div class="head-tools">
       <span class="head-stamp" data-refresh-text></span>
       <button type="button" class="head-btn refresh-btn" data-refresh-btn><svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg><span class="refresh-label" data-i18n="refresh.button">更新</span><span class="refresh-stamp" data-refresh-text></span></button>
-      <button type="button" class="head-btn" id="lang-btn">EN</button>
-      <button type="button" class="head-btn" id="theme-btn"></button>
-      <a href="#/about" class="head-btn head-about" data-page-btn="about" data-i18n="nav.about">關於</a>
+      <a href="#/settings" class="head-btn" id="settings-btn" data-page-btn="settings"><svg class="gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6 9.9 6a6.5 6.5 0 0 0-1.7 1L5.9 6.1 4.2 9l1.9 1.6a6.6 6.6 0 0 0 0 2.8L4.2 15l1.7 2.9 2.3-.9a6.5 6.5 0 0 0 1.7 1l.4 2.4h3.4l.4-2.4a6.5 6.5 0 0 0 1.7-1l2.3.9 1.7-2.9-1.9-1.6a6.6 6.6 0 0 0 0-2.8L19.8 9l-1.7-2.9-2.3.9a6.5 6.5 0 0 0-1.7-1l-.4-2.4z"/><circle cx="12" cy="12" r="2.7"/></svg><span class="settings-label" data-i18n="nav.settings">設定</span></a>
     </div>
   </header>
 

@@ -13,7 +13,7 @@ const CORE_ASSETS = [
   "./theme.css",
   "./first-visit.js",
   "./pages/news-tile.js",
-  ...["home", "brief", "ranking", "tools", "terms", "about"].flatMap((page) => [
+  ...["home", "brief", "ranking", "tools", "terms", "settings"].flatMap((page) => [
     `./pages/${page}.js`,
     `./pages/${page}.css`,
   ]),

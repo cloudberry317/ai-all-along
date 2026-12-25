@@ -170,12 +170,20 @@ a:focus-visible,
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-head);
   font-weight: 800;
   font-size: 27px;
   line-height: 1.1;
   letter-spacing: -0.035em;
   white-space: nowrap;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .head-nav {
@@ -225,19 +233,19 @@ a:focus-visible,
   font-weight: 600;
 }
 
-.head-btn:hover {
+.head-btn:hover,
+.head-btn.active {
   background: var(--tint);
 }
 
 .refresh-icon,
-.theme-icon {
-  width: 17px;
-  height: 17px;
+.gear-icon {
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
 }
 
-.refresh-stamp,
-.head-about {
+.refresh-stamp {
   display: none;
 }
 
@@ -683,8 +691,7 @@ details[open] > summary .chevron {
 }
 
 @media (max-width: 1060px) {
-  .head-stamp,
-  .theme-label {
+  .head-stamp {
     display: none;
   }
 }
@@ -717,10 +724,6 @@ details[open] > summary .chevron {
     display: none;
   }
 
-  .head-about {
-    display: inline-flex;
-  }
-
   .site-head {
     flex-wrap: wrap; /* 系統字體放很大時換行，按鈕不會跑到畫面外 */
     gap: 0 8px;
@@ -738,11 +741,20 @@ details[open] > summary .chevron {
   }
 
   .head-tools .head-btn {
-    padding: 6px 7px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
   }
 
-  .refresh-label {
+  .refresh-label,
+  .settings-label {
     display: none;
+  }
+
+  .refresh-icon,
+  .gear-icon {
+    width: 21px;
+    height: 21px;
   }
 
   .main-canvas {
@@ -884,17 +896,3 @@ details[open] > summary .chevron {
   }
 }
 
-/* 很窄的手機（約 320px）：英文版的按鈕也要放得下 */
-@media (max-width: 359px) {
-  .site-head {
-    gap: 0 4px;
-  }
-
-  .brand {
-    font-size: 20px;
-  }
-
-  .head-tools .head-btn {
-    padding: 6px 5px;
-  }
-}

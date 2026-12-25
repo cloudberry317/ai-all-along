@@ -6,7 +6,8 @@ const { SHELL_I18N, t, escapeHtml } = i18n;
 const STORAGE_LANG_KEY = "ai-all-along:lang";
 const STORAGE_THEME_KEY = "ai-all-along:theme";
 const VALID_SLUG_RE = /^[a-z][a-z0-9-]*$/;
-const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "about"]);
+const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "settings"]);
+const PAGE_ALIASES = { about: "settings" }; // 舊網址 #/about 併入設定
 const THEME_MODES = ["auto", "light", "dark"];
 const SCROLL_SAVE_MS = 200;
 const THEME_COLORS = { light: "#FBEBD0", dark: "#1B4429" };
@@ -20,7 +21,6 @@ let dataBasePrefix = "./data";
 const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms"];
 const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
 const REFRESH_NOTE_MS = 4000;
-const THEME_NOTE_MS = 2000;
 const LOADING_DELAY_MS = 120;
 const FETCH_TIMEOUT_MS = 12000; // 比 sw.js 的 5 秒長，讓一般讀取先有機會退回快取
 
@@ -31,8 +31,6 @@ let refreshing = null;
 let refreshNote = "";
 let pageKinds = new Set(); // 目前頁面用到哪些資料
 let refreshNoteTimer = 0;
-let themeNote = ""; // 按深淺色鍵後短暫出現的說明
-let themeNoteTimer = 0;
 let scrollSaveTimer = 0;
 let navigating = false; // 換頁還沒畫好時不記捲動位置，免得記到別頁的
 
@@ -215,7 +213,7 @@ function updateStamp() {
   });
   const toast = document.getElementById("refresh-toast");
   if (toast) {
-    const note = refreshNote ? t(copy[refreshNote], lang) : themeNote;
+    const note = refreshNote ? t(copy[refreshNote], lang) : "";
     if (toast.textContent !== note) toast.textContent = note;
     toast.classList.toggle("is-shown", Boolean(note));
   }
@@ -233,7 +231,7 @@ export function parseRoute(hash = window.location.hash) {
   }
 
   const parts = raw.split("/").filter((seg, idx) => idx === 0 || seg !== "");
-  const pageCandidate = parts[0] || "";
+  const pageCandidate = Object.hasOwn(PAGE_ALIASES, parts[0]) ? PAGE_ALIASES[parts[0]] : parts[0] || "";
   if (!VALID_SLUG_RE.test(pageCandidate) || !KNOWN_PAGES.has(pageCandidate)) {
     // 不認得的網址（例如 #/foo）回到首頁
     return { page: "home", subPath: "", segments: [] };
@@ -269,36 +267,10 @@ function getEffectiveTheme() {
   return darkMedia.matches ? "dark" : "light";
 }
 
-// 深淺色按鈕的圖示用 SVG：「◐」等文字符號在某些字型下很小
-const THEME_ICONS = {
-  auto: '<svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
-  light: '<svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg>',
-  dark: '<svg class="theme-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-};
-
 function applyTheme() {
   const root = document.documentElement;
-  const controls = SHELL_I18N.controls;
-
-  let icon = THEME_ICONS.auto;
-  let label = t(controls.themeAuto, lang);
-  if (themeMode === "auto") {
-    root.removeAttribute("data-theme");
-  } else if (themeMode === "light") {
-    root.setAttribute("data-theme", "light");
-    icon = THEME_ICONS.light;
-    label = t(controls.themeLight, lang);
-  } else {
-    root.setAttribute("data-theme", "dark");
-    icon = THEME_ICONS.dark;
-    label = t(controls.themeDark, lang);
-  }
-
-  const themeBtn = document.getElementById("theme-btn");
-  if (themeBtn) {
-    themeBtn.innerHTML = `${icon}<span class="theme-label">${escapeHtml(label)}</span>`;
-    themeBtn.setAttribute("aria-label", `${t(controls.themeAria, lang)}: ${label}`);
-  }
+  if (themeMode === "auto") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", themeMode);
   syncThemeColor();
 }
 
@@ -334,13 +306,9 @@ function applyShellChrome(activePage) {
   const mobNav = document.getElementById("mobile-bottom-nav");
   if (mobNav) mobNav.setAttribute("aria-label", t(SHELL_I18N.navAria.mobile, lang));
 
-  const langText = t(SHELL_I18N.controls.switchToOtherLang, lang);
-  const langAria = t(SHELL_I18N.controls.langAria, lang);
-  const langBtn = document.getElementById("lang-btn");
-  if (langBtn) {
-    langBtn.textContent = langText;
-    langBtn.setAttribute("aria-label", langAria);
-  }
+  document
+    .getElementById("settings-btn")
+    ?.setAttribute("aria-label", t(SHELL_I18N.nav.settings, lang));
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const parts = el.dataset.i18n.split(".");
@@ -686,28 +654,18 @@ function registerServiceWorkerIfPresent() {
   });
 }
 
-function toggleLang() {
-  lang = lang === "zh" ? "en" : "zh";
+function setLang(next) {
+  if (next === lang || !["zh", "en"].includes(next)) return;
+  lang = next;
   writeStoredValue(STORAGE_LANG_KEY, lang);
-  themeNote = "";
-  renderCurrentRoute({ preserveScroll: true, isRefresh: true }); // 保留篩選和展開的內容
+  renderCurrentRoute({ preserveScroll: true, isRefresh: true }); // 保留展開的內容和焦點
 }
 
-function toggleTheme() {
-  // 從「系統」按下去一定先換成相反的顏色，第一下就看得出變化
-  const system = darkMedia.matches ? "dark" : "light";
-  const order = ["auto", system === "dark" ? "light" : "dark", system];
-  themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
+function setTheme(next) {
+  if (!THEME_MODES.includes(next)) return;
+  themeMode = next;
   writeStoredValue(STORAGE_THEME_KEY, themeMode);
   applyTheme();
-
-  themeNote = t(SHELL_I18N.controls.themeNotes[themeMode], lang);
-  updateStamp();
-  window.clearTimeout(themeNoteTimer);
-  themeNoteTimer = window.setTimeout(() => {
-    themeNote = "";
-    updateStamp();
-  }, THEME_NOTE_MS);
 }
 
 function bindEvents() {
@@ -735,8 +693,11 @@ function bindEvents() {
     });
   }
 
-  document.getElementById("lang-btn")?.addEventListener("click", toggleLang);
-  document.getElementById("theme-btn")?.addEventListener("click", toggleTheme);
+  // 設定頁的選項會重畫，所以在 document 上聽
+  document.addEventListener("change", (e) => {
+    if (e.target.name === "site-lang") setLang(e.target.value);
+    else if (e.target.name === "site-theme") setTheme(e.target.value);
+  });
 
   document.querySelectorAll("[data-refresh-btn]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -785,6 +746,8 @@ function ensurePageStyles() {
 }
 
 ensurePageStyles();
+// 舊的 index.html 還有這兩個鍵，現在改到設定頁
+document.querySelectorAll("#lang-btn, #theme-btn").forEach((btn) => btn.remove());
 bindEvents();
 registerServiceWorkerIfPresent();
 renderCurrentRoute({ scrollTop: savedScroll() }).then(warmUpPages);
