@@ -1,177 +1,120 @@
 {
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T06:38:48Z",
+  "generated_at": "2026-12-25T06:52:26Z",
   "items": [
     {
       "id": "the-verge-ai-2026-12-25-1",
       "category": "products",
       "title": {
-        "zh": "Rabbit R1 推出 OS3 軟體更新，搖身一變成為能自動替使用者操作電腦的作業系統",
+        "zh": "Rabbit R1 推出 OS3 軟體更新，主打能自動執行任務的新版作業系統",
         "en": "Rabbit R1 gets a rebirth with OS3 software overhaul"
       },
       "teaser": {
-        "zh": "這款早期備受批評的 AI 隨身硬體終於迎來重大翻新，將先前在電腦上推出的能自動替使用者操作電腦的軟體功能搬上小螢幕。",
-        "en": "The early AI gadget gets a major software overhaul, bringing agentic operating system features to the handheld device."
+        "zh": "這款早期備受批評的 AI 專用硬體迎來重大更新，導入先前在電腦端上線、能自動執行任務的作業系統。",
+        "en": "Rabbit has updated the R1 with new software it calls a rebirth for the poorly received hardware."
       },
       "summary": {
-        "zh": "新創硬體公司 Rabbit 為旗下 R1 智慧裝置推出 OS3 軟體更新，官方形容這是硬體的「重生」。這次更新將先前已在電腦系統上線的能自動替使用者執行任務的軟體功能帶入 R1，期望改善過去評價不佳的使用體驗。",
-        "en": "Rabbit has updated its R1 hardware with the OS3 software, described as a rebirth for the device. The update brings agentic operating system features previously launched on desktop platforms to the handheld gadget."
+        "zh": "AI 隨身硬體 Rabbit R1 迎來稱為「重生」的 OS3 軟體更新。這套能自動執行任務的作業系統先前已在各大電腦作業系統上推出，為這款早期的專用裝置帶來全新的軟體體驗。",
+        "en": "Rabbit has updated the R1 with new software called OS3, bringing its agentic operating system to the dedicated AI hardware after its previous release on desktop platforms."
       },
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
       "source": "the-verge-ai",
       "published_at": "2026-12-24T18:00:00Z"
     },
     {
-      "id": "techcrunch-ai-2026-12-25-1",
-      "category": "products",
-      "title": {
-        "zh": "熱門待辦事項 App Things 開始支援 ChatGPT 與 Claude",
-        "en": "Popular to-do app Things now works with ChatGPT and Claude"
-      },
-      "teaser": {
-        "zh": "使用者現在可以直接透過喜愛的 AI 助理，在 Things 裡面建立待辦、規劃專案和管理日常行程。",
-        "en": "Users can now manage schedules, organize projects, and create tasks in Things using their preferred AI assistants."
-      },
-      "summary": {
-        "zh": "知名待辦事項應用程式 Things 宣布支援多款主流 AI 助理。使用者未來可以直接透過 ChatGPT 或 Claude 等工具，在 Things 裡面自動建立待辦事項、組織專案內容並管理個人行程。",
-        "en": "The popular task management app Things now integrates with ChatGPT and Claude, allowing users to interact with their to-do lists and project schedules through AI assistants."
-      },
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-      "source": "techcrunch-ai",
-      "published_at": "2026-12-24T15:00:00Z"
-    },
-    {
       "id": "ithome-2026-12-25-1",
-      "category": "models",
-      "title": {
-        "zh": "OpenAI 推出全新文字轉音訊模型，ChatGPT 與 Codex 支援多層次立體聲混音",
-        "en": "OpenAI launches text-to-audio model with multi-layer stereo mixing for ChatGPT and Codex"
-      },
-      "teaser": {
-        "zh": "使用者只要輸入文字指令，就能替影片、遊戲或動畫生成音效、配樂，還能精準指定時間點並混合成立體聲。",
-        "en": "Users can generate sound effects, music, and audio tracks for games and videos simply by typing text prompts."
-      },
-      "summary": {
-        "zh": "OpenAI 推出全新的文字轉音訊模型，並整合至 ChatGPT 與 Codex 當中。使用者可以透過文字指令，為遊戲或影片產生音效、環境聲及背景配樂，同時指定聲音出現的時間，並將多種聲音混合成立體聲音訊。該功能已向全球付費會員開放，目前暫不提供 API。",
-        "en": "OpenAI has rolled out a text-to-audio model integrated into ChatGPT and Codex. Users can generate sound effects, ambient audio, and music tracks through text prompts, with support for stereo mixing and timeline placement."
-      },
-      "url": "https://www.ithome.com.tw/news/181651",
-      "source": "ithome",
-      "published_at": "2026-12-24T03:12:30Z"
-    },
-    {
-      "id": "ithome-2026-12-25-2",
-      "category": "safety-policy",
-      "title": {
-        "zh": "美國公布 2026 年網路戰略，將借助超級智慧與民間企業強化網路作戰",
-        "en": "US unveils 2026 cyber strategy to leverage super intelligence and private sector"
-      },
-      "teaser": {
-        "zh": "美國戰爭部公布最新網路戰略摘要，計畫加速超級智慧的軍事應用，並由被動防禦轉向主動對抗。",
-        "en": "The US Department of War released its 2026 cyber strategy to accelerate super intelligence applications and shift toward active cyber defense."
-      },
-      "summary": {
-        "zh": "美國戰爭部公布《2026 年網路戰略》非機密摘要，宣布將加速超級智慧（Super Intelligence）的軍事應用，並引進民間企業直接支援網路作戰。這項轉變讓美國的網路作戰從過去的被動防禦，正式轉向主動對抗以維持技術優勢。",
-        "en": "The US Department of War published the unclassified summary of its 2026 cyber strategy, outlining plans to accelerate the military deployment of super intelligence and partner with the private sector to shift toward proactive cyber operations."
-      },
-      "url": "https://www.ithome.com.tw/news/181674",
-      "source": "ithome",
-      "published_at": "2026-12-25T01:12:09Z"
-    },
-    {
-      "id": "ithome-2026-12-25-3",
       "category": "companies",
       "title": {
-        "zh": "德國軟體巨頭 SAP 擬以高達 30 億歐元收購法國 AI 企業規劃平臺 Pigment",
-        "en": "SAP plans to acquire AI enterprise planning startup Pigment for up to 3 billion euros"
+        "zh": "德商 SAP 擬以高達 30 億歐元收購 AI 企業規劃平臺新創 Pigment",
+        "en": "SAP plans to acquire AI planning startup Pigment for up to 3 billion euros"
       },
       "teaser": {
-        "zh": "企業資源規劃（ERP）大廠 SAP 正展開排他性收購談判，未來計畫讓能自主替使用者處理任務的 AI 代理人串聯企業內部各大系統加速決策。",
-        "en": "ERP giant SAP enters exclusive talks to acquire Pigment, aiming to connect AI agents across corporate systems."
+        "zh": "知名企業軟體大廠展開排他性收購談判，計畫將 AI 代理人深度串聯各大企業管理系統。",
+        "en": "SAP has started talks to buy Pigment to integrate AI agents into enterprise planning and management systems."
       },
       "summary": {
-        "zh": "德國企業資源規劃（ERP）大廠 SAP 宣布，正與法國 AI 企業規劃平臺 Pigment 的股東展開排他性收購談判，收購金額可能高達 30 億歐元。未來 SAP 計劃藉此讓能自主替使用者處理任務的 AI 代理人串聯企業的 ERP、客戶關係管理（CRM）與人力資源（HR）等系統，藉此加速商業決策。",
-        "en": "Enterprise software giant SAP has entered exclusive acquisition talks with French AI planning startup Pigment in a deal potentially reaching 3 billion euros, aiming to integrate AI agents across corporate systems."
+        "zh": "企業資源規劃大廠 SAP 宣布與法國 AI 企業規劃平臺 Pigment 的股東展開排他性收購談判。雙方計畫透過收購，讓 AI 代理人直接串聯企業的資源規劃、客戶關係管理與人力資源等核心系統，進一步加速商業決策。",
+        "en": "ERP giant SAP has entered exclusive acquisition talks with French AI planning startup Pigment to integrate AI agents across enterprise resource planning, CRM, and HR systems."
       },
       "url": "https://www.ithome.com.tw/news/181645",
       "source": "ithome",
       "published_at": "2026-12-24T12:12:59Z"
     },
     {
-      "id": "ithome-2026-12-25-4",
-      "category": "companies",
+      "id": "ithome-2026-12-25-2",
+      "category": "products",
       "title": {
-        "zh": "Palo Alto Networks 併購以色列 AI 資安新創 Terra Security，迎戰自動化網攻",
-        "en": "Palo Alto Networks acquires Terra Security to counter AI-driven cyberattacks"
+        "zh": "ChatGPT 與 Codex 新增文字轉音訊功能，可直接生成多層次立體聲配樂",
+        "en": "OpenAI adds text-to-audio generation for multi-track stereo mixing in ChatGPT and Codex"
       },
       "teaser": {
-        "zh": "資安大廠出手收購專攻攻擊性資安的新創公司，準備將能自主執行任務的 AI 代理人技術整合進自家平臺。",
-        "en": "The cybersecurity giant buys Terra Security to integrate offensive AI security technology into its platform."
+        "zh": "付費用戶現在只要輸入文字指令，就能幫影片、遊戲或動畫產出音效與立體聲配樂。",
+        "en": "OpenAI introduces a text-to-audio model allowing users to generate sound effects and stereo music via text prompts."
       },
       "summary": {
-        "zh": "資安業者 Palo Alto Networks 宣布將併購以色列 AI 資安新創 Terra Security。此次併購的主要目的，是將由能自主執行任務的 AI 代理人驅動的攻擊性資安（Offensive Security）技術整合至自家平臺，藉此迎戰日益猖獗的 AI 自動化網路攻擊。",
-        "en": "Cybersecurity firm Palo Alto Networks announced it will acquire Israeli AI security startup Terra Security to integrate AI agent-driven offensive security technology into its platform and combat automated cyber threats."
+        "zh": "OpenAI 推出全新文字轉音訊模型並整合至 ChatGPT 與 Codex。使用者透過文字指令就能為遊戲或影片生成音效、環境聲及器樂配樂，並將多種聲音混合成立體聲音訊，目前已向全球付費用戶開放。",
+        "en": "OpenAI has rolled out a text-to-audio model integrated into ChatGPT and Codex, letting paying users generate sound effects, ambient noise, and stereo music using text prompts."
       },
-      "url": "https://www.ithome.com.tw/news/181642",
+      "url": "https://www.ithome.com.tw/news/181651",
       "source": "ithome",
-      "published_at": "2026-12-24T12:12:55Z"
+      "published_at": "2026-12-24T03:12:30Z"
     },
     {
-      "id": "ithome-2026-12-25-5",
-      "category": "safety-policy",
+      "id": "techcrunch-ai-2026-12-25-1",
+      "category": "use-cases",
       "title": {
-        "zh": "臺北市政府修正 AI 作業指引，正式納管具自主規劃能力的 AI 代理人軟體",
-        "en": "Taipei City government updates AI guidelines to regulate autonomous AI agents"
+        "zh": "知名待辦事項 App Things 現在可以直接讓 ChatGPT 與 Claude 幫忙管行程",
+        "en": "Popular to-do app Things now integrates with ChatGPT and Claude"
       },
       "teaser": {
-        "zh": "因應能自主規劃與操作系統的 AI 技術逐漸普及，北市府新增專屬帳號、最小權限與緊急停止等規範。",
-        "en": "Taipei City has introduced new rules for autonomous AI agents, covering dedicated accounts, minimal privileges, and emergency stop mechanisms."
+        "zh": "使用者可以直接透過你慣用的 AI 助理，在 Things 裡面建立待辦事項與安排專案。",
+        "en": "Users can now ask their preferred AI assistant to create to-dos and manage schedules in Things."
       },
       "summary": {
-        "zh": "臺北市政府公布新版《臺北市政府使用人工智慧作業指引》。由於能自主規畫任務、調用工具及操作資訊系統的 AI 技術逐漸普及，新指引特別納入相關使用規範，涵蓋專屬帳號、最小權限、人工確認、操作紀錄及緊急停止等安全機制。",
-        "en": "The Taipei City Government released updated guidelines for artificial intelligence use. Recognizing that AI agents can now autonomously plan tasks and operate information systems, the new rules introduce safety controls such as dedicated accounts, minimal permissions, and emergency stops."
+        "zh": "熱門的待辦事項與專案管理應用程式 Things 宣布支援外部人工智慧助理。使用者現在可以直接請偏好的 AI 助理幫忙建立待辦任務、整理專案進度，並管理個人日常行程。",
+        "en": "The popular to-do and project management app Things now works with AI assistants, letting users ask ChatGPT or Claude to create tasks, organize projects, and manage schedules."
       },
-      "url": "https://www.ithome.com.tw/news/181657",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "source": "techcrunch-ai",
+      "published_at": "2026-12-24T15:00:00Z"
+    },
+    {
+      "id": "ithome-2026-12-25-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "美國公布 2026 年網路戰略，將加速超級智慧軍事應用並擴大民間合作",
+        "en": "US releases 2026 cyber strategy to accelerate super intelligence military applications"
+      },
+      "teaser": {
+        "zh": "美國戰爭部公布最新網路戰略，引進民間企業支援網路作戰，從被動防禦轉為主動對抗。",
+        "en": "The US Department of War released its 2026 cyber strategy, pushing for super intelligence deployment and private sector cooperation."
+      },
+      "summary": {
+        "zh": "美國戰爭部公布《2026年網路戰略》非機密摘要，計畫加速超級智慧的軍事應用。同時，該戰略也將引進民間企業直接支援網路作戰，協助美國由被動防禦轉向主動對抗。",
+        "en": "The US Department of War released the non-classified summary of its 2026 cyber strategy, aiming to accelerate super intelligence applications and leverage the private sector for active defense."
+      },
+      "url": "https://www.ithome.com.tw/news/181674",
       "source": "ithome",
-      "published_at": "2026-12-24T04:12:28Z"
+      "published_at": "2026-12-25T01:12:09Z"
     },
     {
       "id": "the-verge-ai-2026-12-25-2",
       "category": "chips-compute",
       "title": {
-        "zh": "為了解決資料中心吃電與土地問題，SpaceX 計畫將伺服器送上太空",
-        "en": "SpaceX plans to launch data centers into orbit to solve terrestrial power challenges"
+        "zh": "SpaceX 計畫將大型資料中心搬到太空中，解決地面算力短缺與用電爭議",
+        "en": "SpaceX plans to build orbital data centers in space to solve earth-bound compute limits"
       },
       "teaser": {
-        "zh": "面對人人都想搶算力卻又嫌資料中心擾民的困境，SpaceX 打算把伺服器直接射入太空中。",
-        "en": "To bypass local opposition and power limits on Earth, SpaceX looks toward putting compute infrastructure in orbit."
+        "zh": "面對地球上人人喊打的資料中心與電力短缺，把伺服器送上軌道會是解方嗎？",
+        "en": "As data centers face heavy local resistance and power crunches, SpaceX looks to orbit as a solution."
       },
       "summary": {
-        "zh": "面對社會大眾普遍排斥在住家附近興建資料中心，但各界對算力的需求卻又不斷飆升，SpaceX 提出了將伺服器送上太空的構想。這項計畫試圖將資料中心直接部署在無人居住的軌道上，藉此解決地球上的用電與土地抗爭問題。",
-        "en": "As public pushback against terrestrial data centers grows alongside soaring demand for compute power, SpaceX is exploring the concept of launching server farms into orbit where no one lives."
+        "zh": "隨著各界對算力需求孔急，地面上的資料中心面臨嚴重的用電與環保抗議。對此，SpaceX 正在規劃將資料中心部署在太空中，試圖透過軌道設施來避開地球上的能源與土地限制。",
+        "en": "To tackle soaring compute demand and local resistance to server farms on Earth, SpaceX is exploring the possibility of launching data centers into orbit."
       },
       "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
       "source": "the-verge-ai",
       "published_at": "2026-12-24T12:00:00Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-25-3",
-      "category": "companies",
-      "title": {
-        "zh": "內部文件顯示 Meta 員工早就知道 AI 答案會把流量從新聞網站吸走",
-        "en": "Internal files show Meta employees knew AI answers might siphon traffic from publishers"
-      },
-      "teaser": {
-        "zh": "在一場版權訴訟的未塗黑法庭文件中，Meta 員工坦承公司享有內容好處卻未與出版商分享利益。",
-        "en": "Unredacted court filings in a copyright lawsuit reveal Meta staff discussing how AI models benefit from publisher content without sharing financial rewards."
-      },
-      "summary": {
-        "zh": "在雜誌社與 Meta 的版權訴訟中，一份未塗黑的法庭文件直接引用了 Meta 員工的內部討論，內容提及 AI 模型對原始新聞網站帶來的流量衝擊。其中一名員工坦言，公司確實從外部內容中獲益，卻沒有把好處分享給內容創作者。",
-        "en": "An unredacted filing in a copyright lawsuit against Meta reveals internal discussions where employees acknowledged that their AI models posed risks to original publishers and profited from external content without sharing financial benefits."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-24T13:08:03Z"
     }
   ]
 }

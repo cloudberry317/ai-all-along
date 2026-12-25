@@ -1,65 +1,50 @@
 {
   "week": "2026-W52",
-  "generated_at": "2026-12-25T06:41:48Z",
+  "generated_at": "2026-12-25T06:52:26Z",
   "items": [
-    {
-      "id": "ithome-2026-12-25-1",
-      "date": "2026-12-25",
-      "category": "models",
-      "title": {
-        "zh": "OpenAI 推出全新文字轉音訊模型，ChatGPT 與 Codex 支援多層次立體聲混音",
-        "en": "OpenAI launches text-to-audio model with multi-layer stereo mixing for ChatGPT and Codex"
-      },
-      "teaser": {
-        "zh": "使用者只要輸入文字指令，就能替影片、遊戲或動畫生成音效、配樂，還能精準指定時間點並混合成立體聲。",
-        "en": "Users can generate sound effects, music, and audio tracks for games and videos simply by typing text prompts."
-      },
-      "url": "https://www.ithome.com.tw/news/181651",
-      "source": "ithome"
-    },
-    {
-      "id": "openai-2026-12-23-1",
-      "date": "2026-12-23",
-      "category": "products",
-      "title": {
-        "zh": "OpenAI 推出全新金融服務專用 ChatGPT，搭載 GPT-6.3 Astra 模型",
-        "en": "OpenAI launches new ChatGPT for Financial Services powered by GPT-6.3 Astra"
-      },
-      "teaser": {
-        "zh": "新版 ChatGPT 針對金融業強化推理與搜尋能力，並加入公司篩選與擴充數據工具。",
-        "en": "The new ChatGPT version strengthens reasoning and search for finance professionals, adding screening tools and expanded data."
-      },
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "source": "openai"
-    },
-    {
-      "id": "openai-2026-12-19-1",
-      "date": "2026-12-19",
-      "category": "products",
-      "title": {
-        "zh": "OpenAI 推出 GPT-Live-1.2，ChatGPT 支援即時視訊對話",
-        "en": "OpenAI Introduces GPT-Live-1.2 with Real-Time Video Chat in ChatGPT"
-      },
-      "teaser": {
-        "zh": "透過手機鏡頭分享周遭畫面，ChatGPT 就能即時邊看邊聊。",
-        "en": "Users can now share live camera feeds with ChatGPT to have real-time, interactive conversations about what it sees."
-      },
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "source": "openai"
-    },
     {
       "id": "the-verge-ai-2026-12-25-1",
       "date": "2026-12-25",
       "category": "products",
       "title": {
-        "zh": "Rabbit R1 推出 OS3 軟體更新，搖身一變成為能自動替使用者操作電腦的作業系統",
+        "zh": "Rabbit R1 推出 OS3 軟體更新，主打能自動執行任務的新版作業系統",
         "en": "Rabbit R1 gets a rebirth with OS3 software overhaul"
       },
       "teaser": {
-        "zh": "這款早期備受批評的 AI 隨身硬體終於迎來重大翻新，將先前在電腦上推出的能自動替使用者操作電腦的軟體功能搬上小螢幕。",
-        "en": "The early AI gadget gets a major software overhaul, bringing agentic operating system features to the handheld device."
+        "zh": "這款早期備受批評的 AI 專用硬體迎來重大更新，導入先前在電腦端上線、能自動執行任務的作業系統。",
+        "en": "Rabbit has updated the R1 with new software it calls a rebirth for the poorly received hardware."
       },
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "the-verge-ai"
+    },
+    {
+      "id": "ithome-2026-12-25-2",
+      "date": "2026-12-25",
+      "category": "products",
+      "title": {
+        "zh": "ChatGPT 與 Codex 新增文字轉音訊功能，可直接生成多層次立體聲配樂",
+        "en": "OpenAI adds text-to-audio generation for multi-track stereo mixing in ChatGPT and Codex"
+      },
+      "teaser": {
+        "zh": "付費用戶現在只要輸入文字指令，就能幫影片、遊戲或動畫產出音效與立體聲配樂。",
+        "en": "OpenAI introduces a text-to-audio model allowing users to generate sound effects and stereo music via text prompts."
+      },
+      "url": "https://www.ithome.com.tw/news/181651",
+      "source": "ithome"
+    },
+    {
+      "id": "the-verge-ai-2026-12-24-1",
+      "date": "2026-12-24",
+      "category": "products",
+      "title": {
+        "zh": "Anthropic 推出全新 Claude 5.6 模型，並實施嚴格的安全限制防止濫用",
+        "en": "Anthropic releases Claude 5.6 models with conservative safeguards against misuse"
+      },
+      "teaser": {
+        "zh": "Anthropic 釋出智慧表現更強的 Claude Opus 5.6 與 Claude Sonnet 5.6，但也同時限制其部分高風險應用。",
+        "en": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 while implementing strict limitations to prevent potential misuse."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "source": "the-verge-ai"
     },
     {
@@ -76,6 +61,21 @@
       },
       "url": "https://www.ithome.com.tw/news/181629",
       "source": "ithome"
+    },
+    {
+      "id": "openai-2026-12-19-1",
+      "date": "2026-12-19",
+      "category": "products",
+      "title": {
+        "zh": "OpenAI 推出 GPT-Live-1.2，ChatGPT 支援即時視訊對話",
+        "en": "OpenAI Introduces GPT-Live-1.2 with Real-Time Video Chat in ChatGPT"
+      },
+      "teaser": {
+        "zh": "透過手機鏡頭分享周遭畫面，ChatGPT 就能即時邊看邊聊。",
+        "en": "Users can now share live camera feeds with ChatGPT to have real-time, interactive conversations about what it sees."
+      },
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "openai"
     }
   ]
 }
