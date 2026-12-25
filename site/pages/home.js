@@ -75,7 +75,7 @@ export async function render(container, ctx) {
       : "";
 
   // 清單窄，中文用「12/19」，標題才放得下
-  const shortDate = (iso) => (lang === "zh" ? String(iso ?? "").slice(5).replace("-", "/") : formatMonthDay(iso, lang));
+  const shortDate = (iso) => (lang === "zh" ? String(iso ?? "").slice(5).split("-").map(Number).join("/") : formatMonthDay(iso, lang));
 
   /** 一塊新聞清單，一列一則：圖示、標題，本週焦點右邊多一個日期。 */
   const newsRowsHtml = (items, { heading = "", withDate = false } = {}) => `
@@ -175,7 +175,7 @@ export async function render(container, ctx) {
       ${picks.length ? `<a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>` : ""}
     </div>
     <div class="home-grid">
-      <div class="home-news">${coverHtml}${othersHtml}</div>
+      ${coverHtml || othersHtml ? `<div class="home-news">${coverHtml}${othersHtml}</div>` : ""}
       ${rankingHtml}
       ${focusHtml}
       ${newAppsHtml || newTermsHtml ? `<section class="home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}

@@ -607,47 +607,6 @@ html:has(.sheet[open]) {
   color: var(--ink-secondary);
 }
 
-/* 一則新聞一塊：圖示和標題 */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: var(--gap);
-}
-
-.tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 160px;
-  padding: 20px;
-}
-
-.tile > .logo {
-  font-size: 34px;
-}
-
-.tile .news-headline {
-  margin-top: auto;
-}
-
-a.tile:hover .news-headline {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* 最後一排沒排滿時，拉寬補滿 */
-@media (max-width: 1000px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tiles .tile:nth-child(odd):last-child {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ---------- 區塊 ---------- */
 .block {
   border-radius: var(--r-lg);
@@ -893,30 +852,6 @@ details[open] > summary .chevron {
 
   .news-headline {
     font-size: 17px;
-  }
-
-  .tile {
-    gap: 10px;
-    min-height: 0;
-    padding: 14px 16px 16px;
-  }
-
-  .tile > .logo {
-    font-size: 26px;
-  }
-
-  .tile .news-headline {
-    margin-top: 0;
-    font-size: 15px;
-  }
-
-  .tiles .tile:nth-child(odd):last-child {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .tiles .tile:nth-child(odd):last-child .news-headline {
-    margin: 0;
   }
 
   /* 篩選列延伸到螢幕邊緣，看得出可以往右滑 */

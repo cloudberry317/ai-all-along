@@ -27,8 +27,8 @@
   align-self: start;
 }
 
-/* 只剩一塊時補滿整排 */
-.home-grid > .home-list:last-child {
+/* 某一塊沒有內容時，最後一排只剩一塊就補滿 */
+.home-grid > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 

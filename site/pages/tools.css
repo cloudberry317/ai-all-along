@@ -157,6 +157,8 @@
   align-items: center;
   gap: 12px;
   min-height: 56px;
+  margin: 0 -8px;
+  padding: 0 8px;
   border-radius: 12px;
   cursor: pointer;
   list-style: none;
@@ -171,7 +173,7 @@
 }
 
 .sheet-app summary:focus-visible {
-  outline-offset: 0;
+  outline-offset: -2px;
 }
 
 .sheet-app-name {
