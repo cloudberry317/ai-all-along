@@ -193,7 +193,7 @@
       "name": "Open Source（開源模型）",
       "what": {
         "zh": "公開讓大家下載的 AI 模型，可以裝在自己的電腦或伺服器上使用。很多只公開模型本身，沒有公開訓練資料，使用限制也不同。",
-        "en": "An AI model you can download and run on your own computer or server. Many share only the model itself, not the training data, and usage limits vary."
+        "en": "An AI model you can download and run on your own computer or server. Many share only the model itself, not the training data, and usage terms vary."
       },
       "who": {
         "zh": "想自己架設 AI、不想把資料傳出去的公司和開發者。",
