@@ -142,6 +142,11 @@ export function formatMonthDay(isoDate, lang = "zh") {
   return lang === "zh" ? `${+m[1]} 月 ${+m[2]} 日` : `${EN_MONTHS[m[1] - 1]} ${+m[2]}`;
 }
 
+/** 清單窄的地方用：「2026-12-19」→「12/19」/「Dec 19」。 */
+export function formatShortDate(isoDate, lang = "zh") {
+  return lang === "zh" ? String(isoDate ?? "").slice(5).split("-").map(Number).join("/") : formatMonthDay(isoDate, lang);
+}
+
 /** 封面用的日期：「12 月 25 日 星期五」/「Friday, Dec 25」。 */
 export function formatCoverDate(isoDate, lang = "zh") {
   const m = typeof isoDate === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate) : null;

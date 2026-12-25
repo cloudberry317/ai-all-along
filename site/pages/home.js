@@ -29,7 +29,7 @@ const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「�
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatMonthDay, catName, splitModelName, thinkingLevel } =
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel } =
     ctx.i18n;
   const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -75,9 +75,6 @@ export async function render(container, ctx) {
       ? `<p class="coming-soon">${esc(t(SHELL_I18N.loadFailed, lang))}</p>`
       : "";
 
-  // 清單窄，中文用「12/19」，標題才放得下
-  const shortDate = (iso) => (lang === "zh" ? String(iso ?? "").slice(5).split("-").map(Number).join("/") : formatMonthDay(iso, lang));
-
   /** 一塊新聞清單，一列一則：圖示、標題，本週焦點右邊多一個日期。 */
   const newsRowsHtml = (items, { heading = "", withDate = false } = {}) => `
       <section class="block home-list">
@@ -88,7 +85,7 @@ export async function render(container, ctx) {
               <a class="home-row" href="#/brief/${encodeURIComponent(item.id || "")}" data-story="${esc(item.id)}" aria-haspopup="dialog">
                 ${ctx.brand.newsIcon(item)}
                 <span class="home-row-title">${title(item.title)}</span>
-                ${withDate ? `<time class="home-row-date" datetime="${esc(item.date)}">${esc(shortDate(item.date))}</time>` : ""}
+                ${withDate ? `<time class="home-row-date" datetime="${esc(item.date)}">${esc(formatShortDate(item.date, lang))}</time>` : ""}
               </a>`
           )
           .join("")}

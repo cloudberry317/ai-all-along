@@ -117,7 +117,7 @@
   color: var(--ink);
 }
 
-/* 產品圖示：一家公司最多 4 個，排成一排；點圖示直接展開那個產品 */
+/* 產品圖示：一家公司最多 4 個，排成一排；點圖示會打開公司頁和那個產品 */
 .app-icons {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -164,134 +164,202 @@
   outline-offset: 2px;
 }
 
-/* 公司視窗：選到的產品一塊、模型一塊 */
-.sheet-block {
-  background: var(--sheet-block);
-  margin-top: 6px;
-  padding: 16px 18px 10px;
+/* 公司頁：大色塊、產品、模型 */
+.company-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 18px;
 }
 
-.sheet-block + .sheet-block {
-  margin-top: 12px;
-}
-
-.sheet-block > .block-title {
-  margin-bottom: 4px;
-}
-
-/* 產品圖示：一家最多 4 個，按了切換下面的產品介紹 */
-.sheet-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  margin: 4px 0 12px;
-}
-
-.sheet-tab {
-  display: flex;
-  flex-direction: column;
+.back-link {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 4px 10px;
-  border: none;
-  border-radius: var(--r-md);
-  background: none;
-  font-size: 13px;
-  line-height: 1.3;
-  text-align: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink-secondary);
 }
 
-.sheet-tab .logo {
-  font-size: 34px;
-}
-
-.sheet-tab:hover {
+.back-link:hover {
   color: var(--ink);
 }
 
-.sheet-tab[aria-selected="true"] {
-  background: var(--band);
-  font-weight: 700;
-  color: var(--ink);
+.back-link .chevron {
+  width: 18px;
+  height: 18px;
+  transform: rotate(90deg);
 }
 
-.sheet-app-head {
+.company-cover {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 30px;
+  border-radius: var(--r-lg);
 }
 
-.sheet-app-head .logo {
+.company-cover h1 {
+  font-family: var(--font-head);
   font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
-.sheet-app-type {
-  font-size: 14px;
+.company-cover .cover-art {
+  flex: none;
+  width: 72px;
+}
+
+/* 產品一個一塊：3 個以下排一排，4 個排兩排 */
+.app-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-tiles[data-count="2"],
+.app-tiles[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-tiles[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 14px 14px;
+  border: none;
+  font: inherit;
+  text-align: start;
+  color: var(--ink);
+}
+
+.app-tiles[data-count="1"] .app-tile {
+  flex-direction: row;
+  align-items: center;
+}
+
+.app-tile .logo {
+  font-size: 36px;
+}
+
+.app-tile-name,
+.app-tile-type {
+  display: block;
+  line-height: 1.35;
+}
+
+.app-tile-name {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.app-tile-type {
+  margin-top: 2px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
-.sheet-app .sheet-desc {
-  margin-top: 10px;
+.app-tile:hover .app-tile-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.sheet-app .pill-link {
-  margin-bottom: 8px;
+.app-tile .new-mark {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.company-models {
+  padding: 18px 20px 12px;
 }
 
 .compare-table tr:last-child > * {
   border-bottom: none;
 }
 
-/* 名稱在左、內容在右，上下對齊 */
+/* 產品的細節視窗：價格和支援平台各一小塊 */
 .sheet-facts {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 6px 20px;
-  margin: 0 0 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 10px;
+  margin: 0 0 22px;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.45;
+}
+
+.sheet-facts > div {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--sheet-block);
 }
 
 .sheet-facts dt {
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
 .sheet-facts dd {
   margin: 0;
+  font-weight: 600;
 }
 
 .sheet .block-title {
   font-size: 16px;
 }
 
-.sheet-updates-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-}
-
+/* 最近更新：左邊日期、右邊最多兩行，點了看官方說明 */
 .sheet-updates {
-  margin: 6px 0 20px;
+  margin: 2px 0 18px;
   padding: 0;
   list-style: none;
 }
 
-.sheet-updates li {
-  padding: 8px 0;
+.update-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 0;
+  border-radius: 10px;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
-.sheet-updates time {
-  display: block;
+.update-row time {
   font-size: 13px;
+  line-height: 22px;
   color: var(--ink-muted);
 }
 
-.sheet-updates a {
+.update-row span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+a.update-row:hover span {
+  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--ink-muted);
   text-underline-offset: 4px;
 }
 
@@ -457,6 +525,30 @@
     padding: 18px 18px 10px;
   }
 
+  .company-page {
+    padding-top: 0;
+  }
+
+  .back-link {
+    margin-top: -6px;
+  }
+
+  .company-cover {
+    padding: 20px 22px;
+  }
+
+  .company-cover h1 {
+    font-size: 28px;
+  }
+
+  .company-cover .cover-art {
+    width: 58px;
+  }
+
+  .company-models {
+    padding: 16px 18px 10px;
+  }
+
   .company-blocks {
     columns: 1;
   }
@@ -473,13 +565,16 @@
     font-size: 12.5px;
   }
 
-  .sheet-tabs {
-    display: flex;
-    gap: 2px;
+  .app-tiles {
+    gap: 8px;
   }
 
-  .sheet-tab {
-    flex: 1 1 auto;
-    font-size: 12px;
+  .app-tile {
+    padding: 14px 10px 12px;
+  }
+
+  .app-tile .new-mark {
+    top: 12px;
+    right: 10px;
   }
 }
