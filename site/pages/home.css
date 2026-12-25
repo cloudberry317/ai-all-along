@@ -210,8 +210,9 @@
   display: flex;
   flex: 1;
   align-items: baseline;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0 12px;
 }
 
 .new-item:hover strong {
