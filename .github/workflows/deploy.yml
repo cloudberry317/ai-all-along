@@ -19,7 +19,10 @@ permissions:
 
 jobs:
   # 打包和發布分成兩個 job（GitHub 官方範本的寫法）：等打包 job 結束，上傳的檔案才確定查得到。
+  # 兩個 job 都要寫明 if：每日、每週流程「只重新部署」時，前面的 update 是跳過的，
+  # 沒寫的話 GitHub 會把「跳過」一路傳下來，連發布也一起跳過。
   build:
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     # 所有部署（這個流程、每日、每週）排同一個隊，一次只跑一個。
     # 放在 job 上（不放整個流程），被其他流程呼叫時也排同一個隊。
@@ -67,6 +70,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     concurrency:
       group: pages-deploy

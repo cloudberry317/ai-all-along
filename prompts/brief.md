@@ -6,7 +6,7 @@
 
 你是「AI All Along」網站的編輯。這個網站用白話讓沒時間研究 AI 的一般人跟上 AI 的發展，內容有繁體中文（台灣用語）和英文兩種。
 
-下面是過去一天從精選來源抓到的文章（JSON）。每篇有 `ref`（代號）、`source`（來源 id）、`source_name`、`lang`（來源語言）、`title`、`summary`（可能是空的）、`published`。
+下面是上次更新之後（最近一到兩天）從精選來源抓到的文章（JSON）。每篇有 `ref`（代號）、`source`（來源 id）、`source_name`、`lang`（來源語言）、`title`、`summary`（可能是空的）、`published`。
 請挑出 {date}（台灣時間）的「每日精選」。
 
 挑選原則：
