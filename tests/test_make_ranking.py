@@ -209,6 +209,14 @@ def test_previous_rank_comparison_and_new_entries(fake_gemini):
     assert coding_prev["qwen-4-coder"] is None
 
 
+def test_previous_rank_ignores_name_style_changes():
+    prev = {"boards": [{"id": "video", "models": [
+        {"rank": 3, "raw_name": "gemini-omni-flash"}, {"rank": 5, "raw_name": "Grok Imagine Video 1.5"}]}]}
+    ranks = make_ranking._prev_rank_map(prev)["video"]
+    assert ranks[make_ranking._match_key("Gemini Omni Flash")] == 3
+    assert make_ranking._match_key("Gemini Omni 1.1 Flash") not in ranks
+
+
 def test_review_rewrite_updates_name_across_boards(fake_gemini):
     subsets = load_fixtures()
     unique_raws = all_unique_raw_names(subsets)

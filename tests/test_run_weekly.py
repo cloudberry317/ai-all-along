@@ -167,3 +167,60 @@ def test_highlights_skipped_and_rest_failing_returns_error(monkeypatch, tmp_path
     # 沒有每日精選 → 本週焦點略過（不算失敗），其他三步都失敗 → 一塊都沒寫入
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)
     assert code == run_weekly.EXIT_ERROR
+
+
+def test_rerun_in_the_same_week_still_compares_with_last_week(fake_gemini, tmp_path):
+    week_ago = NOW - dt.timedelta(days=7)
+    run_weekly.run_weekly(tmp_path, week_ago, ranking_loader=LOADER)
+    # 上週檔案裡把聊天前兩名對調，這週就會有升降
+    path = tmp_path / "ranking" / "2026-W50.json"
+    last = json.loads(path.read_text(encoding="utf-8"))
+    first, second = last["boards"][0]["models"][:2]
+    first["raw_name"], second["raw_name"] = second["raw_name"], first["raw_name"]
+    path.write_text(json.dumps(last), encoding="utf-8")
+
+    for _ in range(2):  # 第二次是同一週重跑
+        assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER) == run_weekly.EXIT_OK
+        chat = valid("ranking", tmp_path / "ranking" / "latest.json")["boards"][0]["models"]
+        assert [m["previous_rank"] for m in chat[:2]] == [2, 1]
+
+
+def test_rerun_in_the_same_week_keeps_new_marks(fake_gemini, tmp_path):
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    for kind, pick in (("tools", lambda d: d["companies"][0]["apps"][0]), ("terms", lambda d: d["terms"][-1])):
+        path = tmp_path / kind / "latest.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        pick(data)["is_new"] = True
+        marked = pick(data)["id"]
+        path.write_text(json.dumps(data), encoding="utf-8")
+        run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+        data = valid(kind, path)
+        items = data["terms"] if kind == "terms" else run_weekly._apps(data)
+        assert [i["id"] for i in items if i["is_new"]] == [marked]
+        if kind == "terms":
+            assert items[0]["id"] == marked  # 新的排最前面
+    # 下一週就不再是新的
+    run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=7), ranking_loader=LOADER)
+    assert not any(t["is_new"] for t in valid("terms", tmp_path / "terms" / "latest.json")["terms"])
+
+
+def test_only_missing_redoes_just_the_failed_parts(fake_gemini, monkeypatch, tmp_path):
+    write_brief(tmp_path, "2026-12-13", ["a-1", "a-2", "a-3"])
+
+    def broken(subset):
+        raise make_ranking.RankingError("Arena 資料異常")
+
+    assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken) == run_weekly.EXIT_PARTIAL
+    before = {k: (tmp_path / k / "latest.json").read_text(encoding="utf-8") for k in ("highlights", "terms")}
+    later = NOW + dt.timedelta(hours=1)
+    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=LOADER, only_missing=True) == run_weekly.EXIT_OK
+    for kind, content in before.items():
+        assert (tmp_path / kind / "latest.json").read_text(encoding="utf-8") == content
+    # 補上排行後，各家 AI 也跟著更新
+    assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
+
+    fake_gemini.clear()
+    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_OK
+    assert fake_gemini == []  # 都寫好了，什麼都不做
+    next_week = NOW + dt.timedelta(days=7)
+    assert run_weekly.run_weekly(tmp_path, next_week, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_PARTIAL

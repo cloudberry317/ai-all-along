@@ -49,7 +49,7 @@ companies:
   - id: microsoft
     brand: Copilot
     company: Microsoft
-    arena_org: [Microsoft]
+    arena_org: [Microsoft, microsoft-ai]  # Arena 實際寫 microsoft-ai（2026-12-25 對照資料）
     apps:
       - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop]}
       - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [desktop, web], compare: true}

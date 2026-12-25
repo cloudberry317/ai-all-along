@@ -1,5 +1,4 @@
 """scripts/make_tools.py 的單元測試：不連網，Gemini 用假的回覆。"""
-import copy
 import datetime as dt
 import json
 import pathlib
@@ -12,7 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import make_tools  # noqa: E402
-from lib import gemini, review  # noqa: E402
+from lib import gemini  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 13, 23, 40, tzinfo=dt.timezone.utc)  # 台灣 12-14
 SCHEMA = json.loads((ROOT / "schemas" / "tools.schema.json").read_text(encoding="utf-8"))
@@ -95,7 +94,7 @@ def test_pick_models_caps_at_five_sorted_by_best_rank():
     assert [m["name"] for m in models] == [f"Model {i}" for i in range(1, 6)]
 
 
-def test_first_run_starts_from_seed_and_only_writes_models(fake_gemini, tmp_path):
+def test_first_run_starts_from_seed_without_gemini(fake_gemini, tmp_path):
     data = make_tools.make_tools(
         make_tools.load_tool_list(TOOLS_YAML),
         ranking=SAMPLE_RANKING, prev=tmp_path / "missing.json", seed_path=SEED_PATH, now=NOW,
@@ -106,13 +105,10 @@ def test_first_run_starts_from_seed_and_only_writes_models(fake_gemini, tmp_path
     # 產品文字照抄起始內容，都不是新的
     for c in seed["companies"]:
         assert company(data, c["id"])["apps"] == c["apps"]
-    # 只為模型寫文字：一次撰寫 + 一次審查
-    assert len(fake_gemini) == 2
-    asked = _ids_in(fake_gemini[0])
-    assert asked and all(i.startswith("model:") for i in asked)
+    assert fake_gemini == []  # 模型介紹由程式寫，不呼叫 Gemini
     anthropic = company(data, "anthropic")
     assert [m["id"] for m in anthropic["models"]] == ["claude-opus-5-5", "claude-sonnet-5-5"]
-    assert anthropic["models"][0]["blurb"] == text("model:claude-opus-5-5")
+    assert anthropic["models"][0]["blurb"]["zh"].startswith("Anthropic 的模型，最擅長")
     assert company(data, "perplexity")["models"] == []
     google = company(data, "google")
     assert [m["name"] for m in google["models"]][:2] == ["Veo 4", "Gemini 4 Neon"]  # 影片 #1 比聊天 #2 好
@@ -183,33 +179,53 @@ def test_gemini_judges_no_major_update_keeps_old_text(monkeypatch):
     assert company(data, "anthropic")["apps"] == company(seed, "anthropic")["apps"]
 
 
-def test_gemini_error_keeps_old_text_and_skips_new_models(monkeypatch):
+def test_gemini_error_keeps_old_text_and_still_lists_models(monkeypatch):
     def boom(prompt, **kw):
         raise gemini.QuotaExhaustedError("daily quota")
     monkeypatch.setattr(gemini, "generate_json", boom)
+    briefs = [{"id": "x", "title": {"zh": "ChatGPT 改版", "en": "ChatGPT update"}}]
     data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=SAMPLE_RANKING,
-                                 prev=None, seed_path=SEED_PATH, now=NOW)
+                                 prev=None, seed_path=SEED_PATH, briefs=briefs, now=NOW)
     validate_schema(data)
-    assert all(c["models"] == [] for c in data["companies"])
-    assert len(company(data, "openai")["apps"]) == 3
-
-
-def test_review_drops_failed_new_model(monkeypatch, fake_gemini):
-    def fake_review(items, **kw):
-        res = review.ReviewResult()
-        for i in items:
-            if i["id"] == "model:grok-5":
-                res.dropped.append({"id": i["id"], "reasons": ["誇大"]})
-            else:
-                res.items.append(copy.deepcopy(i))
-        return res
-
-    monkeypatch.setattr(review, "review_items", fake_review)
-    data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=SAMPLE_RANKING,
-                                 prev=None, seed_path=SEED_PATH, now=NOW)
-    validate_schema(data)
-    assert "grok-5" not in [m["id"] for m in company(data, "xai")["models"]]
+    seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     assert company(data, "openai")["models"]
+    assert company(data, "openai")["apps"] == company(seed, "openai")["apps"]
+
+
+def test_model_blurb_only_says_what_the_rankings_show():
+    ranks = [{"board": "chat", "rank": 6}, {"board": "agents", "rank": 1}, {"board": "coding", "rank": 3}]
+    assert make_tools.model_blurb("Anthropic", ranks) == {
+        "zh": "Anthropic 的模型，最擅長自己一步步完成工作，也擅長做網頁和小 App、聊天和回答問題。",
+        "en": "A model from Anthropic, strongest at finishing multi-step tasks on its own; "
+              "also good at building web pages and small apps and chatting and answering questions.",
+    }
+    assert make_tools.model_blurb("Meta", [{"board": "video", "rank": 1}]) == {
+        "zh": "Meta 的模型，最擅長用文字產生影片。", "en": "A model from Meta, strongest at making videos from text."}
+
+
+def test_old_ai_written_model_blurbs_are_replaced(fake_gemini):
+    prev = {"companies": [{"id": "anthropic", "apps": [], "models": [{
+        "id": "claude-fable-5-2", "name": "Claude Fable 5.2",
+        "blurb": {"zh": "擅長敘事與創意寫作", "en": "Creative storyteller"},
+        "ranks": [{"board": "agents", "rank": 1}]}]}]}
+    for ranking in (None, {"boards": [board("agents", [(1, "Claude Fable 5.2 (Max)", "anthropic")])]}):
+        data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=ranking, prev=prev,
+                                     seed_path=SEED_PATH, now=NOW)
+        assert company(data, "anthropic")["models"][0]["blurb"]["zh"] == "Anthropic 的模型，最擅長自己一步步完成工作。"
+
+
+def test_microsoft_models_use_arena_org_name(fake_gemini):
+    ranking = {"boards": [board("images", [(5, "MAI-Image 2.7", "microsoft-ai")])]}
+    data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=ranking, prev=None,
+                                 seed_path=SEED_PATH, now=NOW)
+    assert [m["name"] for m in company(data, "microsoft")["models"]] == ["MAI-Image 2.7"]
+
+
+def test_review_sees_the_news_behind_an_update(fake_gemini):
+    briefs = [{"id": "x", "title": {"zh": "NotebookLM 推出影片摘要", "en": "NotebookLM adds video overviews"}}]
+    make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=None, prev=None,
+                          seed_path=SEED_PATH, briefs=briefs, now=NOW)
+    assert "NotebookLM adds video overviews" in fake_gemini[1]  # 第二次呼叫是內容審查
 
 
 def test_ranking_missing_keeps_previous_models(fake_gemini):

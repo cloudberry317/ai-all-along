@@ -9,6 +9,7 @@
   images (`text_to_image`)、video (`text_to_video`)。
 - 只取 `overall` 總榜類別（沒有 `category` 欄位或只有單一總榜類別時直接取該總榜），檢查必要欄位後取前 10 名。
 - 與上一週排行依同張排行與 `raw_name` 比對名次，填入 `previous_rank`（新上榜為 `null`）。
+  Arena 有時會改名稱的寫法（例如 `gemini-omni-flash` → `Gemini Omni Flash`），比對時不分大小寫、空格和連字號。
 - 收集所有上榜不重複的 `raw_name`，用一次 Gemini 呼叫整理成好懂的顯示名稱 `name`
   （模式或思考程度放括號、保留英文原樣不翻譯），再經 `lib.review.review_items` 做內容審查。
 - 週次用台灣時間（UTC+8）的 ISO 週（`YYYY-Www`），`generated_at` 用 UTC ISO 8601。
@@ -244,6 +245,11 @@ def _process_board(board: dict, raw_rows: Iterable[Mapping[str, Any]]) -> tuple[
     return published, top
 
 
+def _match_key(raw_name: str) -> str:
+    """比對上週名次用：大小寫、空格、底線、連字號的差別不算不同模型。"""
+    return re.sub(r"[\s_-]+", "-", raw_name.strip().casefold())
+
+
 def _prev_rank_map(prev_ranking: dict | None) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = {}
     if not isinstance(prev_ranking, dict):
@@ -267,7 +273,7 @@ def _prev_rank_map(prev_ranking: dict | None) -> dict[str, dict[str, int]]:
                 and not isinstance(rank, bool)
                 and rank >= 1
             ):
-                ranks[raw] = rank
+                ranks.setdefault(_match_key(raw), rank)
         out[board_id] = ranks
     return out
 
@@ -399,7 +405,7 @@ def make_ranking(
                 "raw_name": raw,
                 "organization": m["organization"],
                 "rating": m["rating"],
-                "previous_rank": board_prev.get(raw),
+                "previous_rank": board_prev.get(_match_key(raw)),
             })
         boards_out.append({
             "id": board_id,
