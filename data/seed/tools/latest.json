@@ -40,8 +40,10 @@
           "type": "coding",
           "pricing": "paid",
           "platforms": [
-            "terminal",
-            "desktop"
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
           ],
           "url": "https://claude.com/product/claude-code",
           "blurb": {
@@ -101,7 +103,9 @@
           "type": "coding",
           "pricing": "free",
           "platforms": [
-            "desktop"
+            "mobile",
+            "desktop",
+            "terminal"
           ],
           "url": "https://antigravity.google/",
           "blurb": {
@@ -187,9 +191,10 @@
           "type": "coding",
           "pricing": "free",
           "platforms": [
-            "terminal",
             "web",
-            "desktop"
+            "mobile",
+            "desktop",
+            "terminal"
           ],
           "url": "https://openai.com/codex/",
           "blurb": {
@@ -249,6 +254,7 @@
           "type": "assistant",
           "pricing": "free",
           "platforms": [
+            "web",
             "mobile",
             "desktop"
           ],
@@ -274,7 +280,7 @@
     {
       "id": "xai",
       "brand": "Grok",
-      "company": "xAI",
+      "company": "SpaceXSI (xAI)",
       "models": [],
       "apps": [
         {
@@ -345,7 +351,7 @@
             "mobile",
             "desktop"
           ],
-          "url": "https://copilot.microsoft.com/",
+          "url": "https://copilot.com/",
           "blurb": {
             "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
             "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
@@ -358,8 +364,10 @@
           "type": "coding",
           "pricing": "free",
           "platforms": [
+            "web",
+            "mobile",
             "desktop",
-            "web"
+            "terminal"
           ],
           "url": "https://github.com/features/copilot",
           "blurb": {
@@ -393,7 +401,8 @@
           "pricing": "free",
           "platforms": [
             "web",
-            "mobile"
+            "mobile",
+            "desktop"
           ],
           "url": "https://www.perplexity.ai/",
           "blurb": {

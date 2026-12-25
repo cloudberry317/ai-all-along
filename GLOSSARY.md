@@ -113,6 +113,14 @@ _Avoid_: 工具清單、Tool List
 **術語清單 (Term List)**:
 放在 repo 裡、決定 **名詞解釋** 要解釋哪些名詞的名單（`config/terms.yaml`）。
 
+**最近更新 (Recent Updates)**:
+**公司與產品** 頁裡，每個 **產品** 最新的 1–3 個新功能或重要變動，附日期和官方連結（`config/app-updates.yaml`）。
+_Avoid_: 更新鍵（那是重新抓網站內容的按鈕）、更新紀錄、changelog
+
+**產品更新檢查 (Product Update Check)**:
+每 3 天查一次各 **產品** 的官方更新頁；有變動時通知擁有者，由擁有者決定要不要放上網站。
+_Avoid_: 每週更新（那是產生網站內容的排程）
+
 **產品提議 (App Proposal)**:
 AI 每週從 **每日精選** 找到新 **產品** 後，在 GitHub issue 裡建議加入 **公司與產品清單**；擁有者勾選後才開 PR。
 _Avoid_: 工具提議、Tool Proposal

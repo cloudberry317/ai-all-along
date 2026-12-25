@@ -1,0 +1,76 @@
+"""scripts/apply_tool_list.py 的單元測試。"""
+import json
+import pathlib
+import sys
+
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import apply_tool_list  # noqa: E402
+
+SEED = ROOT / "data" / "seed" / "tools" / "latest.json"
+LIST = yaml.safe_load((ROOT / "config" / "tools.yaml").read_text(encoding="utf-8"))["companies"]
+
+
+def app(aid, **extra):
+    return {"id": aid, "name": "Old", "type": "chat", "pricing": "paid", "platforms": ["web"],
+            "blurb": {"zh": "介紹", "en": "Intro"}, "is_new": False, **extra}
+
+
+def cfg(aid):
+    return {"id": aid, "name": "New", "type": "coding", "pricing": "free", "platforms": ["web", "mobile"],
+            "url": "https://example.com/"}
+
+
+def update(date):
+    return {"date": date, "title": {"zh": date, "en": date}, "url": "https://example.com/news"}
+
+
+def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
+    compare = {"best_for": {"zh": "人", "en": "p"}, "highlight": {"zh": "色", "en": "h"}}
+    data = {"generated_at": "2026-12-25T00:00:00Z", "companies": [
+        {"id": "co", "brand": "B", "company": "Old Co", "models": [{"id": "m"}],
+         "apps": [app("one", compare=compare, updates=[update("2026-01-01")]), app("two", compare=compare)]}]}
+    companies = [{"id": "co", "brand": "B", "company": "New Co", "apps": [{**cfg("one"), "compare": True}, cfg("two"), cfg("three")]}]
+    out = apply_tool_list.apply(data, companies, {"one": [update("2026-12-01"), update("2026-12-20")]})
+
+    assert out["generated_at"] == data["generated_at"]
+    company = out["companies"][0]
+    assert company["company"] == "New Co"
+    assert company["models"] == [{"id": "m"}]
+    one, two = company["apps"]  # three 還沒有介紹，等每週更新
+    assert (one["name"], one["pricing"], one["platforms"]) == ("New", "free", ["web", "mobile"])
+    assert one["blurb"] == {"zh": "介紹", "en": "Intro"} and one["compare"] == compare
+    assert [u["date"] for u in one["updates"]] == ["2026-12-20", "2026-12-01"]
+    assert "updates" not in two and "compare" not in two
+
+
+def test_removed_companies_and_apps_disappear():
+    data = {"generated_at": "x", "companies": [
+        {"id": "gone", "brand": "G", "company": "G", "models": [], "apps": [app("g")]},
+        {"id": "co", "brand": "B", "company": "C", "models": [], "apps": [app("one"), app("old")]}]}
+    out = apply_tool_list.apply(data, [{"id": "co", "brand": "B", "company": "C", "apps": [cfg("one")]}], {})
+    assert [c["id"] for c in out["companies"]] == ["co"]
+    assert [a["id"] for a in out["companies"][0]["apps"]] == ["one"]
+
+
+def test_real_config_applies_to_seed_and_passes_schema(tmp_path):
+    path = tmp_path / "latest.json"
+    path.write_text(SEED.read_text(encoding="utf-8"), encoding="utf-8")
+    assert apply_tool_list.main([str(path)]) == 0
+    assert '"updates"' in path.read_text(encoding="utf-8")
+
+
+def test_invalid_result_leaves_file_untouched(tmp_path):
+    path = tmp_path / "latest.json"
+    broken = json.dumps({"generated_at": "not a time", "companies": []})
+    path.write_text(broken, encoding="utf-8")
+    assert apply_tool_list.main([str(path)]) == 1
+    assert path.read_text(encoding="utf-8") == broken
+
+
+def test_updates_only_name_listed_apps():
+    listed = {a["id"] for c in LIST for a in c.get("apps") or []}
+    updates = yaml.safe_load((ROOT / "config" / "app-updates.yaml").read_text(encoding="utf-8"))["updates"]
+    assert set(updates) <= listed

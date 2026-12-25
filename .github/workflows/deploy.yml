@@ -8,7 +8,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "scripts/apply_tool_list.py", "schemas/tools.schema.json"]
   workflow_dispatch:
   workflow_call:
 
@@ -63,6 +63,18 @@ jobs:
           if [ ! -f _site/index.html ]; then
             echo '<!doctype html><meta charset="utf-8"><title>AI All Along</title><p>AI All Along 準備中。</p>' > _site/index.html
           fi
+      # 擁有者確認過的產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等每週更新。
+      # 失敗時不擋部署：網站照常發布每日內容，產品資料先用 content 分支的（沒有「最近更新」，更正也還沒套上）。
+      - uses: actions/setup-python@v5
+        continue-on-error: true
+        with:
+          python-version: "3.12"
+      - name: Apply the confirmed app facts and recent updates
+        if: ${{ hashFiles('_site/data/tools/latest.json') != '' }}
+        continue-on-error: true
+        run: |
+          pip install -q PyYAML==6.0.2 jsonschema==4.23.0
+          python scripts/apply_tool_list.py _site/data/tools/latest.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

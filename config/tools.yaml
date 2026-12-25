@@ -5,6 +5,7 @@
 # url（官網連結）：產品的官方網頁，只填 https 開頭的官方網址；網站的官網按鈕用它（2026-12-25 擁有者決定加上）。
 # 2026-12-25 擁有者同意：拿掉已停止服務的 Sora、Gemini 補上電腦程式、Codex 改成可免費用。
 # 產品改名時 name 寫成「新名稱 (舊名稱)」，id 不變，介紹文字才會沿用（NotebookLM 2026-07 改名 Gemini Notebook）。
+# 「最近更新」在 config/app-updates.yaml。改了這兩個檔案，merge 後會自動重新部署上線。
 # arena_org：Arena 資料的 organization 欄位寫法；實作時對照資料確認。
 companies:
   - id: anthropic
@@ -13,14 +14,14 @@ companies:
     arena_org: [Anthropic]
     apps:
       - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://claude.ai/", compare: true}
-      - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [terminal, desktop], url: "https://claude.com/product/claude-code", compare: true}
+      - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [web, mobile, desktop, terminal], url: "https://claude.com/product/claude-code", compare: true}
   - id: google
     brand: Gemini
     company: Google
     arena_org: [Google]
     apps:
       - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://gemini.google.com/", compare: true}
-      - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [desktop], url: "https://antigravity.google/", compare: true}
+      - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [mobile, desktop, terminal], url: "https://antigravity.google/", compare: true}
       - {id: notebooklm, name: Gemini Notebook (NotebookLM), type: research, pricing: free, platforms: [web, mobile], url: "https://notebooklm.google.com/", compare: true}
   - id: openai
     brand: ChatGPT
@@ -28,17 +29,17 @@ companies:
     arena_org: [OpenAI]
     apps:
       - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://chatgpt.com/", compare: true}
-      - {id: codex, name: Codex, type: coding, pricing: free, platforms: [terminal, web, desktop], url: "https://openai.com/codex/", compare: true}
+      - {id: codex, name: Codex, type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://openai.com/codex/", compare: true}
   - id: meta
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
     apps:
       - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/", compare: true}
-      - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [mobile, desktop], url: "https://muse.ai/", compare: true}
+      - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [web, mobile, desktop], url: "https://muse.ai/", compare: true}
   - id: xai
     brand: Grok
-    company: xAI
+    company: SpaceXSI (xAI)
     arena_org: [xAI]
     apps:
       - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], url: "https://grok.com/", compare: true}
@@ -53,11 +54,11 @@ companies:
     company: Microsoft
     arena_org: [Microsoft, microsoft-ai]  # Arena 實際寫 microsoft-ai（2026-12-25 對照資料）
     apps:
-      - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop], url: "https://copilot.microsoft.com/"}
-      - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [desktop, web], url: "https://github.com/features/copilot", compare: true}
+      - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop], url: "https://copilot.com/"}
+      - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://github.com/features/copilot", compare: true}
   - id: perplexity
     brand: Perplexity
     company: Perplexity
     arena_org: [Perplexity]
     apps:
-      - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile], url: "https://www.perplexity.ai/", compare: true}
+      - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile, desktop], url: "https://www.perplexity.ai/", compare: true}

@@ -22,6 +22,7 @@ RULES = [
     ("data/seed/terms/*.json", "terms"),
     ("config/sources.yaml", "sources"),
     ("config/tools.yaml", "tool-list"),
+    ("config/app-updates.yaml", "app-updates"),
     ("config/terms.yaml", "term-list"),
 ]
 
