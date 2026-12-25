@@ -104,8 +104,8 @@ export const SOURCE_NAMES = {
 export const ARENA_SOURCE = {
   url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   attribution: {
-    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0",
-    en: "Source: Arena (lmarena.ai), CC BY 4.0",
+    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0。同一模型只取思考程度最高的一筆，名次由本站重新排列",
+    en: "Source: Arena (lmarena.ai), CC BY 4.0. Each model is listed once at its highest thinking level, and ranks are renumbered",
   },
 };
 
