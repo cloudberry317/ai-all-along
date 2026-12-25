@@ -258,32 +258,34 @@ export async function render(container, ctx) {
       </li>`;
   };
 
-  const renderModelsColumnHtml = () => {
-    const modelCompanies = companies.filter(
-      (c) => Array.isArray(c.models) && c.models.length > 0
-    );
+  const appIconsHtml = (c) => {
+    const apps = (c.apps || []).filter(Boolean);
+    return apps.length
+      ? `<ul class="app-icons">${apps
+          .map(
+            (a) =>
+              `<li>${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span></li>`
+          )
+          .join("")}</ul>`
+      : "";
+  };
 
-    if (modelCompanies.length === 0) {
-      return `<p class="sec-meta">${esc(copy.noModels)}</p>`;
-    }
-
-    return `<div class="company-blocks">${modelCompanies
+  /** 一家公司一塊：公司名、產品圖示、主要的語言模型。其他的點開看。 */
+  const renderModelsColumnHtml = () =>
+    `<div class="company-blocks">${companies
       .map((c) => {
-        const [languageRows, ...mediaRows] = MODEL_KINDS.map((kind) =>
-          currentModels(c.models, kind)
-            .slice(0, MODELS_SHOWN[kind])
-            .map((m) => modelHtml(m, kind === "language" ? "" : copy.modelKinds[kind]))
-            .join("")
-        );
-        const lists = [languageRows, mediaRows.join("")].filter(Boolean);
+        const rows = currentModels(c.models || [], "language")
+          .slice(0, MODELS_SHOWN.language)
+          .map((m) => modelHtml(m))
+          .join("");
         return `
           <section class="block company-block" id="maker-models-${esc(c.id)}">
-            <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<button type="button" class="company-open" data-maker-id="${esc(c.id)}" aria-haspopup="dialog">${brandHtml(c)}<span class="sr-only"> ${esc(copy.allModels)}</span></button>${CHEVRON}</h3>
-            ${lists.map((rows) => `<ul class="model-list">${rows}</ul>`).join("")}
+            <h2 class="company-title"><button type="button" class="company-open" data-maker-id="${esc(c.id)}" aria-haspopup="dialog">${esc(c.company)}</button>${CHEVRON}</h2>
+            ${appIconsHtml(c)}
+            ${rows ? `<ul class="model-list">${rows}</ul>` : ""}
           </section>`;
       })
       .join("")}</div>`;
-  };
 
   const renderAppsListHtml = () => {
     const entries = companies.flatMap((c) =>
@@ -314,7 +316,7 @@ export async function render(container, ctx) {
         ${logo}
         <div>
           <h2 class="sheet-title" id="app-sheet-title">${esc(title)}</h2>
-          <p class="sheet-company">${esc(company)}</p>
+          ${company ? `<p class="sheet-company">${esc(company)}</p>` : ""}
         </div>
         <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(copy.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>`;
@@ -322,11 +324,21 @@ export async function render(container, ctx) {
   /** 點公司後打開的細節：全部的現行模型依種類分組，被取代的放在最後的「前一代」。 */
   const makerSheetHtml = (c) => {
     const groups = [
-      ...MODEL_KINDS.map((kind) => [copy.modelKinds[kind], currentModels(c.models, kind)]),
-      [copy.previousModels, sortModels(c.models).filter((m) => m.previous === true)],
+      ...MODEL_KINDS.map((kind) => [`${copy.modelKinds[kind]}${lang === "zh" ? "模型" : " models"}`, currentModels(c.models || [], kind)]),
+      [copy.previousModels, sortModels(c.models || []).filter((m) => m.previous === true)],
     ];
+    const apps = (c.apps || []).filter(Boolean);
     return `
-      ${sheetHeadHtml(logoSvg(organizationInfo(c.id).logo, c.brand), copy.modelsBy(c.brand), c.company)}
+      ${sheetHeadHtml("", c.company, "")}
+      ${apps
+        .map(
+          (a, i) => `
+      <details class="sheet-app"${i === 0 && false ? " open" : ""}>
+        <summary>${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="sheet-app-name">${esc(a.name)}</span><span class="sheet-app-type">${esc(appTypeName(a.type, lang))}</span>${CHEVRON}</summary>
+        ${appBodyHtml(a)}
+      </details>`
+        )
+        .join("")}
       ${groups
         .filter(([, models]) => models.length > 0)
         .map(
@@ -338,7 +350,7 @@ export async function render(container, ctx) {
   };
 
   /** 點產品後從下方打開的細節。 */
-  const appSheetHtml = ({ company: c, app: a }) => {
+  const appBodyHtml = (a) => {
     const updates = Array.isArray(a.updates) ? a.updates.filter((u) => t(u?.title, lang)) : [];
     const updateHtml = (u) => {
       const url = sanitizeHttpUrl(u.url);
@@ -348,11 +360,9 @@ export async function render(container, ctx) {
       }</li>`;
     };
     return `
-      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), a.name, c.company)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
       <dl class="sheet-facts">
         ${[
-          [copy.appType, appTypeName(a.type, lang)],
           [copy.compareRows.pricing, pricingName(a.pricing, lang)],
           [copy.compareRows.platforms, platformsText(a.platforms, lang)],
         ]
@@ -466,40 +476,7 @@ export async function render(container, ctx) {
     `;
   };
 
-  const renderOverviewHtml = () => {
-    const filterButtonsHtml = [
-      `<button type="button" class="filter-btn${activeAppType === "all" ? " active" : ""}" role="tab" aria-selected="${activeAppType === "all" ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="all">${esc(copy.allTypes)}</button>`,
-      ...usedTypes.map((a) => {
-        const isActive = activeAppType === a.id;
-        return `<button type="button" class="filter-btn${isActive ? " active" : ""}" role="tab" aria-selected="${isActive ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="${esc(a.id)}">${esc(a[lang])}</button>`;
-      }),
-    ].join("");
-
-    return `
-      <div class="makers-split">
-        <section class="makers-col${activeMobTab !== "models" ? " mob-hidden" : ""}" aria-label="${esc(copy.models)}">
-          <div class="makers-col-head">
-            <h2 class="makers-col-title">${esc(copy.models)}</h2>
-          </div>
-          <div class="makers-col-scroll" data-keep-scroll="models" tabindex="0" role="region" aria-label="${esc(copy.modelsListAria)}">
-            ${renderModelsColumnHtml()}
-          </div>
-        </section>
-
-        <section class="makers-col${activeMobTab !== "apps" ? " mob-hidden" : ""}" aria-label="${esc(copy.apps)}">
-          <div class="makers-col-head">
-            <h2 class="makers-col-title">${esc(copy.apps)}</h2>
-          </div>
-          <div class="filter-bar makers-col-filter" data-keep-scroll="app-types" role="tablist" aria-label="${esc(copy.filterAria)}">
-            ${filterButtonsHtml}
-          </div>
-          <div class="makers-col-scroll" data-keep-scroll="apps" id="makers-apps-scroll" tabindex="0" role="region" aria-label="${esc(copy.appsListAria)}">
-            ${renderAppsListHtml()}
-          </div>
-        </section>
-      </div>
-    `;
-  };
+  const renderOverviewHtml = () => renderModelsColumnHtml();
 
   const renderBodyHtml = () =>
     activeView === "compare" ? renderCompareHtml() : renderOverviewHtml();
@@ -507,18 +484,11 @@ export async function render(container, ctx) {
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
-      ${weekHtml}
     </div>
 
     <div class="board-tabs makers-tabs-desk" role="tablist" aria-label="${esc(copy.viewTabsAria)}">
-      <button type="button" role="tab" aria-selected="${activeView === "overview" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeView === "overview" ? " active" : ""}" data-makers-desk="overview">${esc(copy.overview)}</button>
+      <button type="button" role="tab" aria-selected="${activeView === "overview" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeView === "overview" ? " active" : ""}" data-makers-desk="overview">${lang === "zh" ? "公司" : "Companies"}</button>
       <button type="button" role="tab" aria-selected="${activeView === "compare" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeView === "compare" ? " active" : ""}" data-makers-desk="compare">${esc(copy.compare)}</button>
-    </div>
-
-    <div class="board-tabs makers-tabs-mob" role="tablist" aria-label="${esc(copy.viewTabsAria)}">
-      <button type="button" role="tab" aria-selected="${activeMobTab === "models" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeMobTab === "models" ? " active" : ""}" data-makers-mob="models">${esc(copy.models)}</button>
-      <button type="button" role="tab" aria-selected="${activeMobTab === "apps" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeMobTab === "apps" ? " active" : ""}" data-makers-mob="apps">${esc(copy.apps)}</button>
-      <button type="button" role="tab" aria-selected="${activeMobTab === "compare" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeMobTab === "compare" ? " active" : ""}" data-makers-mob="compare">${esc(copy.compare)}</button>
     </div>
 
     <div id="makers-panel">
@@ -537,11 +507,11 @@ export async function render(container, ctx) {
   });
   const itemHtml = ({ kind, id }) => {
     if (kind === "maker") {
-      const maker = companies.find((c) => c.id === id && c.models?.length);
+      const maker = companies.find((c) => c.id === id);
       return maker ? makerSheetHtml(maker) : "";
     }
     const company = companies.find((c) => c.apps?.some((a) => a?.id === id));
-    return company ? appSheetHtml({ company, app: company.apps.find((a) => a?.id === id) }) : "";
+    return company ? makerSheetHtml(company) : "";
   };
   const openSheet = (item, scrollTop = 0) => {
     const html = itemHtml(item);

@@ -125,17 +125,18 @@ export async function render(container, ctx) {
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<p class="rank-lead">${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}${models.some((m) => modelApps(splitModelName(m.name).base, lang)) ? `${lang === "zh" ? "" : " "}${esc(copy.leadApps)}` : ""}</p>
-             <ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
+          : `<ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
       }
       <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
+          <p>${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}${models.some((m) => modelApps(splitModelName(m.name).base, lang)) ? `${lang === "zh" ? "" : " "}${esc(copy.leadApps)}` : ""}</p>
           ${[...notes, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
           ${published ? `<p>${esc(published)}</p>` : ""}
+          <p>${esc(t(ARENA_SOURCE.attribution, lang).split(/。|\. /).slice(1).join(". "))}</p>
         </div>
       </details>
-      <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
+      <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang).split(/。|\. /)[0])}</a></p>
     `;
   };
 
@@ -149,7 +150,6 @@ export async function render(container, ctx) {
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
-      ${ranking.week ? `<span class="page-date">${esc(formatWeek(ranking.week, lang))}</span>` : ""}
     </div>
     <div class="board-tabs rank-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}
