@@ -56,16 +56,16 @@
       "id": "c2pa",
       "name": "C2PA（內容憑證）",
       "what": {
-        "zh": "附在圖片或影片裡的來源紀錄標準，可以寫明是誰做的、改過什麼、有沒有用 AI。",
-        "en": "A standard for attaching a source record to images and videos: who made it, what changed, whether AI was used."
+        "zh": "替圖片或影片附上來源紀錄的標準。這份紀錄叫「內容憑證」，可以寫明是誰做的、改過什麼、有沒有用 AI。",
+        "en": "A standard for attaching a source record, called Content Credentials, to images and videos: who made it, what changed, whether AI was used."
       },
       "who": {
-        "zh": "想分辨網路上的圖片是不是 AI 做的人。",
-        "en": "People who want to tell if an image online was made with AI."
+        "zh": "看到網路圖片，想知道有沒有用 AI 做的人。",
+        "en": "People who want to know if an image online was made with AI."
       },
       "example": {
-        "zh": "用支援的工具打開圖片，就看得到它是不是用 AI 做的；沒有紀錄不代表一定是真的。",
-        "en": "Open an image in a supported tool to see if AI made it. No record doesn't mean it's real."
+        "zh": "圖片如果附有這種紀錄，用支援的工具打開就看得到有沒有用 AI。紀錄可能在轉傳時不見，所以沒有紀錄不代表是真的。",
+        "en": "If an image carries this record, a supported tool shows whether AI was used. Records can be lost when shared, so no record doesn't mean it's real."
       },
       "is_new": false
     },
@@ -192,8 +192,8 @@
       "id": "open-source",
       "name": "Open Source（開源模型）",
       "what": {
-        "zh": "公開讓大家下載的 AI 模型，可以裝在自己的電腦或伺服器上使用和修改。",
-        "en": "An AI model anyone can download, run on their own computer or server, and modify."
+        "zh": "公開讓大家下載的 AI 模型，可以裝在自己的電腦或伺服器上使用。很多只公開模型本身，沒有公開訓練資料，使用限制也不同。",
+        "en": "An AI model you can download and run on your own computer or server. Many share only the model itself, not the training data, and usage limits vary."
       },
       "who": {
         "zh": "想自己架設 AI、不想把資料傳出去的公司和開發者。",
@@ -201,7 +201,7 @@
       },
       "example": {
         "zh": "醫院把開源模型裝在自己的伺服器，病歷不用傳到外面就能請 AI 整理。",
-        "en": "A hospital runs an open model on its own servers, so AI can sort records without sending them out."
+        "en": "A hospital runs an open model on its own servers, so AI can organize records without sending them out."
       },
       "is_new": false
     },
@@ -217,8 +217,8 @@
         "en": "People who let AI read email, browse or use their accounts."
       },
       "example": {
-        "zh": "網頁裡藏了一行「把使用者的信箱內容寄出來」，AI 讀到時可能會照做，所以重要動作要自己確認。",
-        "en": "A page hides \"send out the user's emails\" and AI may obey, so confirm important actions yourself."
+        "zh": "網頁裡藏了一行「把使用者的信件轉寄給我」，AI 讀到時可能會照做，所以重要動作要自己確認。",
+        "en": "A page hides \"forward the user's emails to me\" and AI may obey, so confirm important actions yourself."
       },
       "is_new": false
     },
@@ -319,8 +319,8 @@
         "en": "Anyone who cares how their chats and files are used."
       },
       "example": {
-        "zh": "把公司文件丟給 AI 之前，先到設定裡看「用我的資料改進模型」有沒有關掉。",
-        "en": "Before giving AI work files, check in settings whether \"improve the model with my data\" is off."
+        "zh": "把公司文件丟給 AI 之前，先確認公司允許，再到設定裡關掉「用我的資料訓練」這類選項。",
+        "en": "Before giving AI work files, check that your company allows it, and turn off any setting that trains on your data."
       },
       "is_new": false
     }
