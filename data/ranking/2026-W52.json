@@ -1,6 +1,6 @@
 {
   "week": "2026-W52",
-  "generated_at": "2026-12-25T12:49:46Z",
+  "generated_at": "2026-12-25T16:55:47Z",
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -190,7 +190,7 @@
     {
       "id": "coding",
       "name": {
-        "zh": "做網頁",
+        "zh": "網頁製作",
         "en": "Web Apps"
       },
       "published": "2026-12-23",
@@ -280,7 +280,7 @@
     {
       "id": "images",
       "name": {
-        "zh": "畫圖",
+        "zh": "圖像生成",
         "en": "Images"
       },
       "published": "2026-12-16",
@@ -370,7 +370,7 @@
     {
       "id": "video",
       "name": {
-        "zh": "影片",
+        "zh": "影片生成",
         "en": "Video"
       },
       "published": "2026-12-22",

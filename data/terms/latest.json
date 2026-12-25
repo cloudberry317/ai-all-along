@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T12:49:46Z",
+  "generated_at": "2026-12-25T16:55:47Z",
   "terms": [
     {
       "id": "c2pa",
@@ -124,7 +124,7 @@
       "id": "red-teaming",
       "name": "Red Teaming（紅隊演練）",
       "what": {
-        "zh": "請人假裝成攻擊者，故意找出 AI 的弱點，趕在出事前修好。",
+        "zh": "請人假裝成攻擊者，故意找出 AI 的弱點，在造成危害前修正。",
         "en": "Having people act as attackers to find an AI's weak spots before real harm happens."
       },
       "who": {
@@ -277,7 +277,7 @@
       "id": "prompt",
       "name": "Prompt（提示詞）",
       "what": {
-        "zh": "你打給 AI 的文字指令。說得越清楚，AI 的回答通常越好。",
+        "zh": "輸入給 AI 的文字指令。說得越清楚，AI 的回答通常越好。",
         "en": "The text instruction you give AI. The clearer it is, the better the answer usually is."
       },
       "who": {
@@ -311,8 +311,8 @@
       "id": "token",
       "name": "Token（詞元）",
       "what": {
-        "zh": "AI 計算文字的單位，大約是一個中文字或半個英文單字。用量和價格常用 token 計算。",
-        "en": "The unit AI uses to count text, roughly one Chinese character or part of an English word. Usage and prices are often counted in tokens."
+        "zh": "AI 計算文字的單位，大約是一個中文字，或不到一個英文單字。用量和價格常用 token 計算。",
+        "en": "The unit AI uses to count text, roughly one Chinese character, or a little less than one English word. Usage and prices are often counted in tokens."
       },
       "who": {
         "zh": "想了解 AI 怎麼收費、為什麼有用量上限的人。",
