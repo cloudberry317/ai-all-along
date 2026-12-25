@@ -6,7 +6,7 @@ terms:
   - {id: mcp, name: "MCP（模型上下文協定）"}
   - {id: skill, name: "Skill（技能）"}
   - {id: hook, name: "Hook（掛勾）"}
-  - {id: agent, name: "Agent（AI 代理人）"}
+  - {id: agent, name: "Agent（AI 代理）"}
   - {id: prompt, name: "Prompt（提示詞）"}
   - {id: token, name: "Token（詞元）"}
   - {id: context-window, name: "Context Window（上下文長度）"}
