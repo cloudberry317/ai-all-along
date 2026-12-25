@@ -34,12 +34,6 @@ export const SHELL_I18N = {
     zh: "準備中",
     en: "Coming soon",
   },
-  footer: {
-    logos: {
-      zh: "各公司圖示與商標為各該公司所有，僅用於標示新聞、模型與產品的來源。",
-      en: "Logos and trademarks belong to their owners and only identify the company behind each story, model or app.",
-    },
-  },
   loadFailed: {
     zh: "讀不到內容。請確認網路後按「更新」。",
     en: "Couldn't load this. Check your connection, then select Refresh.",
@@ -110,8 +104,8 @@ export const SOURCE_NAMES = {
 export const ARENA_SOURCE = {
   url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   attribution: {
-    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0。同一模型只取思考程度最高的一筆，名次由本站重新排列",
-    en: "Source: Arena (lmarena.ai), CC BY 4.0. Each model is listed once at its highest thinking level, and ranks are renumbered",
+    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0，名次由本站重新排列",
+    en: "Source: Arena (lmarena.ai), CC BY 4.0, ranks renumbered by this site",
   },
 };
 
@@ -218,14 +212,6 @@ export function thinkingLevel(name, boardId) {
   if (!["agents", "chat", "coding"].includes(boardId)) return "";
   const { setting } = splitModelName(name);
   return /^(x?high|max|medium|low|minimal|thinking([ -]\w+)?)$/i.test(setting) ? setting : "";
-}
-
-/** ISO 週「2026-W50」→「2026 年第 50 週」/「Week 50, 2026」；格式不對就原樣回傳。 */
-export function formatWeek(isoWeek, lang = "zh") {
-  const m = typeof isoWeek === "string" ? /^(\d{4})-W(\d{2})$/.exec(isoWeek) : null;
-  if (!m) return typeof isoWeek === "string" ? isoWeek : "";
-  const [y, w] = [Number(m[1]), Number(m[2])];
-  return lang === "zh" ? `${y} 年第 ${w} 週` : `Week ${w}, ${y}`;
 }
 
 /** UTC 時間 → 台灣時間的「今天 10:46」「昨天 10:46」「12 月 23 日 10:46」；格式不對回傳空字串。 */

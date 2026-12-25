@@ -5,29 +5,6 @@ const SETTINGS_COPY = {
     aiTitle: "內容如何產生",
     aiBody:
       "新聞由 AI 依來源提供的標題與簡介撰寫，再由 AI 對照同一份資料審查，沒有讀完整篇原文，也沒有人工逐則確認，仍可能有誤。產品介紹、模型定位與名詞解釋由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
-    guideTitle: "各頁內容",
-    guideItems: [
-      {
-        navKey: "home",
-        desc: "當天頭條與其他精選、AI 代理排行前 5 名、本週焦點，以及本週新增的產品與名詞。",
-      },
-      {
-        navKey: "brief",
-        desc: "每天早上更新，最多 10 則，點開看摘要和原文連結。",
-      },
-      {
-        navKey: "ranking",
-        desc: "每週更新，分為 AI 代理、聊天、網頁製作、圖像生成、影片生成 5 張排行，資料來自 Arena。",
-      },
-      {
-        navKey: "tools",
-        desc: "依公司介紹產品與模型，或切換到「比較」對照同類產品。",
-      },
-      {
-        navKey: "terms",
-        desc: "解釋常見的 AI 名詞，附上定義、適用對象與應用實例。",
-      },
-    ],
     pwaTitle: "安裝至手機主畫面",
     pwaIosLabel: "iPhone（Safari）",
     pwaIosDesc: "點底部「分享」圖示，選擇「加入主畫面」。",
@@ -36,6 +13,7 @@ const SETTINGS_COPY = {
     sourceTitle: "更新頻率與資料來源",
     scheduleBody:
       "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行每週一更新；產品介紹與名詞解釋有變動時更新。按「更新」可以取得網站上最新發布的內容。",
+    logosBody: "各公司圖示與商標為各該公司所有，僅用於標示新聞、模型與產品的來源。",
   },
   en: {
     intro: "The latest in AI, updated automatically for people without time to follow it.",
@@ -43,29 +21,6 @@ const SETTINGS_COPY = {
     aiTitle: "How the content is made",
     aiBody:
       "AI writes the news from the headline and short description each source provides, and a second AI pass checks it against the same text. Neither reads the full article and no person reviews each story, so mistakes are possible. App introductions, model descriptions and definitions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
-    guideTitle: "How to read each page",
-    guideItems: [
-      {
-        navKey: "home",
-        desc: "The day's lead story and other picks, the top 5 AI agent models, the week's Highlights, and any new apps or terms.",
-      },
-      {
-        navKey: "brief",
-        desc: "Updated every morning (Taipei time) with up to 10 stories. Tap one for the summary and the original link.",
-      },
-      {
-        navKey: "ranking",
-        desc: "Updated weekly from Arena, with 5 boards: Agents, Chat, Web Apps, Images and Video.",
-      },
-      {
-        navKey: "tools",
-        desc: "Browse each company's apps and models, or switch to Compare for side-by-side comparisons of mainstream apps.",
-      },
-      {
-        navKey: "terms",
-        desc: "Common AI terms, each with a definition, who it is relevant to, and an example.",
-      },
-    ],
     pwaTitle: "Add to Home Screen",
     pwaIosLabel: "iPhone (Safari)",
     pwaIosDesc: "Tap Share at the bottom, then choose Add to Home Screen.",
@@ -74,6 +29,7 @@ const SETTINGS_COPY = {
     sourceTitle: "Schedule & Attribution",
     scheduleBody:
       "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings are updated every Monday; app introductions and definitions are updated when something changes. Select Refresh to get the latest published content.",
+    logosBody: "Logos and trademarks belong to their owners and only identify the company behind each story, model or app.",
   },
 };
 
@@ -103,16 +59,8 @@ export async function render(container, ctx) {
   const controls = SHELL_I18N.controls;
   const sep = lang === "zh" ? "：" : ": ";
 
-  const guideHtml = copy.guideItems
-    .map((item) => {
-      const label = t(SHELL_I18N.nav[item.navKey], lang);
-      return `<li><strong>${esc(label)}</strong>${sep}${esc(item.desc)}</li>`;
-    })
-    .join("");
-
   const sections = [
     { id: "ai", title: copy.aiTitle, body: `<p>${esc(copy.aiBody)}</p>` },
-    { id: "guide", title: copy.guideTitle, body: `<ul>${guideHtml}</ul>` },
     {
       id: "install",
       title: copy.pwaTitle,
@@ -125,7 +73,8 @@ export async function render(container, ctx) {
       title: copy.sourceTitle,
       body: `
         <p>${esc(copy.scheduleBody)}</p>
-        <p><a class="set-link" href="${esc(ARENA_SOURCE.url)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>`,
+        <p><a class="set-link" href="${esc(ARENA_SOURCE.url)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
+        <p>${esc(copy.logosBody)}</p>`,
     },
   ];
   const sectionsHtml = sections
