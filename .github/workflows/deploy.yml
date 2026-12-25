@@ -1,7 +1,7 @@
 name: Deploy site
 
 # 把 main 的 site/ 和「只從 content 分支取」的 data/ 一起發布到 GitHub Pages（ADR 0007）。
-# main 上的 data/sample/、data/seed/ 不發布。content 分支還不存在時只發布 site/（網站顯示「準備中」）。
+# main 上的 data/sample/、data/seed/ 不發布。content 分支不見了或少了內容時停止，網站保留原本的樣子。
 # Settings → Pages 的來源已設為 GitHub Actions。
 # 每日、每週流程更新 content 後會呼叫這個流程（workflow_call）；GITHUB_TOKEN 推送不會自己觸發它。
 
@@ -35,34 +35,13 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
       - name: Get data from the content branch
-        run: |
-          # ls-remote 結束碼：0 有這個分支、2 沒有；其他（例如網路錯誤）直接失敗，
-          # 不要誤當成「沒有分支」而發布一個沒有資料的網站。
-          set +e
-          git ls-remote --exit-code --heads origin content >/dev/null
-          code=$?
-          set -e
-          if [ "$code" -eq 0 ]; then
-            git fetch --depth=1 origin content
-            mkdir -p _content
-            git --work-tree=_content checkout FETCH_HEAD -- .
-          elif [ "$code" -eq 2 ]; then
-            echo "content 分支還不存在，只發布網站，不放資料"
-          else
-            echo "::error::查不到 content 分支（git ls-remote 結束碼 $code），這次不部署"
-            exit 1
-          fi
+        run: bash scripts/ci/content_branch.sh export _content
       - name: Assemble site
         run: |
           mkdir -p _site
-          if [ -d site ]; then cp -r site/. _site/; fi
-          if [ -d _content/data ]; then
-            mkdir -p _site/data
-            cp -r _content/data/. _site/data/
-          fi
-          if [ ! -f _site/index.html ]; then
-            echo '<!doctype html><meta charset="utf-8"><title>AI All Along</title><p>AI All Along 準備中。</p>' > _site/index.html
-          fi
+          cp -r site/. _site/
+          mkdir -p _site/data
+          cp -r _content/data/. _site/data/
       # 擁有者確認過的產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等每週更新。
       # 失敗時不擋部署：網站照常發布每日內容，產品資料先用 content 分支的（沒有「最近更新」，更正也還沒套上）。
       - uses: actions/setup-python@v5

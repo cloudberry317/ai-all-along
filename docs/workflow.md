@@ -78,6 +78,15 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 - 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
 
+### content 分支不見了
+
+`content` 是網站正式內容的唯一來源，不可以刪除。找不到它，或少了任何一種內容時，每日、每週更新和部署都會停止並顯示失敗，網站保留原本的內容。
+
+還原方法：
+1. 查刪除前的最後一個 commit：`gh api "repos/cloudberry317/ai-all-along/activity?ref=refs/heads/content"`，找 `branch_deletion` 那一筆的 `before`。
+2. 把那個 commit 原樣推回去，不改寫歷史：`git push origin <commit>:refs/heads/content`。
+3. 手動觸發一次 Deploy site，確認網站讀得到資料。
+
 ## 之後想再用 Antigravity
 
 2026-12-25 起暫時不用 Antigravity 開發（擁有者決定），移除了 Antigravity 的設定、第二份 skills、兩份 skills 是否相同的檢查，以及兩個工具互相審查用的 `Auto merge` 流程。
