@@ -64,7 +64,7 @@ export async function render(container, ctx) {
   const lead = picks[0];
   const coverHtml = lead
     ? `
-      <a class="block cover" data-story="${esc(lead.id)}" style="${coverStyle(lead)}" href="#/brief/${encodeURIComponent(lead.id || "")}">
+      <a class="block cover" data-story="${esc(lead.id)}" aria-haspopup="dialog" style="${coverStyle(lead)}" href="#/brief/${encodeURIComponent(lead.id || "")}">
         ${coverArt(lead)}
         <span class="cover-text">
           <h1 class="cover-title">${title(lead.title)}</h1>
@@ -194,7 +194,9 @@ export async function render(container, ctx) {
     ${newAppsHtml || newTermsHtml ? `<section class="home-sec home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
   `;
 
-  const dated = picks.map((item) => ({ ...item, date: brief.date }));
-  // 下一則：今天的看完接本週焦點
-  mountNewsSheet(container, ctx, [...dated, ...focus.filter((item) => !pickIds.has(item.id))]);
+  // 「下一則」的順序：今天的看完，接著是前幾天的本週焦點
+  mountNewsSheet(container, ctx, [
+    ...picks.map((item) => ({ ...item, date: brief.date })),
+    ...focus.filter((item) => !pickIds.has(item.id)),
+  ]);
 }

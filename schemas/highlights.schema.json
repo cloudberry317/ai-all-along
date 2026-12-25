@@ -60,6 +60,9 @@
           "teaser": {
             "$ref": "#/$defs/text"
           },
+          "summary": {
+            "$ref": "#/$defs/text"
+          },
           "url": {
             "type": "string",
             "pattern": "^https://"

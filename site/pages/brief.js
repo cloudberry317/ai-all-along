@@ -7,7 +7,7 @@ const EXPIRED = {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, spaced, formatCoverDate, catName } = ctx.i18n;
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, catName } = ctx.i18n;
   const esc = ctx.escapeHtml;
   const pageTitle = t(SHELL_I18N.nav.brief, lang);
 
@@ -19,31 +19,30 @@ export async function render(container, ctx) {
   }
 
   const items = brief.items.filter(Boolean).slice(0, 10).map((item) => ({ ...item, date: brief.date }));
+  // 從分享的連結打開某一則；重畫時不再理會網址
   const wanted = ctx.isRefresh ? "" : (ctx.segments?.[0] ?? "").trim().replace(/^news-/, "");
-  const target = items.find((item) => item.id === wanted);
+  const found = items.some((item) => item.id === wanted);
 
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
       <span class="page-date">${esc(formatCoverDate(brief.date, lang))}</span>
     </div>
-    ${wanted && !target ? `<p class="brief-expired" role="status">${esc(EXPIRED[lang])}</p>` : ""}
+    ${wanted && !found ? `<p class="brief-expired" role="status">${esc(EXPIRED[lang])}</p>` : ""}
     <div class="news-list">
       ${items
         .map(
           (item) => `
-        <a class="block news-item" href="#/brief/${encodeURIComponent(item.id)}" data-story="${esc(item.id)}">
+        <a class="block news-item" href="#/brief/${encodeURIComponent(item.id)}" data-story="${esc(item.id)}" aria-haspopup="dialog">
           ${ctx.brand.newsThumb(item)}
           <span class="news-item-text">
             <h2 class="news-headline">${phraseHtml(t(item.title, lang), lang)}</h2>
             <span class="news-cat">${esc(catName(item.category, lang))}</span>
-            <span class="news-teaser">${esc(spaced(t(item.teaser, lang)))}</span>
           </span>
         </a>`
         )
         .join("")}
     </div>`;
 
-  const sheet = mountNewsSheet(container, ctx, items);
-  if (target) sheet.show(target.id);
+  mountNewsSheet(container, ctx, items, { linked: wanted, listHash: "#/brief" });
 }

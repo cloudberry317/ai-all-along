@@ -13,7 +13,7 @@ const SETTINGS_COPY = {
       },
       {
         navKey: "brief",
-        desc: "每天早上更新，最多 10 則，可依 7 個新聞類別篩選；頁面下方是本週焦點。",
+        desc: "每天早上更新，最多 10 則，點開看摘要和原文連結。",
       },
       {
         navKey: "ranking",
@@ -51,7 +51,7 @@ const SETTINGS_COPY = {
       },
       {
         navKey: "brief",
-        desc: "Updated every morning (Taipei time) with up to 10 stories you can filter by 7 categories. The week's Highlights are below them.",
+        desc: "Updated every morning (Taipei time) with up to 10 stories. Tap one for the summary and the original link.",
       },
       {
         navKey: "ranking",

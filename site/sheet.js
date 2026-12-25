@@ -1,0 +1,158 @@
+/**
+ * 從下方滑出的細節視窗（電腦版在中間）。新聞、產品和公司都用這一個，行為才會一樣：
+ * 按關閉鍵、往下滑、點視窗外面、按手機的返回鍵都能關掉。
+ */
+const CLOSE = { zh: "關閉", en: "Close" };
+
+/** 視窗最上面一排：圖示、標題、小字和關閉鍵。titleHtml、subHtml 要先處理過特殊字元。 */
+export function sheetHeadHtml(logoHtml, titleHtml, subHtml, lang) {
+  return `
+      <div class="sheet-head">
+        ${logoHtml}
+        <div>
+          <h2 class="sheet-title" id="sheet-title">${titleHtml}</h2>
+          <p class="sheet-sub">${subHtml}</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="${CLOSE[lang] ?? CLOSE.zh}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>`;
+}
+
+/** 往下拉超過這個距離（px）或放開時夠快（px/ms），就關掉視窗。 */
+const SWIPE_CLOSE_PX = 100;
+const SWIPE_CLOSE_SPEED = 0.5;
+const SWIPE_OUT_MS = 180;
+
+/** 手指往下拉關掉視窗。內容已經捲到最上面、又是往下拉時才算，其他時候照常捲動。 */
+function closeOnSwipeDown(sheet) {
+  let start = null; // 手指按下的位置；null 表示這次不算
+  let dragging = false;
+  let distance = 0;
+  let speed = 0; // 最後一段的速度，往下是正的
+  let movedAt = 0;
+
+  const release = (close) => {
+    start = null;
+    if (!dragging) return;
+    dragging = false;
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sheet.style.transition = animate ? `transform ${SWIPE_OUT_MS}ms ease-out` : "";
+    sheet.style.transform = close ? "translateY(100%)" : "";
+    if (close) window.setTimeout(() => sheet.close(), animate ? SWIPE_OUT_MS : 0);
+  };
+
+  sheet.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length > 1) return release(false);
+      const { clientX: x, clientY: y } = event.touches[0];
+      const inside = y >= sheet.getBoundingClientRect().top;
+      start = inside && sheet.scrollTop <= 0 ? { x, y } : null;
+      distance = 0;
+      speed = 0;
+      movedAt = event.timeStamp;
+    },
+    { passive: true }
+  );
+  sheet.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!start) return;
+      const dx = event.touches[0].clientX - start.x;
+      const dy = event.touches[0].clientY - start.y;
+      if (!dragging) {
+        if (dy <= Math.abs(dx) && Math.hypot(dx, dy) < 4) return; // 手指微動，還看不出方向
+        // 第一下的方向決定是拉視窗還是捲內容
+        if (dy <= Math.abs(dx) || !event.cancelable) {
+          start = null;
+          return;
+        }
+        dragging = true;
+        sheet.style.transition = "none";
+      }
+      event.preventDefault();
+      const next = Math.max(0, dy);
+      speed = (next - distance) / Math.max(1, event.timeStamp - movedAt);
+      movedAt = event.timeStamp;
+      distance = next;
+      sheet.style.transform = `translateY(${distance}px)`;
+    },
+    { passive: false }
+  );
+  sheet.addEventListener("touchend", (event) => {
+    const flicked = distance > 30 && speed > SWIPE_CLOSE_SPEED && event.timeStamp - movedAt < 100;
+    release(distance > SWIPE_CLOSE_PX || flicked);
+  });
+  sheet.addEventListener("touchcancel", () => release(false));
+}
+
+// 打開視窗時多記一筆瀏覽紀錄，手機的返回鍵就會先關掉視窗，不會離開這一頁
+window.addEventListener("popstate", () => document.querySelector(".sheet[open]")?.close());
+
+/** 目前打開的內容和捲到的位置：資料更新而重畫時，要把同一個再打開。 */
+let openKey = "";
+let scroll = 0;
+
+/**
+ * 在頁面裡放一個視窗。
+ * - html(key)：這個 key 的內容；找不到時回傳空字串，就不打開
+ * - opener(key)：打開它的按鈕，關掉後焦點還給它
+ * - linked：從連結直接打開的 key；關掉後網址改回 listHash，重新載入才不會又打開
+ */
+export function mountSheet(container, { html, opener, isRefresh = false, linked = "", listHash = "" }) {
+  const sheet = document.createElement("dialog");
+  sheet.className = "sheet";
+  sheet.setAttribute("aria-labelledby", "sheet-title");
+  container.append(sheet);
+  let lastOpener = null;
+
+  const show = (key, scrollTop = 0) => {
+    const content = html(key);
+    if (!content) return false;
+    openKey = key;
+    sheet.innerHTML = content;
+    sheet.style.transform = "";
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = scrollTop;
+    scroll = scrollTop;
+    return true;
+  };
+
+  sheet.addEventListener("scroll", () => {
+    scroll = sheet.scrollTop;
+  });
+  sheet.addEventListener("close", () => {
+    // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
+    ((openKey && opener(openKey)) || lastOpener)?.focus({ preventScroll: true });
+    openKey = "";
+    // 不是按返回鍵關的：把打開時多記的那一筆收回來
+    if (history.state?.sheet) history.back();
+    if (listHash && window.location.hash.startsWith(`${listHash}/`)) history.replaceState(history.state, "", listHash);
+  });
+  // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關
+  sheet.addEventListener("click", (event) => {
+    const box = sheet.getBoundingClientRect();
+    const outside =
+      event.target === sheet &&
+      (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+    if (outside || event.target.closest("[data-close-sheet]")) sheet.close();
+  });
+  closeOnSwipeDown(sheet);
+
+  // 看到一半時資料更新而重畫：把同一個再打開
+  if (!isRefresh || !openKey || !show(openKey, scroll)) {
+    openKey = "";
+    if (linked && !isRefresh) show(linked);
+    // 視窗開著時重新載入：視窗已經關了，把多記的那一筆收回來
+    if (history.state?.sheet && !sheet.open) history.back();
+  }
+
+  return {
+    element: sheet,
+    open(key) {
+      lastOpener = document.activeElement;
+      if (show(key)) history.pushState({ ...history.state, sheet: true }, "");
+    },
+    /** 視窗已經開著，換成另一則。 */
+    replace: (key) => show(key),
+  };
+}

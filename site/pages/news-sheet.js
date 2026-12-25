@@ -1,48 +1,61 @@
-import { sheetHeadHtml } from "./news-tile.js";
+import { mountSheet, sheetHeadHtml } from "../sheet.js";
 
 const COPY = {
-  zh: { original: (source) => `閱讀原文（${source}）`, next: "下一則", close: "關閉" },
-  en: { original: (source) => `Read the original (${source})`, next: "Next", close: "Close" },
+  zh: { original: (source) => `閱讀原文（${source}）`, next: "下一則" },
+  en: { original: (source) => `Read the original (${source})`, next: "Next" },
 };
 
-/** 新聞的小視窗：全站的新聞點下去都開這一個，說明和原文連結都在裡面。 */
-export function mountNewsSheet(container, ctx, stories) {
+/**
+ * 新聞的細節視窗：全站的新聞點下去都開這一個，有說明、原文連結和下一則。
+ * stories 照「下一則」的順序排；linked 是從連結直接打開的那一則。
+ * 頁面上要打開的地方加 data-story="<id>"。
+ */
+export function mountNewsSheet(container, ctx, stories, { linked = "", listHash = "" } = {}) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { t, spaced, sanitizeHttpUrl, sourceName, catName, formatMonthDay } = ctx.i18n;
+  const { t, spaced, phraseHtml, sanitizeHttpUrl, sourceName, catName, formatMonthDay } = ctx.i18n;
   const esc = ctx.escapeHtml;
   const copy = COPY[lang];
-  const sheet = document.createElement("dialog");
-  sheet.className = "sheet news-sheet";
-  sheet.setAttribute("aria-labelledby", "news-sheet-title");
-  container.append(sheet);
+  const openers = [...container.querySelectorAll("[data-story]")];
 
-  const show = (index) => {
+  const html = (id) => {
+    const index = stories.findIndex((item) => item.id === id);
+    if (index < 0) return "";
     const item = stories[index];
-    if (!item) return;
     const url = sanitizeHttpUrl(item.url);
+    const next = stories[index + 1];
     const meta = [catName(item.category, lang), formatMonthDay(item.date, lang)].filter(Boolean);
-    sheet.innerHTML = `
-      ${sheetHeadHtml(item, ctx, lang, meta, copy.close)}
-      <p class="sheet-desc">${esc(spaced(t(item.summary, lang) || t(item.teaser, lang)))}</p>
+    // 舊的本週焦點沒有摘要，改放亮點句
+    const text = t(item.summary, lang) || t(item.teaser, lang);
+    return `
+      ${sheetHeadHtml(ctx.brand.newsIcon(item), phraseHtml(t(item.title, lang), lang), meta.map((m) => `<span>${esc(m)}</span>`).join(""), lang)}
+      <p class="sheet-desc">${esc(spaced(text))}</p>
       <div class="news-sheet-actions">
         ${url ? `<a class="pill-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.original(sourceName(item.source)))}</a>` : ""}
-        ${stories[index + 1] ? `<button type="button" class="pill-quiet" data-next="${index + 1}">${esc(copy.next)}</button>` : ""}
+        ${next ? `<button type="button" class="pill-quiet" data-next="${esc(next.id)}">${esc(copy.next)}</button>` : ""}
       </div>`;
-    if (!sheet.open) sheet.showModal();
-    sheet.scrollTop = 0;
   };
 
-  container.addEventListener("click", (event) => {
-    const opener = event.target.closest("[data-story]");
-    if (opener) {
-      event.preventDefault();
-      show(stories.findIndex((item) => item.id === opener.dataset.story));
-    }
+  const sheet = mountSheet(container, {
+    html,
+    opener: (id) => openers.find((el) => el.dataset.story === id),
+    isRefresh: ctx.isRefresh,
+    linked,
+    listHash,
   });
-  sheet.addEventListener("click", (event) => {
+  sheet.element.classList.add("news-sheet");
+  sheet.element.addEventListener("click", (event) => {
     const next = event.target.closest("[data-next]");
-    if (next) show(Number(next.dataset.next));
-    else if (event.target === sheet || event.target.closest("[data-close-sheet]")) sheet.close();
+    if (!next) return;
+    sheet.replace(next.dataset.next);
+    // 按鈕重畫過，焦點要接著放在新的「下一則」；最後一則沒有，就放在關閉鍵
+    (sheet.element.querySelector("[data-next]") ?? sheet.element.querySelector("[data-close-sheet]")).focus();
   });
-  return { show: (id) => show(stories.findIndex((item) => item.id === id)) };
+  for (const el of openers) {
+    el.addEventListener("click", (event) => {
+      // 用 Ctrl、⌘ 或 Shift 點：照瀏覽器原本的方式另開分頁
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      sheet.open(el.dataset.story);
+    });
+  }
 }

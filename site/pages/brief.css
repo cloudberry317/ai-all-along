@@ -1,4 +1,4 @@
-/* 每日精選：一則一塊，點下去開小視窗 */
+/* 每日精選：一則一塊，點下去開細節視窗 */
 
 .brief-expired {
   margin-bottom: 14px;
@@ -30,69 +30,11 @@
   text-underline-offset: 4px;
 }
 
-.news-cat,
-.news-teaser {
+.news-cat {
   display: block;
   margin-top: 2px;
   font-size: 13.5px;
   color: var(--ink-muted);
-}
-
-.news-teaser {
-  display: none;
-}
-
-.show-teaser .news-teaser {
-  display: block;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.show-teaser .news-cat {
-  display: none;
-}
-
-/* 新聞小視窗 */
-.news-sheet .sheet-head {
-  align-items: start;
-}
-
-.news-sheet .sheet-title {
-  font-size: 20px;
-  line-height: 1.4;
-  word-break: keep-all;
-}
-
-.news-sheet .sheet-head > .logo {
-  font-size: 44px;
-}
-
-.news-meta {
-  display: flex;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.news-sheet .sheet-desc {
-  line-height: 1.8;
-}
-
-.news-sheet-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.pill-quiet {
-  min-height: 40px;
-  padding: 7px 18px;
-  border: none;
-  border-radius: var(--r-full);
-  background: var(--band);
-  font-size: 14.5px;
-  font-weight: 700;
 }
 
 @media (max-width: 760px) {
