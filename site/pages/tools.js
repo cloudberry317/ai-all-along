@@ -70,14 +70,27 @@ const MODELS_SHOWN = 3;
 let openItem = null;
 let sheetScroll = 0;
 
-/** 這個模型上榜的排行，名次最好的在前；同名次時照 BOARD_ORDER，主要排行優先。 */
+const MAIN_BOARD = BOARD_ORDER[0];
+
+/** 這個模型上榜的排行：主要排行（AI 代理）在前，其他依名次；同名次時照 BOARD_ORDER。 */
 function sortRanks(ranks) {
   if (!Array.isArray(ranks)) return [];
   const order = (r) => (BOARD_ORDER.includes(r.board) ? BOARD_ORDER.indexOf(r.board) : BOARD_ORDER.length);
-  return ranks.filter(Boolean).sort((a, b) => a.rank - b.rank || order(a) - order(b));
+  const isMain = (r) => (r.board === MAIN_BOARD ? 0 : 1);
+  return ranks.filter(Boolean).sort((a, b) => isMain(a) - isMain(b) || a.rank - b.rank || order(a) - order(b));
 }
 
-const bestRank = (ranks) => sortRanks(ranks)[0] || null;
+/** 公司區塊標出的那一張排行：上了主要排行就標主要排行，否則標名次最好的。 */
+const shownRank = (ranks) => sortRanks(ranks)[0] || null;
+
+/** 一家公司的模型：先列上了主要排行的（依名次），不夠再用其他排行的最好名次補。和 make_tools.py 的挑法相同。 */
+function sortModels(models) {
+  const key = (m) => {
+    const r = shownRank(m.ranks);
+    return r ? (r.board === MAIN_BOARD ? 0 : 1000) + r.rank : Infinity;
+  };
+  return models.filter(Boolean).sort((a, b) => key(a) - key(b) || 0);
+}
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -150,9 +163,9 @@ export async function render(container, ctx) {
   const brandHtml = (c) =>
     `${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}`;
 
-  /** 公司區塊只標名次最好的一張排行；公司的細節裡列出每一張。 */
+  /** 公司區塊只標一張排行；公司的細節裡列出每一張。 */
   const modelHtml = (m, allRanks = false) => {
-    const best = bestRank(m?.ranks);
+    const best = shownRank(m?.ranks);
     const ranks = allRanks && best ? formatModelRanks(sortRanks(m.ranks), lang) : "";
     const position = t(m?.positioning, lang);
     return `
@@ -175,7 +188,7 @@ export async function render(container, ctx) {
 
     return `<div class="company-blocks">${modelCompanies
       .map((c) => {
-        const models = c.models.filter(Boolean).slice(0, MODELS_SHOWN);
+        const models = sortModels(c.models).slice(0, MODELS_SHOWN);
         return `
           <section class="block company-block" id="maker-models-${esc(c.id)}">
             <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<button type="button" class="company-open" data-maker-id="${esc(c.id)}" aria-haspopup="dialog">${brandHtml(c)}<span class="sr-only"> ${esc(copy.allModels)}</span></button>${CHEVRON}</h3>
@@ -222,7 +235,7 @@ export async function render(container, ctx) {
   /** 點公司後打開的細節：這家公司的全部模型。 */
   const makerSheetHtml = (c) => `
       ${sheetHeadHtml(logoSvg(organizationInfo(c.id).logo, c.brand), copy.modelsBy(c.brand), c.company)}
-      <ul class="model-list">${c.models.filter(Boolean).map((m) => modelHtml(m, true)).join("")}</ul>`;
+      <ul class="model-list">${sortModels(c.models).map((m) => modelHtml(m, true)).join("")}</ul>`;
 
   /** 點產品後從下方打開的細節。 */
   const appSheetHtml = ({ company: c, app: a }) => {

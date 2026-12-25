@@ -80,7 +80,7 @@ def test_first_run_uses_approved_texts(tmp_path):
     assert anthropic["models"][0]["blurb"]["zh"].startswith("Anthropic 的模型，最擅長")
     assert company(data, "perplexity")["models"] == []
     google = company(data, "google")
-    assert [m["name"] for m in google["models"]][:2] == ["Veo 4", "Gemini 4 Neon"]  # 影片 #1 比聊天 #2 好
+    assert [m["name"] for m in google["models"]][:2] == ["Gemini 4 Neon", "Veo 4"]  # 上了 AI 代理排行的優先
 
 
 def test_rerun_with_last_output_changes_nothing():
@@ -215,3 +215,16 @@ def test_bad_official_url_is_left_out(bad):
     validate_schema(data)
     app = company(data, tools[0]["id"])["apps"][0]
     assert "url" not in app and app["blurb"]
+
+
+def test_pick_models_prefers_main_board():
+    def m(name, rank):
+        return {"organization": "google", "name": name, "rank": rank}
+
+    ranking = {"boards": [
+        {"id": "chat", "models": [m("Argon", 3), m("Neon", 4)]},
+        {"id": "agents", "models": [m("Neon", 6), m("Carbon", 7), m("Helium", 9)]},
+        {"id": "video", "models": [m("Omni", 1), m("Omni Lite", 5)]},
+    ]}
+    names = [x["name"] for x in make_tools.pick_models(ranking, ["google"])]
+    assert names == ["Neon", "Carbon", "Helium", "Omni", "Argon"]

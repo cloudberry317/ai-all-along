@@ -9,7 +9,7 @@
 - **產品文字**（介紹、比較）一律讀 `data/seed/tools/latest.json`：由 Claude 寫、擁有者同意後才進 `main`，
   這裡不呼叫 AI、不改寫。清單上有但還沒有介紹文字的產品先不放。
 - 讀取上一次的各家 AI 檔（--prev），用來判斷哪些產品是新的；第一次執行時沒有這個檔，都不算新。
-- **模型**：從 5 張排行依 `arena_org` 一起挑，最多 5 個，依最好的名次排序。同一模型的
+- **模型**：從 5 張排行依 `arena_org` 一起挑，最多 5 個，先列上了 AI 代理排行的，再用其他排行的最好名次補。同一模型的
   不同思考模式只算一個：整理後名稱去掉括號後相同就合併，每張排行取最好的名次。
   讀不到排行時，模型沿用上一次的內容。
 - **模型介紹**由程式依它上榜的排行寫（擅長聊天、畫圖…），不交給 AI：排行資料只有名稱和名次，
@@ -35,6 +35,7 @@ DEFAULT_TOOLS = ROOT / "config" / "tools.yaml"
 DEFAULT_SEED = ROOT / "data" / "seed" / "tools" / "latest.json"
 
 BOARD_ORDER = ["chat", "agents", "coding", "images", "video"]
+MAIN_BOARD = "agents"
 MAX_MODELS = 5
 
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -94,7 +95,10 @@ def slug(name: str) -> str:
 
 
 def pick_models(ranking: dict | None, arena_org: list[str]) -> list[dict]:
-    """從排行挑這家公司的模型：[{id, name, ranks}]，最多 5 個，依最好的名次排序。"""
+    """從排行挑這家公司的模型：[{id, name, ranks}]，最多 5 個。
+
+    先挑上了主要排行（AI 代理）的，依名次；不夠再用其他排行的最好名次補（2026-12-25 擁有者決定）。
+    """
     orgs = {o.strip().lower() for o in arena_org or [] if isinstance(o, str)}
     if not orgs or not isinstance(ranking, dict):
         return []
@@ -125,7 +129,13 @@ def pick_models(ranking: dict | None, arena_org: list[str]) -> list[dict]:
     for entry in merged.values():
         ranks = [{"board": b, "rank": entry["best"][b]} for b in BOARD_ORDER if b in entry["best"]]
         models.append({"id": entry["id"], "name": entry["name"], "ranks": ranks})
-    models.sort(key=lambda m: (min(r["rank"] for r in m["ranks"]), -len(m["ranks"]), m["name"].lower()))
+
+    def sort_key(m: dict) -> tuple:
+        main = next((r["rank"] for r in m["ranks"] if r["board"] == MAIN_BOARD), None)
+        best = main if main is not None else min(r["rank"] for r in m["ranks"])
+        return (main is None, best, -len(m["ranks"]), m["name"].lower())
+
+    models.sort(key=sort_key)
 
     # 不同名稱剛好得到同一個 id 時，只留名次較好的
     seen: set[str] = set()

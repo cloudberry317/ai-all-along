@@ -294,7 +294,7 @@ export function formatModelRanks(ranks, lang = "zh") {
   return (ranks || [])
     .map((r) => {
       const label = BOARD_NAMES[r.board] ? BOARD_NAMES[r.board][lang] : r.board;
-      return `${label} #${r.rank}`;
+      return lang === "zh" ? `${label} 第 ${r.rank} 名` : `${label} No. ${r.rank}`;
     })
     .join(sep);
 }
