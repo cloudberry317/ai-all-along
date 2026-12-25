@@ -7,8 +7,11 @@
 - 從 Hugging Face `lmarena-ai/leaderboard-dataset`（split="latest"）讀取 5 個子集：
   chat (`text_style_control`)、agents (`agent`)、coding (`webdev`；顯示名稱為「做網頁 / Web Apps」)、
   images (`text_to_image`)、video (`text_to_video`)。
-- 只取 `overall` 總榜類別（沒有 `category` 欄位或只有單一總榜類別時直接取該總榜），檢查必要欄位後取前 10 名。
-- 與上一週排行依同張排行與 `raw_name` 比對名次，填入 `previous_rank`（新上榜為 `null`）。
+- 只取 `overall` 總榜類別（沒有 `category` 欄位或只有單一總榜類別時直接取該總榜），檢查必要欄位。
+- **同一個模型只留一筆**：Arena 把同一個模型的不同思考程度分開排（Max、High…），這裡只留思考程度最高的，
+  沒標思考程度的就留名次最好的；先合併再取前 10 名，名次照留下的模型重新排（1、2、3…）。
+- 與上一週排行依同張排行與同一個模型比對名次，填入 `previous_rank`（新上榜為 `null`）；
+  上週的檔案也先照同樣的方法合併，換了思考程度不算新上榜。
   Arena 有時會改名稱的寫法（例如 `gemini-omni-flash` → `Gemini Omni Flash`），比對時不分大小寫、空格和連字號。
 - 收集所有上榜不重複的 `raw_name`，用一次 Gemini 呼叫整理成好懂的顯示名稱 `name`
   （模式或思考程度放括號、保留英文原樣不翻譯），再經 `lib.review.review_items` 做內容審查。
@@ -241,13 +244,60 @@ def _process_board(board: dict, raw_rows: Iterable[Mapping[str, Any]]) -> tuple[
     parsed = [_parse_row(row, subset) for row in overall]
     published = max(r["published"] for r in parsed)
     parsed.sort(key=lambda r: (r["rank"], -r["rating"], r["raw_name"]))
-    top = parsed[:MAX_MODELS]
+    top = one_per_model(parsed)[:MAX_MODELS]
     return published, top
 
 
-def _match_key(raw_name: str) -> str:
-    """比對上週名次用：大小寫、空格、底線、連字號的差別不算不同模型。"""
-    return re.sub(r"[\s_-]+", "-", raw_name.strip().casefold())
+# 思考程度由低到高；沒標的當作 DEFAULT_EFFORT。
+_EFFORTS = {
+    "non-thinking": -1, "no-thinking": -1, "none": -1, "minimal": 1, "low": 2, "medium": 3,
+    "thinking": 4, "reasoning": 4, "high": 5, "xhigh": 6, "max": 7,
+}
+DEFAULT_EFFORT = 0
+_PAREN_RE = re.compile(r"[(（]([^()（）]*)[)）]")
+# 沒有括號的舊寫法，例如 claude-opus-5-5-thinking、gpt-6-high。單獨的 -max、-medium、-low 可能是
+# 型號的一部分（qwen-4-max、mistral-medium），所以只在接著 thinking 或數字時才算思考程度。
+_SUFFIX_RE = re.compile(
+    r"-(?:(?P<mode>non-thinking|no-thinking|thinking|reasoning)(?:-(?P<level>max|xhigh|high|medium|low|minimal))?"
+    r"|(?P<high>xhigh|high)|(?<=\d-)(?P<other>medium|low|minimal))$"
+)
+
+
+def split_effort(raw_name: str) -> tuple[str, int]:
+    """把 Arena 的名稱拆成（同一個模型的比對用名稱, 思考程度）。
+
+    大小寫、空格、底線、連字號、括號裡的內容（思考程度、解析度…）不同，都算同一個模型。
+    """
+    def norm(text: str) -> str:
+        return re.sub(r"[\s_-]+", "-", text.strip().casefold()).strip("-")
+
+    found = []
+    for content in _PAREN_RE.findall(raw_name):
+        label = norm(content).replace("x-high", "xhigh")
+        if label in _EFFORTS:
+            found.append(_EFFORTS[label])
+        else:  # 例如 (thinking, high)、(high effort)
+            found += [_EFFORTS[t] for t in re.split(r"[^a-z]+", label) if t in _EFFORTS]
+    key = norm(_PAREN_RE.sub(" ", raw_name))
+    if match := _SUFFIX_RE.search(key):
+        found.append(_EFFORTS[match["level"] or match["mode"] or match["high"] or match["other"]])
+        key = key[:match.start()]
+    return key, max(found, default=DEFAULT_EFFORT)
+
+
+def one_per_model(rows: list[dict]) -> list[dict]:
+    """同一個模型只留思考程度最高的一筆（一樣高時留名次最好的），名次重新排。
+
+    rows 要已照名次排好。原本同名次的，重新排之後也同名次。
+    """
+    best: dict[str, tuple[int, int]] = {}
+    for index, row in enumerate(rows):
+        key, effort = split_effort(row["raw_name"])
+        if key not in best or effort > best[key][0]:
+            best[key] = (effort, index)
+    kept = [rows[i] for i in sorted(index for _, index in best.values())]
+    ranks = [r["rank"] for r in kept]
+    return [{**r, "rank": ranks.index(r["rank"]) + 1} for r in kept]
 
 
 def _prev_rank_map(prev_ranking: dict | None) -> dict[str, dict[str, int]]:
@@ -260,7 +310,7 @@ def _prev_rank_map(prev_ranking: dict | None) -> dict[str, dict[str, int]]:
         board_id = board.get("id")
         if not isinstance(board_id, str):
             continue
-        ranks: dict[str, int] = {}
+        rows: list[dict] = []
         for m in board.get("models") or []:
             if not isinstance(m, dict):
                 continue
@@ -273,8 +323,9 @@ def _prev_rank_map(prev_ranking: dict | None) -> dict[str, dict[str, int]]:
                 and not isinstance(rank, bool)
                 and rank >= 1
             ):
-                ranks.setdefault(_match_key(raw), rank)
-        out[board_id] = ranks
+                rows.append({"raw_name": raw, "rank": rank})
+        rows.sort(key=lambda r: r["rank"])
+        out[board_id] = {split_effort(r["raw_name"])[0]: r["rank"] for r in one_per_model(rows)}
     return out
 
 
@@ -405,7 +456,7 @@ def make_ranking(
                 "raw_name": raw,
                 "organization": m["organization"],
                 "rating": m["rating"],
-                "previous_rank": board_prev.get(_match_key(raw)),
+                "previous_rank": board_prev.get(split_effort(raw)[0]),
             })
         boards_out.append({
             "id": board_id,
