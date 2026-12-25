@@ -511,12 +511,11 @@ a:focus-visible,
   font-size: 34px;
 }
 
-.tile-external {
+.tile-date {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 18px;
-  height: 18px;
+  top: 18px;
+  right: 18px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 

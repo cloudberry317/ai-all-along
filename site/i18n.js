@@ -142,6 +142,12 @@ const WEEKDAYS = {
 };
 
 /** 封面用的日期：「12 月 25 日 星期五」/「Friday, Dec 25」。 */
+export function formatMonthDay(isoDate, lang = "zh") {
+  const m = typeof isoDate === "string" ? /^\d{4}-(\d{2})-(\d{2})$/.exec(isoDate) : null;
+  if (!m) return "";
+  return lang === "zh" ? `${+m[1]} 月 ${+m[2]} 日` : `${EN_MONTHS[m[1] - 1]} ${+m[2]}`;
+}
+
 export function formatCoverDate(isoDate, lang = "zh") {
   const m = typeof isoDate === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate) : null;
   if (!m) return "";

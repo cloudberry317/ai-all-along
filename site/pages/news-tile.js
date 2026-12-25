@@ -1,13 +1,20 @@
-// 右上角的斜箭頭：會離開本站、開啟原文
-const EXTERNAL_ICON =
-  '<svg class="tile-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L17 7M9 7h8v8"/></svg>';
-const EXTERNAL_LABEL = { zh: "（開啟原文網站）", en: " (opens the original site)" };
-
-/** 一則新聞一塊：圖示和標題，整塊可點。首頁和每日精選共用。 */
-export function newsTileHtml(item, ctx, lang, href, external) {
+/** 一則新聞一塊：圖示和標題。點下去開小視窗；另開分頁時到每日精選或原文。 */
+export function newsTileHtml(item, ctx, lang, href, dateText = "") {
   const { t, phraseHtml } = ctx.i18n;
-  const inner = `${ctx.brand.newsIcon(item)}<h3 class="news-headline">${phraseHtml(t(item?.title, lang), lang)}</h3>`;
-  if (!href) return `<div class="block tile">${inner}</div>`;
-  const target = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  return `<a class="block tile" href="${ctx.escapeHtml(href)}"${target}>${inner}${external ? `${EXTERNAL_ICON}<span class="sr-only">${EXTERNAL_LABEL[lang]}</span>` : ""}</a>`;
+  const esc = ctx.escapeHtml;
+  return `<a class="block tile" href="${esc(href)}" data-story="${esc(item.id)}">${ctx.brand.newsIcon(item)}${dateText ? `<span class="tile-date">${esc(dateText)}</span>` : ""}<h3 class="news-headline">${phraseHtml(t(item?.title, lang), lang)}</h3></a>`;
+}
+
+export function sheetHeadHtml(item, ctx, lang, meta, closeLabel) {
+  const { t, phraseHtml } = ctx.i18n;
+  const esc = ctx.escapeHtml;
+  return `
+      <div class="sheet-head">
+        ${ctx.brand.newsIcon(item)}
+        <div>
+          <h2 class="sheet-title" id="news-sheet-title">${phraseHtml(t(item.title, lang), lang)}</h2>
+          <p class="sheet-company news-meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(closeLabel)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>`;
 }

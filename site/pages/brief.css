@@ -1,4 +1,4 @@
-/* 每日精選：一則一塊，點開看摘要和原文 */
+/* 每日精選：一則一塊，點下去開小視窗 */
 
 .brief-expired {
   margin-bottom: 14px;
@@ -7,63 +7,111 @@
   background: var(--block);
 }
 
-.news-item {
-  scroll-margin: 16px 0 90px;
-}
-
-.news-item + .news-item {
-  margin-top: 12px;
-}
-
-.news-item summary {
+.news-list {
   display: grid;
-  grid-template-columns: 68px minmax(0, 1fr) 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
   align-items: center;
-  gap: 18px;
-  padding: 14px 20px 14px 14px;
+  gap: 16px;
+  padding: 14px 18px 14px 14px;
 }
 
 .news-item .thumb {
-  font-size: 38px;
+  font-size: 34px;
 }
 
-.news-body {
-  max-width: 46em;
-  padding: 2px 20px 20px 100px;
+.news-item:hover .news-headline {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.news-summary {
-  margin-bottom: 14px;
-  font-size: 16px;
-  line-height: 1.8;
+.news-cat,
+.news-teaser {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.news-teaser {
+  display: none;
+}
+
+.show-teaser .news-teaser {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
-/* 從首頁點進來的那一則 */
-.news-item.is-target {
-  outline: 2px solid var(--ink);
+.show-teaser .news-cat {
+  display: none;
 }
 
-.brief-focus {
-  margin-top: 34px;
+/* 新聞小視窗 */
+.news-sheet .sheet-head {
+  align-items: start;
+}
+
+.news-sheet .sheet-title {
+  font-size: 20px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.news-sheet .sheet-head > .logo {
+  font-size: 44px;
+}
+
+.news-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.news-sheet .sheet-desc {
+  line-height: 1.8;
+}
+
+.news-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pill-quiet {
+  min-height: 40px;
+  padding: 7px 18px;
+  border: none;
+  border-radius: var(--r-full);
+  background: var(--band);
+  font-size: 14.5px;
+  font-weight: 700;
 }
 
 @media (max-width: 760px) {
-  .news-item summary {
-    grid-template-columns: 56px minmax(0, 1fr) 18px;
+  .news-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .news-item {
+    grid-template-columns: 52px minmax(0, 1fr);
     gap: 14px;
-    padding: 12px 14px 12px 12px;
+    padding: 11px 16px 11px 12px;
   }
 
   .news-item .thumb {
-    font-size: 32px;
+    font-size: 29px;
   }
 
   .news-item .news-headline {
-    font-size: 16.5px;
-  }
-
-  .news-body {
-    padding: 2px 16px 18px;
+    font-size: 16px;
   }
 }
