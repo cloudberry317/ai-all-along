@@ -155,20 +155,40 @@ def load_sources(path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
         return yaml.safe_load(f)["sources"]
 
 
-def load_seen_urls(data_dir: pathlib.Path, now: dt.datetime) -> set[str]:
-    """讀過去 7 天（不含今天）每日精選的網址；檔案缺了或壞了就略過。"""
-    urls: set[str] = set()
+def _history(data_dir: pathlib.Path, now: dt.datetime) -> list[tuple[str, dict]]:
+    """過去 7 天（不含今天）每日精選的條目：[(日期, 條目)…]，新的日子在前；檔案缺了或壞了就略過。"""
+    rows: list[tuple[str, dict]] = []
     today = now.astimezone(TW).date()
     for n in range(1, HISTORY_DAYS + 1):
-        path = pathlib.Path(data_dir) / "brief" / f"{today - dt.timedelta(days=n)}.json"
+        date = str(today - dt.timedelta(days=n))
+        path = pathlib.Path(data_dir) / "brief" / f"{date}.json"
         if not path.is_file():
             continue
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            urls.update(i["url"] for i in data.get("items", []))
-        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            items = json.loads(path.read_text(encoding="utf-8")).get("items", [])
+            rows.extend((date, i) for i in items if isinstance(i, dict))
+        except (OSError, ValueError, TypeError, AttributeError) as e:
             log.warning("skip unreadable brief %s: %s", path, e)
-    return urls
+    return rows
+
+
+def load_seen_urls(data_dir: pathlib.Path, now: dt.datetime) -> set[str]:
+    """過去 7 天（不含今天）每日精選的網址。"""
+    return {i["url"] for _, i in _history(data_dir, now) if isinstance(i.get("url"), str)}
+
+
+def load_recent_items(data_dir: pathlib.Path, now: dt.datetime) -> list[dict]:
+    """過去 7 天（不含今天）報過的事：[{"date", "title", "teaser"}…]（中文），新的在前。
+
+    給 make_brief 比對用：同一件事換一家媒體報導時網址不同，只看網址擋不住。
+    """
+    out = []
+    for date, item in _history(data_dir, now):
+        title, teaser = item.get("title"), item.get("teaser")
+        if isinstance(title, dict) and isinstance(title.get("zh"), str) and title["zh"].strip():
+            out.append({"date": date, "title": title["zh"],
+                        "teaser": (teaser.get("zh") or "") if isinstance(teaser, dict) else ""})
+    return out
 
 
 def window_start(data_dir: pathlib.Path, now: dt.datetime) -> dt.datetime:
