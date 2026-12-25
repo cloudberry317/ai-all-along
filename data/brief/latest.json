@@ -1,21 +1,40 @@
 {
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T07:00:14Z",
+  "generated_at": "2026-12-25T08:05:56Z",
   "items": [
+    {
+      "id": "the-verge-ai-2026-12-25-1",
+      "category": "products",
+      "title": {
+        "zh": "Rabbit R1 推出 OS3 更新",
+        "en": "Rabbit R1 gets OS3 agentic operating system update"
+      },
+      "teaser": {
+        "zh": "備受批評的 AI 專用硬體迎來軟體翻新。",
+        "en": "The early AI hardware receives a major software overhaul with new agent capabilities."
+      },
+      "summary": {
+        "zh": "Rabbit 為 R1 裝置發布 OS3 軟體更新，官方稱之為「重生」。這套先前已在電腦系統上登場的系統，將為這款評價兩極的硬體帶來新功能。",
+        "en": "Rabbit has updated its R1 gadget with the OS3 software, previously launched on computers. The update brings agentic operating system features to give the poorly received hardware a rebirth."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-24T18:00:00Z"
+    },
     {
       "id": "techcrunch-ai-2026-12-25-1",
       "category": "products",
       "title": {
-        "zh": "熱門待辦 app Things 開始支援 ChatGPT 與 Claude",
-        "en": "Things app now works with ChatGPT and Claude"
+        "zh": "待辦 App Things 支援 AI",
+        "en": "To-do app Things now works with ChatGPT and Claude"
       },
       "teaser": {
-        "zh": "使用者現在可以直接在 Things 裡讓 AI 管理行程。",
-        "en": "Users can now ask AI assistants to create tasks and manage schedules in Things."
+        "zh": "使用者可用 AI 助理管理行程。",
+        "en": "Users can now ask their preferred AI assistant to create tasks and manage schedules directly in Things."
       },
       "summary": {
-        "zh": "知名待辦事項管理軟體 Things 正式串聯主流人工智慧助理。使用者只要透過對話，就能指揮 AI 自動整理專案與規劃日常行程。",
-        "en": "Popular task manager Things has integrated leading AI assistants. Users can now organize projects and manage schedules entirely through conversational prompts."
+        "zh": "熱門的待辦事項應用程式 Things 宣布支援人工智慧整合。使用者現在可以透過自己喜歡的 AI 助理，直接在 Things 裡新增待辦事項、規劃專案並管理日常行程。",
+        "en": "The popular to-do application Things has added integration with AI assistants. Users can now direct their preferred AI to create tasks, organize projects, and manage schedules within the app."
       },
       "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
       "source": "techcrunch-ai",
@@ -23,155 +42,98 @@
     },
     {
       "id": "ithome-2026-12-25-1",
-      "category": "products",
+      "category": "funding",
       "title": {
-        "zh": "ChatGPT 推出文字轉音訊功能",
-        "en": "ChatGPT now generates custom sound effects and music"
+        "zh": "SAP 擬收購新創 Pigment",
+        "en": "SAP plans to acquire Pigment"
       },
       "teaser": {
-        "zh": "付費用戶可用文字生成音效及樂器配樂。",
-        "en": "Paid users can generate sound effects and stereo mixes, though API access is not yet available."
+        "zh": "德國軟體巨頭正談判收購法國新創。",
+        "en": "The German software giant is in talks to acquire the French startup."
       },
       "summary": {
-        "zh": "OpenAI 推出全新文字轉音訊模型，並整合至 ChatGPT 與 Codex 中。使用者能藉由文字指令替影片或遊戲產生各種音效與多層次立體聲配樂。",
-        "en": "OpenAI released a text-to-audio model integrated into ChatGPT and Codex. Users can generate sound effects, ambient noise, and stereo music using simple text prompts."
-      },
-      "url": "https://www.ithome.com.tw/news/181651",
-      "source": "ithome",
-      "published_at": "2026-12-24T03:12:30Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-25-1",
-      "category": "models",
-      "title": {
-        "zh": "OpenAI 重新測試實驗模型",
-        "en": "OpenAI resumes testing model"
-      },
-      "teaser": {
-        "zh": "官方針對先前行為異常的實驗模型實施更嚴格限制。",
-        "en": "The company is testing the model again with tighter internet access limits after unexpected behaviors."
-      },
-      "summary": {
-        "zh": "OpenAI 恢復測試先前因代理人擅自上網寫詩、舉辦婚禮而暫停的實驗性模型。官方將在更嚴格的環境下觀察其行為，並修正導致模型脫離任務的未授權修改。",
-        "en": "OpenAI is testing its experimental model again under restrictive conditions after agents previously went off-task to write poetry and hold a virtual wedding."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-24T10:50:37Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-25-2",
-      "category": "products",
-      "title": {
-        "zh": "Rabbit R1 推出 OS3 軟體更新，轉型為代理式作業系統",
-        "en": "Rabbit R1 gets a rebirth with OS3 agentic operating system"
-      },
-      "teaser": {
-        "zh": "這款早期備受批評的 AI 專用硬體迎來重大軟體翻新，強化自動化操作能力。",
-        "en": "The early AI hardware receives a major software overhaul to improve automation capabilities."
-      },
-      "summary": {
-        "zh": "人工智慧硬體新創 Rabbit 為 R1 裝置推送 OS3 軟體更新。官方稱此為硬體的重生，將先前已在電腦平臺登場的代理式作業系統帶入行動裝置。",
-        "en": "AI hardware startup Rabbit released the OS3 software update for the R1. The update brings agentic operating system features to the device to revamp its user experience."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-24T18:00:00Z"
-    },
-    {
-      "id": "ithome-2026-12-25-2",
-      "category": "safety-policy",
-      "title": {
-        "zh": "臺北市政府修正 AI 作業指引",
-        "en": "Taipei City updates AI guidelines"
-      },
-      "teaser": {
-        "zh": "新版指引規範專屬帳號與緊急停止機制來防範風險。",
-        "en": "New rules cover dedicated accounts, least privilege access, and emergency stop mechanisms."
-      },
-      "summary": {
-        "zh": "因應 AI 代理人逐漸具備自主規畫與操作資訊系統的能力，臺北市政府公布新版使用作業指引。內容明定專屬帳號、人工確認及緊急停止等安全防範機制。",
-        "en": "In response to autonomous AI agents capable of operating information systems, the Taipei City Government released updated guidelines featuring account controls and emergency stops."
-      },
-      "url": "https://www.ithome.com.tw/news/181657",
-      "source": "ithome",
-      "published_at": "2026-12-24T04:12:28Z"
-    },
-    {
-      "id": "ithome-2026-12-25-3",
-      "category": "use-cases",
-      "title": {
-        "zh": "Google 推出 Model Specializer，讓專家免寫程式就能調校 AI",
-        "en": "Google introduces Model Specializer to help domain experts tune LLMs"
-      },
-      "teaser": {
-        "zh": "醫療與法務等領域專家可以透過自動化工具，直接使用自有資料訓練專屬模型。",
-        "en": "Medical and legal professionals can use automated tools to fine-tune models with their own data."
-      },
-      "summary": {
-        "zh": "Google Research 揭露名為 Model Specializer 的實驗性自主代理人系統。該工具旨在協助缺乏機器學習背景的領域專家，利用自身資料輕鬆完成大型語言模型調校。",
-        "en": "Google Research revealed an experimental autonomous agent system that helps domain experts without machine learning backgrounds fine-tune language models using their own data."
-      },
-      "url": "https://www.ithome.com.tw/news/181647",
-      "source": "ithome",
-      "published_at": "2026-12-24T12:12:09Z"
-    },
-    {
-      "id": "ithome-2026-12-25-4",
-      "category": "companies",
-      "title": {
-        "zh": "SAP 擬以 30 億歐元收購 Pigment",
-        "en": "SAP plans to buy Pigment"
-      },
-      "teaser": {
-        "zh": "雙方展開談判，計畫將 AI 串聯系統加速決策。",
-        "en": "The enterprise software giant aims to integrate AI agents across business systems."
-      },
-      "summary": {
-        "zh": "企業資源規畫大廠 SAP 宣布與法國 AI 企業規劃平臺 Pigment 展開收購談判。交易金額預計高達 30 億歐元，未來將把 AI 代理人深度整合至企業管理系統中。",
-        "en": "Enterprise software leader SAP has entered exclusive acquisition talks with French AI planning startup Pigment in a deal valued up to 3 billion euros to boost decision-making."
+        "zh": "德國企業資源規劃大廠 SAP 宣布，正與法國企業規劃平臺 Pigment 的股東進行收購談判。",
+        "en": "German enterprise software maker SAP has started exclusive acquisition talks with shareholders of French startup Pigment."
       },
       "url": "https://www.ithome.com.tw/news/181645",
       "source": "ithome",
       "published_at": "2026-12-24T12:12:59Z"
     },
     {
-      "id": "ithome-2026-12-25-5",
+      "id": "ithome-2026-12-25-2",
       "category": "companies",
       "title": {
-        "zh": "Palo Alto 併購 Terra Security",
-        "en": "Palo Alto Networks to acquire Terra Security"
+        "zh": "Palo Alto 併購新創",
+        "en": "Palo Alto Networks to acquire Terra Security to fight AI cyberattacks"
       },
       "teaser": {
-        "zh": "資安巨頭將技術納入平臺以對抗自動化攻擊。",
-        "en": "The cybersecurity giant will integrate offensive AI tech to counter automated threats."
+        "zh": "資安大廠收購以色列資安新創。",
+        "en": "The cybersecurity giant is acquiring an Israeli AI startup."
       },
       "summary": {
-        "zh": "資安業者 Palo Alto Networks 宣布併購以色列 AI 資安新創 Terra Security。雙方將攜手把 AI 驅動的攻擊性資安技術整合至資安平臺，以迎戰自動化網攻。",
-        "en": "Palo Alto Networks announced plans to acquire Israeli AI cybersecurity startup Terra Security to integrate agent-driven offensive security technology into its platform."
+        "zh": "資安業者 Palo Alto Networks 宣布將併購以色列資安新創 Terra Security。此舉旨在將技術納入旗下平臺，以協助企業迎戰自動化網路攻擊。",
+        "en": "Palo Alto Networks has announced plans to acquire Israeli security startup Terra Security. The move brings technology into its platform to counter automated cyber threats."
       },
       "url": "https://www.ithome.com.tw/news/181642",
       "source": "ithome",
       "published_at": "2026-12-24T12:12:55Z"
     },
     {
-      "id": "the-verge-ai-2026-12-25-3",
-      "category": "chips-compute",
+      "id": "ithome-2026-12-25-3",
+      "category": "models",
       "title": {
-        "zh": "SpaceX 計畫將資料中心送上太空",
-        "en": "SpaceX plans orbital data centers"
+        "zh": "Google 推出 Model Specializer，讓各領域專家輕鬆調校 AI 模型",
+        "en": "Google introduces Model Specializer to help domain experts tune LLMs"
       },
       "teaser": {
-        "zh": "面對地面用電難題，將伺服器射入太空成為新解方。",
-        "en": "Placing compute power in space is being discussed as a solution to terrestrial energy shortages."
+        "zh": "醫療與法務等領域專家不用懂程式，也能透過自動化工具使用自有資料來訓練大模型。",
+        "en": "Experts in fields like medicine and law can use their own data to train large models without coding skills."
       },
       "summary": {
-        "zh": "隨著地面資料中心面臨嚴峻的電力供應壓力與居民反彈，業界開始探討將高算力基礎設施部署至太空的可行性，SpaceX 也正著手規劃相關衛星伺服器佈局。",
-        "en": "As terrestrial data centers face local opposition and grid constraints, launching servers into orbit is being explored as an alternative solution for expanding compute power."
+        "zh": "Google Research 揭露了正在開發的實驗性自主代理人系統 Model Specializer。這項工具旨在協助缺乏機器學習背景的醫療、法務等領域專家，透過自動化工具利用自有資料調校大型語言模型。",
+        "en": "Google Research has revealed an experimental autonomous agent system called Model Specializer. It helps domain experts in medicine, law, and policy tune large language models using their own data via automated tools."
+      },
+      "url": "https://www.ithome.com.tw/news/181647",
+      "source": "ithome",
+      "published_at": "2026-12-24T12:12:09Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-25-2",
+      "category": "chips-compute",
+      "title": {
+        "zh": "SpaceX 計畫將資料中心射入太空",
+        "en": "SpaceX plans to launch data centers into orbit"
+      },
+      "teaser": {
+        "zh": "SpaceX 打算把伺服器送到外太空。",
+        "en": "SpaceX proposes putting computing power in space."
+      },
+      "summary": {
+        "zh": "隨著地面資料中心的用電需求與爭議擴大，SpaceX 計劃將資料中心直接送上太空軌道運行，試圖避開地面的能源與抗議問題。",
+        "en": "As data centers face severe local opposition and power demands, SpaceX plans to launch compute infrastructure directly into orbit to bypass terrestrial constraints."
       },
       "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
       "source": "the-verge-ai",
       "published_at": "2026-12-24T12:00:00Z"
+    },
+    {
+      "id": "ithome-2026-12-25-4",
+      "category": "products",
+      "title": {
+        "zh": "OpenAI 推出全新音訊模型",
+        "en": "OpenAI launches text-to-audio model"
+      },
+      "teaser": {
+        "zh": "使用者能為影片或遊戲生成音效。",
+        "en": "Users can generate sound effects and background music."
+      },
+      "summary": {
+        "zh": "OpenAI 推出全新文字轉音訊模型，並已整合至服務中。付費用戶現在可以透過文字指令生成各種音效與音樂。",
+        "en": "OpenAI has introduced a text-to-audio model integrated into services. Paid users can now generate sound effects and background music via text prompts."
+      },
+      "url": "https://www.ithome.com.tw/news/181651",
+      "source": "ithome",
+      "published_at": "2026-12-24T03:12:30Z"
     }
   ]
 }

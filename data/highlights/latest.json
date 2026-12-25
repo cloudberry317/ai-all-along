@@ -1,22 +1,7 @@
 {
   "week": "2026-W52",
-  "generated_at": "2026-12-25T07:00:14Z",
+  "generated_at": "2026-12-25T08:05:56Z",
   "items": [
-    {
-      "id": "the-verge-ai-2026-12-24-1",
-      "date": "2026-12-24",
-      "category": "products",
-      "title": {
-        "zh": "Anthropic 推出全新 Claude 5.6 模型，並實施嚴格的安全限制防止濫用",
-        "en": "Anthropic releases Claude 5.6 models with conservative safeguards against misuse"
-      },
-      "teaser": {
-        "zh": "Anthropic 釋出智慧表現更強的 Claude Opus 5.6 與 Claude Sonnet 5.6，但也同時限制其部分高風險應用。",
-        "en": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 while implementing strict limitations to prevent potential misuse."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-      "source": "the-verge-ai"
-    },
     {
       "id": "openai-2026-12-19-1",
       "date": "2026-12-19",
@@ -33,34 +18,49 @@
       "source": "openai"
     },
     {
-      "id": "ithome-2026-12-24-1",
-      "date": "2026-12-24",
+      "id": "openai-2026-12-22-1",
+      "date": "2026-12-22",
       "category": "models",
       "title": {
-        "zh": "臺灣 30 多家保險業者聯手啟動「InsurLLM」專案，預計明年底推出在地化保險大語言模型",
-        "en": "Taiwanese insurance companies launch InsurLLM project to develop localized AI model"
+        "zh": "OpenAI 推出 Voyager 計畫，提供未公開強大模型 GPT-Ada 搶先測試",
+        "en": "OpenAI Unveils Voyager Program to Test Powerful Unreleased GPT-Ada Model"
       },
       "teaser": {
-        "zh": "由國泰人壽召集 30 多家業者，計畫用一年時間打造真正懂臺灣金融保險需求的繁體中文大語言模型。",
-        "en": "Cathay Life and over 30 insurance firms partner to build a localized Traditional Chinese AI model for Taiwan's financial sector."
+        "zh": "OpenAI 邀請企業與學者加入測試計畫，探索突破性 AI 在科學與創作上的新極限。",
+        "en": "OpenAI is inviting enterprises and researchers into an early-access program to tackle previously unsolvable challenges."
       },
-      "url": "https://www.ithome.com.tw/news/181629",
-      "source": "ithome"
+      "url": "https://openai.com/index/voyager",
+      "source": "openai"
     },
     {
-      "id": "techcrunch-ai-2026-12-25-1",
-      "date": "2026-12-25",
+      "id": "the-verge-ai-2026-12-24-1",
+      "date": "2026-12-24",
       "category": "products",
       "title": {
-        "zh": "熱門待辦 app Things 開始支援 ChatGPT 與 Claude",
-        "en": "Things app now works with ChatGPT and Claude"
+        "zh": "Anthropic 推出全新 Claude 5.6 模型，並實施嚴格的安全限制防止濫用",
+        "en": "Anthropic releases Claude 5.6 models with conservative safeguards against misuse"
       },
       "teaser": {
-        "zh": "使用者現在可以直接在 Things 裡讓 AI 管理行程。",
-        "en": "Users can now ask AI assistants to create tasks and manage schedules in Things."
+        "zh": "Anthropic 釋出智慧表現更強的 Claude Opus 5.6 與 Claude Sonnet 5.6，但也同時限制其部分高風險應用。",
+        "en": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 while implementing strict limitations to prevent potential misuse."
       },
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-      "source": "techcrunch-ai"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "source": "the-verge-ai"
+    },
+    {
+      "id": "ithome-2026-12-23-1",
+      "date": "2026-12-23",
+      "category": "products",
+      "title": {
+        "zh": "亞馬遜透過旗下服務合作，調整過去限制AI代理人的政策",
+        "en": "Amazon breaks blocking policy to partner with third-party AI shopping agent"
+      },
+      "teaser": {
+        "zh": "亞馬遜宣布透過旗下Alexa for Shopping與個人AI助理Instinct合作，調整過去限制外部AI代理人的政策，讓美國Instinct用戶能直接取得商品推薦。",
+        "en": "Amazon is allowing an external AI assistant to access its platform for the first time, letting users get product recommendations."
+      },
+      "url": "https://www.ithome.com.tw/news/181567",
+      "source": "ithome"
     }
   ]
 }
