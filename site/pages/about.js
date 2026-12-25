@@ -98,25 +98,25 @@ export async function render(_container, ctx) {
       <h1 class="page-title">${esc(t(SHELL_I18N.nav.about, lang))}</h1>
     </div>
     <div class="about-body">
-      <section class="about-sec">
-        <h2>${esc(copy.introTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.introTitle)}</h2>
         <p>${esc(copy.introBody)}</p>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.aiTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.aiTitle)}</h2>
         <p>${esc(copy.aiBody)}</p>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.guideTitle)}</h2>
+      <section class="block about-sec about-wide">
+        <h2 class="block-title">${esc(copy.guideTitle)}</h2>
         <ul>${guideHtml}</ul>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.pwaTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.pwaTitle)}</h2>
         <p><strong>${esc(copy.pwaIosLabel)}</strong>${sep}${esc(copy.pwaIosDesc)}</p>
         <p><strong>${esc(copy.pwaAndroidLabel)}</strong>${sep}${esc(copy.pwaAndroidDesc)}</p>
       </section>
-      <section class="about-sec">
-        <h2>${esc(copy.sourceTitle)}</h2>
+      <section class="block about-sec">
+        <h2 class="block-title">${esc(copy.sourceTitle)}</h2>
         <p>${esc(copy.scheduleBody)}</p>
         <p><a class="about-link" href="${esc(ARENA_SOURCE.url)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
       </section>

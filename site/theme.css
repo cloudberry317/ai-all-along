@@ -430,54 +430,62 @@ a:focus-visible,
   overflow: visible;
 }
 
-/* 新聞小圖：淡色底加原色圖示 */
+/* 新聞小圖 */
 .thumb {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
   border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--thumb) 20%, var(--canvas));
+  background: var(--band);
   font-size: 46px;
 }
 
 .logo-category {
-  color: color-mix(in srgb, var(--thumb) 55%, var(--ink));
+  color: var(--ink-secondary);
 }
 
-/* 本週焦點：整塊顏色，標題在裡面 */
-.mini-covers {
+/* 一則新聞一塊：圖示和標題 */
+.tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
 }
 
-.mini-cover {
-  position: relative;
+.focus-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.tile {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 250px;
-  overflow: hidden;
-  padding: 18px;
-  border-radius: var(--r-lg);
+  gap: 16px;
+  min-height: 160px;
+  padding: 20px;
 }
 
-.mini-cover .cover-art {
-  position: absolute;
-  top: 26px;
-  right: 26px;
-  width: 84px;
+.tile > .logo {
+  font-size: 34px;
 }
 
-.mini-cover .news-headline {
-  position: relative;
+.tile .news-headline {
+  margin-top: auto;
 }
 
-a.mini-cover:hover .news-headline,
-.tile:hover .news-headline {
+a.tile:hover .news-headline {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+/* 最後一排沒排滿時，拉寬補滿 */
+@media (min-width: 761px) {
+  .tiles:not(.focus-tiles) .tile:nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .tiles:not(.focus-tiles) .tile:nth-child(3n + 2):last-child {
+    grid-column: span 2;
+  }
 }
 
 /* ---------- 區塊 ---------- */
@@ -657,22 +665,13 @@ details[open] > summary .chevron {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .cover,
-  :root:not([data-theme="light"]) .mini-cover {
+  :root:not([data-theme="light"]) .cover {
     filter: brightness(0.9);
   }
 }
 
-:root[data-theme="dark"] .cover,
-:root[data-theme="dark"] .mini-cover {
+:root[data-theme="dark"] .cover {
   filter: brightness(0.9);
-}
-
-/* 平板：四張小封面排成兩排，不留單獨一張 */
-@media (min-width: 761px) and (max-width: 1060px) {
-  .mini-covers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 1060px) {
@@ -761,10 +760,38 @@ details[open] > summary .chevron {
     font-size: 17px;
   }
 
-  /* 左右滑動；右側露出下一張 */
-  .mini-covers {
+  .tiles:not(.focus-tiles) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile {
+    gap: 14px;
+    min-height: 156px;
+    padding: 16px;
+  }
+
+  .tile > .logo {
+    font-size: 30px;
+  }
+
+  .tile .news-headline {
+    font-size: 15px;
+  }
+
+  .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child {
+    flex-direction: row;
+    align-items: center;
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child .news-headline {
+    margin: 0;
+  }
+
+  /* 本週焦點左右滑動；右側露出下一塊 */
+  .focus-tiles {
     display: flex;
-    gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
@@ -772,12 +799,12 @@ details[open] > summary .chevron {
     padding-right: var(--pad);
   }
 
-  .mini-covers::-webkit-scrollbar {
+  .focus-tiles::-webkit-scrollbar {
     display: none;
   }
 
-  .mini-cover {
-    flex: 0 0 70%;
+  .focus-tiles .tile {
+    flex: 0 0 62%;
     scroll-snap-align: start;
   }
 

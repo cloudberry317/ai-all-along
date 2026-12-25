@@ -1,4 +1,4 @@
-import { focusCardHtml } from "./focus-card.js";
+import { newsTileHtml } from "./news-tile.js";
 
 const HOME_COPY = {
   zh: {
@@ -31,7 +31,7 @@ export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { SHELL_I18N, t, spaced, phraseHtml, formatCoverDate, sanitizeHttpUrl, catName, companyTitle, splitModelName } =
     ctx.i18n;
-  const { coverArt, coverColors, coverStyle, newsIcon, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
+  const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
   const text = (value) => esc(spaced(t(value, lang)));
   const title = (value) => phraseHtml(t(value, lang), lang);
@@ -81,13 +81,7 @@ export async function render(container, ctx) {
         </div>
         <div class="tiles">
           ${others
-            .map(
-              (item) => `
-                <a class="tile" style="--thumb:${coverColors(item).bg}" href="#/brief/${encodeURIComponent(item.id || "")}">
-                  ${newsIcon(item)}
-                  <h3 class="news-headline">${title(item.title)}</h3>
-                </a>`
-            )
+            .map((item) => newsTileHtml(item, ctx, lang, `#/brief/${encodeURIComponent(item.id || "")}`))
             .join("")}
         </div>
       </section>`
@@ -123,13 +117,13 @@ export async function render(container, ctx) {
         <div class="sec-head">
           <h2 class="sec-title">${esc(copy.highlights)}</h2>
         </div>
-        <div class="mini-covers" data-keep-scroll="home-focus">
+        <div class="tiles focus-tiles" data-keep-scroll="home-focus">
           ${focus
             .map((item) =>
               // 今天的每日精選有這則就連到那一則；前幾天的條目直接開原文
               pickIds.has(item.id)
-                ? focusCardHtml(item, ctx, lang, `#/brief/${encodeURIComponent(item.id)}`)
-                : focusCardHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true)
+                ? newsTileHtml(item, ctx, lang, `#/brief/${encodeURIComponent(item.id)}`)
+                : newsTileHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true)
             )
             .join("")}
         </div>

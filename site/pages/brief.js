@@ -1,4 +1,4 @@
-import { focusCardHtml } from "./focus-card.js";
+import { newsTileHtml } from "./news-tile.js";
 
 const BRIEF_COPY = {
   zh: {
@@ -83,10 +83,10 @@ export async function render(container, ctx) {
           <h2 class="sec-title">${esc(copy.highlights)}</h2>
           ${highlights.week ? `<span class="sec-meta">${esc(formatWeek(highlights.week, lang))}</span>` : ""}
         </div>
-        <div class="mini-covers" data-keep-scroll="brief-focus">
+        <div class="tiles focus-tiles" data-keep-scroll="brief-focus">
           ${highlights.items
             .filter(Boolean)
-            .map((item) => focusCardHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true))
+            .map((item) => newsTileHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true))
             .join("")}
         </div>
       </section>

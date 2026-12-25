@@ -119,20 +119,10 @@ function coverKey(item) {
   return CATEGORY_SHAPES[item?.category] ? item.category : "models";
 }
 
-export function coverColors(item) {
-  return PALETTES[coverKey(item)];
-}
-
 /** 放在 style="" 裡的封面底色和文字色。 */
 export function coverStyle(item) {
-  const { bg, ink } = coverColors(item);
+  const { bg, ink } = PALETTES[coverKey(item)];
   return `background:${bg};color:${ink}`;
-}
-
-function mix(from, to, amount) {
-  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const [a, b] = [rgb(from), rgb(to)];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * amount)).join(",")})`;
 }
 
 /** 新聞主角的小圖示：公司原色圖示，或新聞類別圖案。 */
@@ -145,31 +135,18 @@ export function newsIcon(item) {
         .join("")}</svg>`;
 }
 
-/** 清單裡的小圖：淡色底加圖示。同心輪廓只留給封面，小尺寸會糊。 */
+/** 清單裡的小圖：素色底加圖示。 */
 export function newsThumb(item) {
-  return `<span class="thumb" style="--thumb:${coverColors(item).bg}">${newsIcon(item)}</span>`;
+  return `<span class="thumb">${newsIcon(item)}</span>`;
 }
 
-/** 封面圖案：主角圖示，加上往外擴散的五圈輪廓。 */
+/** 封面圖案：主角圖示放大，單色。 */
 export function coverArt(item) {
   const key = coverKey(item);
-  const { bg, art } = PALETTES[key];
   const shape = (LOGO_SHAPES[key] || CATEGORY_SHAPES[key])
     .map((d) => `<path fill-rule="evenodd" d="${d}"/>`)
     .join("");
-  const rings = [
-    [17, 0.07],
-    [12.5, 0.14],
-    [8.5, 0.23],
-    [5, 0.35],
-    [2.2, 0],
-  ]
-    .map(([width, amount]) => {
-      const color = mix(bg, art, amount);
-      return `<g fill="${color}" stroke="${color}" stroke-width="${width}">${shape}</g>`;
-    })
-    .join("");
-  return `<svg class="cover-art" viewBox="0 0 24 24" stroke-linejoin="round" aria-hidden="true">${rings}<g fill="${art}">${shape}</g></svg>`;
+  return `<svg class="cover-art" viewBox="0 0 24 24" fill="${PALETTES[key].art}" aria-hidden="true">${shape}</svg>`;
 }
 
 export function organizationInfo(id) {

@@ -2,7 +2,6 @@ const TERMS_COPY = {
   zh: {
     countUnit: "個名詞",
     newThisWeek: "本週新加入",
-    termWhat: "定義",
     termWho: "適用對象",
     termExample: "應用實例",
   },
@@ -10,7 +9,6 @@ const TERMS_COPY = {
     countUnitSingular: "term",
     countUnitPlural: "terms",
     newThisWeek: "New this week",
-    termWhat: "Definition",
     termWho: "Relevant to",
     termExample: "Example",
   },
@@ -72,20 +70,24 @@ export async function render(container, ctx) {
           : "";
 
       return `
-        <article class="term-block${isTarget ? " is-target" : ""}"${idAttr}>
-          <div class="term-head">
-            <h2 class="term-name">${esc(term?.name ?? "")}</h2>
-            ${newMarkHtml}
+        <details class="block term-block${isTarget ? " is-target" : ""}"${idAttr}${isTarget ? " open" : ""}>
+          <summary>
+            <span class="term-text">
+              <span class="term-head">
+                <h2 class="term-name">${esc(term?.name ?? "")}</h2>
+                ${newMarkHtml}
+              </span>
+              <span class="term-what">${esc(t(term?.what, lang))}</span>
+            </span>
+            ${ctx.brand.CHEVRON}
+          </summary>
+          <div class="term-body">
+            <h3 class="term-k">${esc(copy.termWho)}</h3>
+            <p>${esc(t(term?.who, lang))}</p>
+            <h3 class="term-k">${esc(copy.termExample)}</h3>
+            <p>${esc(t(term?.example, lang))}</p>
           </div>
-          <div class="term-grid">
-            <div class="term-k">${esc(copy.termWhat)}</div>
-            <p class="term-v">${esc(t(term?.what, lang))}</p>
-            <div class="term-k">${esc(copy.termWho)}</div>
-            <p class="term-v">${esc(t(term?.who, lang))}</p>
-            <div class="term-k">${esc(copy.termExample)}</div>
-            <p class="term-v">${esc(t(term?.example, lang))}</p>
-          </div>
-        </article>
+        </details>
       `;
     })
     .join("");

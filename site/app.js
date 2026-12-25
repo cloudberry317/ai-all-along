@@ -300,7 +300,7 @@ function applyTheme() {
   syncThemeColor();
 }
 
-/** 首頁的封面會延伸到頂部列底下：頂部列和手機狀態列的顏色跟著當天封面走。 */
+/** 手機狀態列的顏色跟著淺色／深色。 */
 function syncThemeColor() {
   document
     .getElementById("theme-color-meta")
@@ -575,6 +575,9 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
         el.scrollLeft,
       ])
     : [];
+  const keepOpen = isRefresh
+    ? [...(pageContainer?.querySelectorAll("details[open][id]") ?? [])].map((el) => el.id)
+    : [];
 
   applyShellChrome(route.page);
 
@@ -615,6 +618,12 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
   }
 
   syncThemeColor();
+
+  // 先恢復展開的區塊，捲動位置才會對
+  for (const id of keepOpen) {
+    const el = document.getElementById(id);
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  }
 
   for (const [name, top, left] of keepScroll) {
     const el = pageContainer.querySelector(`[data-keep-scroll="${name}"]`);

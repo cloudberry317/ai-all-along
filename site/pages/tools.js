@@ -62,6 +62,9 @@ let savedState = {
 
 const MODELS_SHOWN = 3;
 
+/** 目前打開細節的產品。 */
+let openAppId = "";
+
 /** 這個模型名次最好的一張排行；同名次時照排行的顯示順序。 */
 function bestRank(ranks) {
   if (!Array.isArray(ranks)) return null;
@@ -170,7 +173,7 @@ export async function render(container, ctx) {
             <ul class="model-list">${models.slice(0, MODELS_SHOWN).map(modelHtml).join("")}</ul>
             ${
               rest.length
-                ? `<details class="model-more"><summary>${esc(copy.moreModels(rest.length))}${CHEVRON}</summary><ul class="model-list">${rest.map(modelHtml).join("")}</ul></details>`
+                ? `<details class="model-more" id="more-models-${esc(c.id)}"><summary>${esc(copy.moreModels(rest.length))}${CHEVRON}</summary><ul class="model-list">${rest.map(modelHtml).join("")}</ul></details>`
                 : ""
             }
           </section>`;
@@ -403,14 +406,24 @@ export async function render(container, ctx) {
   const panel = container.querySelector("#makers-panel");
 
   const sheet = container.querySelector(".sheet");
-  panel.addEventListener("click", (event) => {
-    const id = event.target.closest(".app-tile")?.dataset.appId;
-    const company = id && companies.find((c) => c.apps?.some((a) => a?.id === id));
+  const openSheet = (id) => {
+    const company = companies.find((c) => c.apps?.some((a) => a?.id === id));
     if (!company) return;
     sheet.innerHTML = sheetHtml({ company, app: company.apps.find((a) => a?.id === id) });
     sheet.showModal();
     sheet.scrollTop = 0;
+    openAppId = id;
+  };
+  panel.addEventListener("click", (event) => {
+    const id = event.target.closest(".app-tile")?.dataset.appId;
+    if (id) openSheet(id);
   });
+  sheet.addEventListener("close", () => {
+    openAppId = "";
+  });
+  // 看到一半時資料更新而重畫：把同一個產品的細節再打開
+  if (ctx.isRefresh && openAppId) openSheet(openAppId);
+  else openAppId = "";
   // 按關閉鍵或點視窗外面都能關掉
   sheet.addEventListener("click", (event) => {
     if (event.target === sheet || event.target.closest("[data-close-sheet]")) sheet.close();

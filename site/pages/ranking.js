@@ -80,7 +80,7 @@ export async function render(container, ctx) {
     return `
       <li class="block podium${index === 0 ? " podium-first" : ""}"${style}>
         <span class="podium-top"><span class="r-num">${esc(m.rank)}</span><span class="logo-tile">${logoSvg(org.logo, org.name)}</span></span>
-        <h2 class="r-model">${esc(splitModelName(m.name).base)}</h2>
+        <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
         <span class="podium-foot"><span class="r-score">${esc(m.rating ?? "")}</span><span class="r-delta ${delta.cls}">${delta.html}</span></span>
       </li>`;
   };
@@ -92,7 +92,7 @@ export async function render(container, ctx) {
       <li class="rank-row">
         <span class="r-num">${esc(m.rank)}</span>
         ${logoSvg(org.logo, org.name)}
-        <h2 class="r-model">${esc(splitModelName(m.name).base)}</h2>
+        <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
         <span class="r-delta ${delta.cls}">${delta.html}</span>
         <span class="r-score">${esc(m.rating ?? "")}</span>
       </li>`;
@@ -110,7 +110,7 @@ export async function render(container, ctx) {
           : `<ol class="podiums">${models.slice(0, 3).map(podiumHtml).join("")}</ol>
              ${models.length > 3 ? `<ol class="block rank-list" start="4">${models.slice(3).map(rowHtml).join("")}</ol>` : ""}`
       }
-      <details class="block rank-how">
+      <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
           ${[...notes, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}

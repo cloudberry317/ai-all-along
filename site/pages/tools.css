@@ -101,6 +101,7 @@
   display: block;
   font-size: 14px;
   line-height: 1.5;
+  text-wrap: balance;
   color: var(--ink-secondary);
 }
 
@@ -159,6 +160,10 @@
 }
 
 /* 產品細節 */
+.compare-table tr:last-child > * {
+  border-bottom: none;
+}
+
 .sheet {
   box-sizing: border-box;
   width: min(520px, calc(100vw - 32px));

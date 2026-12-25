@@ -11,7 +11,7 @@ const CORE_ASSETS = [
   "./fonts/figtree-latin.woff2",
   "./theme.css",
   "./first-visit.js",
-  "./pages/focus-card.js",
+  "./pages/news-tile.js",
   ...["home", "brief", "ranking", "tools", "terms", "about"].flatMap((page) => [
     `./pages/${page}.js`,
     `./pages/${page}.css`,
