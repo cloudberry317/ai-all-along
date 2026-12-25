@@ -130,8 +130,8 @@
   }
 
   .rank-row {
-    grid-template-columns: 22px 30px minmax(0, 1fr) 42px;
-    gap: 10px;
+    grid-template-columns: 22px 28px minmax(0, 1fr) 42px;
+    gap: 9px;
     min-height: 52px;
     padding: 5px 0;
   }
@@ -139,8 +139,12 @@
   .rank-row > .logo {
     font-size: 28px;
   }
+  .r-line {
+    gap: 6px;
+  }
+
   .rank-row .r-model {
-    font-size: 15px;
+    font-size: 14.5px;
   }
 }
 
@@ -165,10 +169,6 @@
 
   .rank-row > .logo {
     font-size: 23px;
-  }
-
-  .r-line {
-    gap: 6px;
   }
 
   .rank-row .r-model {
