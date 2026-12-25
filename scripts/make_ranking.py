@@ -13,8 +13,8 @@
 - 與上一週排行依同張排行與同一個模型比對名次，填入 `previous_rank`（新上榜為 `null`）；
   上週的檔案也先照同樣的方法合併，換了思考程度不算新上榜。
   Arena 有時會改名稱的寫法（例如 `gemini-omni-flash` → `Gemini Omni Flash`），比對時不分大小寫、空格和連字號。
-- 收集所有上榜不重複的 `raw_name`，用一次 Gemini 呼叫整理成好懂的顯示名稱 `name`
-  （模式或思考程度放括號、保留英文原樣不翻譯），再經 `lib.review.review_items` 做內容審查。
+- 顯示名稱 `name` 由程式整理（`display_name`），不用 AI：Arena 的名稱大多已經好讀，照原樣用；
+  少數代號寫法（例如 `kling-4.0-20261103`）才改成「Kling 4.0 (20261103)」。
 - 週次用台灣時間（UTC+8）的 ISO 週（`YYYY-Www`），`generated_at` 用 UTC ISO 8601。
 - 任何子集為空、缺少必要欄位或格式異常時拋出 RankingError，讓呼叫端保留上週資料不覆寫。
 """
@@ -31,8 +31,6 @@ import sys
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from lib import gemini, review  # noqa: E402
 
 log = logging.getLogger("make_ranking")
 
@@ -69,47 +67,6 @@ REQUIRED_FIELDS = (
     "rating",
     "leaderboard_publish_date",
 )
-
-NAME_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "models": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "raw_name": {"type": "string"},
-                    "name": {"type": "string"},
-                },
-                "required": ["raw_name", "name"],
-            },
-        }
-    },
-    "required": ["models"],
-}
-
-NAME_PROMPT_TEMPLATE = """你是「AI All Along」網站的編輯。請把下面 Arena 排行榜的原始模型代號（`raw_name`）整理成一般人好懂的顯示名稱（`name`）。
-
-規則：
-1. 保留英文原樣，不要翻譯成中文，也不要加上原本沒有的文字、形容詞或版本號。
-2. 品牌與系列名用常見、好讀的寫法（例如 `claude-opus-5-5-thinking` -> `Claude Opus 5.5 (thinking)`、`gpt-6` -> `GPT-6`、`gemini-4-neon` -> `Gemini 4 Neon`、`flux-3-pro` -> `FLUX.3 Pro`）。
-3. 模式、思考程度或變體（如 `thinking`、`high`、`low`、`fast`）放進括號裡，例如 `(thinking)`。
-4. `raw_name` 必須原封不動照抄，`name` 不可空白。
-
-模型清單（JSON）：
-{models}
-"""
-
-REVIEW_GUIDANCE = (
-    "整理後的模型顯示名稱（name）必須忠於原始 raw_name（不可改換成別的模型、不可亂加沒有的版本號或宣傳詞）；"
-    "版本數字寫清楚、模式或思考程度放進括號（例如 claude-opus-5-5-thinking -> Claude Opus 5.5 (thinking)）；"
-    "保留英文原樣不翻譯成中文；不可空白。"
-)
-
-
-# Gemini 漏回的整理名稱超過這個比例時，整份排行失敗（保留上週）
-MAX_MISSING_NAME_RATIO = 0.5
-
 
 class RankingError(ValueError):
     """Arena 資料集缺失、欄位異常或格式錯誤。"""
@@ -299,12 +256,44 @@ def split_effort(raw_name: str) -> tuple[str, float]:
             return f" {match[1]} "
         return " "
 
-    key = _norm(_PAREN_RE.sub(bracket, raw_name))
-    match = _SUFFIX_RE.search(key)
-    if match and not (match[1] == "medium" and not re.search(r"\d", key[:match.start()])):
-        found.append(_effort(match[1]))
-        key = key[:match.start()]
+    key, suffix = _split_suffix(_norm(_PAREN_RE.sub(bracket, raw_name)))
+    if suffix:
+        found.append(_effort(suffix))
     return key, max(found, default=UNLABELLED)
+
+
+def _split_suffix(key: str) -> tuple[str, str]:
+    """把代號結尾的思考程度拆開：gpt-6-high → (gpt-6, high)；沒有就回傳空字串。"""
+    match = _SUFFIX_RE.search(key)
+    if not match or (match[1] == "medium" and not re.search(r"\d", key[:match.start()])):
+        return key, ""
+    return key[:match.start()], match[1]
+
+
+# 代號裡大小寫特別的字；其他的字只把第一個字母改成大寫
+_CASING = {w.lower(): w for w in ("GPT", "GLM", "MAI", "AI", "FLUX", "ERNIE", "OSS", "VL", "HD",
+                                  "DeepSeek", "MiniMax", "xAI")}
+
+
+def display_name(raw_name: str) -> str:
+    """網站上顯示的模型名稱。Arena 已經寫得好讀的照用，只整理全小寫、用連字號連起來的代號。"""
+    if not re.fullmatch(r"[a-z0-9.]+(-[a-z0-9.]+)+", raw_name):
+        return raw_name
+    labels: list[str] = []
+
+    def label(match: re.Match) -> str:
+        labels.append(match[1])
+        return ""
+
+    key = re.sub(r"-(\d{8}|\d{4}-\d{2}-\d{2}|\d{3,4}p)(?=-|$)", label, raw_name)
+    key, effort = _split_suffix(key)
+    if effort:
+        labels.insert(0, effort.replace("-", " "))
+    key = re.sub(r"(?<=-)(\d{1,2})-(\d{1,2})(?=-|$)", r"\1.\2", key)  # 5-5 → 5.5
+    words = [_CASING.get(w) or (w.upper() if re.fullmatch(r"\d+b", w) else w[:1].upper() + w[1:])
+             for w in key.split("-")]
+    name = re.sub(r"\b(GPT|GLM) (?=\d)", r"\1-", " ".join(words))
+    return name + "".join(f" ({text})" for text in labels)
 
 
 def one_per_model(rows: list[dict]) -> list[dict]:
@@ -351,75 +340,6 @@ def _prev_rank_map(prev_ranking: dict | None) -> dict[str, dict[str, int]]:
     return out
 
 
-def _format_model_names(
-    unique_raw_names: list[str],
-    org_by_raw: dict[str, str],
-) -> dict[str, str]:
-    """用一次 Gemini 呼叫把所有不重複的 raw_name 整理成好懂的顯示名稱。"""
-    payload = [
-        {"raw_name": raw, "organization": org_by_raw.get(raw, "")}
-        for raw in unique_raw_names
-    ]
-    prompt = NAME_PROMPT_TEMPLATE.format(
-        models=json.dumps(payload, ensure_ascii=False, indent=1)
-    )
-    reply = gemini.generate_json(prompt, schema=NAME_SCHEMA, temperature=0.2)
-    rows = reply.get("models") if isinstance(reply, dict) else None
-    if not isinstance(rows, list):
-        raise gemini.GeminiError("模型名稱整理的回覆沒有 models")
-
-    cleaned: dict[str, str] = {}
-    allowed = set(unique_raw_names)
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        raw = row.get("raw_name")
-        name = row.get("name")
-        if raw in allowed and isinstance(name, str) and name.strip():
-            cleaned[raw] = name.strip()
-
-    missing = [raw for raw in unique_raw_names if raw not in cleaned]
-    if unique_raw_names and len(missing) > len(unique_raw_names) * MAX_MISSING_NAME_RATIO:
-        # 漏太多就整份失敗、保留上週，免得網站顯示一堆原始代號
-        raise gemini.GeminiError(
-            f"Gemini 漏回 {len(missing)}/{len(unique_raw_names)} 個模型名稱，這週不更新排行"
-        )
-    for raw in missing:
-        log.warning("Gemini 未回傳 %s 的整理名稱，暫用原名", raw)
-        cleaned[raw] = raw
-    return cleaned
-
-
-def _review_model_names(
-    formatted: dict[str, str],
-    org_by_raw: dict[str, str],
-) -> dict[str, str]:
-    """用 lib.review.review_items 審查整理後的模型顯示名稱；單筆被拿掉時退回 raw_name。"""
-    review_inputs = [
-        {"id": raw, "raw_name": raw, "name": name}
-        for raw, name in formatted.items()
-    ]
-    sources = {
-        raw: f"Arena model_name: {raw} (organization: {org_by_raw.get(raw, '')})"
-        for raw in formatted
-    }
-    res = review.review_items(
-        review_inputs,
-        kind="模型排行",
-        sources=sources,
-        guidance=REVIEW_GUIDANCE,
-        check_links=False,
-        text_fields=("name",),
-    )
-
-    final: dict[str, str] = {item["id"]: item["name"] for item in res.items}
-    for dropped in res.dropped:
-        raw = dropped["id"]
-        log.warning("模型名稱 %s 內容審查未通過，退回原始名稱", raw)
-        final[raw] = raw
-    return final
-
-
 def make_ranking(
     subsets: Mapping[str, Iterable[Mapping[str, Any]]] | None = None,
     *,
@@ -429,8 +349,7 @@ def make_ranking(
 ) -> dict:
     """從 Arena 各子集產生符合 schemas/ranking.schema.json 的每週模型排行。
 
-    QuotaExhaustedError、GeminiError 與 RankingError 直接往外丟，
-    讓呼叫端保留上一週的資料，不產生錯誤內容。
+    RankingError 直接往外丟，讓呼叫端保留上一週的資料，不產生錯誤內容。
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     if now.tzinfo is None:
@@ -440,9 +359,6 @@ def make_ranking(
     prev_ranks = _prev_rank_map(prev_ranking)
 
     board_entries: list[tuple[dict, str, list[dict]]] = []
-    unique_raw_names: list[str] = []
-    seen_raw: set[str] = set()
-    org_by_raw: dict[str, str] = {}
 
     for board in BOARDS:
         subset = board["subset"]
@@ -455,15 +371,6 @@ def make_ranking(
 
         published, top_models = _process_board(board, raw_rows)
         board_entries.append((board, published, top_models))
-        for m in top_models:
-            raw = m["raw_name"]
-            if raw not in seen_raw:
-                seen_raw.add(raw)
-                unique_raw_names.append(raw)
-                org_by_raw[raw] = m["organization"]
-
-    formatted = _format_model_names(unique_raw_names, org_by_raw)
-    reviewed_names = _review_model_names(formatted, org_by_raw)
 
     boards_out = []
     for board, published, top_models in board_entries:
@@ -474,7 +381,7 @@ def make_ranking(
             raw = m["raw_name"]
             models_out.append({
                 "rank": m["rank"],
-                "name": reviewed_names[raw],
+                "name": display_name(raw),
                 "raw_name": raw,
                 "organization": m["organization"],
                 "rating": m["rating"],
@@ -489,7 +396,7 @@ def make_ranking(
 
     week = tw_week(now)
     generated_at = now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    log.info("模型排行 %s：%d 張榜單、%d 個不重複模型", week, len(boards_out), len(unique_raw_names))
+    log.info("模型排行 %s：%d 張榜單", week, len(boards_out))
     return {
         "week": week,
         "generated_at": generated_at,

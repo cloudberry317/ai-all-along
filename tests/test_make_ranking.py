@@ -14,7 +14,6 @@ SCHEMA = json.loads((ROOT / "schemas" / "ranking.schema.json").read_text(encodin
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import make_ranking  # noqa: E402
-from lib import gemini  # noqa: E402
 
 # 台灣時間 2026-12-14 07:30（UTC 前一天 23:30），屬於 2026-W51
 NOW = dt.datetime(2026, 12, 13, 23, 30, tzinfo=dt.timezone.utc)
@@ -26,7 +25,7 @@ DISPLAY_NAMES = {
     "grok-5": "Grok 5",
     "gemini-4-hydrogen": "Gemini 4 Hydrogen",
     "claude-sonnet-5-5": "Claude Sonnet 5.5",
-    "llama-5-instruct": "Llama 5 (instruct)",
+    "llama-5-instruct": "Llama 5 Instruct",
     "qwen-4-max": "Qwen 4 Max",
     "mistral-large-4": "Mistral Large 4",
     "deepseek-v4": "DeepSeek V4",
@@ -34,7 +33,7 @@ DISPLAY_NAMES = {
     "qwen-4-coder": "Qwen 4 Coder",
     "gpt-image-3": "GPT Image 3",
     "imagen-5": "Imagen 5",
-    "flux-3-pro": "FLUX.3 Pro",
+    "flux-3-pro": "FLUX 3 Pro",
     "grok-imagine-2": "Grok Imagine 2",
     "seedream-5": "Seedream 5",
     "veo-4": "Veo 4",
@@ -52,72 +51,8 @@ def load_fixtures() -> dict[str, list[dict]]:
     }
 
 
-def format_reply(raw_names: list[str], overrides: dict[str, str] | None = None) -> dict:
-    overrides = overrides or {}
-    return {
-        "models": [
-            {"raw_name": raw, "name": overrides.get(raw, DISPLAY_NAMES.get(raw, raw))}
-            for raw in raw_names
-        ]
-    }
-
-
-def review_verdicts(ids: list[str], failed: dict[str, list[str]] | None = None) -> dict:
-    failed = failed or {}
-    return {
-        "results": [
-            {
-                "id": item_id,
-                "pass": item_id not in failed,
-                "problems": failed.get(item_id, []),
-            }
-            for item_id in ids
-        ]
-    }
-
-
-class FakeGemini:
-    def __init__(self, replies):
-        self.replies = list(replies)
-        self.calls = []
-
-    def __call__(self, prompt, **kwargs):
-        self.calls.append({"prompt": prompt, **kwargs})
-        reply = self.replies.pop(0)
-        if isinstance(reply, Exception):
-            raise reply
-        return reply(prompt, **kwargs) if callable(reply) else reply
-
-
-@pytest.fixture
-def fake_gemini(monkeypatch):
-    def install(replies):
-        g = FakeGemini(replies)
-        monkeypatch.setattr(gemini, "generate_json", g)
-        return g
-
-    return install
-
-
-def all_unique_raw_names(subsets: dict[str, list[dict]]) -> list[str]:
-    seen = []
-    for b in make_ranking.BOARDS:
-        rows = make_ranking._select_overall_rows(subsets[b["subset"]], b["subset"])
-        top = sorted(rows, key=lambda r: r["rank"])[:10]
-        for r in top:
-            if r["model_name"] not in seen:
-                seen.append(r["model_name"])
-    return seen
-
-
-def test_output_passes_schema_and_board_order_and_top10(fake_gemini):
+def test_output_passes_schema_and_board_order_and_top10():
     subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-    g = fake_gemini([
-        format_reply(unique_raws),
-        review_verdicts(unique_raws),
-    ])
-
     data = make_ranking.make_ranking(subsets, now=NOW)
     errors = list(Draft202012Validator(SCHEMA, format_checker=FormatChecker()).iter_errors(data))
     assert errors == []
@@ -155,16 +90,9 @@ def test_output_passes_schema_and_board_order_and_top10(fake_gemini):
     assert images_board["published"] == "2026-12-08"
     assert len(images_board["models"]) == 5
 
-    # 只呼叫 1 次整理名稱 + 1 次內容審查；整理名稱清單已去重
-    assert len(g.calls) == 2
-    assert g.calls[0]["schema"] is make_ranking.NAME_SCHEMA
-    assert g.calls[0]["prompt"].count('"claude-opus-5-5-thinking"') == 1
 
-
-def test_taiwan_week_boundary_before_monday(fake_gemini):
+def test_taiwan_week_boundary_before_monday():
     subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-    fake_gemini([format_reply(unique_raws), review_verdicts(unique_raws)])
 
     # UTC 2026-12-13 15:00 = 台灣時間 2026-12-13 23:00（週日，2026-W50）
     sunday_tw = dt.datetime(2026, 12, 13, 15, 0, tzinfo=dt.timezone.utc)
@@ -172,10 +100,8 @@ def test_taiwan_week_boundary_before_monday(fake_gemini):
     assert data["week"] == "2026-W50"
 
 
-def test_previous_rank_comparison_and_new_entries(fake_gemini):
+def test_previous_rank_comparison_and_new_entries():
     subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-    fake_gemini([format_reply(unique_raws), review_verdicts(unique_raws)])
 
     prev_ranking = {
         "boards": [
@@ -288,74 +214,14 @@ def test_previous_rank_follows_the_model_across_effort_levels():
     assert make_ranking._prev_rank_map(prev)["chat"][make_ranking.split_effort("Gemini 4 Neon (xHigh)")[0]] == 2
 
 
-def test_review_rewrite_updates_name_across_boards(fake_gemini):
-    subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-    g = fake_gemini([
-        # 第 1 次：整理名稱（故意給一個不合格的名稱）
-        format_reply(unique_raws, overrides={"claude-opus-5-5-thinking": "Claude Opus 5.5 思考版!!"}),
-        # 第 2 次：內容審查初審不通過
-        review_verdicts(unique_raws, failed={"claude-opus-5-5-thinking": ["不能翻譯成中文且不可有驚嘆號"]}),
-        # 第 3 次：內容審查重寫
-        {"items": [{"id": "claude-opus-5-5-thinking", "name": "Claude Opus 5.5 (thinking)"}]},
-        # 第 4 次：重寫後複審通過
-        review_verdicts(["claude-opus-5-5-thinking"]),
-    ])
-
-    data = make_ranking.make_ranking(subsets, now=NOW)
-    assert len(g.calls) == 4
-    # chat、agents、coding 都有這個模型，應同步採用重寫通過後的名稱
-    for idx in (0, 1, 2):
-        assert data["boards"][idx]["models"][0]["name"] == "Claude Opus 5.5 (thinking)"
-
-
-def test_review_dropped_item_falls_back_to_raw_name(fake_gemini):
-    subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-    fake_gemini([
-        format_reply(unique_raws, overrides={"veo-4": "Veo 4 壞掉名稱"}),
-        review_verdicts(unique_raws, failed={"veo-4": ["有中文"]}),
-        {"items": [{"id": "veo-4", "name": "   "}]},  # 重寫成空白 -> 審查拿掉
-    ])
-
-    data = make_ranking.make_ranking(subsets, now=NOW)
-    video_models = data["boards"][4]["models"]
-    assert video_models[0]["raw_name"] == "veo-4"
-    assert video_models[0]["name"] == "veo-4"
-
-
-def test_single_non_overall_category_supported(fake_gemini):
+def test_single_non_overall_category_supported():
     subsets = load_fixtures()
     subsets["text_to_video"] = [
         {**row, "category": "video_overall"} for row in subsets["text_to_video"]
     ]
-    unique_raws = all_unique_raw_names(subsets)
-    fake_gemini([format_reply(unique_raws), review_verdicts(unique_raws)])
 
     data = make_ranking.make_ranking(subsets, now=NOW)
     assert len(data["boards"][4]["models"]) == 5
-
-
-def test_quota_exhausted_propagates_from_formatting_and_review(fake_gemini):
-    subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-
-    # 1. 整理名稱時額度用完
-    fake_gemini([gemini.QuotaExhaustedError("daily quota")])
-    with pytest.raises(gemini.QuotaExhaustedError):
-        make_ranking.make_ranking(subsets, now=NOW)
-
-    # 2. 內容審查時額度用完
-    fake_gemini([format_reply(unique_raws), gemini.QuotaExhaustedError("daily quota")])
-    with pytest.raises(gemini.QuotaExhaustedError):
-        make_ranking.make_ranking(subsets, now=NOW)
-
-
-def test_gemini_bad_reply_propagates(fake_gemini):
-    subsets = load_fixtures()
-    fake_gemini([{"wrong_key": []}])
-    with pytest.raises(gemini.GeminiError):
-        make_ranking.make_ranking(subsets, now=NOW)
 
 
 @pytest.mark.parametrize("missing_field", list(make_ranking.REQUIRED_FIELDS))
@@ -396,10 +262,8 @@ def test_bad_date_or_rank_raises():
         make_ranking.make_ranking(bad_rank, now=NOW)
 
 
-def test_cli_writes_output(fake_gemini, tmp_path):
+def test_cli_writes_output(tmp_path):
     subsets = load_fixtures()
-    unique_raws = all_unique_raw_names(subsets)
-    fake_gemini([format_reply(unique_raws), review_verdicts(unique_raws)])
 
     prev_path = tmp_path / "prev.json"
     prev_path.write_text(json.dumps({
@@ -423,20 +287,9 @@ def test_cli_writes_output(fake_gemini, tmp_path):
     assert written["boards"][0]["models"][0]["previous_rank"] == 3
 
 
-def test_too_many_missing_names_fails_instead_of_showing_raw_codes(fake_gemini):
-    subsets = load_fixtures()
-    raws = all_unique_raw_names(subsets)
-    keep = raws[: len(raws) // 3]  # Gemini 只回了三分之一
-    fake_gemini([format_reply(keep)])
-    with pytest.raises(gemini.GeminiError, match="漏回"):
-        make_ranking.make_ranking(subsets, now=NOW)
-
-
-def test_agent_board_uses_score_and_other_boards_round_rating(fake_gemini):
+def test_agent_board_uses_score_and_other_boards_round_rating():
     subsets = load_fixtures()
     subsets["text_style_control"][0]["rating"] = 1500.4  # 真實資料的 rating 有小數
-    raws = all_unique_raw_names(subsets)
-    fake_gemini([format_reply(raws), review_verdicts(raws)])
     data = make_ranking.make_ranking(subsets, now=NOW)
     agents = next(b for b in data["boards"] if b["id"] == "agents")
     chat = next(b for b in data["boards"] if b["id"] == "chat")
@@ -451,3 +304,24 @@ def test_agent_board_missing_score_raises():
         row["rating"] = 1400  # agent 子集要讀 score，有 rating 也不算
     with pytest.raises(make_ranking.RankingError, match="agent 缺少必要欄位 score"):
         make_ranking.make_ranking(subsets, now=NOW)
+
+
+@pytest.mark.parametrize("raw, name", [
+    *DISPLAY_NAMES.items(),
+    # Arena 已經寫得好讀的照原樣
+    ("GPT-6.3 Astra (Max)", "GPT-6.3 Astra (Max)"),
+    ("MAI-Image-2.7", "MAI-Image-2.7"),
+    ("Dreamina Seedance 2.6 (720p)", "Dreamina Seedance 2.6 (720p)"),
+    ("Sora", "Sora"),
+    ("o5", "o5"),
+    # 代號
+    ("kling-4.0-20261103", "Kling 4.0 (20261103)"),
+    ("gemini-omni-flash", "Gemini Omni Flash"),
+    ("claude-haiku-5-5-20261001-high", "Claude Haiku 5.5 (high) (20261001)"),
+    ("seedance-2-5-720p", "Seedance 2.5 (720p)"),
+    ("mistral-medium", "Mistral Medium"),
+    ("glm-6-thinking-low", "GLM-6 (thinking low)"),
+    ("qwen-4-235b", "Qwen 4 235B"),
+])
+def test_display_name(raw, name):
+    assert make_ranking.display_name(raw) == name

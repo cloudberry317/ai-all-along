@@ -10,7 +10,6 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import make_highlights  # noqa: E402
 import make_ranking  # noqa: E402
 import run_weekly  # noqa: E402
 from lib import gemini  # noqa: E402
@@ -45,7 +44,7 @@ def valid(kind, path):
 
 @pytest.fixture
 def fake_gemini(monkeypatch):
-    """依回覆格式（schema）回答：挑本週焦點、整理模型名稱、寫各家 AI 文字；審查一律通過。"""
+    """依回覆格式（schema）回答：寫各家 AI 文字；審查一律通過。"""
     calls = []
 
     def gen(prompt, schema=None, **kwargs):
@@ -54,11 +53,6 @@ def fake_gemini(monkeypatch):
         if "results" in props:
             ids = dict.fromkeys(re.findall(r'"id": "([^"]+)"', prompt))
             return {"results": [{"id": i, "pass": True, "problems": []} for i in ids]}
-        if "ids" in props:
-            return {"ids": re.findall(r'"id": "([a-z0-9-]+)"', prompt)[:5]}
-        if "models" in props:
-            raws = dict.fromkeys(re.findall(r'"raw_name": "([^"]+)"', prompt))
-            return {"models": [{"raw_name": r, "name": r.replace("-", " ").title()} for r in raws]}
         if "items" in props:
             ids = dict.fromkeys(re.findall(r'"id": "((?:model|app):[a-z0-9-]+)"', prompt.split("回覆 JSON")[0]))
             return {"items": [{"id": i, "blurb": text(i), "best_for": text(i), "highlight": text(i)} for i in ids]}
@@ -73,8 +67,7 @@ def test_first_run_writes_every_block(fake_gemini, tmp_path):
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     assert code == run_weekly.EXIT_OK
 
-    hl = valid("highlights", tmp_path / "highlights" / "latest.json")
-    assert hl["week"] == WEEK and (tmp_path / "highlights" / f"{WEEK}.json").exists()
+    assert not (tmp_path / "highlights").exists()  # 本週焦點由每日排程做
     rk = valid("ranking", tmp_path / "ranking" / "latest.json")
     assert rk["week"] == WEEK and (tmp_path / "ranking" / f"{WEEK}.json").exists()
     tools = valid("tools", tmp_path / "tools" / "latest.json")
@@ -82,14 +75,6 @@ def test_first_run_writes_every_block(fake_gemini, tmp_path):
     terms = valid("terms", tmp_path / "terms" / "latest.json")
     assert terms["terms"]  # 沒有新名詞也從起始內容產出
     assert not list(tmp_path.rglob("*.tmp"))
-
-
-def test_no_daily_picks_yet_skips_highlights_but_writes_the_rest(fake_gemini, tmp_path):
-    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
-    assert code == run_weekly.EXIT_OK  # 不夠資料不算失敗
-    assert not (tmp_path / "highlights").exists()
-    for kind in ("ranking", "tools", "terms"):
-        valid(kind, tmp_path / kind / "latest.json")
 
 
 def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(fake_gemini, tmp_path):
@@ -110,21 +95,6 @@ def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(fake_gemini, tm
     assert {c["id"]: c["models"] for c in tools["companies"]} == old_models
 
 
-def test_highlights_failure_keeps_previous_file(fake_gemini, monkeypatch, tmp_path):
-    (tmp_path / "highlights").mkdir()
-    (tmp_path / "highlights" / "latest.json").write_text("previous", encoding="utf-8")
-    write_brief(tmp_path, "2026-12-13", ["a-1", "a-2", "a-3"])
-
-    def boom(items, now=None):
-        raise gemini.QuotaExhaustedError("quota")
-
-    monkeypatch.setattr(make_highlights, "make_highlights", boom)
-    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
-    assert code == run_weekly.EXIT_PARTIAL
-    assert (tmp_path / "highlights" / "latest.json").read_text(encoding="utf-8") == "previous"
-    valid("ranking", tmp_path / "ranking" / "latest.json")
-
-
 def test_invalid_output_is_not_written(fake_gemini, monkeypatch, tmp_path):
     import make_terms
     monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: {"generated_at": "bad", "terms": []})
@@ -134,18 +104,24 @@ def test_invalid_output_is_not_written(fake_gemini, monkeypatch, tmp_path):
 
 
 def test_every_step_failing_returns_error(monkeypatch, tmp_path):
-    def boom(prompt, **kw):
-        raise gemini.QuotaExhaustedError("quota")
-
-    monkeypatch.setattr(gemini, "generate_json", boom)
     import make_terms
     import make_tools
+
+    def broken(subset):
+        raise make_ranking.RankingError("Arena 資料異常")
     monkeypatch.setattr(make_tools, "make_tools", lambda *a, **k: None)
     monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: None)
-    write_brief(tmp_path, "2026-12-13", ["a-1", "a-2", "a-3"])
-    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)
     assert code == run_weekly.EXIT_ERROR
-    assert not any((tmp_path / k).exists() for k in ("highlights", "ranking", "tools", "terms"))
+    assert not any((tmp_path / k).exists() for k in ("ranking", "tools", "terms"))
+
+
+def test_ranking_does_not_need_gemini(monkeypatch, tmp_path):
+    def boom(prompt, **kw):
+        raise gemini.QuotaExhaustedError("quota")
+    monkeypatch.setattr(gemini, "generate_json", boom)
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    assert valid("ranking", tmp_path / "ranking" / "latest.json")["week"] == WEEK
 
 
 def test_cli(fake_gemini, tmp_path):
@@ -153,20 +129,6 @@ def test_cli(fake_gemini, tmp_path):
                             "--now", "2026-12-13T23:20:00Z"])
     assert code == 0
     valid("tools", tmp_path / "tools" / "latest.json")
-
-
-def test_highlights_skipped_and_rest_failing_returns_error(monkeypatch, tmp_path):
-    import make_terms
-    import make_tools
-
-    def broken(subset):
-        raise make_ranking.RankingError("Arena 資料異常")
-
-    monkeypatch.setattr(make_tools, "make_tools", lambda *a, **k: None)
-    monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: None)
-    # 沒有每日精選 → 本週焦點略過（不算失敗），其他三步都失敗 → 一塊都沒寫入
-    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)
-    assert code == run_weekly.EXIT_ERROR
 
 
 def test_rerun_in_the_same_week_still_compares_with_last_week(fake_gemini, tmp_path):
@@ -211,7 +173,7 @@ def test_only_missing_redoes_just_the_failed_parts(fake_gemini, monkeypatch, tmp
         raise make_ranking.RankingError("Arena 資料異常")
 
     assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken) == run_weekly.EXIT_PARTIAL
-    before = {k: (tmp_path / k / "latest.json").read_text(encoding="utf-8") for k in ("highlights", "terms")}
+    before = {k: (tmp_path / k / "latest.json").read_text(encoding="utf-8") for k in ("terms",)}
     later = NOW + dt.timedelta(hours=1)
     assert run_weekly.run_weekly(tmp_path, later, ranking_loader=LOADER, only_missing=True) == run_weekly.EXIT_OK
     for kind, content in before.items():
