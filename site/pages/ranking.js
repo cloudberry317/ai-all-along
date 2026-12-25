@@ -1,3 +1,5 @@
+import { modelApps } from "../model-apps.js";
+
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const RANK_SOURCE_LIMIT = 10;
 
@@ -12,6 +14,7 @@ const RANKING_COPY = {
     boardTabsAria: "排行類別",
     leadAgents: "工作表現分數，長條從 0 分（模型平均）起算。",
     leadVotes: "真人投票分數，長條從 1000 分起算。",
+    leadApps: "模型名稱下方是可使用的產品。",
     voteNote: "分數來自大量真人投票，越高代表越多人認為成果較佳。",
     boardNotes: {
       agents:
@@ -29,6 +32,7 @@ const RANKING_COPY = {
     boardTabsAria: "Ranking categories",
     leadAgents: "Task scores; bars start at 0 (average).",
     leadVotes: "Human votes; bars start at 1000.",
+    leadApps: "Apps that offer each model are listed under its name.",
     voteNote: "Scores come from large-scale human votes; higher means more people preferred the result.",
     boardNotes: {
       agents:
@@ -93,15 +97,18 @@ export async function render(container, ctx) {
     const base = barBase(board.id);
     const width = top > base && Number.isFinite(m.rating) ? Math.max(0, Math.min(100, ((m.rating - base) / (top - base)) * 100)) : 0;
     const score = board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "";
+    const modelName = splitModelName(m.name).base;
+    const apps = modelApps(modelName, lang);
     return `
       <li class="rank-row org-${esc(org.logo || "none")}">
         <span class="r-num">${esc(m.rank)}</span>
         ${logoSvg(org.logo, org.name)}
         <div class="r-main">
           <div class="r-line">
-            <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}${level ? ` <span class="r-level">${esc(level)}</span>` : ""}</h2>
+            <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(modelName)}${level ? ` <span class="r-level">${esc(level)}</span>` : ""}</h2>
             ${delta.cls === "same" ? `<span class="sr-only">${esc(copy.unchanged)}</span>` : `<span class="r-delta ${delta.cls}">${delta.html}</span>`}
           </div>
+          ${apps ? `<span class="r-apps">${esc(apps)}</span>` : ""}
           <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%"></span></span>
         </div>
         <span class="r-score">${esc(score)}</span>
@@ -118,7 +125,7 @@ export async function render(container, ctx) {
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<p class="rank-lead">${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}</p>
+          : `<p class="rank-lead">${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}${models.some((m) => modelApps(splitModelName(m.name).base, lang)) ? `${lang === "zh" ? "" : " "}${esc(copy.leadApps)}` : ""}</p>
              <ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
       }
       <details class="block rank-how" id="rank-how">
