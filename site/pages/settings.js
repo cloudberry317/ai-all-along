@@ -95,18 +95,13 @@ function choiceHtml(esc, name, label, options, current) {
     </fieldset>`;
 }
 
-export async function render(_container, ctx) {
+export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { SHELL_I18N, ARENA_SOURCE, t } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const copy = SETTINGS_COPY[lang];
   const controls = SHELL_I18N.controls;
   const sep = lang === "zh" ? "：" : ": ";
-
-  // 讀好每日精選，才有「上次更新」的時間可以顯示
-  const brief = await ctx.fetchData("brief");
-  if (ctx.isStale()) return undefined;
-  const updatedAt = ctx.i18n.formatUpdatedAt(brief?.generated_at, lang);
 
   const guideHtml = copy.guideItems
     .map((item) => {
@@ -146,7 +141,7 @@ export async function render(_container, ctx) {
     )
     .join("");
 
-  return `
+  container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(t(SHELL_I18N.nav.settings, lang))}</h1>
     </div>
@@ -180,11 +175,7 @@ export async function render(_container, ctx) {
           ],
           ctx.themeMode
         )}
-        ${
-          updatedAt
-            ? `<div class="set-row"><span>${esc(t(controls.lastUpdate, lang))}</span><span class="set-value">${esc(updatedAt)}</span></div>`
-            : ""
-        }
+        <div class="set-row" id="last-update"><span>${esc(t(controls.lastUpdate, lang))}</span><span class="set-value"></span></div>
       </section>
       <section class="block set-group">
         <h2 class="block-title set-group-title">${esc(copy.aboutTitle)}</h2>
@@ -192,4 +183,13 @@ export async function render(_container, ctx) {
       </section>
     </div>
   `;
+
+  // 更新時間來自每日精選：不等它讀完，網路慢時也能先換語言和外觀
+  ctx.fetchData("brief").then((brief) => {
+    if (ctx.isStale()) return;
+    const row = container.querySelector("#last-update");
+    const updatedAt = ctx.i18n.formatUpdatedAt(brief?.generated_at, lang);
+    if (updatedAt) row.querySelector(".set-value").textContent = updatedAt;
+    else row.hidden = true;
+  });
 }

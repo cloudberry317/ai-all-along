@@ -578,7 +578,6 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
   window.clearTimeout(loadingTimer);
   shownPage = route.page;
   syncThemeColor();
-  updateStamp(); // 設定頁裡也有更新時間
 
   // 先恢復展開的區塊，捲動位置才會對
   for (const id of keepOpen) {
@@ -747,6 +746,8 @@ function ensurePageStyles() {
 }
 
 ensurePageStyles();
+// 舊的 index.html 還有這兩個鍵，現在改到設定頁
+document.querySelectorAll("#lang-btn, #theme-btn").forEach((btn) => btn.remove());
 bindEvents();
 registerServiceWorkerIfPresent();
 renderCurrentRoute({ scrollTop: savedScroll() }).then(warmUpPages);
