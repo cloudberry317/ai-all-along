@@ -34,6 +34,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lib import gemini, review  # noqa: E402
+from lib.names import name_variants  # noqa: E402
 
 log = logging.getLogger("make_tools")
 
@@ -403,7 +404,8 @@ def _write_texts(drafts: list[dict], briefs: list[dict]) -> dict[str, dict]:
 
 def _related_news(name: str, briefs: list[dict]) -> list[dict]:
     """每日精選裡標題、亮點句或摘要提到這個名稱的條目（只取標題和亮點句給 AI 判斷）。"""
-    pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(name) + r"(?![A-Za-z0-9])", re.I)
+    either = "|".join(re.escape(n) for n in name_variants(name))
+    pattern = re.compile(rf"(?<![A-Za-z0-9])(?:{either})(?![A-Za-z0-9])", re.I)
     found = []
     for item in briefs:
         texts = []

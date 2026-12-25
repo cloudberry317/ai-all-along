@@ -122,7 +122,7 @@
         },
         {
           "id": "notebooklm",
-          "name": "NotebookLM",
+          "name": "Gemini Notebook (NotebookLM)",
           "type": "research",
           "pricing": "free",
           "platforms": [

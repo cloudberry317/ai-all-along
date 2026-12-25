@@ -102,7 +102,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 個人助理 | Assistant | 幫你代辦事情的 AI 代理人，常放在社群或通訊軟體裡，例如 Meta 的 Muse、Grok bot |
 | 寫程式 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot |
 | 辦公助手 | Work | Microsoft Copilot |
-| 搜尋研究 | Research | Perplexity、NotebookLM |
+| 搜尋研究 | Research | Perplexity、Gemini Notebook（舊名 NotebookLM） |
 | 畫圖影片 | Creative | 目前清單沒有這一類的產品（Sora 已停止服務，2026-12-25 移除） |
 
 - **價格**：只分兩種，可免費用 (Free) 和需付費 (Paid)。有免費版就算可免費用，即使也有付費方案。不顯示金額。

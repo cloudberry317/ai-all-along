@@ -233,6 +233,13 @@ def test_review_sees_the_news_behind_an_update(fake_gemini):
     assert "NotebookLM adds video overviews" in fake_gemini[1]  # 第二次呼叫是內容審查
 
 
+@pytest.mark.parametrize("name", ["NotebookLM", "Gemini Notebook"])
+def test_renamed_app_matches_news_with_either_name(name):
+    briefs = [{"title": {"zh": f"{name} 推出影片摘要", "en": f"{name} adds video overviews"}}]
+    assert make_tools._related_news("Gemini Notebook (NotebookLM)", briefs)
+    assert make_tools._related_news("Perplexity", briefs) == []
+
+
 def test_ranking_missing_keeps_previous_models(fake_gemini):
     first = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=SAMPLE_RANKING,
                                   prev=None, seed_path=SEED_PATH, now=NOW)
