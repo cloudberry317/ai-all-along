@@ -1,0 +1,169 @@
+# 產品的「最近更新」。每 3 天由 Claude 查各產品的官方更新頁，列給擁有者決定；擁有者同意的才寫進來。
+# 網站的「公司與產品」頁在每個產品下面顯示最新 3 則。merge 到 main 後會自動重新部署，不用等每週更新。
+# key 是 config/tools.yaml 的產品 id；新的寫在最上面，每個產品最多 3 則，舊的直接刪掉。
+# date：官方公布的日期。url：官方網頁（不放媒體報導）。只有部分國家或付費方案能用時，寫在 title 裡。
+updates:
+  claude:
+    - date: "2026-12-21"
+      title:
+        zh: "3D 設計（測試版，付費方案）：描述想要的物品，Claude 會做出可以修改的 3D 模型"
+        en: "3D Builds (beta, paid plans): describe an object and Claude designs a 3D model you can refine"
+      url: "https://claude.com/changelog/design-3d-parts-in-claude"
+    - date: "2026-12-17"
+      title:
+        zh: "面對面口譯（測試版，付費方案）：兩個人共用一支手機，Claude 會把對話翻譯唸出來"
+        en: "Face-to-face translation (beta, paid plans): two people share a phone and Claude translates aloud"
+      url: "https://claude.com/changelog/claude-translates-face-to-face-conversations"
+    - date: "2026-12-14"
+      title:
+        zh: "手機桌面小工具（測試版，付費方案）：用一句話請 Claude 做出自己的小工具，iPhone 和 Android 都能用"
+        en: "Home Screen widgets (beta, paid plans): ask Claude to make your own widget on iPhone or Android"
+      url: "https://claude.com/changelog/home-screen-widgets-from-claude"
+  claude-code:
+    - date: "2026-12-21"
+      title:
+        zh: "預設模型換成 Claude Opus 5.6 和 Sonnet 5.6"
+        en: "Claude Opus 5.6 and Sonnet 5.6 are now the default models"
+      url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+    - date: "2026-12-14"
+      title:
+        zh: "新的安全檢查：拒絕執行會刪掉整個個人資料夾或整顆硬碟的指令（Mac、Linux）"
+        en: "New safety check: refuses commands that would delete your home folder or whole disk (Mac, Linux)"
+      url: "https://code.claude.com/docs/en/changelog"
+  gemini:
+    - date: "2026-12-15"
+      title:
+        zh: "Windows 版加入迷你聊天視窗（按 Alt+G 打開），也能分享視窗畫面給 Gemini 看"
+        en: "The Windows app adds a mini chat (Alt+G) and lets you share a window with Gemini"
+      url: "https://gemini.google/release-notes/"
+    - date: "2026-12-15"
+      title:
+        zh: "Mac 版可以在聊天裡直接做出文件、簡報、試算表和 PDF"
+        en: "The Mac app can create documents, slides, spreadsheets and PDFs right in the chat"
+      url: "https://gemini.google/release-notes/"
+    - date: "2026-12-14"
+      title:
+        zh: "新的 Gemini 代理：在同一段對話裡同時處理好幾件事（目前只在美國、加拿大、澳洲、韓國）"
+        en: "New Gemini agent handles several tasks in one conversation (US, Canada, Australia and South Korea for now)"
+      url: "https://gemini.google/release-notes/"
+  antigravity:
+    - date: "2026-12-22"
+      title:
+        zh: "所有個人方案都能用遠端代理：AI 在雲端工作，不用一直開著電腦"
+        en: "Remote Agents on all personal plans: agents work in the cloud, so your computer can stay off"
+      url: "https://antigravity.google/docs/changelog/"
+    - date: "2026-12-21"
+      title:
+        zh: "手機 App 上架 Android 和 iPhone：隨時看 AI 做到哪裡、回答問題、批准重要步驟"
+        en: "Mobile app for Android and iPhone: follow your agents, answer questions and approve key steps"
+      url: "https://antigravity.google/blog/antigravity-mobile/"
+  notebooklm:
+    - date: "2026-12-18"
+      title:
+        zh: "可以把筆記變成漫畫，用圖像故事解釋內容"
+        en: "Turn your notes into comics that explain ideas as visual stories"
+      url: "https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html"
+    - date: "2026-12-16"
+      title:
+        zh: "沉浸式語音摘要（測試版）：加入音樂、音效和多位說話者，陸續開放中"
+        en: "Immersive Audio Overviews (beta): add music, sound effects and more speakers, rolling out"
+      url: "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+    - date: "2026-11-16"
+      title:
+        zh: "可以把資料變成互動網頁，例如時間軸或圖表（網頁版）"
+        en: "Turn your sources into interactive sites, such as timelines or dashboards (on the web)"
+      url: "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/"
+  chatgpt:
+    - date: "2026-12-23"
+      title:
+        zh: "用文字產生音效、音樂和語音（付費方案，網頁和電腦版）"
+        en: "Create sound effects, music and speech from text (paid plans, web and desktop)"
+      url: "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+    - date: "2026-12-18"
+      title:
+        zh: "語音對話升級，Plus 和 Pro 在手機上可以開鏡頭或分享螢幕給 ChatGPT 看"
+        en: "Upgraded voice chat; Plus and Pro can share their camera or screen on phones"
+      url: "https://help.openai.com/en/articles/20001274"
+    - date: "2026-12-14"
+      title:
+        zh: "「聊天」和「工作」合併，同一段對話就能問問題和請它做事（付費方案）"
+        en: "Chat and Work are now one place: ask questions and hand off tasks in the same chat (paid plans)"
+      url: "https://help.openai.com/en/articles/20001733"
+  codex:
+    - date: "2026-12-23"
+      title:
+        zh: "做專案時可以用文字產生音效和音樂（付費方案）"
+        en: "Generate sound effects and music for your projects from text (paid plans)"
+      url: "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+    - date: "2026-12-18"
+      title:
+        zh: "2027 年 1 月 15 日起不再支援 Intel 處理器的 Mac，已安裝的仍可使用"
+        en: "Support for Intel-based Macs ends January 15, 2027; existing installs keep working"
+      url: "https://help.openai.com/articles/20001756"
+    - date: "2026-12-11"
+      title:
+        zh: "可以使用新模型 GPT-6.3 Astra（付費方案，陸續開放）"
+        en: "The new GPT-6.3 Astra model is available (paid plans, rolling out)"
+      url: "https://help.openai.com/en/articles/20001354"
+  meta-ai:
+    - date: "2026-12-16"
+      title:
+        zh: "產生和修改圖片的效果更好，在 WhatsApp、Messenger、Instagram 的聊天裡也能用"
+        en: "Better image creation and editing, also inside WhatsApp, Messenger and Instagram chats"
+      url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+  muse:
+    - date: "2026-12-16"
+      title:
+        zh: "可以產生最長 30 秒、有聲音的影片，也能接續原本的影片往下做"
+        en: "Create videos up to 30 seconds long with sound, or extend a clip you already have"
+      url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    - date: "2026-11-05"
+      title:
+        zh: "可以用語音和 Muse 對話，還能挑選聲音和動態頭像（先在美國開放）"
+        en: "Talk to Muse by voice and choose its voice and animated avatar (US first)"
+      url: "https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/"
+  grok-app:
+    - date: "2026-10-03"
+      title:
+        zh: "專家模式改用新模型 Grok 4.7；個人助理 Grok Bot 可以在網頁版使用（付費方案）"
+        en: "Expert mode now uses Grok 4.7; the Grok Bot assistant is on the web (paid plans)"
+      url: "https://grok.com/product/grok/changelog"
+  deepseek-chat:
+    - date: "2026-12-14"
+      title:
+        zh: "網頁和手機 App 換上新版模型 V4.1-Flash-1214，更會處理步驟多的工作"
+        en: "The web and mobile apps now use the V4.1-Flash-1214 model, better at long multi-step tasks"
+      url: "https://api-docs.deepseek.com/updates"
+  copilot:
+    - date: "2026-08-18"
+      title:
+        zh: "Copilot 換成新版 App；個人帳號要在 2026 年 12 月 31 日前登入新版，舊聊天才會保留"
+        en: "Copilot has a new app; sign in with your personal account by December 31, 2026 to keep old chats"
+      url: "https://support.microsoft.com/en-us/microsoft-365-copilot/troubleshoot-content-copilot-app"
+  github-copilot:
+    - date: "2026-12-21"
+      title:
+        zh: "可以選用 Claude Opus 5.6 和 Sonnet 5.6"
+        en: "Claude Opus 5.6 and Sonnet 5.6 are available to choose"
+      url: "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+    - date: "2026-12-16"
+      title:
+        zh: "正式支援蘋果的開發工具 Xcode，所有方案都能用"
+        en: "Now fully available in Apple's Xcode, on all plans"
+      url: "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+    - date: "2026-12-15"
+      title:
+        zh: "Copilot 在雲端寫的網站，可以直接用自己的手機或電腦試用（陸續開放）"
+        en: "Try web apps Copilot builds in the cloud from your own phone or computer (rolling out)"
+      url: "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+  perplexity:
+    - date: "2026-11-25"
+      title:
+        zh: "Pro 方案每週都有 Computer 的使用量，可以請它一步步完成工作"
+        en: "The Pro plan now includes weekly use of Computer, which completes multi-step tasks for you"
+      url: "https://www.perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage"
+    - date: "2026-11-24"
+      title:
+        zh: "推出 Chrome 擴充功能，可以在自己的瀏覽器裡請它操作網頁"
+        en: "New Chrome extension lets it work on web pages in your own browser"
+      url: "https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension"
