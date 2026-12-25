@@ -80,11 +80,11 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 
 ### content 分支不見了
 
-`content` 是網站正式內容的唯一來源，不可以刪除。找不到它，或少了任何一種內容時，每日、每週更新和部署都會停止並顯示失敗，網站保留原本的內容。
+`content` 是網站正式內容的唯一來源，不可以刪除。找不到它時，每日、每週更新和部署都會停止並顯示失敗；分支還在但少了任何一種內容時，部署會停止。兩種情況網站都保留原本的內容。
 
 還原方法：
 1. 查刪除前的最後一個 commit：`gh api "repos/cloudberry317/ai-all-along/activity?ref=refs/heads/content"`，找 `branch_deletion` 那一筆的 `before`。
-2. 把那個 commit 原樣推回去，不改寫歷史：`git push origin <commit>:refs/heads/content`。
+2. 把那個 commit 原樣推回去，不改寫歷史：`git fetch origin <commit>`，再 `git push origin <commit>:refs/heads/content`。
 3. 手動觸發一次 Deploy site，確認網站讀得到資料。
 
 ## 之後想再用 Antigravity
