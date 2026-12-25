@@ -10,7 +10,7 @@ const ABOUT_COPY = {
     guideItems: [
       {
         navKey: "home",
-        desc: "當天頭條與其他精選、聊天模型前 5 名、本週焦點，以及本週新增的產品與名詞。",
+        desc: "當天頭條與其他精選、AI 代理排行前 5 名、本週焦點，以及本週新增的產品與名詞。",
       },
       {
         navKey: "brief",
@@ -18,7 +18,7 @@ const ABOUT_COPY = {
       },
       {
         navKey: "ranking",
-        desc: "每週更新，分為聊天、AI 代理、網頁製作、圖像生成、影片生成 5 張排行，資料來自 Arena。",
+        desc: "每週更新，分為 AI 代理、聊天、網頁製作、圖像生成、影片生成 5 張排行，資料來自 Arena。",
       },
       {
         navKey: "tools",
@@ -49,7 +49,7 @@ const ABOUT_COPY = {
     guideItems: [
       {
         navKey: "home",
-        desc: "The day's lead story and other picks, the top 5 chat models, the week's Highlights, and any new apps or terms.",
+        desc: "The day's lead story and other picks, the top 5 AI agent models, the week's Highlights, and any new apps or terms.",
       },
       {
         navKey: "brief",
@@ -57,7 +57,7 @@ const ABOUT_COPY = {
       },
       {
         navKey: "ranking",
-        desc: "Updated weekly from Arena, with 5 boards: Chat, Agents, Web Apps, Images and Video.",
+        desc: "Updated weekly from Arena, with 5 boards: Agents, Chat, Web Apps, Images and Video.",
       },
       {
         navKey: "tools",

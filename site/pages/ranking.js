@@ -86,9 +86,8 @@ export async function render(container, ctx) {
     const org = organizationInfo(m.organization);
     const delta = rankDelta(m, lang);
     const base = barBase(board.id);
-    const rating = Number(m.rating);
-    const width = top > base && Number.isFinite(rating) ? Math.max(0, Math.min(100, ((rating - base) / (top - base)) * 100)) : 0;
-    const score = board.id === "agents" && Number.isFinite(rating) ? rating.toFixed(2) : m.rating ?? "";
+    const width = top > base && Number.isFinite(m.rating) ? Math.max(0, Math.min(100, ((m.rating - base) / (top - base)) * 100)) : 0;
+    const score = board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "";
     return `
       <li class="rank-row">
         <span class="r-num">${esc(m.rank)}</span>
@@ -106,7 +105,7 @@ export async function render(container, ctx) {
 
   const renderPanelHtml = (board) => {
     const models = Array.isArray(board.models) ? board.models.filter(Boolean).slice(0, RANK_SOURCE_LIMIT) : [];
-    const top = Math.max(...models.map((m) => Number(m.rating)).filter(Number.isFinite));
+    const top = Math.max(...models.map((m) => m.rating).filter(Number.isFinite));
     const notes = board.id === "agents" ? [copy.boardNotes.agents] : [copy.voteNote, copy.boardNotes[board.id]];
     const published = board.published ? `${copy.publishedPrefix}${formatDate(board.published, lang)}` : "";
 
