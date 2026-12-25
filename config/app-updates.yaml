@@ -120,8 +120,8 @@ updates:
   dots:
     - date: "2026-12-02"
       title:
-        zh: "開放給 Plus 方案，並在全球陸續推出（付費方案）"
-        en: "Rolling out to the Plus plan and worldwide (paid plans)"
+        zh: "開放給 Plus 方案，並在全球陸續推出"
+        en: "Rolling out to the Plus plan and worldwide"
       url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
     - date: "2026-09-29"
       title:
