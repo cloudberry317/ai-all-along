@@ -99,11 +99,12 @@ export async function render(container, ctx) {
           ${topModels
             .map((m) => {
               const org = organizationInfo(m.organization);
+              const level = thinkingLevel(m.name, mainBoard.id);
               return `
                 <li class="top-model">
                   <span class="r-num">${esc(m.rank)}</span>
                   ${logoSvg(org.logo, org.name)}
-                  <span class="top-model-name">${esc(splitModelName(m.name).base)}${thinkingLevel(m.name) ? ` <span class="r-level">${esc(thinkingLevel(m.name))}</span>` : ""}</span>
+                  <span class="top-model-name">${esc(splitModelName(m.name).base)}${level ? ` <span class="r-level">${esc(level)}</span>` : ""}</span>
                   <span class="r-score">${esc(Number.isFinite(m.rating) ? m.rating.toFixed(2) : "")}</span>
                 </li>`;
             })

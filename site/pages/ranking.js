@@ -89,7 +89,7 @@ export async function render(container, ctx) {
   const rowHtml = (m, board, top) => {
     const org = organizationInfo(m.organization);
     const delta = rankDelta(m, lang);
-    const level = thinkingLevel(m.name);
+    const level = thinkingLevel(m.name, board.id);
     const base = barBase(board.id);
     const width = top > base && Number.isFinite(m.rating) ? Math.max(0, Math.min(100, ((m.rating - base) / (top - base)) * 100)) : 0;
     const score = board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "";
@@ -124,7 +124,7 @@ export async function render(container, ctx) {
       <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
-          ${[...notes, models.some((m) => thinkingLevel(m.name)) && copy.levelNote, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
+          ${[...notes, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
           ${published ? `<p>${esc(published)}</p>` : ""}
         </div>
       </details>
