@@ -7,9 +7,11 @@ import shutil
 import subprocess
 
 import pytest
+import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "ci" / "already_done.sh"
+COMMIT = "Commit to the content branch"
 
 pytestmark = pytest.mark.skipif(not (shutil.which("bash") and shutil.which("jq")), reason="需要 bash 和 jq")
 
@@ -29,14 +31,31 @@ def tw(text):
     return dt.datetime.fromisoformat(text + "+08:00")
 
 
-def run(tmp_path, now, runs=(), *, period="day", hour=5, event="schedule", run_id="999"):
-    """runs：[(id, 整次結果, update job 的結果)]；回傳 (run 輸出, 呼叫過的網址)。"""
-    (tmp_path / "gh").write_text(FAKE_GH, encoding="utf-8")
+def job(name, conclusion, steps=()):
+    return {"name": name, "conclusion": conclusion, "steps": [{"name": n, "conclusion": c} for n, c in steps]}
+
+
+def updated(deploy="success", *, update="success"):
+    """真的更新過內容的執行；deploy 是部署的結果（None = 還在部署）。"""
+    return [job("check", "success"), job("update", update, [(COMMIT, "success")]),
+            job("deploy / build", "success"), job("deploy / deploy", deploy)]
+
+
+# 太早或已做完而跳過的執行
+SKIPPED = [job("check", "success"), job("update", "skipped"), job("deploy", "skipped")]
+# 排到隊時才發現不用跑：update 是 success，但裡面的步驟都跳過
+NOOP = [job("check", "success"), job("update", "success", [(COMMIT, "skipped")]), job("deploy", "skipped")]
+FAILED = [job("check", "success"), job("update", "failure", [(COMMIT, "success")]), job("deploy", "skipped")]
+REDEPLOYED = [job("check", "success"), job("update", "skipped"),
+              job("deploy / build", "success"), job("deploy / deploy", "success")]
+
+
+def run(tmp_path, now, runs=(), *, period="day", hour=5, event="schedule", gh=FAKE_GH, check=True):
+    """runs：每次執行的 jobs，由舊到新；回傳 (action, 呼叫過的網址)。"""
+    (tmp_path / "gh").write_text(gh, encoding="utf-8")
     (tmp_path / "gh").chmod(0o755)
-    (tmp_path / "runs.json").write_text(json.dumps(
-        {"workflow_runs": [{"id": i, "conclusion": c} for i, c, _ in runs]}))
-    for i, _, update in runs:
-        jobs = [{"name": "check", "conclusion": "success"}, {"name": "update", "conclusion": update}]
+    (tmp_path / "runs.json").write_text(json.dumps({"workflow_runs": [{"id": i} for i in range(1, len(runs) + 1)]}))
+    for i, jobs in enumerate(runs, 1):
         (tmp_path / f"jobs-{i}.json").write_text(json.dumps({"jobs": jobs}))
     output = tmp_path / "output"
     output.write_text("")
@@ -47,60 +66,70 @@ def run(tmp_path, now, runs=(), *, period="day", hour=5, event="schedule", run_i
         "GITHUB_OUTPUT": str(output),
         "GITHUB_REPOSITORY": "owner/repo",
         "GITHUB_EVENT_NAME": event,
-        "GITHUB_RUN_ID": run_id,
+        "GITHUB_RUN_ID": "999",
         "NOW_EPOCH": str(int(tw(now).timestamp())),
     }
-    subprocess.run(["bash", str(SCRIPT), "daily.yml", period, str(hour)], env=env, check=True)
+    done = subprocess.run(["bash", str(SCRIPT), "daily.yml", period, str(hour)], env=env, check=check)
     calls = tmp_path / "calls"
-    return output.read_text().strip(), calls.read_text().splitlines() if calls.exists() else []
+    action = output.read_text().strip().removeprefix("action=")
+    return (action if done.returncode == 0 else "error"), calls.read_text().splitlines() if calls.exists() else []
 
 
 def test_manual_run_always_runs(tmp_path):
-    out, calls = run(tmp_path, "2026-12-25T02:00", [(1, "success", "success")], event="workflow_dispatch")
-    assert out == "run=true" and calls == []
+    assert run(tmp_path, "2026-12-25T02:00", [updated()], event="workflow_dispatch") == ("run", [])
 
 
 def test_too_early_is_skipped(tmp_path):
-    assert run(tmp_path, "2026-12-25T04:59")[0] == "run=false"
+    assert run(tmp_path, "2026-12-25T04:59")[0] == "skip"
 
 
 @pytest.mark.parametrize("now", ["2026-12-25T05:00", "2026-12-25T08:30", "2026-12-25T23:59"])
 def test_runs_when_nothing_succeeded_yet(tmp_path, now):
-    out, calls = run(tmp_path, now)
-    assert out == "run=true"
-    assert "created=>=2026-12-24T16:00:00Z" in calls[0]  # 台灣時間當天 00:00
+    action, calls = run(tmp_path, now)
+    assert action == "run"
+    assert "/workflows/daily.yml/runs?created=>=2026-12-24T16:00:00Z&" in calls[0]  # 台灣時間當天 00:00
 
 
-def test_skipped_run_does_not_count_as_updated(tmp_path):
-    # 太早而跳過的執行，整次結果也是 success，但 update 是 skipped
-    assert run(tmp_path, "2026-12-25T06:00", [(1, "success", "skipped")])[0] == "run=true"
+@pytest.mark.parametrize("runs, action", [
+    ([SKIPPED], "run"),
+    ([NOOP], "run"),
+    ([FAILED], "run"),
+    ([[job("check", "success"), job("update", None, [(COMMIT, None)])]], "run"),  # 還在更新，不算
+    ([updated(update="failure")], "run"),  # 每週更新只成功一部分
+    ([updated()], "skip"),
+    ([FAILED, updated(), SKIPPED, NOOP], "skip"),
+    ([updated(None)], "skip"),  # 正在部署
+    ([updated()[:2] + [job("deploy", "skipped")]], "skip"),  # 內容沒有變動，不用部署
+    ([updated("failure")], "redeploy"),
+    ([updated("cancelled")], "redeploy"),
+    ([updated()[:2] + [job("deploy / build", "failure"), job("deploy / deploy", "skipped")]], "redeploy"),
+    ([updated("failure"), NOOP, SKIPPED], "redeploy"),
+    ([updated("failure"), REDEPLOYED, SKIPPED], "skip"),
+    ([updated(), updated("failure")], "redeploy"),  # 手動再更新一次，但沒部署成功
+])
+def test_action(tmp_path, runs, action):
+    assert run(tmp_path, "2026-12-25T07:00", runs)[0] == action
 
 
-def test_updated_run_is_enough(tmp_path):
-    runs = [(3, "success", "skipped"), (2, "success", "success"), (1, "failure", "failure")]
-    assert run(tmp_path, "2026-12-25T07:00", runs)[0] == "run=false"
-
-
-def test_run_still_deploying_counts(tmp_path):
-    assert run(tmp_path, "2026-12-25T07:00", [(1, None, "success")])[0] == "run=false"
-
-
-def test_failed_update_or_failed_deploy_is_retried(tmp_path):
-    runs = [(2, "failure", "failure"), (1, "failure", "success")]  # 後者是更新好了但部署失敗
-    assert run(tmp_path, "2026-12-25T07:00", runs)[0] == "run=true"
-
-
-def test_run_still_updating_does_not_count(tmp_path):
-    assert run(tmp_path, "2026-12-25T07:00", [(1, None, None)])[0] == "run=true"
-
-
-def test_own_run_is_ignored(tmp_path):
-    out, calls = run(tmp_path, "2026-12-25T07:00", [(999, None, None)])
-    assert out == "run=true" and len(calls) == 1
+def test_github_error_fails_instead_of_updating_again(tmp_path):
+    gh = FAKE_GH.replace("  */jobs*)", "  */jobs*) exit 1 ;;\n  never)")
+    assert run(tmp_path, "2026-12-25T07:00", [updated()], gh=gh, check=False)[0] == "error"
 
 
 @pytest.mark.parametrize("now", ["2026-12-21T06:00", "2026-12-22T09:00", "2026-12-27T23:00"])
 def test_week_starts_on_monday_in_taiwan(tmp_path, now):
-    out, calls = run(tmp_path, now, period="week", hour=6)
-    assert out == "run=true"
+    action, calls = run(tmp_path, now, period="week", hour=6)
+    assert action == "run"
     assert "created=>=2026-12-20T16:00:00Z" in calls[0]
+
+
+@pytest.mark.parametrize("name, period", [("daily", "day"), ("weekly", "week")])
+def test_workflow_uses_the_names_the_script_looks_for(name, period):
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8"))
+    jobs = wf["jobs"]
+    assert COMMIT in [s.get("name") for s in jobs["update"]["steps"]]
+    assert jobs["deploy"]["uses"].endswith("/deploy.yml")
+    called = yaml.safe_load((ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8"))
+    assert "deploy" in called["jobs"]
+    for job_name in ("check", "update"):
+        assert any(f"already_done.sh {name}.yml {period} " in s.get("run", "") for s in jobs[job_name]["steps"])

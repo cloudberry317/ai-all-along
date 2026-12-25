@@ -5,8 +5,10 @@
 
 做的事：
 - 讀 config/sources.yaml 的所有來源；RSS 用 feedparser，format: html 的用 requests + beautifulsoup4。
-- 只留下 now 之前 24 小時內發布的文章；同網址或標題正規化後相同的只留一則。
-- 讀 <data-dir>/brief/YYYY-MM-DD.json 過去 7 天的檔案，排除已出現過的網址；檔案不夠有多少讀多少。
+- 只留下上一次每日精選之後發布的文章：至少看 24 小時，最多 48 小時。每天實際更新的時間會差幾個小時，
+  固定只看 24 小時會漏掉中間的新聞。同網址或標題正規化後相同的只留一則。
+- 讀 <data-dir>/brief/YYYY-MM-DD.json 過去 7 天的檔案（不含今天），排除已出現過的網址；檔案不夠有多少讀多少。
+  今天的檔案會被這次的結果取代，所以不排除，同一天重跑才不會把重要的新聞換掉。
 - 某個來源壞掉時記錄後跳過，不讓整次失敗。
 """
 from __future__ import annotations
@@ -32,6 +34,7 @@ log = logging.getLogger("fetch_news")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_SOURCES = ROOT / "config" / "sources.yaml"
 WINDOW = dt.timedelta(days=1)
+MAX_WINDOW = dt.timedelta(days=2)
 HISTORY_DAYS = 7
 TIMEOUT = 30
 USER_AGENT = "ai-all-along-bot/1.0 (+https://github.com/cloudberry317/ai-all-along)"
@@ -153,10 +156,10 @@ def load_sources(path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
 
 
 def load_seen_urls(data_dir: pathlib.Path, now: dt.datetime) -> set[str]:
-    """讀過去 7 天每日精選的網址；檔案缺了或壞了就略過。"""
+    """讀過去 7 天（不含今天）每日精選的網址；檔案缺了或壞了就略過。"""
     urls: set[str] = set()
     today = now.astimezone(TW).date()
-    for n in range(HISTORY_DAYS + 1):
+    for n in range(1, HISTORY_DAYS + 1):
         path = pathlib.Path(data_dir) / "brief" / f"{today - dt.timedelta(days=n)}.json"
         if not path.is_file():
             continue
@@ -168,9 +171,23 @@ def load_seen_urls(data_dir: pathlib.Path, now: dt.datetime) -> set[str]:
     return urls
 
 
+def window_start(data_dir: pathlib.Path, now: dt.datetime) -> dt.datetime:
+    """從什麼時候開始算新聞：上一次（不含今天）每日精選的產生時間，限制在 24–48 小時前。"""
+    today = now.astimezone(TW).date()
+    for n in range(1, MAX_WINDOW.days + 1):
+        path = pathlib.Path(data_dir) / "brief" / f"{today - dt.timedelta(days=n)}.json"
+        try:
+            last = dt.datetime.fromisoformat(
+                json.loads(path.read_text(encoding="utf-8"))["generated_at"].replace("Z", "+00:00"))
+            return max(now - MAX_WINDOW, min(now - WINDOW, last))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue  # 沒有這天的檔案或讀不到，看前一天
+    return now - WINDOW
+
+
 def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] | None = None,
                  sources_path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
-    """回傳最近一天、去重、排除過去 7 天已出現過的文章（新的在前）。
+    """回傳上一次每日精選之後、去重、排除過去 7 天已出現過的文章（新的在前）。
 
     每則有 title、url、source、published（ISO 8601 UTC）、summary。
     """
@@ -180,7 +197,7 @@ def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] |
     if sources is None:
         sources = load_sources(sources_path)
     seen_urls = load_seen_urls(pathlib.Path(data_dir), now)
-    cutoff = now - WINDOW
+    cutoff = window_start(pathlib.Path(data_dir), now)
 
     articles: list[dict] = []
     for source in sources:

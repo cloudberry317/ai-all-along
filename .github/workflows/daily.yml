@@ -22,10 +22,10 @@ jobs:
       contents: read
       actions: read  # 查這個 workflow 之前的執行紀錄
     outputs:
-      run: ${{ steps.check.outputs.run }}
+      action: ${{ steps.check.outputs.action }}
     steps:
       - uses: actions/checkout@v4
-      - name: Decide whether this slot should run
+      - name: Decide what this slot should do
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,7 +33,7 @@ jobs:
 
   update:
     needs: check
-    if: needs.check.outputs.run == 'true'
+    if: needs.check.outputs.action == 'run'
     runs-on: ubuntu-latest
     # 每日、每週都會寫 content 分支，排同一個隊，不會同時推送而衝突。
     concurrency:
@@ -55,17 +55,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/ci/already_done.sh daily.yml day 5
       - name: Check out the content branch (create it if missing)
-        if: steps.recheck.outputs.run == 'true'
+        if: steps.recheck.outputs.action == 'run'
         run: bash scripts/ci/content_branch.sh checkout
       - uses: actions/setup-python@v5
-        if: steps.recheck.outputs.run == 'true'
+        if: steps.recheck.outputs.action == 'run'
         with:
           python-version: "3.12"
       - name: Install
-        if: steps.recheck.outputs.run == 'true'
+        if: steps.recheck.outputs.action == 'run'
         run: pip install -r requirements.txt
       - name: Run the daily pipeline
-        if: steps.recheck.outputs.run == 'true'
+        if: steps.recheck.outputs.action == 'run'
         id: run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -74,10 +74,11 @@ jobs:
           python scripts/run_daily.py --data-dir content/data
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          # 0 已寫檔；1 沒有可發布的內容（網站照舊顯示上一次的）；2 出錯
+          # 0 已寫檔；1 沒有可發布的內容（網站照舊顯示上一次的，後面的排程會再試）；2 出錯
           if [ "$code" -eq 1 ]; then echo "::warning::今天沒有可發布的每日精選，網站照舊顯示上一次的內容"; fi
+      # 步驟名稱不要改：already_done.sh 靠它判斷有沒有更新成功。
       - name: Commit to the content branch
-        if: steps.recheck.outputs.run == 'true'
+        if: steps.recheck.outputs.action == 'run' && steps.run.outputs.code == '0'
         id: commit
         run: bash scripts/ci/content_branch.sh commit "Daily update $(TZ=Asia/Taipei date +%F)"
       - name: Fail if the pipeline errored
@@ -86,9 +87,10 @@ jobs:
           echo "::error::每日更新出錯（見上面 Run the daily pipeline 的紀錄），網站照舊顯示上一次的內容"
           exit 1
 
+  # 內容有變動，或之前更新好了但部署失敗（redeploy）時部署。
   deploy:
-    needs: update
-    if: ${{ !cancelled() && needs.update.outputs.changed == 'true' }}
+    needs: [check, update]
+    if: ${{ !cancelled() && (needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') }}
     permissions:
       contents: read
       pages: write

@@ -72,6 +72,26 @@ def test_missing_and_bad_brief_files_ok(fake_net, tmp_path):
     assert fetch_news.fetch_recent(tmp_path / "nope", now=NOW, sources_path=FIX / "sources.yaml")
 
 
+def test_todays_own_brief_is_not_excluded(fake_net, tmp_path):
+    # 同一天重跑會取代今天的檔案，不能把今天已經選過的重要新聞排除掉
+    first = fetch_news.fetch_recent(tmp_path, now=NOW, sources_path=FIX / "sources.yaml")
+    write_brief(tmp_path, "2026-12-11", [a["url"] for a in first])
+    assert fetch_news.fetch_recent(tmp_path, now=NOW, sources_path=FIX / "sources.yaml") == first
+
+
+@pytest.mark.parametrize("date, generated_at, hours", [
+    ("2026-12-10", "2026-12-10T06:00:00Z", 30),  # 昨天比較早更新：從那時開始看，不漏新聞
+    ("2026-12-10", "2026-12-10T15:00:00Z", 24),  # 至少看 24 小時
+    ("2026-12-09", "2026-12-09T01:00:00Z", 48),  # 昨天沒更新：往前看，最多 48 小時
+    ("2026-12-11", "2026-12-11T01:00:00Z", 24),  # 今天的不算
+    ("2026-12-01", "2026-12-01T01:00:00Z", 24),
+])
+def test_window_starts_at_previous_brief(tmp_path, date, generated_at, hours):
+    (tmp_path / "brief").mkdir()
+    (tmp_path / "brief" / f"{date}.json").write_text(json.dumps({"generated_at": generated_at, "items": []}))
+    assert fetch_news.window_start(tmp_path, NOW) == NOW - dt.timedelta(hours=hours)
+
+
 def test_normalize_title():
     assert fetch_news.normalize_title("  New   Model Launched! ") == fetch_news.normalize_title("new model launched")
 
