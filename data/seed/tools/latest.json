@@ -258,7 +258,7 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想把工作整包交給 AI 的開發者",
+              "zh": "想把整項工作交給 AI 的開發者",
               "en": "Developers who hand whole tasks to AI"
             },
             "highlight": {
@@ -348,8 +348,8 @@
           ],
           "url": "https://grok.com/",
           "blurb": {
-            "zh": "xAI 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
-            "en": "xAI's AI chat assistant with access to real-time posts on X (formerly Twitter)."
+            "zh": "SpaceXSI (xAI) 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
+            "en": "SpaceXSI (xAI)'s AI chat assistant with access to real-time posts on X (formerly Twitter)."
           },
           "is_new": false,
           "compare": {
