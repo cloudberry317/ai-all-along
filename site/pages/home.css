@@ -26,17 +26,18 @@
 .cover {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: 460px;
-  overflow: hidden;
-  padding: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 300px;
+  padding: 40px 52px 40px 44px;
 }
 
+/* 圖示放在標題右邊 */
 .cover > .cover-art {
-  position: absolute;
-  top: 44px;
-  right: 52px;
-  width: 190px;
+  flex: none;
+  order: 2;
+  width: 170px;
 }
 
 .cover-text {
@@ -115,7 +116,13 @@
 
 .top-model .r-num {
   font-size: 19px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.top-model:nth-child(-n + 3) .r-num {
   font-weight: 800;
+  color: var(--accent);
 }
 
 .top-model-name {
@@ -192,18 +199,17 @@
   }
 
   .cover {
-    min-height: min(104vw, 420px);
-    padding: calc(min(34vw, 140px) + 60px) 22px 22px;
+    gap: 14px;
+    min-height: 190px;
+    padding: 22px;
   }
 
   .cover > .cover-art {
-    top: 28px;
-    right: 28px;
-    width: min(34vw, 140px);
+    width: min(20vw, 84px);
   }
 
   .cover-title {
-    font-size: min(27px, 7vw);
+    font-size: min(23px, 6.2vw);
   }
 
   .home-sec {

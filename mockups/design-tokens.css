@@ -1,18 +1,21 @@
 /* 區塊版的共用色票，和 site/theme.css 開頭同步。用法見 DESIGN.md。 */
 :root {
   color-scheme: light;
-  --canvas: #EBEEF3;
-  --block: #FFFFFF;
-  --band: #F1F3F7;
-  --tint: #DFE3EA;
-  --ink: #16171B;
-  --ink-secondary: #3D414A;
-  --ink-muted: #5D626C;
-  --hairline: #DFE2E7;
-  --accent: #C3281B;
+  --backdrop: linear-gradient(168deg, #FBEBD0 0%, #F3EFDB 45%, #D3EBDD 100%);
+  --canvas: #F1ECD8;
+  --block: rgb(255 255 255 / 0.76);
+  --sheet: #FFFDF6;
+  --band: rgb(30 45 50 / 0.08);
+  --tint: #DDDDC2;
+  --ink: #16372C;
+  --ink-secondary: #3A5448;
+  --ink-muted: #586A5C;
+  --hairline: #E2DFC9;
+  --accent: #8C5200;
   --accent-ink: #FFFFFF;
   --up: #14713F;
   --down: #B3341F;
+  --bar-lift: 0%;
 
   --r-md: 16px;
   --r-lg: 22px;
@@ -27,33 +30,39 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --canvas: #0D0E11;
-    --block: #1B1D23;
-    --band: #272A32;
-    --tint: #343842;
-    --ink: #F4F5F7;
-    --ink-secondary: #CDD1D9;
-    --ink-muted: #A5ABB6;
-    --hairline: #2E3139;
-    --accent: #FF8370;
-    --accent-ink: #2B0A05;
-    --up: #54CE8C;
-    --down: #FF8C78;
+    --backdrop: linear-gradient(168deg, #1B4429 0%, #103630 45%, #0A2935 100%);
+    --canvas: #10302A;
+    --block: rgb(255 255 255 / 0.09);
+    --sheet: #1D3F38;
+    --band: rgb(255 255 255 / 0.12);
+    --tint: #386057;
+    --ink: #F8F1DE;
+    --ink-secondary: #DEDCC8;
+    --ink-muted: #B3C3B4;
+    --hairline: #2C5048;
+    --accent: #F2C35B;
+    --accent-ink: #2A1D00;
+    --up: #7FDDA0;
+    --down: #FFA795;
+    --bar-lift: 24%;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0D0E11;
-  --block: #1B1D23;
-  --band: #272A32;
-  --tint: #343842;
-  --ink: #F4F5F7;
-  --ink-secondary: #CDD1D9;
-  --ink-muted: #A5ABB6;
-  --hairline: #2E3139;
-  --accent: #FF8370;
-  --accent-ink: #2B0A05;
-  --up: #54CE8C;
-  --down: #FF8C78;
+  --backdrop: linear-gradient(168deg, #1B4429 0%, #103630 45%, #0A2935 100%);
+  --canvas: #10302A;
+  --block: rgb(255 255 255 / 0.09);
+  --sheet: #1D3F38;
+  --band: rgb(255 255 255 / 0.12);
+  --tint: #386057;
+  --ink: #F8F1DE;
+  --ink-secondary: #DEDCC8;
+  --ink-muted: #B3C3B4;
+  --hairline: #2C5048;
+  --accent: #F2C35B;
+  --accent-ink: #2A1D00;
+  --up: #7FDDA0;
+  --down: #FFA795;
+  --bar-lift: 24%;
 }

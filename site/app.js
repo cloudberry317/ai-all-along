@@ -9,7 +9,7 @@ const VALID_SLUG_RE = /^[a-z][a-z0-9-]*$/;
 const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "about"]);
 const THEME_MODES = ["auto", "light", "dark"];
 const SCROLL_SAVE_MS = 200;
-const THEME_COLORS = { light: "#EBEEF3", dark: "#0D0E11" };
+const THEME_COLORS = { light: "#FBEBD0", dark: "#1B4429" };
 
 let lang = readStoredValue(STORAGE_LANG_KEY, ["zh", "en"], "zh");
 let themeMode = readStoredValue(STORAGE_THEME_KEY, THEME_MODES, "auto");

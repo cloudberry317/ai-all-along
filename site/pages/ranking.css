@@ -34,7 +34,7 @@
 
 .rank-row:nth-child(-n + 3) .r-num {
   font-weight: 800;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .rank-row > .logo {
@@ -57,7 +57,7 @@
 
 .r-bar {
   display: block;
-  height: 5px;
+  height: 6px;
   margin-top: 6px;
   border-radius: var(--r-full);
   background: var(--band);
@@ -67,8 +67,19 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--ink-muted);
+  background: color-mix(in srgb, var(--org, var(--ink-muted)), #FFFFFF var(--bar-lift));
 }
+
+/* 長條用公司的顏色；圖示是黑白的公司用文字色，沒列到的用灰色。深色模式調亮 */
+.org-openai,
+.org-xai { --org: var(--ink); }
+.org-claude { --org: #D26E4D; }
+.org-gemini { --org: #4C86F5; }
+.org-meta { --org: #2583F2; }
+.org-microsoft { --org: #1492C9; }
+.org-bytedance { --org: #4A78EE; }
+.org-kling { --org: #1FA37A; }
+.org-alibaba { --org: #7F72F0; }
 
 .rank-row .r-score {
   font-size: 16px;
