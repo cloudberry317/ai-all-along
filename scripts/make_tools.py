@@ -13,7 +13,7 @@
   讀不到排行時，模型沿用上一次的內容。
 - **模型介紹**由程式依它上榜的排行寫（擅長聊天、畫圖…），不交給 AI：排行資料只有名稱和名次，
   AI 沒有別的根據，只會照名字亂猜（例如把 Fable 寫成「擅長說故事」）。
-- **產品**：type、pricing、platforms、compare 從清單照抄；上一次沒有的產品標 is_new。
+- **產品**：type、pricing、platforms、url、compare 從清單照抄；上一次沒有的產品標 is_new。
 - **產品文字**只在產品是新的、或過去 7 天的每日精選提到它有重大更新時才重寫，其他沿用。
   需要寫的產品合併成一次 Gemini 呼叫（prompts/tools.md），新寫的文字再送內容審查
   （lib.review.review_items，kind="各家 AI"，check_links=False）。
@@ -272,6 +272,8 @@ def make_tools(
                 "platforms": list(a["platforms"]),
                 "_old": old is not None,
             }
+            if _valid_url(a.get("url")):
+                app["url"] = a["url"]
             if a.get("compare") is True:
                 old_cmp = (old or {}).get("compare") or {}
                 app["compare"] = {
@@ -426,6 +428,11 @@ def _valid_app(a) -> bool:
             and isinstance(a.get("name"), str) and a["name"].strip()
             and isinstance(a.get("type"), str) and isinstance(a.get("pricing"), str)
             and isinstance(a.get("platforms"), list) and a["platforms"])
+
+
+def _valid_url(value) -> bool:
+    """官網連結只收 https 網址；不合格就不放，網站不顯示官網按鈕。"""
+    return isinstance(value, str) and re.fullmatch(r"https://[^\s/]+(/\S*)?", value) is not None
 
 
 # 介紹文字會一直沿用，已經上線的錯字要在這裡改掉

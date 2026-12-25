@@ -17,6 +17,7 @@
             "mobile",
             "desktop"
           ],
+          "url": "https://claude.ai/",
           "blurb": {
             "zh": "Anthropic 的 AI 聊天助理，擅長寫作、整理長文件和分析資料。",
             "en": "Anthropic's AI chat assistant, good at writing, long documents and analysis."
@@ -42,6 +43,7 @@
             "terminal",
             "desktop"
           ],
+          "url": "https://claude.com/product/claude-code",
           "blurb": {
             "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
             "en": "A coding tool where AI reads and edits your whole code project."
@@ -73,8 +75,10 @@
           "pricing": "free",
           "platforms": [
             "web",
-            "mobile"
+            "mobile",
+            "desktop"
           ],
+          "url": "https://gemini.google.com/",
           "blurb": {
             "zh": "Google 的 AI 聊天助理，可以搭配 Gmail、雲端硬碟等 Google 服務使用。",
             "en": "Google's AI chat assistant that works with Gmail, Drive and other Google services."
@@ -99,6 +103,7 @@
           "platforms": [
             "desktop"
           ],
+          "url": "https://antigravity.google/",
           "blurb": {
             "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理人同時幫你做事。",
             "en": "Google's AI coding tool where several AI agents can work for you at once."
@@ -124,6 +129,7 @@
             "web",
             "mobile"
           ],
+          "url": "https://notebooklm.google.com/",
           "blurb": {
             "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
             "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
@@ -158,6 +164,7 @@
             "mobile",
             "desktop"
           ],
+          "url": "https://chatgpt.com/",
           "blurb": {
             "zh": "OpenAI 的 AI 聊天助理，使用人數最多，功能也最齊全。",
             "en": "OpenAI's AI chat assistant, the most widely used and most full-featured."
@@ -178,12 +185,13 @@
           "id": "codex",
           "name": "Codex",
           "type": "coding",
-          "pricing": "paid",
+          "pricing": "free",
           "platforms": [
             "terminal",
             "web",
             "desktop"
           ],
+          "url": "https://openai.com/codex/",
           "blurb": {
             "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理人完成。",
             "en": "OpenAI's AI coding tool that hands coding tasks to an AI agent."
@@ -199,21 +207,6 @@
               "en": "Runs several tasks at once in the cloud"
             }
           }
-        },
-        {
-          "id": "sora",
-          "name": "Sora",
-          "type": "creative",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "blurb": {
-            "zh": "OpenAI 用文字或圖片產生短影片的工具。",
-            "en": "OpenAI's tool for making short videos from text or images."
-          },
-          "is_new": false
         }
       ]
     },
@@ -233,6 +226,7 @@
             "mobile",
             "in-app"
           ],
+          "url": "https://www.meta.ai/",
           "blurb": {
             "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
             "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
@@ -258,6 +252,7 @@
             "mobile",
             "desktop"
           ],
+          "url": "https://muse.ai/",
           "blurb": {
             "zh": "Meta 的個人 AI 助理 App，可以幫你處理行程、訊息和日常待辦事項。",
             "en": "Meta's personal AI assistant app that helps with plans, messages and everyday tasks."
@@ -291,6 +286,7 @@
             "web",
             "mobile"
           ],
+          "url": "https://grok.com/",
           "blurb": {
             "zh": "xAI 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
             "en": "xAI's AI chat assistant with access to real-time posts on X (formerly Twitter)."
@@ -324,6 +320,7 @@
             "web",
             "mobile"
           ],
+          "url": "https://chat.deepseek.com/",
           "blurb": {
             "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
             "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
@@ -348,6 +345,7 @@
             "mobile",
             "desktop"
           ],
+          "url": "https://copilot.microsoft.com/",
           "blurb": {
             "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
             "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
@@ -363,6 +361,7 @@
             "desktop",
             "web"
           ],
+          "url": "https://github.com/features/copilot",
           "blurb": {
             "zh": "在寫程式時即時提供建議、幫忙完成程式碼的 AI 助手。",
             "en": "An AI helper that suggests and completes code as you write."
@@ -396,6 +395,7 @@
             "web",
             "mobile"
           ],
+          "url": "https://www.perplexity.ai/",
           "blurb": {
             "zh": "會先上網搜尋、再附上來源回答問題的 AI 搜尋引擎。",
             "en": "An AI search engine that searches the web and answers with sources."

@@ -260,9 +260,27 @@ def test_old_app_newly_compared_keeps_blurb_when_gemini_fails(monkeypatch):
 
     monkeypatch.setattr(gemini, "generate_json", boom)
     tools = make_tools.load_tool_list(TOOLS_YAML)
-    sora = next(a for a in tools[2]["apps"] if a["id"] == "sora")
-    sora["compare"] = True  # 起始內容裡 Sora 沒有比較文字
+    deepseek = next(a for c in tools for a in c["apps"] if a["id"] == "deepseek-chat")
+    deepseek["compare"] = True  # 起始內容裡 DeepSeek 沒有比較文字
     data = make_tools.make_tools(tools, ranking=None, prev=None, seed_path=SEED_PATH, now=NOW)
     validate_schema(data)
-    app = next(a for a in company(data, "openai")["apps"] if a["id"] == "sora")
+    app = next(a for a in company(data, "deepseek")["apps"] if a["id"] == "deepseek-chat")
     assert app["blurb"] and "compare" not in app
+
+
+def test_official_url_is_copied_from_the_list(fake_gemini):
+    tools = make_tools.load_tool_list(TOOLS_YAML)
+    data = make_tools.make_tools(tools, ranking=None, prev=None, seed_path=SEED_PATH, now=NOW)
+    validate_schema(data)
+    urls = {a["id"]: a.get("url") for c in data["companies"] for a in c["apps"]}
+    assert urls == {a["id"]: a["url"] for c in tools for a in c["apps"]}
+
+
+@pytest.mark.parametrize("bad", [None, "", "http://example.com/", "javascript:alert(1)", "https://", "https://a b"])
+def test_bad_official_url_is_left_out(fake_gemini, bad):
+    tools = make_tools.load_tool_list(TOOLS_YAML)
+    tools[0]["apps"][0]["url"] = bad
+    data = make_tools.make_tools(tools, ranking=None, prev=None, seed_path=SEED_PATH, now=NOW)
+    validate_schema(data)
+    app = company(data, tools[0]["id"])["apps"][0]
+    assert "url" not in app and app["blurb"]
