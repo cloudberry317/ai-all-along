@@ -15,9 +15,17 @@ let renderSeq = 0;
 let firstVisitModuleCache;
 let dataBasePrefix = "./data";
 
+const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms"];
+const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
+const REFRESH_NOTE_MS = 4000;
+
 const dataCache = new Map();
-const missingCssPages = new Set();
-const missingJsPages = new Set();
+const failedKinds = new Set(); // 因為連線問題讀不到的資料和頁面（和「還沒有內容」不同）
+let lastCheckedAt = Date.now();
+let refreshing = null;
+let refreshNote = "";
+let refreshNoteTimer = 0;
+
 const loadedCssPages = new Map();
 
 const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
@@ -55,39 +63,143 @@ function isLocalSiteSubdir() {
  * Reads `data/<kind>/latest.json` by default, or `data/sample/<kind>/latest.json`
  * ONLY when `?sample=1` is present in the URL. Never falls back to sample data.
  */
-export async function fetchData(kind, { fresh = false } = {}) {
+export async function fetchData(kind) {
   if (typeof kind !== "string" || !VALID_SLUG_RE.test(kind)) {
     return null;
   }
-
-  const sample = isSampleMode();
-  const cacheKey = `${sample ? "sample" : "prod"}:${kind}`;
-  if (!fresh && dataCache.has(cacheKey)) {
+  const cacheKey = dataCacheKey(kind);
+  if (dataCache.has(cacheKey)) {
     return dataCache.get(cacheKey);
   }
+  const { payload, offline } = await loadKind(kind);
+  if (payload) {
+    dataCache.set(cacheKey, payload);
+    failedKinds.delete(cacheKey);
+    updateStamp();
+  } else if (offline) {
+    failedKinds.add(cacheKey);
+  }
+  return payload;
+}
 
-  const subPath = sample ? `sample/${kind}/latest.json` : `${kind}/latest.json`;
+function dataCacheKey(kind) {
+  return `${isSampleMode() ? "sample" : "prod"}:${kind}`;
+}
+
+/**
+ * 讀一份資料檔。`fresh` 用 cache: "reload"，sw.js 看到就只走網路、不拿舊快取來頂替，
+ * 這樣更新鍵才能如實分辨「已是最新」和「連不上」。
+ */
+async function loadKind(kind, { fresh = false } = {}) {
+  const subPath = isSampleMode() ? `sample/${kind}/latest.json` : `${kind}/latest.json`;
   const candidates = [`${dataBasePrefix}/${subPath}`];
   if (dataBasePrefix === "./data" && isLocalSiteSubdir()) {
     candidates.push(`../data/${subPath}`);
   }
 
+  let offline = false;
   for (const url of candidates) {
     try {
-      const res = await fetch(url, { cache: "no-cache" });
-      if (!res.ok) continue;
+      const res = await fetch(url, { cache: fresh ? "reload" : "no-cache" });
+      if (!res.ok) {
+        if (res.status !== 404) offline = true;
+        continue;
+      }
       const payload = await res.json();
       if (url.startsWith("../data/")) {
         dataBasePrefix = "../data";
       }
-      dataCache.set(cacheKey, payload);
-      return payload;
+      return { payload, offline: false };
     } catch {
-      // Missing file, offline error, or invalid JSON
+      offline = true;
     }
   }
+  return { payload: null, offline };
+}
 
-  return null;
+/**
+ * 重新抓網站上最新發布的資料（不會觸發重新產生新聞）。
+ * 回傳 "updated"、"current" 或 "failed"；失敗的檔案保留畫面上原本的內容。
+ */
+function refreshData() {
+  if (!refreshing) {
+    refreshing = doRefresh().finally(() => {
+      refreshing = null;
+    });
+  }
+  return refreshing;
+}
+
+async function doRefresh() {
+  const results = await Promise.all(
+    DATA_KINDS.map(async (kind) => ({ kind, ...(await loadKind(kind, { fresh: true })) }))
+  );
+
+  // 之前有東西沒讀到（資料或頁面程式）就算資料沒變也要重畫一次
+  let changed = failedKinds.size > 0;
+  for (const { kind, payload } of results) {
+    if (!payload) continue;
+    const key = dataCacheKey(kind);
+    if (JSON.stringify(dataCache.get(key)) !== JSON.stringify(payload)) changed = true;
+    dataCache.set(key, payload);
+    failedKinds.delete(key);
+  }
+
+  const failed = results.some((r) => r.offline);
+  if (!failed) lastCheckedAt = Date.now();
+  updateStamp();
+  if (changed) await renderCurrentRoute({ preserveScroll: true });
+  if (failed) return "failed";
+  return changed ? "updated" : "current";
+}
+
+async function onRefreshClick() {
+  window.clearTimeout(refreshNoteTimer);
+  refreshNote = "refreshing";
+  updateStamp();
+  // 閃一下就結束會讓人以為沒按到，至少轉半秒
+  const [result] = await Promise.all([
+    refreshData(),
+    new Promise((resolve) => window.setTimeout(resolve, 500)),
+  ]);
+  refreshNote = result;
+  updateStamp();
+  refreshNoteTimer = window.setTimeout(() => {
+    refreshNote = "";
+    updateStamp();
+  }, REFRESH_NOTE_MS);
+}
+
+/** 手機把 App 留在背景好幾天時，切回來要自動看到新內容。 */
+function refreshIfStale() {
+  if (document.visibilityState !== "visible") return;
+  if (failedKinds.size === 0 && Date.now() - lastCheckedAt < AUTO_REFRESH_MS) return;
+  refreshData();
+}
+
+/** 更新鍵旁的文字：平常顯示內容的更新時間，按下後短暫顯示結果。 */
+function updateStamp() {
+  const copy = SHELL_I18N.refresh;
+  const busy = refreshNote === "refreshing";
+  const latest = [...dataCache.entries()]
+    .filter(([key]) => key.startsWith(isSampleMode() ? "sample:" : "prod:"))
+    .map(([, payload]) => payload?.generated_at)
+    .filter((v) => typeof v === "string")
+    .sort()
+    .pop();
+  const when = i18n.formatUpdatedAt(latest, lang);
+  const stamp = when ? t(copy.updatedAt, lang).replace("{when}", when) : "";
+  const text = refreshNote ? t(copy[refreshNote], lang) : stamp;
+
+  document.querySelectorAll("[data-refresh-text]").forEach((el) => {
+    if (el.textContent !== text) el.textContent = text;
+    el.classList.toggle("is-note", Boolean(refreshNote));
+  });
+  document.querySelectorAll("[data-refresh-btn]").forEach((btn) => {
+    btn.classList.toggle("is-busy", busy);
+    btn.setAttribute("aria-disabled", busy ? "true" : "false");
+    btn.setAttribute("aria-label", t(copy.aria, lang));
+  });
 }
 
 export function parseRoute(hash = window.location.hash) {
@@ -244,13 +356,15 @@ function applyShellChrome(activePage) {
   });
 
   applyTheme();
+  updateStamp();
 }
 
 export function comingSoonHtml(title = "") {
   const safeTitle = title ? escapeHtml(title) : "";
+  const message = failedKinds.size > 0 ? SHELL_I18N.loadFailed : SHELL_I18N.comingSoon;
   return `
     ${safeTitle ? `<div class="page-head"><h1 class="page-title">${safeTitle}</h1></div>` : ""}
-    <p class="coming-soon">${escapeHtml(t(SHELL_I18N.comingSoon, lang))}</p>
+    <p class="coming-soon">${escapeHtml(t(message, lang))}</p>
   `;
 }
 
@@ -264,7 +378,7 @@ async function loadPageCss(page) {
     link.disabled = key !== page;
   }
 
-  if (loadedCssPages.has(page) || missingCssPages.has(page)) {
+  if (loadedCssPages.has(page)) {
     return;
   }
 
@@ -281,7 +395,6 @@ async function loadPageCss(page) {
       if (ok) {
         loadedCssPages.set(page, link);
       } else {
-        missingCssPages.add(page);
         link.remove();
       }
       resolve();
@@ -302,13 +415,13 @@ async function loadPageCss(page) {
 }
 
 async function loadPageModule(page) {
-  if (missingJsPages.has(page)) {
-    return null;
-  }
+  // 失敗不記住：斷線時打不開的頁面，恢復連線後要能再試
   try {
-    return await import(`./pages/${page}.js`);
+    const mod = await import(`./pages/${page}.js`);
+    failedKinds.delete(`page:${page}`);
+    return mod;
   } catch {
-    missingJsPages.add(page);
+    failedKinds.add(`page:${page}`);
     return null;
   }
 }
@@ -534,6 +647,15 @@ function bindEvents() {
   for (const id of ["desk-theme", "mob-theme"]) {
     document.getElementById(id)?.addEventListener("click", toggleTheme);
   }
+
+  document.querySelectorAll("[data-refresh-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (refreshNote !== "refreshing") onRefreshClick();
+    });
+  });
+  document.addEventListener("visibilitychange", refreshIfStale);
+  window.addEventListener("pageshow", refreshIfStale);
+  window.addEventListener("online", refreshIfStale);
 
   for (const id of ["desk-brand", "mob-brand"]) {
     document.getElementById(id)?.addEventListener("click", (e) => {
