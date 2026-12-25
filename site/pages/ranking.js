@@ -18,6 +18,7 @@ const RANKING_COPY = {
         "分數是 Arena 依實際使用紀錄計算的「淨提升」，涵蓋任務完成度、使用者評價、是否依指示調整等指標，不是投票；越高代表越能完成多步驟工作。計分方式不同，不能和其他排行的分數比較。",
       coding: "評比內容為依一句需求製作網頁或小型 App 的成果。AI 自行撰寫程式、完成多步驟工作的能力請見「AI 代理」。",
     },
+    levelNote: "名稱旁的 Max、High 等是測試時的思考程度，每個模型取最高的一種；程度不同的模型不能直接比較。",
     howTitle: "分數說明",
     legend: "▲▼ 是和上週相比的名次變化，沒有標示代表持平。",
     publishedPrefix: "排行發布日期：",
@@ -34,6 +35,7 @@ const RANKING_COPY = {
         "Scores are Arena's “net improvement”, measured from real sessions: tasks completed, user feedback, following corrections and more. They are not votes and can't be compared with scores on other boards.",
       coding: "Compares web pages or small apps built from a single request. For writing code and multi-step work, see Agents.",
     },
+    levelNote: "Max, High and so on are the thinking level used in the test; each model is shown at its highest. Models tested at different levels can't be compared directly.",
     howTitle: "About the scores",
     legend: "▲▼ show the change in rank since last week; no mark means no change.",
     publishedPrefix: "Published: ",
@@ -54,7 +56,7 @@ function sortBoards(boards) {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, formatWeek, sanitizeHttpUrl, splitModelName, rankDelta } =
+  const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, formatWeek, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
     ctx.i18n;
   const { logoSvg, organizationInfo } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -87,6 +89,7 @@ export async function render(container, ctx) {
   const rowHtml = (m, board, top) => {
     const org = organizationInfo(m.organization);
     const delta = rankDelta(m, lang);
+    const level = thinkingLevel(m.name, board.id);
     const base = barBase(board.id);
     const width = top > base && Number.isFinite(m.rating) ? Math.max(0, Math.min(100, ((m.rating - base) / (top - base)) * 100)) : 0;
     const score = board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "";
@@ -96,7 +99,7 @@ export async function render(container, ctx) {
         ${logoSvg(org.logo, org.name)}
         <div class="r-main">
           <div class="r-line">
-            <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
+            <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}${level ? ` <span class="r-level">${esc(level)}</span>` : ""}</h2>
             ${delta.cls === "same" ? `<span class="sr-only">${esc(copy.unchanged)}</span>` : `<span class="r-delta ${delta.cls}">${delta.html}</span>`}
           </div>
           <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%"></span></span>
@@ -121,7 +124,7 @@ export async function render(container, ctx) {
       <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
-          ${[...notes, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
+          ${[...notes, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
           ${published ? `<p>${esc(published)}</p>` : ""}
         </div>
       </details>

@@ -1,4 +1,4 @@
-const BOARD_ORDER = ["chat", "agents", "coding", "images", "video"];
+const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 
 const TOOLS_COPY = {
   zh: {
@@ -13,7 +13,8 @@ const TOOLS_COPY = {
     officialSite: "官方網站",
     appType: "類型",
     recentUpdates: "最近更新",
-    moreModels: (n) => `其他 ${n} 個模型`,
+    allModels: "查看全部模型",
+    modelsBy: (brand) => `${brand} 模型`,
     close: "關閉",
     noModels: "目前沒有上榜的模型。",
     noAppTypeItems: "目前沒有這個類型的產品。",
@@ -39,7 +40,8 @@ const TOOLS_COPY = {
     officialSite: "Official site",
     appType: "Type",
     recentUpdates: "Recent updates",
-    moreModels: (n) => (n === 1 ? "1 more model" : `${n} more models`),
+    allModels: "See all models",
+    modelsBy: (brand) => `${brand} models`,
     close: "Close",
     noModels: "No ranked models yet.",
     noAppTypeItems: "No apps in this type yet.",
@@ -64,16 +66,18 @@ let savedState = {
 
 const MODELS_SHOWN = 3;
 
-/** 目前打開細節的產品。 */
-let openAppId = "";
+/** 目前打開細節的產品或公司：{ kind: "app" | "maker", id }。 */
+let openItem = null;
 let sheetScroll = 0;
 
-/** 這個模型名次最好的一張排行；同名次時照排行的顯示順序。 */
-function bestRank(ranks) {
-  if (!Array.isArray(ranks)) return null;
+/** 這個模型上榜的排行，名次最好的在前；同名次時照 BOARD_ORDER，主要排行優先。 */
+function sortRanks(ranks) {
+  if (!Array.isArray(ranks)) return [];
   const order = (r) => (BOARD_ORDER.includes(r.board) ? BOARD_ORDER.indexOf(r.board) : BOARD_ORDER.length);
-  return ranks.filter(Boolean).sort((a, b) => a.rank - b.rank || order(a) - order(b))[0] || null;
+  return ranks.filter(Boolean).sort((a, b) => a.rank - b.rank || order(a) - order(b));
 }
+
+const bestRank = (ranks) => sortRanks(ranks)[0] || null;
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -143,6 +147,23 @@ export async function render(container, ctx) {
   const weekHtml = updatedText ? `<span class="page-date">${esc(updatedText)}</span>` : "";
 
 
+  const brandHtml = (c) =>
+    `${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}`;
+
+  /** 公司區塊只標名次最好的一張排行；公司的細節裡列出每一張。 */
+  const modelHtml = (m, allRanks = false) => {
+    const best = bestRank(m?.ranks);
+    const ranks = allRanks && best ? formatModelRanks(sortRanks(m.ranks), lang) : "";
+    const position = t(m?.positioning, lang);
+    return `
+      <li class="model-row">
+        <span class="model-name">${esc(m?.name)}</span>
+        ${best && !allRanks ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
+        ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
+        ${ranks ? `<span class="model-ranks">${esc(ranks)}</span>` : ""}
+      </li>`;
+  };
+
   const renderModelsColumnHtml = () => {
     const modelCompanies = companies.filter(
       (c) => Array.isArray(c.models) && c.models.length > 0
@@ -152,30 +173,13 @@ export async function render(container, ctx) {
       return `<p class="sec-meta">${esc(copy.noModels)}</p>`;
     }
 
-    const modelHtml = (m) => {
-      const best = bestRank(m?.ranks);
-      const position = t(m?.positioning, lang);
-      return `
-        <li class="model-row">
-          <span class="model-name">${esc(m?.name)}</span>
-          ${best ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
-          ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
-        </li>`;
-    };
-
     return `<div class="company-blocks">${modelCompanies
       .map((c) => {
-        const models = c.models.filter(Boolean).slice(0, 5);
-        const rest = models.slice(MODELS_SHOWN);
+        const models = c.models.filter(Boolean).slice(0, MODELS_SHOWN);
         return `
           <section class="block company-block" id="maker-models-${esc(c.id)}">
-            <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<span>${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}</span></h3>
-            <ul class="model-list">${models.slice(0, MODELS_SHOWN).map(modelHtml).join("")}</ul>
-            ${
-              rest.length
-                ? `<details class="model-more" id="more-models-${esc(c.id)}"><summary>${esc(copy.moreModels(rest.length))}${CHEVRON}</summary><ul class="model-list">${rest.map(modelHtml).join("")}</ul></details>`
-                : ""
-            }
+            <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<button type="button" class="company-open" data-maker-id="${esc(c.id)}" aria-haspopup="dialog">${brandHtml(c)}<span class="sr-only"> ${esc(copy.allModels)}</span></button>${CHEVRON}</h3>
+            <ul class="model-list">${models.map((m) => modelHtml(m)).join("")}</ul>
           </section>`;
       })
       .join("")}</div>`;
@@ -205,8 +209,23 @@ export async function render(container, ctx) {
       .join("")}</div>`;
   };
 
+  const sheetHeadHtml = (logo, title, company) => `
+      <div class="sheet-head">
+        ${logo}
+        <div>
+          <h2 class="sheet-title" id="app-sheet-title">${esc(title)}</h2>
+          <p class="sheet-company">${esc(company)}</p>
+        </div>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(copy.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>`;
+
+  /** 點公司後打開的細節：這家公司的全部模型。 */
+  const makerSheetHtml = (c) => `
+      ${sheetHeadHtml(logoSvg(organizationInfo(c.id).logo, c.brand), copy.modelsBy(c.brand), c.company)}
+      <ul class="model-list">${c.models.filter(Boolean).map((m) => modelHtml(m, true)).join("")}</ul>`;
+
   /** 點產品後從下方打開的細節。 */
-  const sheetHtml = ({ company: c, app: a }) => {
+  const appSheetHtml = ({ company: c, app: a }) => {
     const updates = Array.isArray(a.updates) ? a.updates.filter((u) => t(u?.title, lang)) : [];
     const updateHtml = (u) => {
       const url = sanitizeHttpUrl(u.url);
@@ -216,14 +235,7 @@ export async function render(container, ctx) {
       }</li>`;
     };
     return `
-      <div class="sheet-head">
-        ${logoSvg(appLogoKey(a.id, c.id), a.name)}
-        <div>
-          <h2 class="sheet-title" id="app-sheet-title">${esc(a.name)}</h2>
-          <p class="sheet-company">${esc(c.company)}</p>
-        </div>
-        <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(copy.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
+      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), a.name, c.company)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
       <dl class="sheet-facts">
         ${[
@@ -413,31 +425,40 @@ export async function render(container, ctx) {
   sheet.addEventListener("scroll", () => {
     sheetScroll = sheet.scrollTop;
   });
-  const openSheet = (id, scrollTop = 0) => {
+  const itemHtml = ({ kind, id }) => {
+    if (kind === "maker") {
+      const maker = companies.find((c) => c.id === id && c.models?.length);
+      return maker ? makerSheetHtml(maker) : "";
+    }
     const company = companies.find((c) => c.apps?.some((a) => a?.id === id));
-    if (!company) return;
-    sheet.innerHTML = sheetHtml({ company, app: company.apps.find((a) => a?.id === id) });
+    return company ? appSheetHtml({ company, app: company.apps.find((a) => a?.id === id) }) : "";
+  };
+  const openSheet = (item, scrollTop = 0) => {
+    const html = itemHtml(item);
+    openItem = html ? item : null;
+    if (!html) return;
+    sheet.innerHTML = html;
     sheet.showModal();
     sheet.scrollTop = scrollTop;
     sheetScroll = scrollTop;
-    openAppId = id;
   };
   panel.addEventListener("click", (event) => {
-    const id = event.target.closest(".app-tile")?.dataset.appId;
-    if (id) openSheet(id);
+    const { appId, makerId } = event.target.closest(".app-tile, .company-open")?.dataset || {};
+    if (appId) openSheet({ kind: "app", id: appId });
+    else if (makerId) openSheet({ kind: "maker", id: makerId });
   });
   sheet.addEventListener("close", () => {
     // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
-    panel.querySelector(`.app-tile[data-app-id="${CSS.escape(openAppId)}"]`)?.focus();
-    openAppId = "";
+    if (openItem) panel.querySelector(`[data-${openItem.kind}-id="${CSS.escape(openItem.id)}"]`)?.focus({ preventScroll: true });
+    openItem = null;
     // 從連結直接打開的：關掉後網址也改回清單，重新載入才不會又打開
     if (window.location.hash.startsWith("#/tools/apps/")) history.replaceState(history.state, "", "#/tools/apps");
   });
-  // 看到一半時資料更新而重畫：把同一個產品的細節再打開
-  if (ctx.isRefresh && openAppId) openSheet(openAppId, sheetScroll);
+  // 看到一半時資料更新而重畫：把同一個細節再打開
+  if (ctx.isRefresh && openItem) openSheet(openItem, sheetScroll);
   else {
-    openAppId = "";
-    if (seg === "apps" && ctx.segments[1] && !ctx.isRefresh) openSheet(ctx.segments[1]);
+    openItem = null;
+    if (seg === "apps" && ctx.segments[1] && !ctx.isRefresh) openSheet({ kind: "app", id: ctx.segments[1] });
   }
   // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關
   sheet.addEventListener("click", (event) => {
