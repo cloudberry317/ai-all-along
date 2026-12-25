@@ -15,7 +15,7 @@ const HOME_COPY = {
   en: {
     morePicks: "More picks",
     allPicks: (n) => (n === 1 ? "1 pick" : `All ${n} picks`),
-    topBoard: "Top models for agents",
+    topBoard: "Top agent models",
     allBoards: "Full rankings",
     highlights: "Highlights",
     newApps: "New apps this week",
@@ -25,7 +25,8 @@ const HOME_COPY = {
   },
 };
 
-const MORE_PICKS = 6;
+const MORE_PICKS = 4;
+const TOP_MODELS = 5;
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -47,7 +48,7 @@ export async function render(container, ctx) {
   // 頭條已經在封面上，本週焦點不重複放
   const focus = list(highlights?.items).filter((item) => item.id !== picks[0]?.id);
   const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
-  const topModels = list(mainBoard?.models).slice(0, 5);
+  const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);
   const newApps = list(tools?.companies).flatMap((company) =>
     list(company.apps).filter((app) => app.is_new === true).map((app) => ({ app, company }))
   );
@@ -179,9 +180,9 @@ export async function render(container, ctx) {
     <div class="home-date">${lead ? "" : `<h1 class="sr-only">${esc(t(SHELL_I18N.nav.home, lang))}</h1>`}${esc(dateText)}</div>
     <div class="bento">
       ${coverHtml}
-      ${othersHtml}
       ${rankingHtml}
     </div>
+    ${othersHtml}
     ${focusHtml}
     ${newAppsHtml || newTermsHtml ? `<section class="home-sec home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
   `;
