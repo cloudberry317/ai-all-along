@@ -60,7 +60,7 @@
       "category": "products",
       "title":   {"zh": "標題的中文", "en": "Title in English"},
       "teaser":  {"zh": "一句亮點句", "en": "One-line teaser"},
-      "summary": {"zh": "2–3 句摘要", "en": "2–3 sentence summary"},
+      "summary": {"zh": "2 句摘要", "en": "2 sentence summary"},
       "url": "https://www.ithome.com.tw/news/...",
       "source": "ithome",
       "published_at": "2026-12-10T04:12:25Z"
