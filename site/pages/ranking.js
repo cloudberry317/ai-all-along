@@ -94,7 +94,7 @@ export async function render(container, ctx) {
     const width = top > base && Number.isFinite(m.rating) ? Math.max(0, Math.min(100, ((m.rating - base) / (top - base)) * 100)) : 0;
     const score = board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "";
     return `
-      <li class="rank-row">
+      <li class="rank-row org-${esc(org.logo || "none")}">
         <span class="r-num">${esc(m.rank)}</span>
         ${logoSvg(org.logo, org.name)}
         <div class="r-main">

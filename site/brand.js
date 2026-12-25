@@ -47,7 +47,7 @@ const APP_LOGOS = {
 
 /** 封面配色：bg 底色、art 圖案、ink 文字。文字和底色的對比都在 4.5 以上。 */
 const PALETTES = {
-  openai: { bg: "#08745A", art: "#F4FFE8", ink: "#FFFFFF" },
+  openai: { bg: "#A8E6C9", art: "#0B5A44", ink: "#06281D" },
   claude: { bg: "#DE7F5F", art: "#FFF4EA", ink: "#2B1009" },
   gemini: { bg: "#2B56E3", art: "#E4EDFF", ink: "#FFFFFF" },
   google: { bg: "#FBC52B", art: "#1E48C8", ink: "#1C1503" },
@@ -56,7 +56,7 @@ const PALETTES = {
   xai: { bg: "#17181C", art: "#FFFFFF", ink: "#FFFFFF" },
   adobe: { bg: "#D3261B", art: "#FFF0E6", ink: "#FFFFFF" },
   deepseek: { bg: "#3B49D8", art: "#E6EAFF", ink: "#FFFFFF" },
-  perplexity: { bg: "#1C6670", art: "#D9FBF7", ink: "#FFFFFF" },
+  perplexity: { bg: "#8ADBD8", art: "#0D4B52", ink: "#04282C" },
   amazon: { bg: "#FFA62E", art: "#1B2533", ink: "#1F1303" },
   nvidia: { bg: "#8CCB1F", art: "#173300", ink: "#122600" },
   apple: { bg: "#E3E4E8", art: "#17181C", ink: "#17181C" },
@@ -64,10 +64,10 @@ const PALETTES = {
   products: { bg: "#E7A8F2", art: "#5A1277", ink: "#2C0740" },
   models: { bg: "#4B2BC4", art: "#FFD84A", ink: "#FFFFFF" },
   "safety-policy": { bg: "#C6DE5C", art: "#1F4A12", ink: "#142B0A" },
-  "use-cases": { bg: "#A5E4CB", art: "#0B5A44", ink: "#052A20" },
+  "use-cases": { bg: "#BFD0FF", art: "#2A3FA0", ink: "#101B4D" },
   companies: { bg: "#FFD338", art: "#C7321E", ink: "#2A1604" },
   "chips-compute": { bg: "#201850", art: "#FF7CB6", ink: "#FFFFFF" },
-  funding: { bg: "#1B6A43", art: "#FFE07A", ink: "#FFFFFF" },
+  funding: { bg: "#E3B23C", art: "#17402B", ink: "#1F1603" },
 };
 
 /** 新聞類別的圖案（自己畫的 24×24 外形）。 */
