@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:28:41Z",
+  "generated_at": "2026-12-25T06:41:48Z",
   "companies": [
     {
       "id": "anthropic",
@@ -254,8 +254,8 @@
           "id": "gemini",
           "name": "Gemini",
           "blurb": {
-            "zh": "Google 推出的 AI 聊天助理，迎來全新效率與推理表現更佳的 Gemini Helium 模型。",
-            "en": "Google's AI chat assistant, now featuring the Gemini Helium model with improved efficiency and reasoning."
+            "zh": "Google 推出的 AI 聊天助理，採用全新的 Gemini Helium 模型，具備更高的效率與推理表現。",
+            "en": "Google's AI chat assistant, now powered by the Gemini Helium model for higher efficiency and better reasoning."
           },
           "is_new": false,
           "type": "chat",
@@ -268,12 +268,12 @@
           "url": "https://gemini.google.com/",
           "compare": {
             "best_for": {
-              "zh": "常用 Google 服務的人",
-              "en": "Heavy Google users"
+              "zh": "常用 Google 服務且重視運作效率的人",
+              "en": "Heavy Google users looking for high efficiency"
             },
             "highlight": {
-              "zh": "採用全新的 Gemini Helium 模型，消耗更少記號但推理表現更好",
-              "en": "Uses the new Gemini Helium model for higher efficiency and better reasoning"
+              "zh": "採用全新的 Gemini Helium 模型，消耗更少記號但推理更好",
+              "en": "Uses the new Gemini Helium model for higher efficiency and improved reasoning"
             }
           }
         },
@@ -419,8 +419,8 @@
           "id": "chatgpt",
           "name": "ChatGPT",
           "blurb": {
-            "zh": "OpenAI 推出的 AI 聊天助理，新支援全雙工視訊對話與文字轉音訊模型，功能更全面。",
-            "en": "OpenAI's AI chat assistant, now supporting full-duplex real-time video chat and text-to-audio models."
+            "zh": "OpenAI 推出的 AI 聊天助理，新支援透過手機鏡頭進行即時視訊對話與文字轉音訊功能。",
+            "en": "OpenAI's AI chat assistant, now supporting real-time video chat via camera feeds and text-to-audio generation."
           },
           "is_new": false,
           "type": "chat",
@@ -433,12 +433,12 @@
           "url": "https://chatgpt.com/",
           "compare": {
             "best_for": {
-              "zh": "什麼都想問且喜歡即時影音互動的人",
-              "en": "People who want to ask anything and use real-time audio-video interaction"
+              "zh": "喜歡即時影音互動與多媒體創作的人",
+              "en": "People who enjoy real-time audio-video interaction and media creation"
             },
             "highlight": {
-              "zh": "透過 GPT-Live-1.2 支援即時視訊對話，並加入文字轉音訊模型",
-              "en": "Supports real-time video chat via GPT-Live-1.2 and adds text-to-audio generation"
+              "zh": "支援即時視訊對話，並加入文字轉音訊模型",
+              "en": "Supports real-time video chat and adds a new text-to-audio model"
             }
           }
         },
@@ -551,8 +551,8 @@
           "id": "muse",
           "name": "Muse",
           "blurb": {
-            "zh": "Meta 的個人 AI 助理 App，推出 Muse Video 2 與 Image 2，並新增代理人背景互通功能。",
-            "en": "Meta's personal AI assistant app, adding Muse Video 2, Image 2, and background agent communication."
+            "zh": "Meta 的個人 AI 助理 App，推出新一代影音生成模型，並新增背景代理人互通功能。",
+            "en": "Meta's personal AI assistant app, adding new media generation models and background agent interoperability."
           },
           "is_new": false,
           "type": "assistant",
@@ -564,12 +564,12 @@
           "url": "https://muse.ai/",
           "compare": {
             "best_for": {
-              "zh": "想要 AI 幫忙安排日常事情與影音創作的人",
-              "en": "People who want AI help with everyday plans and media creation"
+              "zh": "想要 AI 幫忙處理日常與影音創作的人",
+              "en": "People who want AI help with daily tasks and media creation"
             },
             "highlight": {
-              "zh": "新增影音生成模型與個人代理人背景互通協調功能",
-              "en": "Adds media generation models and background interoperability between agents"
+              "zh": "新增影音生成模型與背景代理人互通協調功能",
+              "en": "Adds media models and background communication between agents"
             }
           }
         }
@@ -718,8 +718,8 @@
           "id": "github-copilot",
           "name": "GitHub Copilot",
           "blurb": {
-            "zh": "在寫程式時即時提供建議、幫忙完成程式碼的 AI 助手。",
-            "en": "An AI helper that suggests and completes code as you write."
+            "zh": "在寫程式時即時提供建議的 AI 助手，現已正式原生整合至 Apple 開發工具 Xcode 中。",
+            "en": "An AI coding helper that suggests code as you type, now natively integrated into Apple's Xcode."
           },
           "is_new": false,
           "type": "coding",
@@ -731,12 +731,12 @@
           "url": "https://github.com/features/copilot",
           "compare": {
             "best_for": {
-              "zh": "想邊寫邊得到建議的開發者",
-              "en": "Developers who want suggestions as they type"
+              "zh": "使用 Xcode 且想在編輯器獲得即時建議的開發者",
+              "en": "Developers using Xcode who want real-time suggestions"
             },
             "highlight": {
-              "zh": "直接裝在常用的程式編輯器裡",
-              "en": "Built into popular code editors"
+              "zh": "正式原生整合至 Xcode 開發工具中",
+              "en": "Natively integrated into the Xcode development environment"
             }
           }
         }

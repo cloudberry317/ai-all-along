@@ -1,50 +1,20 @@
 {
   "week": "2026-W52",
-  "generated_at": "2026-12-25T06:28:41Z",
+  "generated_at": "2026-12-25T06:41:48Z",
   "items": [
     {
       "id": "ithome-2026-12-25-1",
       "date": "2026-12-25",
       "category": "models",
       "title": {
-        "zh": "OpenAI推出支援全雙工視訊的GPT-Live-1.2模型",
-        "en": "OpenAI Introduces GPT-Live-1.2 Model with Full-Duplex Video Support"
+        "zh": "OpenAI 推出全新文字轉音訊模型，ChatGPT 與 Codex 支援多層次立體聲混音",
+        "en": "OpenAI launches text-to-audio model with multi-layer stereo mixing for ChatGPT and Codex"
       },
       "teaser": {
-        "zh": "OpenAI發表全雙工互動模型GPT-Live-1.2，具備即時聽說與畫面察看能力。",
-        "en": "OpenAI has released GPT-Live-1.2, a full-duplex model capable of real-time listening, speaking, and screen awareness."
+        "zh": "使用者只要輸入文字指令，就能替影片、遊戲或動畫生成音效、配樂，還能精準指定時間點並混合成立體聲。",
+        "en": "Users can generate sound effects, music, and audio tracks for games and videos simply by typing text prompts."
       },
-      "url": "https://www.ithome.com.tw/news/181641",
-      "source": "ithome"
-    },
-    {
-      "id": "the-verge-ai-2026-12-24-1",
-      "date": "2026-12-24",
-      "category": "products",
-      "title": {
-        "zh": "Anthropic 推出全新 Claude 5.6 模型，並實施嚴格的安全限制防止濫用",
-        "en": "Anthropic releases Claude 5.6 models with conservative safeguards against misuse"
-      },
-      "teaser": {
-        "zh": "Anthropic 釋出智慧表現更強的 Claude Opus 5.6 與 Claude Sonnet 5.6，但也同時限制其部分高風險應用。",
-        "en": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 while implementing strict limitations to prevent potential misuse."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-      "source": "the-verge-ai"
-    },
-    {
-      "id": "ithome-2026-12-24-1",
-      "date": "2026-12-24",
-      "category": "models",
-      "title": {
-        "zh": "臺灣 30 多家保險業者聯手啟動「InsurLLM」專案，預計明年底推出在地化保險大語言模型",
-        "en": "Taiwanese insurance companies launch InsurLLM project to develop localized AI model"
-      },
-      "teaser": {
-        "zh": "由國泰人壽召集 30 多家業者，計畫用一年時間打造真正懂臺灣金融保險需求的繁體中文大語言模型。",
-        "en": "Cathay Life and over 30 insurance firms partner to build a localized Traditional Chinese AI model for Taiwan's financial sector."
-      },
-      "url": "https://www.ithome.com.tw/news/181629",
+      "url": "https://www.ithome.com.tw/news/181651",
       "source": "ithome"
     },
     {
@@ -63,18 +33,48 @@
       "source": "openai"
     },
     {
-      "id": "ithome-2026-12-23-1",
-      "date": "2026-12-23",
+      "id": "openai-2026-12-19-1",
+      "date": "2026-12-19",
       "category": "products",
       "title": {
-        "zh": "亞馬遜打破封鎖政策，首度與第三方AI購物代理人合作",
-        "en": "Amazon breaks blocking policy to partner with third-party AI shopping agent"
+        "zh": "OpenAI 推出 GPT-Live-1.2，ChatGPT 支援即時視訊對話",
+        "en": "OpenAI Introduces GPT-Live-1.2 with Real-Time Video Chat in ChatGPT"
       },
       "teaser": {
-        "zh": "亞馬遜首次允許外部AI購物助理存取其電商平台，讓用戶能透過第三方服務直接取得商品推薦。",
-        "en": "Amazon is allowing an external AI assistant to access its platform for the first time, letting users get product recommendations."
+        "zh": "透過手機鏡頭分享周遭畫面，ChatGPT 就能即時邊看邊聊。",
+        "en": "Users can now share live camera feeds with ChatGPT to have real-time, interactive conversations about what it sees."
       },
-      "url": "https://www.ithome.com.tw/news/181567",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "openai"
+    },
+    {
+      "id": "the-verge-ai-2026-12-25-1",
+      "date": "2026-12-25",
+      "category": "products",
+      "title": {
+        "zh": "Rabbit R1 推出 OS3 軟體更新，搖身一變成為能自動替使用者操作電腦的作業系統",
+        "en": "Rabbit R1 gets a rebirth with OS3 software overhaul"
+      },
+      "teaser": {
+        "zh": "這款早期備受批評的 AI 隨身硬體終於迎來重大翻新，將先前在電腦上推出的能自動替使用者操作電腦的軟體功能搬上小螢幕。",
+        "en": "The early AI gadget gets a major software overhaul, bringing agentic operating system features to the handheld device."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "the-verge-ai"
+    },
+    {
+      "id": "ithome-2026-12-24-1",
+      "date": "2026-12-24",
+      "category": "models",
+      "title": {
+        "zh": "臺灣 30 多家保險業者聯手啟動「InsurLLM」專案，預計明年底推出在地化保險大語言模型",
+        "en": "Taiwanese insurance companies launch InsurLLM project to develop localized AI model"
+      },
+      "teaser": {
+        "zh": "由國泰人壽召集 30 多家業者，計畫用一年時間打造真正懂臺灣金融保險需求的繁體中文大語言模型。",
+        "en": "Cathay Life and over 30 insurance firms partner to build a localized Traditional Chinese AI model for Taiwan's financial sector."
+      },
+      "url": "https://www.ithome.com.tw/news/181629",
       "source": "ithome"
     }
   ]
