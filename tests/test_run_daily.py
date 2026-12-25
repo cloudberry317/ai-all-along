@@ -154,3 +154,23 @@ def test_main_passes_args(env):
     state["replies"] = [pick("a1"), verdict("openai-2026-12-12-1")]
     assert run_daily.main(["--data-dir", str(d), "--now", "2026-12-11T23:00:00Z"]) == 0
     assert latest(d)["date"] == "2026-12-12"
+
+
+def test_recent_briefs_are_passed_to_the_picker(env, monkeypatch):
+    d, state = env
+    old = {"date": "2026-12-11", "generated_at": "2026-12-10T23:05:00Z",
+           "items": [{"title": text("昨天報過"), "teaser": text("亮點"), "url": "https://example.com/old"}]}
+    (d / "brief" / "2026-12-11.json").write_text(json.dumps(old), encoding="utf-8")
+    # 今天已經有的檔案會被取代，不算「前幾天報過」
+    (d / "brief" / "2026-12-12.json").write_text(json.dumps(
+        {**old, "date": "2026-12-12", "items": [{**old["items"][0], "title": text("今天稍早")}]}), encoding="utf-8")
+    prompts = []
+    replies = [pick("a1"), verdict("openai-2026-12-12-1")]
+
+    def gen(prompt, **kwargs):
+        prompts.append(prompt)
+        return replies.pop(0)
+    monkeypatch.setattr(gemini, "generate_json", gen)
+    assert run_daily.run_daily(d, NOW) == 0
+    assert "昨天報過" in prompts[0] and "今天稍早" not in prompts[0]
+    assert "全雙工" in prompts[1]  # 內容審查也會檢查標題夠不夠白話

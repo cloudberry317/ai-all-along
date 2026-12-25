@@ -2,18 +2,19 @@
 
 用法：
     python scripts/fetch_news.py -o articles.json
-    python scripts/make_brief.py --articles articles.json [--now 2026-12-11T23:00:00Z] [-o brief.json]
+    python scripts/make_brief.py --articles articles.json [--data-dir data] [--now 2026-12-11T23:00:00Z] [-o brief.json]
 
 做的事：
 - 一次 Gemini 呼叫（prompts/brief.md）挑出最多 10 則，照話題度排序，寫中英標題、亮點句、摘要和新聞類別。
 - 程式再檢查一次 AI 的回覆：文章代號要存在、同一篇不重複、類別要對、雙語文字不可空白、
   網址要是 https；`products` 最多 4 則、其他類別最多 3 則、總共最多 10 則。不合格的那則跳過。
+- 前幾天報過的事不再選，換一家媒體報導也一樣；有新進展才可以，AI 要寫出新在哪裡（whats_new），沒寫就跳過。
 - 網址、來源、發布時間一律從原文章帶入，不用 AI 寫的。
 - 日期用台灣時間（Asia/Taipei）算，generated_at 用 UTC。
 
 給每日排程（scripts/run_daily.py）用：
 
-    result = make_brief.make_brief(articles, now=now)
+    result = make_brief.make_brief(articles, now=now, recent=fetch_news.load_recent_items(data_dir, now))
     result.data      # 符合 schemas/brief.schema.json 的 dict；沒有可用的新聞時 result 是 None
     result.sources   # {條目 id: 原文標題和摘要}，給內容審查（lib/review.py）對照用
 
@@ -33,6 +34,7 @@ from dataclasses import dataclass, field
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fetch_news  # noqa: E402
 from lib import gemini  # noqa: E402
 
 log = logging.getLogger("make_brief")
@@ -64,12 +66,14 @@ RESPONSE_SCHEMA = {
                 "properties": {
                     "ref": {"type": "string"},
                     "related": {"type": "array", "items": {"type": "string"}},
+                    "repeat_of": {"type": "string"},  # 前幾天報過同一件事時的代號，沒有就是空字串
+                    "whats_new": {"type": "string"},  # 和那天比，新在哪裡；不會放到網站上
                     "category": {"type": "string", "enum": CATEGORIES},
                     "title": _TEXT,
                     "teaser": _TEXT,
                     "summary": _TEXT,
                 },
-                "required": ["ref", "category", "title", "teaser", "summary"],
+                "required": ["ref", "repeat_of", "whats_new", "category", "title", "teaser", "summary"],
             },
         }
     },
@@ -98,8 +102,11 @@ def load_source_info(path: pathlib.Path = DEFAULT_SOURCES) -> dict[str, dict]:
 
 
 def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
-               source_info: dict[str, dict] | None = None) -> BriefResult | None:
+               source_info: dict[str, dict] | None = None,
+               recent: list[dict] | None = None) -> BriefResult | None:
     """挑出當天的每日精選。沒有文章或 AI 沒挑出可用的條目時回傳 None。
+
+    recent 是前幾天報過的事（fetch_news.load_recent_items），用來避免重複。
 
     每日額度用完（gemini.QuotaExhaustedError）和其他 GeminiError 直接往外丟，
     讓呼叫端保留上一次的內容。
@@ -117,9 +124,11 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
         return None
 
     date = tw_date(now)
+    recent_rows = [{"id": f"r{n}", **r} for n, r in enumerate(recent or [], 1)]
     prompt = _fill(_prompt(), {
         "date": date,
         "max_items": str(MAX_ITEMS),
+        "recent": json.dumps(recent_rows, ensure_ascii=False, indent=1),
         "articles": _articles_payload(by_ref, source_info),
     })
     reply = gemini.generate_json(prompt, schema=RESPONSE_SCHEMA, temperature=0.3)
@@ -127,7 +136,7 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
     if not isinstance(rows, list):
         raise gemini.GeminiError("每日精選的回覆沒有 items")
 
-    items, sources = _build_items(rows, by_ref, date)
+    items, sources = _build_items(rows, by_ref, date, {r["id"] for r in recent_rows})
     if not items:
         log.warning("AI 沒有挑出可用的條目")
         return None
@@ -140,7 +149,8 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
     return BriefResult(data=data, sources=sources)
 
 
-def _build_items(rows: list, by_ref: dict[str, dict], date: str) -> tuple[list[dict], dict[str, str]]:
+def _build_items(rows: list, by_ref: dict[str, dict], date: str,
+                 recent_ids: set[str]) -> tuple[list[dict], dict[str, str]]:
     items: list[dict] = []
     sources: dict[str, str] = {}
     used: set[str] = set()
@@ -153,14 +163,18 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str) -> tuple[list[d
         if problem:
             log.info("跳過一則：%s", problem)
             continue
+        related = list(dict.fromkeys(
+            r for r in row.get("related") or [] if isinstance(r, str) and r in by_ref
+            and r != row["ref"] and r not in used))
+        if _is_old_news(row, recent_ids):
+            log.info("跳過 %s：前幾天報過了（%s），沒有新進展", row["ref"], row["repeat_of"])
+            used.update([row["ref"], *related])  # 報導同一件舊聞的其他文章也不要
+            continue
         category = row["category"]
         if per_category.get(category, 0) >= CATEGORY_CAP[category]:
             log.info("跳過 %s：%s 已滿 %d 則", row["ref"], category, CATEGORY_CAP[category])
             continue
         article = by_ref[row["ref"]]
-        related = list(dict.fromkeys(
-            r for r in row.get("related") or [] if isinstance(r, str) and r in by_ref
-            and r != row["ref"] and r not in used))
         used.add(row["ref"])
         used.update(related)  # 報導同一件事的不再當成另一則
         per_category[category] = per_category.get(category, 0) + 1
@@ -200,6 +214,16 @@ def _check_row(row, by_ref: dict[str, dict], used: set[str]) -> str:
         if _text(row.get(key)) is None:
             return f"{ref} 的 {key} 不是完整的中英文"
     return ""
+
+
+def _is_old_news(row: dict, recent_ids: set[str]) -> bool:
+    """AI 標成前幾天報過、又沒寫出新進展的，就是舊聞。"""
+    # 只認清單裡有的代號：AI 有時用「無」「none」表示沒有重複
+    refs = re.findall(r"r\d+", str(row.get("repeat_of") or "").lower())
+    if not recent_ids.intersection(refs):
+        return False
+    whats_new = str(row.get("whats_new") or "").strip(" 。.-「」").lower()
+    return whats_new in {"", "無", "沒有", "無新進展", "沒有新進展", "none", "n/a", "null"}
 
 
 def _text(value) -> dict | None:
@@ -243,7 +267,7 @@ def _prompt() -> str:
     return match.group(1).strip()
 
 
-_PLACEHOLDER = re.compile(r"\{(date|max_items|articles)\}")
+_PLACEHOLDER = re.compile(r"\{(date|max_items|recent|articles)\}")
 
 
 def _fill(template: str, values: dict[str, str]) -> str:
@@ -254,15 +278,19 @@ def _fill(template: str, values: dict[str, str]) -> str:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Pick today's Daily Picks from fetched articles.")
     p.add_argument("--articles", required=True, help="fetch_news.py 輸出的 JSON 檔")
+    p.add_argument("--data-dir", help="含 brief/ 的 data 資料夾，用來避開前幾天報過的事；省略時不比對")
     p.add_argument("--sources", default=str(DEFAULT_SOURCES), help="精選來源清單路徑")
     p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")
     p.add_argument("-o", "--output", help="輸出 JSON 檔（未經內容審查）；省略時印到 stdout")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
-    now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else None
+    now = (dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now
+           else dt.datetime.now(dt.timezone.utc))
+    recent = fetch_news.load_recent_items(pathlib.Path(args.data_dir), now) if args.data_dir else []
     articles = json.loads(pathlib.Path(args.articles).read_text(encoding="utf-8"))
-    result = make_brief(articles, now=now, source_info=load_source_info(pathlib.Path(args.sources)))
+    result = make_brief(articles, now=now, source_info=load_source_info(pathlib.Path(args.sources)),
+                        recent=recent)
     if result is None:
         log.warning("沒有產生每日精選")
         return 1

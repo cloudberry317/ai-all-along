@@ -34,7 +34,13 @@ log = logging.getLogger("run_daily")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schemas" / "brief.schema.json"
-GUIDANCE = "亮點句不可誇大或下結論；摘要只寫原文有的事實；類別要符合內容。"
+GUIDANCE = (
+    "亮點句不可誇大或下結論；摘要只寫原文有的事實；類別要符合內容。"
+    "標題和亮點句要讓不懂技術的人看得懂：有一般人看不懂又沒有解釋的術語或縮寫"
+    "（例如「全雙工」「代理式作業系統」「LLM」）就不通過，並寫出是哪個詞；"
+    "改寫時用它能做什麼來說，不可以因此加上原文沒有的事。"
+    "公司名、產品名，以及 AI、App、AI 模型、AI 代理人、開源、晶片、資料中心這種常見的詞不算術語，不要因此判不通過。"
+)
 
 EXIT_OK, EXIT_NOTHING, EXIT_ERROR = 0, 1, 2
 
@@ -53,7 +59,8 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
             log.warning("沒有新聞，保留上一次的每日精選")
             return EXIT_NOTHING
         result = make_brief.make_brief(
-            articles, now=now, source_info=make_brief.load_source_info(sources_path))
+            articles, now=now, source_info=make_brief.load_source_info(sources_path),
+            recent=fetch_news.load_recent_items(data_dir, now))
         if result is None:
             log.warning("沒有可用的每日精選，保留上一次的內容")
             return EXIT_NOTHING
