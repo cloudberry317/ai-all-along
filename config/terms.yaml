@@ -1,4 +1,4 @@
-# 術語清單（Term List）。擁有者 2026-12-11 勾選 10 個。
+# 術語清單（Term List）。擁有者 2026-12-11 勾選 10 個，2026-12-25 再選 9 個。
 # AI 術語頁會為每個名詞寫中英文白話解釋（#23）。
 # 名稱格式一律「英文（中文）」，中英切換都顯示同一個名稱。
 terms:
@@ -12,3 +12,12 @@ terms:
   - {id: context-window, name: "Context Window（上下文長度）"}
   - {id: hallucination, name: "Hallucination（幻覺）"}
   - {id: benchmark, name: "Benchmark（基準測試）"}
+  - {id: open-source, name: "Open Source（開源模型）"}
+  - {id: reasoning, name: "Reasoning（推理）"}
+  - {id: multimodal, name: "Multimodal（多模態）"}
+  - {id: training, name: "Training（訓練）"}
+  - {id: computer-use, name: "Computer Use（電腦操作）"}
+  - {id: prompt-injection, name: "Prompt Injection（提示詞注入）"}
+  - {id: red-teaming, name: "Red Teaming（紅隊演練）"}
+  - {id: c2pa, name: "C2PA（內容憑證）"}
+  - {id: full-duplex, name: "Full-Duplex（全雙工）"}
