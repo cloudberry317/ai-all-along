@@ -305,11 +305,7 @@ a:focus-visible,
     minmax(var(--pad), 1fr)
     minmax(0, var(--content))
     minmax(var(--pad), 1fr);
-  min-height: calc(100vh - 60px);
   align-content: start;
-}
-
-.main-canvas {
   padding-bottom: 64px;
 }
 
@@ -546,14 +542,6 @@ html:has(.sheet[open]) {
 }
 
 /* ---------- 區塊標題 ---------- */
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
 .sec-title {
   font-family: var(--font-head);
   font-weight: 800;
@@ -617,55 +605,6 @@ html:has(.sheet[open]) {
 
 .logo-category {
   color: var(--ink-secondary);
-}
-
-/* 一則新聞一塊：圖示和標題 */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: var(--gap);
-}
-
-.tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 160px;
-  padding: 20px;
-}
-
-.tile > .logo {
-  font-size: 34px;
-}
-
-.tile-date {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.tile .news-headline {
-  margin-top: auto;
-}
-
-a.tile:hover .news-headline {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* 最後一排沒排滿時，拉寬補滿 */
-@media (max-width: 1000px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tiles .tile:nth-child(odd):last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ---------- 區塊 ---------- */
@@ -899,10 +838,6 @@ details[open] > summary .chevron {
     height: 21px;
   }
 
-  .main-canvas {
-    padding-bottom: 28px;
-  }
-
   .page-head {
     padding: 12px 4px 10px;
   }
@@ -911,59 +846,12 @@ details[open] > summary .chevron {
     font-size: 29px;
   }
 
-  .sec-head {
-    margin-bottom: 14px;
-  }
-
   .sec-title {
     font-size: 21px;
   }
 
   .news-headline {
     font-size: 17px;
-  }
-
-  .tile {
-    gap: 10px;
-    min-height: 0;
-    padding: 14px 16px 16px;
-  }
-
-  .tile > .logo {
-    font-size: 26px;
-  }
-
-  .tile .news-headline {
-    margin-top: 0;
-    font-size: 15px;
-  }
-
-  .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child .news-headline {
-    margin: 0;
-  }
-
-  /* 本週焦點左右滑動；右側露出下一塊 */
-  .focus-tiles {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    margin-right: calc(var(--pad) * -1);
-    padding-right: var(--pad);
-  }
-
-  .focus-tiles::-webkit-scrollbar {
-    display: none;
-  }
-
-  .focus-tiles .tile {
-    flex: 0 0 62%;
-    scroll-snap-align: start;
   }
 
   /* 篩選列延伸到螢幕邊緣，看得出可以往右滑 */
