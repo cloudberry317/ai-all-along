@@ -4,14 +4,14 @@
  */
 const CLOSE = { zh: "關閉", en: "Close" };
 
-/** 視窗最上面一排：圖示、標題、小字和關閉鍵。titleHtml、subHtml 要先處理過特殊字元。 */
+/** 視窗最上面一排：圖示、標題、小字和關閉鍵；圖示和小字可以是空字串。titleHtml、subHtml 要先處理過特殊字元。 */
 export function sheetHeadHtml(logoHtml, titleHtml, subHtml, lang) {
   return `
-      <div class="sheet-head">
+      <div class="sheet-head${logoHtml ? "" : " no-logo"}">
         ${logoHtml}
         <div>
           <h2 class="sheet-title" id="sheet-title">${titleHtml}</h2>
-          <p class="sheet-sub">${subHtml}</p>
+          ${subHtml ? `<p class="sheet-sub">${subHtml}</p>` : ""}
         </div>
         <button type="button" class="sheet-close" data-close-sheet aria-label="${CLOSE[lang] ?? CLOSE.zh}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>`;

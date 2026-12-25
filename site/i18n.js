@@ -228,16 +228,6 @@ export function formatWeek(isoWeek, lang = "zh") {
   return lang === "zh" ? `${y} 年第 ${w} 週` : `Week ${w}, ${y}`;
 }
 
-/** UTC 時間（generated_at）→ 台灣日期的好讀寫法；格式不對就回傳空字串。 */
-export function formatTaipeiDate(isoDateTime, lang = "zh") {
-  const d = typeof isoDateTime === "string" ? new Date(isoDateTime) : null;
-  if (!d || Number.isNaN(d.getTime())) return "";
-  const ymd = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
-  }).format(d);
-  return formatDate(ymd, lang);
-}
-
 /** UTC 時間 → 台灣時間的「今天 10:46」「昨天 10:46」「12 月 23 日 10:46」；格式不對回傳空字串。 */
 export function formatUpdatedAt(isoDateTime, lang = "zh", now = new Date()) {
   const d = typeof isoDateTime === "string" ? new Date(isoDateTime) : null;

@@ -5,24 +5,14 @@ const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const TOOLS_COPY = {
   zh: {
     viewTabsAria: "檢視方式",
-    filterAria: "產品類型篩選",
-    allTypes: "全部",
-    overview: "模型與產品",
-    models: "模型",
-    apps: "產品",
+    companies: "公司",
     compare: "比較",
     newMark: "新",
     officialSite: "官方網站",
-    appType: "類型",
     recentUpdates: "最近更新",
-    allModels: "查看全部模型",
-    modelsBy: (brand) => `${brand} 模型`,
-    modelKinds: { language: "語言", image: "圖像", video: "影片" },
-    previousModels: "前一代",
-    noModels: "目前沒有上榜的模型。",
-    noAppTypeItems: "目前沒有這個類型的產品。",
-    modelsListAria: "各家公司模型列表",
-    appsListAria: "各家公司產品列表",
+    seeAll: "的產品與全部模型",
+    modelKinds: { language: "語言模型", image: "圖像模型", video: "影片模型" },
+    previousModels: "前一代模型",
     compareRows: {
       company: "公司",
       pricing: "價格",
@@ -33,24 +23,14 @@ const TOOLS_COPY = {
   },
   en: {
     viewTabsAria: "Views",
-    filterAria: "Filter by app type",
-    allTypes: "All",
-    overview: "Models & Apps",
-    models: "Models",
-    apps: "Apps",
+    companies: "Companies",
     compare: "Compare",
     newMark: "New",
     officialSite: "Official site",
-    appType: "Type",
     recentUpdates: "Recent updates",
-    allModels: "See all models",
-    modelsBy: (brand) => `${brand} models`,
-    modelKinds: { language: "Language", image: "Image", video: "Video" },
-    previousModels: "Previous versions",
-    noModels: "No ranked models yet.",
-    noAppTypeItems: "No apps in this type yet.",
-    modelsListAria: "Models by company",
-    appsListAria: "Apps by company",
+    seeAll: "apps and all models",
+    modelKinds: { language: "Language models", image: "Image models", video: "Video models" },
+    previousModels: "Previous models",
     compareRows: {
       company: "Company",
       pricing: "Pricing",
@@ -61,16 +41,12 @@ const TOOLS_COPY = {
   },
 };
 
-let lastSubPath = null;
-let savedState = {
-  view: "overview",
-  mobTab: "models",
-  appType: "all",
-};
+/** 目前的分頁：companies 或 compare。離開這一頁再回來時保留。 */
+let view = "companies";
 
-/** 公司區塊放幾個模型：語言 3 個，圖像、影片各 1 個（2026-12-25 擁有者決定）。 */
-const MODELS_SHOWN = { language: 3, image: 1, video: 1 };
-const MODEL_KINDS = Object.keys(MODELS_SHOWN);
+/** 公司區塊放幾個語言模型；其他的和圖像、影片模型點開看（2026-12-25 擁有者決定）。 */
+const MODELS_SHOWN = 3;
+const MODEL_KINDS = ["language", "image", "video"];
 
 const MAIN_BOARD = BOARD_ORDER[0];
 
@@ -111,7 +87,6 @@ export async function render(container, ctx) {
     appTypeName,
     pricingName,
     platformsText,
-    formatTaipeiDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const { sanitizeHttpUrl, spaced, phraseHtml, formatDate } = ctx.i18n;
@@ -135,125 +110,44 @@ export async function render(container, ctx) {
     return;
   }
 
-  const subPath = typeof ctx.subPath === "string" ? ctx.subPath : "";
-  const seg = typeof ctx.segments?.[0] === "string" ? ctx.segments[0].trim() : "";
-  // 網址有指定分頁時，每次點進來都要照做；沒有指定就保留上次看的分頁
-  if (subPath !== lastSubPath || (seg && !ctx.isRefresh)) {
-    lastSubPath = subPath;
-    if (seg === "compare") {
-      savedState.view = "compare";
-      savedState.mobTab = "compare";
-    } else if (seg === "apps") {
-      savedState.view = "overview";
-      savedState.mobTab = "apps";
-    } else if (seg === "models") {
-      savedState.view = "overview";
-      savedState.mobTab = "models";
-    } else {
-      savedState = { view: "overview", mobTab: "models", appType: "all" };
-    }
-  }
+  const [seg = "", appId = ""] = (ctx.segments ?? []).map((part) => String(part).trim());
+  // 網址有指定分頁時照做；沒有指定，或只是資料更新而重畫，就留在原本的分頁
+  if (seg && !ctx.isRefresh) view = seg === "compare" ? "compare" : "companies";
 
-  let activeView = savedState.view;
-  let activeMobTab = savedState.mobTab;
-  let activeAppType = savedState.appType;
-
-  // 沒有任何產品的類型不列在篩選裡
-  const usedTypes = APP_TYPES.filter((type) =>
-    companies.some((c) => Array.isArray(c.apps) && c.apps.some((a) => a?.type === type.id))
-  );
-  if (!usedTypes.some((type) => type.id === activeAppType)) activeAppType = "all";
-
-  // 頁首日期用這一頁自己的更新時間（台灣日期），不用模型排行的週次
-  const updatedText = formatTaipeiDate(tools?.generated_at, lang);
-  const weekHtml = updatedText ? `<span class="page-date">${esc(updatedText)}</span>` : "";
-
-
-  const brandHtml = (c) =>
-    `${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}`;
-
-  /** 一個模型：名稱和一行定位。label 是右邊的種類，只有公司區塊的圖像、影片模型才有。 */
-  const modelHtml = (m, label = "") => {
+  /** 一個模型：名稱和一行定位。 */
+  const modelHtml = (m) => {
     const position = m?.previous === true ? "" : t(m?.positioning, lang);
     return `
       <li class="model-row">
         <span class="model-name">${esc(m?.name)}</span>
-        ${label ? `<span class="model-kind">${esc(label)}</span>` : ""}
         ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
       </li>`;
   };
 
-  const renderModelsColumnHtml = () => {
-    const modelCompanies = companies.filter(
-      (c) => Array.isArray(c.models) && c.models.length > 0
-    );
+  const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
+  const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
-    if (modelCompanies.length === 0) {
-      return `<p class="sec-meta">${esc(copy.noModels)}</p>`;
-    }
-
-    return `<div class="company-blocks">${modelCompanies
-      .map((c) => {
-        const [languageRows, ...mediaRows] = MODEL_KINDS.map((kind) =>
-          currentModels(c.models, kind)
-            .slice(0, MODELS_SHOWN[kind])
-            .map((m) => modelHtml(m, kind === "language" ? "" : copy.modelKinds[kind]))
-            .join("")
-        );
-        const lists = [languageRows, mediaRows.join("")].filter(Boolean);
-        return `
-          <section class="block company-block" id="maker-models-${esc(c.id)}">
-            <h3 class="company-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<button type="button" class="company-open" data-maker-id="${esc(c.id)}" aria-haspopup="dialog">${brandHtml(c)}<span class="sr-only"> ${esc(copy.allModels)}</span></button>${CHEVRON}</h3>
-            ${lists.map((rows) => `<ul class="model-list">${rows}</ul>`).join("")}
-          </section>`;
-      })
-      .join("")}</div>`;
-  };
-
-  const renderAppsListHtml = () => {
-    const entries = companies.flatMap((c) =>
-      (Array.isArray(c.apps) ? c.apps.filter(Boolean) : [])
-        .filter((a) => activeAppType === "all" || a.type === activeAppType)
-        .map((a) => ({ company: c, app: a }))
-    );
-
-    if (entries.length === 0) {
-      return `<p class="sec-meta">${esc(copy.noAppTypeItems)}</p>`;
-    }
-
-    return `<div class="app-tiles">${entries
+  /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點產品圖示會直接展開那個產品。 */
+  const companyBlockHtml = (c) => {
+    const icons = appsOf(c)
       .map(
-        ({ company: c, app: a }) => `
-          <button type="button" class="block app-tile" data-app-id="${esc(a.id)}" aria-haspopup="dialog">
-            ${logoSvg(appLogoKey(a.id, c.id), a.name)}
-            <span class="app-tile-name">${esc(a.name)}</span>
-            <span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span>
-            ${a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : ""}
-          </button>`
+        (a) => `
+              <li><button type="button" class="app-icon" data-open="app:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</button></li>`
       )
-      .join("")}</div>`;
-  };
-
-  /** 點公司後打開的細節：全部的現行模型依種類分組，被取代的放在最後的「前一代」。 */
-  const makerSheetHtml = (c) => {
-    const groups = [
-      ...MODEL_KINDS.map((kind) => [copy.modelKinds[kind], currentModels(c.models, kind)]),
-      [copy.previousModels, sortModels(c.models).filter((m) => m.previous === true)],
-    ];
+      .join("");
+    const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
     return `
-      ${sheetHeadHtml(logoSvg(organizationInfo(c.id).logo, c.brand), esc(copy.modelsBy(c.brand)), esc(c.company), lang)}
-      ${groups
-        .filter(([, models]) => models.length > 0)
-        .map(
-          ([title, models]) => `
-      <h3 class="model-group">${esc(title)}</h3>
-      <ul class="model-list">${models.map((m) => modelHtml(m)).join("")}</ul>`
-        )
-        .join("")}`;
+          <section class="block company-block">
+            <h2 class="company-title"><button type="button" class="company-open" data-open="maker:${esc(c.id)}" aria-haspopup="dialog">${esc(c.company)}<span class="sr-only"> ${esc(copy.seeAll)}</span></button>${CHEVRON}</h2>
+            ${icons ? `<ul class="app-icons">${icons}</ul>` : ""}
+            ${models ? `<ul class="model-list">${models}</ul>` : ""}
+          </section>`;
   };
 
-  /** 點產品後從下方打開的細節。 */
-  const appSheetHtml = ({ company: c, app: a }) => {
+  const renderCompaniesHtml = () => `<div class="company-blocks">${companies.map(companyBlockHtml).join("")}</div>`;
+
+  /** 產品展開後：介紹、價格、支援平台、最近更新、官方網站。 */
+  const appBodyHtml = (a) => {
     const updates = Array.isArray(a.updates) ? a.updates.filter((u) => t(u?.title, lang)) : [];
     const updateHtml = (u) => {
       const url = sanitizeHttpUrl(u.url);
@@ -263,20 +157,49 @@ export async function render(container, ctx) {
       }</li>`;
     };
     return `
-      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), esc(a.name), esc(c.company), lang)}
-      <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
-      <dl class="sheet-facts">
-        ${[
-          [copy.appType, appTypeName(a.type, lang)],
-          [copy.compareRows.pricing, pricingName(a.pricing, lang)],
-          [copy.compareRows.platforms, platformsText(a.platforms, lang)],
-        ]
-          .filter(([, value]) => value)
-          .map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`)
-          .join("")}
-      </dl>
-      ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
-      ${siteLink(a, "pill-link")}`;
+        <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
+        <dl class="sheet-facts">
+          ${[
+            [copy.compareRows.pricing, pricingName(a.pricing, lang)],
+            [copy.compareRows.platforms, platformsText(a.platforms, lang)],
+          ]
+            .filter(([, value]) => value)
+            .map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`)
+            .join("")}
+        </dl>
+        ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
+        ${siteLink(a, "pill-link")}`;
+  };
+
+  /**
+   * 點公司後打開的細節：產品一列一個，點開看介紹；下面是全部的現行模型依種類分組，
+   * 被取代的放在最後的「前一代模型」。openApp 是要先展開的產品。
+   */
+  const companySheetHtml = (c, openApp = "") => {
+    const models = c.models ?? [];
+    const groups = [
+      ...MODEL_KINDS.map((kind) => [copy.modelKinds[kind], currentModels(models, kind)]),
+      [copy.previousModels, sortModels(models).filter((m) => m.previous === true)],
+    ];
+    return `
+      ${sheetHeadHtml("", esc(c.company), "", lang)}
+      ${appsOf(c)
+        .map(
+          (a) => `
+      <details class="sheet-app" name="sheet-app" id="sheet-app-${esc(a.id)}"${a.id === openApp ? " open" : ""}>
+        <summary>${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="sheet-app-name">${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}</span><span class="sheet-app-type">${esc(appTypeName(a.type, lang))}</span>${CHEVRON}</summary>
+        ${appBodyHtml(a)}
+      </details>`
+        )
+        .join("")}
+      ${groups
+        .filter(([, list]) => list.length > 0)
+        .map(
+          ([title, list]) => `
+      <h3 class="model-group">${esc(title)}</h3>
+      <ul class="model-list">${list.map(modelHtml).join("")}</ul>`
+        )
+        .join("")}`;
   };
 
   const renderCompareHtml = () => {
@@ -381,189 +304,50 @@ export async function render(container, ctx) {
     `;
   };
 
-  const renderOverviewHtml = () => {
-    const filterButtonsHtml = [
-      `<button type="button" class="filter-btn${activeAppType === "all" ? " active" : ""}" role="tab" aria-selected="${activeAppType === "all" ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="all">${esc(copy.allTypes)}</button>`,
-      ...usedTypes.map((a) => {
-        const isActive = activeAppType === a.id;
-        return `<button type="button" class="filter-btn${isActive ? " active" : ""}" role="tab" aria-selected="${isActive ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="${esc(a.id)}">${esc(a[lang])}</button>`;
-      }),
-    ].join("");
-
-    return `
-      <div class="makers-split">
-        <section class="makers-col${activeMobTab !== "models" ? " mob-hidden" : ""}" aria-label="${esc(copy.models)}">
-          <div class="makers-col-head">
-            <h2 class="makers-col-title">${esc(copy.models)}</h2>
-          </div>
-          <div class="makers-col-scroll" data-keep-scroll="models" tabindex="0" role="region" aria-label="${esc(copy.modelsListAria)}">
-            ${renderModelsColumnHtml()}
-          </div>
-        </section>
-
-        <section class="makers-col${activeMobTab !== "apps" ? " mob-hidden" : ""}" aria-label="${esc(copy.apps)}">
-          <div class="makers-col-head">
-            <h2 class="makers-col-title">${esc(copy.apps)}</h2>
-          </div>
-          <div class="filter-bar makers-col-filter" data-keep-scroll="app-types" role="tablist" aria-label="${esc(copy.filterAria)}">
-            ${filterButtonsHtml}
-          </div>
-          <div class="makers-col-scroll" data-keep-scroll="apps" id="makers-apps-scroll" tabindex="0" role="region" aria-label="${esc(copy.appsListAria)}">
-            ${renderAppsListHtml()}
-          </div>
-        </section>
-      </div>
-    `;
-  };
-
-  const renderBodyHtml = () =>
-    activeView === "compare" ? renderCompareHtml() : renderOverviewHtml();
+  const renderBodyHtml = () => (view === "compare" ? renderCompareHtml() : renderCompaniesHtml());
+  const tabHtml = (id) =>
+    `<button type="button" role="tab" id="makers-tab-${id}" aria-selected="${view === id}" aria-controls="makers-panel" class="board-tab${view === id ? " active" : ""}" data-view="${id}">${esc(copy[id])}</button>`;
 
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
-      ${weekHtml}
     </div>
-
-    <div class="board-tabs makers-tabs-desk" role="tablist" aria-label="${esc(copy.viewTabsAria)}">
-      <button type="button" role="tab" aria-selected="${activeView === "overview" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeView === "overview" ? " active" : ""}" data-makers-desk="overview">${esc(copy.overview)}</button>
-      <button type="button" role="tab" aria-selected="${activeView === "compare" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeView === "compare" ? " active" : ""}" data-makers-desk="compare">${esc(copy.compare)}</button>
-    </div>
-
-    <div class="board-tabs makers-tabs-mob" role="tablist" aria-label="${esc(copy.viewTabsAria)}">
-      <button type="button" role="tab" aria-selected="${activeMobTab === "models" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeMobTab === "models" ? " active" : ""}" data-makers-mob="models">${esc(copy.models)}</button>
-      <button type="button" role="tab" aria-selected="${activeMobTab === "apps" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeMobTab === "apps" ? " active" : ""}" data-makers-mob="apps">${esc(copy.apps)}</button>
-      <button type="button" role="tab" aria-selected="${activeMobTab === "compare" ? "true" : "false"}" aria-controls="makers-panel" class="board-tab${activeMobTab === "compare" ? " active" : ""}" data-makers-mob="compare">${esc(copy.compare)}</button>
-    </div>
-
-    <div id="makers-panel">
-      ${renderBodyHtml()}
-    </div>
+    <div class="board-tabs" role="tablist" aria-label="${esc(copy.viewTabsAria)}">${tabHtml("companies")}${tabHtml("compare")}</div>
+    <div id="makers-panel" role="tabpanel" aria-labelledby="makers-tab-${view}">${renderBodyHtml()}</div>
   `;
 
-  const deskTabs = container.querySelector(".makers-tabs-desk");
-  const mobTabs = container.querySelector(".makers-tabs-mob");
+  const tabs = container.querySelector(".board-tabs");
   const panel = container.querySelector("#makers-panel");
 
-  // 視窗的 key：「app:<產品 id>」或「maker:<公司 id>」
-  const itemHtml = (key) => {
-    const [kind, id] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
-    if (kind === "maker") {
-      const maker = companies.find((c) => c.id === id && c.models?.length);
-      return maker ? makerSheetHtml(maker) : "";
-    }
-    const company = companies.find((c) => c.apps?.some((a) => a?.id === id));
-    return company ? appSheetHtml({ company, app: company.apps.find((a) => a?.id === id) }) : "";
-  };
+  // 視窗的 key：「maker:<公司 id>」，或「app:<產品 id>」（同一家公司的視窗，先展開那個產品）
   const sheet = mountSheet(container, {
-    html: itemHtml,
-    opener: (key) => {
-      const [kind, id] = key.split(":");
-      return panel.querySelector(`[data-${kind}-id="${CSS.escape(id)}"]`);
+    html: (key) => {
+      const id = key.slice(key.indexOf(":") + 1);
+      const isApp = key.startsWith("app:");
+      const company = companies.find((c) => (isApp ? appsOf(c).some((a) => a.id === id) : c.id === id));
+      return company ? companySheetHtml(company, isApp ? id : "") : "";
     },
+    opener: (key) => panel.querySelector(`[data-open="${CSS.escape(key)}"]`),
     isRefresh: ctx.isRefresh,
-    linked: seg === "apps" && ctx.segments[1] ? `app:${ctx.segments[1]}` : "",
-    listHash: "#/tools/apps",
+    linked: seg === "apps" && appId ? `app:${appId}` : "",
+    listHash: "#/tools",
   });
   panel.addEventListener("click", (event) => {
-    const button = event.target.closest(".app-tile, .company-open");
-    if (button) sheet.open(button.dataset.appId ? `app:${button.dataset.appId}` : `maker:${button.dataset.makerId}`, button);
+    const button = event.target.closest("[data-open]");
+    if (button) sheet.open(button.dataset.open, button);
   });
 
-  const syncTabStates = () => {
-    deskTabs?.querySelectorAll(".board-tab[data-makers-desk]").forEach((btn) => {
-      const isActive = btn.dataset.makersDesk === activeView;
+  ctx.bindTablist(tabs, ".board-tab");
+  tabs.addEventListener("click", (event) => {
+    const next = event.target.closest(".board-tab")?.dataset.view;
+    if (!next || next === view) return;
+    view = next;
+    tabs.querySelectorAll(".board-tab").forEach((btn) => {
+      const isActive = btn.dataset.view === view;
       btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", isActive ? "true" : "false");
-      btn.setAttribute("tabindex", isActive ? "0" : "-1");
+      btn.setAttribute("aria-selected", String(isActive));
     });
-    mobTabs?.querySelectorAll(".board-tab[data-makers-mob]").forEach((btn) => {
-      const isActive = btn.dataset.makersMob === activeMobTab;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", isActive ? "true" : "false");
-      btn.setAttribute("tabindex", isActive ? "0" : "-1");
-    });
-    savedState = {
-      view: activeView,
-      mobTab: activeMobTab,
-      appType: activeAppType,
-    };
-  };
-
-  const bindFilterHandlers = () => {
-    const filterBar = panel?.querySelector(".makers-col-filter");
-    const appsScroll = panel?.querySelector("#makers-apps-scroll");
-    if (!filterBar || !appsScroll) return;
-
-    filterBar.addEventListener("click", (event) => {
-      const btn = event.target.closest(".filter-btn[data-app-type]");
-      if (!btn || !filterBar.contains(btn)) return;
-
-      const nextType = btn.dataset.appType || "all";
-      if (nextType === activeAppType) return;
-
-      activeAppType = nextType;
-      savedState.appType = activeAppType;
-
-      filterBar.querySelectorAll(".filter-btn[data-app-type]").forEach((el) => {
-        const isActive = el.dataset.appType === activeAppType;
-        el.classList.toggle("active", isActive);
-        el.setAttribute("aria-selected", isActive ? "true" : "false");
-        el.setAttribute("tabindex", isActive ? "0" : "-1");
-      });
-
-      appsScroll.innerHTML = renderAppsListHtml();
-      appsScroll.scrollTop = 0;
-    });
-
-    if (filterBar) ctx.bindTablist(filterBar, ".filter-btn[data-app-type]");
-  };
-
-  bindFilterHandlers();
-  if (deskTabs) ctx.bindTablist(deskTabs, ".board-tab[data-makers-desk]");
-  if (mobTabs) ctx.bindTablist(mobTabs, ".board-tab[data-makers-mob]");
-
-  if (deskTabs && panel) {
-    deskTabs.addEventListener("click", (event) => {
-      const btn = event.target.closest(".board-tab[data-makers-desk]");
-      if (!btn || !deskTabs.contains(btn)) return;
-
-      const nextView = btn.dataset.makersDesk;
-      if (nextView === activeView) return;
-
-      activeView = nextView;
-      if (activeView === "compare") {
-        activeMobTab = "compare";
-      } else if (activeMobTab === "compare") {
-        activeMobTab = "models";
-      }
-      syncTabStates();
-      panel.innerHTML = renderBodyHtml();
-      bindFilterHandlers();
-    });
-  }
-
-  if (mobTabs && panel) {
-    mobTabs.addEventListener("click", (event) => {
-      const btn = event.target.closest(".board-tab[data-makers-mob]");
-      if (!btn || !mobTabs.contains(btn)) return;
-
-      const nextMobTab = btn.dataset.makersMob;
-      if (nextMobTab === activeMobTab) return;
-
-      const prevView = activeView;
-      activeMobTab = nextMobTab;
-      activeView = activeMobTab === "compare" ? "compare" : "overview";
-      syncTabStates();
-
-      if (activeView === "overview" && prevView === "overview") {
-        const cols = panel.querySelectorAll(".makers-col");
-        cols[0]?.classList.toggle("mob-hidden", activeMobTab !== "models");
-        cols[1]?.classList.toggle("mob-hidden", activeMobTab !== "apps");
-      } else {
-        panel.innerHTML = renderBodyHtml();
-        bindFilterHandlers();
-      }
-    });
-  }
+    panel.setAttribute("aria-labelledby", `makers-tab-${view}`);
+    panel.innerHTML = renderBodyHtml();
+  });
 }
