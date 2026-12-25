@@ -1,4 +1,4 @@
-"""產生每週更新的 AI 術語（data/terms/latest.json）。
+"""產生每週更新的名詞解釋（data/terms/latest.json）。
 
 用法：
     python scripts/make_terms.py [--terms config/terms.yaml] [--prev data/terms/latest.json] [-o terms.json]
@@ -90,7 +90,7 @@ def make_terms(
             continue
         all_terms.append({**entry, **parts, "is_new": before is not None and entry["id"] not in before})
     if not all_terms:
-        log.warning("沒有可用的 AI 術語")
+        log.warning("沒有可用的名詞解釋")
         return None
 
     all_terms.sort(key=lambda t: (not t["is_new"], t["name"].lower()))
@@ -133,9 +133,9 @@ def _text(value) -> dict[str, str] | None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Generate AI Terms JSON from config/terms.yaml.")
+    p = argparse.ArgumentParser(description="Generate Glossary JSON from config/terms.yaml.")
     p.add_argument("--terms", default=str(DEFAULT_TERMS), help="術語清單 YAML 路徑")
-    p.add_argument("--prev", help="上一次的 AI 術語 JSON 檔路徑（只用來判斷哪些名詞是新的）")
+    p.add_argument("--prev", help="上一次的名詞解釋 JSON 檔路徑（只用來判斷哪些名詞是新的）")
     p.add_argument("--seed", default=str(DEFAULT_SEED), help="術語解釋 JSON 檔路徑")
     p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")
     p.add_argument("-o", "--output", help="輸出 JSON 檔；省略時印到 stdout")
@@ -152,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
         now=now,
     )
     if result is None:
-        log.warning("沒有產生 AI 術語")
+        log.warning("沒有產生名詞解釋")
         return 1
     text = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:

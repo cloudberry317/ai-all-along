@@ -1,6 +1,6 @@
 name: Weekly update
 
-# 每週更新：模型排行 → 各家 AI → AI 術語，結果 commit 到 content 分支，再部署。
+# 每週更新：模型排行 → 公司與產品 → 名詞解釋，結果 commit 到 content 分支，再部署。
 # 不呼叫 AI：產品和術語的文字在 main 的 data/seed/，擁有者同意後才改；改了以後手動觸發一次就會上線。
 # 每週一早上更新。和每日更新一樣，因為 GitHub 的排程會遲到或漏掉，所以排很多次；
 # 真正會跑的是「06:00 以後、本週還沒更新成功」的第一次，其他的自動跳過（scripts/ci/already_done.sh）。

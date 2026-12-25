@@ -1,6 +1,6 @@
 # AGENTS.md
 
-所有在這個 repo 工作的 AI 工具（Claude Code、Antigravity 等）都要遵守的規則。
+所有在這個 repo 工作的 AI 工具（目前是 Claude Code）都要遵守的規則。
 這是規則的主檔；其他工具專用的檔案（例如 CLAUDE.md）只引用這份，不重複內容。
 
 ## 專案
@@ -21,12 +21,12 @@
 
 1. **全部免費**：不可以加入需要付費的服務、套件或 API。用免費方案時，在 PR 說明額度限制。
 2. **不改 spec 就不改方向**：需求和 spec 或 ADR 衝突時，先問擁有者；決定後更新 spec 或新增 ADR，再寫 code。
-3. **不直接 push 到 `main`**，也不可以自己 merge PR。已經推上去的 commit 不可以改寫（不用 `--amend`、rebase 後再推），也不可以強制推送（`-f`、`--force`、`--force-with-lease`、`+分支` 都不行）；自動檢查沒跑時，見 docs/workflow.md「自動檢查沒跑」。開 PR，交給另一個 AI 工具審查；符合條件的由 `Auto merge` 流程自動 merge，其餘由擁有者 merge（見 docs/workflow.md「自動 merge」）。
+3. **不直接 push 到 `main`**。開 PR，由沒有參與寫作的子代理審查；審查通過、自動檢查通過後由 Claude 自己 merge，條件和例外見 docs/workflow.md「merge」。已經推上去的 commit 不可以改寫（不用 `--amend`、rebase 後再推），也不可以強制推送（`-f`、`--force`、`--force-with-lease`、`+分支` 都不行）；自動檢查沒跑時，見 docs/workflow.md「自動檢查沒跑」。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
 6. **一個 PR 只做一件事**，PR 說明照 `.github/pull_request_template.md` 寫：作者工具、模型、難度、merge 方式、做了什麼、為什麼、怎麼驗證。用 API 或 CLI 開 PR 不會自動帶入模板，要自己照抄。
 7. **和擁有者溝通用繁體中文**，用不懂技術的人也看得懂的說法。
-8. **照分工做事**（見 docs/workflow.md「分工」）：spec、GLOSSARY、ADR 和規則檔只由 Claude Code 修改；網站畫面由 Antigravity 做；背後的自動化由 Claude Code 做。不是自己負責的部分，先提出再動手。
+8. **照分工做事**（見 docs/workflow.md「角色」）：同時有好幾個對話在工作時，不改別人正在改的檔案，先問清楚再動手。
 
 ## 省額度
 
@@ -34,29 +34,29 @@ AI 工具的免費額度有限，做事時照這些規則：
 
 1. **工作切小**：一個 issue / PR 只做一件小而明確的事。
 2. **只讀需要的檔案**：不要一開始就掃整個 repo；先讀本檔，再打開和這件工作有關的檔案。
-3. **審查只看改動**：用 `gh pr diff` 看 PR 的改動，加上必讀規則檔，不重讀整個 repo。
-4. **依難度選模型，做事和審查都一樣**：issue 和 PR 都標 `medium` 或 `hard` 標籤（作者標）。思考程度（effort）所有模型一律用 `medium`：Claude Code 的子代理寫在設定檔（`effort: medium`），主對話和排程在指令或設定裡選 medium；Antigravity 在主對話或 Automations 的設定裡選，能選的地方都選 medium。
+3. **審查只看改動**：只看 PR 的 diff，加上必讀規則檔，不重讀整個 repo。
+4. **依難度選模型**：PR 標 `medium` 或 `hard` 標籤（作者標）。思考程度（effort）用 `medium`，擁有者另外指定時照指定的做。
 
-本專案只用四個模型：Claude Opus 5.5、Claude Sonnet 5.5、Gemini 4 Neon、Gemini 4 Hydrogen。
+本專案只用兩個開發模型：Claude Opus 5.6、Claude Sonnet 5.6（2026-12-25 擁有者決定）。
 
-| 難度 | Claude Code（做事 / 審查） | Antigravity（做事 / 審查） |
-| --- | --- | --- |
-| `medium` | Sonnet 5.5：`small-task` / `reviewer` 子代理 | Gemini 4 Hydrogen：`small-task` / `reviewer` agent |
-| `hard` | Opus 5.5：主對話 / `reviewer-hard` 子代理 | Gemini 4 Neon：主對話（審查也在主對話做） |
+| 工作 | 模型 |
+| --- | --- |
+| 做 `medium` 的工作 | Sonnet 5.6：`small-task` 子代理 |
+| 做 `hard` 的工作 | Opus 5.6：主對話 |
+| 審查所有 PR | Sonnet 5.6：`reviewer` 子代理 |
 
 `medium`：照 spec、資料格式和現有寫法就做得出來、不用做設計決定的工作，例如照 DESIGN.md 做一個頁面、寫一個照格式產生資料的腳本。
 
 **一定算 `hard`**，就算標了 `medium` 也一樣：
 - 沒有標難度的 issue 或 PR。
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
-- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`、`.agents/`。
+- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`。
 - 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
 - 決定內容品質的主要提示詞（每日精選、內容審查、本週焦點）。
 - 跨很多頁面或版面複雜的工作（例如首頁、公司與產品 頁、整站檢查）。
 - 拿不準的時候。
 
-子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。
-Antigravity 的設定只能選 `flash` / `pro` 等級，不能寫模型名稱：`flash` = Gemini 4 Hydrogen，`pro` = Gemini 4 Neon（Antigravity 選單上寫成「Gemini 4 Neon (Pro)」）。主對話和 Automations 選 Gemini 4 Neon (Pro)，`medium` 的工作和審查再交給設成 `flash` 的 agent；`hard` 的工作和審查在 Neon 的主對話裡做。
+子代理設定在 `.claude/agents/`。
 
 ## 文件與名詞
 
@@ -66,12 +66,7 @@ Antigravity 的設定只能選 `flash` / `pro` 等級，不能寫模型名稱：
 
 ## Skills
 
-這個 repo 附有共用 skills，兩份內容相同：
-
-- Claude Code：`.claude/skills/`
-- Antigravity：`.agents/skills/`
-
-修改 skill 時兩邊都要改，來源與授權記錄在各自資料夾的 `README.md`。
+這個 repo 附有 skills，放在 `.claude/skills/`，來源與授權記錄在裡面的 `README.md`。
 
 | Skill | 用途 |
 | --- | --- |
@@ -83,7 +78,7 @@ Antigravity 的設定只能選 `flash` / `pro` 等級，不能寫模型名稱：
 
 擔任審查者時（見 docs/workflow.md）：
 
-- 只審別的工具寫的 PR，不審自己寫的。
+- 審查者不能是寫這個 PR 的人：由子代理審，只看 PR 的改動，不改檔案。
 - 檢查：符合 spec 與 ADR、正確性與 bug、secret 外洩、是否仍免費、名詞是否和 GLOSSARY 一致。
-- 以 PR 留言給出意見，留言裡要有一行 `審查者：Claude Code` 或 `審查者：Antigravity`（全形冒號）和一行 `審查模型：<模型名稱>`，最後一行寫 `✅ 可以 merge` 或 `❌ 需要修改`，後面不要再加其他文字。自動 merge 靠署名和最後一行判斷。
-- 不擋 merge 的建議，每一條都以「小建議：」開頭（不用「順帶一提」「小提醒」等其他說法）；同一輪另外在收尾 issue #70 留一則留言，每條一行「小建議：（PR #<編號>）<內容>」。擋 merge 的問題不要標成小建議。
+- 審查意見以 PR 留言呈現，留言裡要有一行 `審查者：Claude Code`（全形冒號）和一行 `審查模型：<模型名稱>`，結論寫 `✅ 可以 merge` 或 `❌ 需要修改`。
+- 不擋 merge 的建議，每一條都以「小建議：」開頭（不用「順帶一提」「小提醒」等其他說法）。擋 merge 的問題不要標成小建議。

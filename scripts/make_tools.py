@@ -1,14 +1,14 @@
-"""產生每週更新的各家 AI（data/tools/latest.json）。
+"""產生每週更新的公司與產品（data/tools/latest.json）。
 
 用法：
     python scripts/make_tools.py [--tools config/tools.yaml] [--ranking data/ranking/latest.json]
         [--prev data/tools/latest.json] [-o tools.json]
 
 做的事：
-- 讀取各家 AI 清單（config/tools.yaml）和這週的模型排行（make_ranking.py 的輸出）。
+- 讀取公司與產品清單（config/tools.yaml）和這週的模型排行（make_ranking.py 的輸出）。
 - **產品文字**（介紹、比較）一律讀 `data/seed/tools/latest.json`：由 Claude 寫、擁有者同意後才進 `main`，
   這裡不呼叫 AI、不改寫。清單上有但還沒有介紹文字的產品先不放。
-- 讀取上一次的各家 AI 檔（--prev），用來判斷哪些產品是新的；第一次執行時沒有這個檔，都不算新。
+- 讀取上一次的公司與產品檔（--prev），用來判斷哪些產品是新的；第一次執行時沒有這個檔，都不算新。
 - **模型**：從 5 張排行的完整名單依 `arena_org` 挑，每個系列（Claude Opus、GPT Sol…）只把最新版當現行模型，
   緊接的上一版標 `previous`（網站放在「前一代」）。只挑名次夠前面的系列（LISTED_RANKS），太舊的不列。
   名稱看不出來的例外寫在 config/model-series.yaml。同一模型的不同思考模式只算一個。
@@ -50,12 +50,12 @@ _PAREN_RE = re.compile(r"\s*[(（][^()（）]*[)）]")
 # ---------- 讀檔 ----------
 
 def load_tool_list(path: pathlib.Path = DEFAULT_TOOLS) -> list[dict]:
-    """讀取各家 AI 清單，回傳 companies 串列；讀不到時回傳空串列。"""
+    """讀取公司與產品清單，回傳 companies 串列；讀不到時回傳空串列。"""
     try:
         with open(path, encoding="utf-8") as f:
             data = yaml.safe_load(f)
     except (OSError, yaml.YAMLError) as e:
-        log.warning("讀不到各家 AI 清單 %s：%s", path, e)
+        log.warning("讀不到公司與產品清單 %s：%s", path, e)
         return []
     companies = data.get("companies") if isinstance(data, dict) else None
     return companies if isinstance(companies, list) else []
@@ -232,7 +232,7 @@ def make_tools(
     companies_cfg = load_tool_list() if tool_list is None else tool_list
     companies_cfg = [c for c in companies_cfg if _valid_company(c)]
     if not companies_cfg:
-        log.warning("各家 AI 清單是空的")
+        log.warning("公司與產品清單是空的")
         return None
 
     before = prev if isinstance(prev, dict) else _read_json(prev)
@@ -320,10 +320,10 @@ def _text(value) -> dict[str, str] | None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Generate AI Makers JSON from config/tools.yaml and the rankings.")
-    p.add_argument("--tools", default=str(DEFAULT_TOOLS), help="各家 AI 清單 YAML 路徑")
+    p = argparse.ArgumentParser(description="Generate Companies JSON from config/tools.yaml and the rankings.")
+    p.add_argument("--tools", default=str(DEFAULT_TOOLS), help="公司與產品清單 YAML 路徑")
     p.add_argument("--ranking", help="模型排行 JSON，要用完整名單才挑得到前 10 名以外的模型（讀不到時模型沿用上一次）")
-    p.add_argument("--prev", help="上一次的各家 AI JSON（判斷哪些產品是新的；讀不到排行時沿用裡面的模型）")
+    p.add_argument("--prev", help="上一次的公司與產品 JSON（判斷哪些產品是新的；讀不到排行時沿用裡面的模型）")
     p.add_argument("--seed", default=str(DEFAULT_SEED), help="產品文字 JSON 路徑")
     p.add_argument("--now", help="現在時間（ISO 8601），測試用")
     p.add_argument("-o", "--output", help="輸出 JSON 檔；省略時印到 stdout")
@@ -343,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
         now=now,
     )
     if result is None:
-        log.warning("沒有產生各家 AI")
+        log.warning("沒有產生公司與產品")
         return 1
     text = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:
