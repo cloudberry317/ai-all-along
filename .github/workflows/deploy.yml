@@ -8,7 +8,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "scripts/apply_tool_list.py", "schemas/tools.schema.json"]
+    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "config/model-positioning.yaml", "scripts/apply_tool_list.py", "schemas/tools.schema.json"]
   workflow_dispatch:
   workflow_call:
 

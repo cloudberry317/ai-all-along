@@ -23,6 +23,7 @@ RULES = [
     ("config/sources.yaml", "sources"),
     ("config/tools.yaml", "tool-list"),
     ("config/app-updates.yaml", "app-updates"),
+    ("config/model-positioning.yaml", "model-positioning"),
     ("config/terms.yaml", "term-list"),
 ]
 

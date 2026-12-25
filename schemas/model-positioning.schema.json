@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model-positioning.schema.json",
+  "type": "object",
+  "required": [
+    "positioning"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "positioning": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "zh",
+          "en",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s/]+(/\\S*)?$"
+          }
+        }
+      }
+    }
+  }
+}

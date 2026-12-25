@@ -31,6 +31,7 @@
 | **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
 | **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品提議** 或 **產品更新檢查** 的項目，PR |
+| 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者勾選 **術語提議**，PR |
 
@@ -161,7 +162,8 @@
 - `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
-- 模型的 `blurb` 由程式依 `ranks` 寫，不由 AI 寫。產品的介紹文字只在產品是新的或有重大更新時重寫，其他沿用上週。
+- 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
+- 模型的 `blurb` 由程式依 `ranks` 寫，不由 AI 寫；網站改用 `positioning` 後不再顯示它。產品的介紹文字只在產品是新的或有重大更新時重寫，其他沿用上週。
 
 ### 產品類型、價格、支援平台的 id
 
