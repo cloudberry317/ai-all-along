@@ -533,6 +533,12 @@ function warmUpPages() {
 
 /** `scrollTop`：按上一頁或重新載入時，要回到的捲動位置。 */
 async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, scrollTop = 0 } = {}) {
+  if (isRefresh && navigating) {
+    // 換頁還沒畫好就遇到資料更新或切換語言：照換頁的方式畫完，才不會丟掉要去的位置
+    isRefresh = false;
+    preserveScroll = false;
+    scrollTop = savedScroll();
+  }
   const seq = ++renderSeq;
   pageKinds = new Set();
   const route = parseRoute();
@@ -740,6 +746,14 @@ function bindEvents() {
   document.addEventListener("visibilitychange", refreshIfStale);
   window.addEventListener("pageshow", refreshIfStale);
   window.addEventListener("online", refreshIfStale);
+
+  // 點到的新聞或名詞和目前網址相同時，瀏覽器不會換頁：重畫一次，照樣捲到那一則
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.('a[href^="#/"]');
+    if (!link || link.getAttribute("href") !== window.location.hash || !parseRoute().subPath) return;
+    e.preventDefault();
+    renderCurrentRoute();
+  });
 
   // 已經在這一頁時，再按一次就回到最上面
   document.querySelectorAll("#brand, [data-page-btn]").forEach((el) => {
