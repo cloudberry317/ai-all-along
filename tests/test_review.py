@@ -84,7 +84,7 @@ def test_rewrite_wrapped_like_the_input_is_accepted(fake):
     # 輸入是 {"item": …, "source": …}，AI 照同樣的外殼回覆也要收得到
     fake([verdicts(b=False), {"items": [{"item": item("b", zh="改好的中文", en="Fixed"), "source": ""}]},
           verdicts(b=True)])
-    res = review.review_items([item("b")], kind="各家 AI", check_links=False)
+    res = review.review_items([item("b")], kind="公司與產品", check_links=False)
     assert res.rewritten == ["b"] and res.items[0]["title"]["zh"] == "改好的中文"
 
 
@@ -94,7 +94,7 @@ def test_rewrite_still_fails_is_dropped(fake):
         {"items": [item("a", zh="還是錯")]},
         verdicts(a=False),
     ])
-    res = review.review_items([item("a"), item("b")], kind="AI 術語", check_links=False)
+    res = review.review_items([item("a"), item("b")], kind="名詞解釋", check_links=False)
     assert [i["id"] for i in res.items] == ["b"]
     assert res.dropped == [{"id": "a", "reasons": ["a 有問題"]}]
 

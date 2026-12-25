@@ -1,7 +1,7 @@
 name: PR checks
 
 # 每個 PR 都跑：資料格式檢查（schemas/）和 Python 測試（tests/）。
-# 自動 merge 要求這個檢查（job 名稱 checks）通過。
+# merge 前要確認這個檢查（job 名稱 checks）通過。
 
 on:
   pull_request:

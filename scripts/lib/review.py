@@ -1,6 +1,6 @@
 """內容審查（Content Review）共用模組（ADR 0002）。
 
-每日精選、本週焦點、各家 AI、AI 術語都用這個模組：
+每日精選、本週焦點、公司與產品、名詞解釋都用這個模組：
 
     from lib import review
 

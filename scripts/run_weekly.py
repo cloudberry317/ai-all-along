@@ -1,4 +1,4 @@
-"""每週排程的進入點：模型排行 → 各家 AI → AI 術語 → 寫檔。
+"""每週排程的進入點：模型排行 → 公司與產品 → 名詞解釋 → 寫檔。
 
 用法：
     python scripts/run_weekly.py --data-dir <資料夾> [--only-missing] [--now 2026-12-13T23:20:00Z]
@@ -13,12 +13,12 @@
 - 都不呼叫 AI：產品和術語的文字讀 `main` 的 data/seed/，由 Claude 寫、擁有者同意後才放進去；
   這裡只套上最新的排行和「新」標記。
 - 本週焦點不在這裡做，由每日排程（run_daily.py）每天重挑。
-- 模型排行失敗時，各家 AI 的模型沿用上一次的內容。
+- 模型排行失敗時，公司與產品的模型沿用上一次的內容。
 
 同一週可以重跑：
 - 模型排行的升降和「上一週」的檔案比，不和這週稍早的結果比；這週剛加入的產品、術語重跑後還是標「新」。
 - `--only-missing`（排程用）：這週已經寫好的部分不重做，只補前一次失敗的。
-  排行比各家 AI 新、或還有產品沒寫成時，各家 AI 也會重做，名次才對得上。
+  排行比公司與產品新、或還有產品沒寫成時，公司與產品也會重做，名次才對得上。
 
 日期和 ISO 週次一律用台灣時間（Asia/Taipei）算。
 結束碼：0 沒有步驟失敗；1 有步驟失敗、但至少一塊已寫入（排程仍要把它們存起來）；2 有步驟失敗、一塊都沒寫入。
@@ -109,7 +109,7 @@ def run_weekly(
             now=now,
         )
         if data is None:
-            raise ValueError("各家 AI 清單是空的")
+            raise ValueError("公司與產品清單是空的")
         _keep_new_marks(_apps(data), _apps(before))
         _save(data_dir, "tools", data, ["latest.json"])
         return len(data["companies"])
@@ -130,7 +130,7 @@ def run_weekly(
         _save(data_dir, "terms", data, ["latest.json"])
         return len(data["terms"])
 
-    steps = [("模型排行", ranking), ("各家 AI", tools), ("AI 術語", terms)]
+    steps = [("模型排行", ranking), ("公司與產品", tools), ("名詞解釋", terms)]
     failed = []
     written = 0
     for name, step in steps:
@@ -209,7 +209,7 @@ def _save(data_dir: pathlib.Path, kind: str, data: dict, names: list[str]) -> No
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Run the weekly pipeline: rankings, AI Makers, AI Terms.")
+    p = argparse.ArgumentParser(description="Run the weekly pipeline: rankings, Companies, Glossary.")
     p.add_argument("--data-dir", required=True, help="讀寫的 data 資料夾")
     p.add_argument("--ranking-input-dir", help="離線測試用：從本機目錄讀 Arena 各子集 <subset>.json")
     p.add_argument("--only-missing", action="store_true", help="這週已經寫好的部分不重做，只補還沒有的")

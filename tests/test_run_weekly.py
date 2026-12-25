@@ -153,7 +153,7 @@ def test_only_missing_redoes_just_the_failed_parts(monkeypatch, tmp_path):
     assert run_weekly.run_weekly(tmp_path, later, ranking_loader=LOADER, only_missing=True) == run_weekly.EXIT_OK
     for kind, content in before.items():
         assert (tmp_path / kind / "latest.json").read_text(encoding="utf-8") == content
-    # 補上排行後，各家 AI 也跟著更新
+    # 補上排行後，公司與產品也跟著更新
     assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
 
     assert run_weekly.run_weekly(tmp_path, later, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_OK
@@ -167,8 +167,8 @@ def test_only_missing_redoes_tools_that_are_behind_the_ranking(monkeypatch, tmp_
 
     hour = dt.timedelta(hours=1)
     tools = tmp_path / "tools" / "latest.json"
-    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)  # 各家 AI 已寫，但沒有排行
-    with monkeypatch.context() as m:  # 第二次補上排行，換各家 AI 失敗
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)  # 公司與產品已寫，但沒有排行
+    with monkeypatch.context() as m:  # 第二次補上排行，換公司與產品失敗
         m.setattr(run_weekly.make_tools, "make_tools", lambda *a, **k: None)
         code = run_weekly.run_weekly(tmp_path, NOW + hour, ranking_loader=LOADER, only_missing=True)
         assert code == run_weekly.EXIT_PARTIAL
