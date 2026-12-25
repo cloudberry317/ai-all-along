@@ -5,6 +5,7 @@
   --canvas: #F1ECD8;
   --block: rgb(255 255 255 / 0.76);
   --sheet: #FFFDF6;
+  --sheet-block: rgb(30 45 50 / 0.05);
   --band: rgb(30 45 50 / 0.08);
   --tint: #DDDDC2;
   --ink: #16372C;
@@ -37,6 +38,7 @@
     --canvas: #10302A;
     --block: rgb(255 255 255 / 0.09);
     --sheet: #1D3F38;
+    --sheet-block: rgb(255 255 255 / 0.08);
     --band: rgb(255 255 255 / 0.12);
     --tint: #386057;
     --ink: #F8F1DE;
@@ -60,6 +62,7 @@
   --canvas: #10302A;
   --block: rgb(255 255 255 / 0.09);
   --sheet: #1D3F38;
+  --sheet-block: rgb(255 255 255 / 0.08);
   --band: rgb(255 255 255 / 0.12);
   --tint: #386057;
   --ink: #F8F1DE;

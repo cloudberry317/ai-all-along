@@ -164,7 +164,7 @@
   outline-offset: 2px;
 }
 
-/* 公司視窗：產品一塊、模型一塊 */
+/* 公司視窗：選到的產品一塊、模型一塊 */
 .sheet-block {
   background: var(--sheet-block);
   margin-top: 6px;
@@ -179,51 +179,64 @@
   margin-bottom: 4px;
 }
 
-/* 產品一列一個，點開看介紹 */
-.sheet-app summary {
+/* 產品圖示：一家最多 4 個，按了切換下面的產品介紹 */
+.sheet-tabs {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+
+.sheet-tab {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  margin: 0 -8px;
-  padding: 0 8px;
-  border-radius: 12px;
-  cursor: pointer;
-  list-style: none;
+  gap: 8px;
+  padding: 12px 4px 10px;
+  border: none;
+  border-radius: var(--r-md);
+  background: none;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink-secondary);
 }
 
-.sheet-app summary::-webkit-details-marker {
-  display: none;
-}
-
-.sheet-app summary .logo {
+.sheet-tab .logo {
   font-size: 34px;
 }
 
-.sheet-app summary:focus-visible {
-  outline-offset: -2px;
+.sheet-tab:hover {
+  color: var(--ink);
 }
 
-.sheet-app-name {
-  display: block;
+.sheet-tab[aria-selected="true"] {
+  background: var(--band);
   font-weight: 700;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.sheet-app-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sheet-app-head .logo {
+  font-size: 34px;
 }
 
 .sheet-app-type {
-  display: block;
   font-size: 14px;
   color: var(--ink-muted);
 }
 
-.sheet-app[open] {
-  padding-bottom: 16px;
+.sheet-app .sheet-desc {
+  margin-top: 10px;
 }
 
-.sheet-app .sheet-desc {
-  margin-top: 6px;
+.sheet-app .pill-link {
+  margin-bottom: 8px;
 }
 
 .compare-table tr:last-child > * {
@@ -235,7 +248,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 6px 20px;
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -250,6 +263,12 @@
 
 .sheet .block-title {
   font-size: 16px;
+}
+
+.sheet-updates-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .sheet-updates {
@@ -452,5 +471,15 @@
 
   .app-icon {
     font-size: 12.5px;
+  }
+
+  .sheet-tabs {
+    display: flex;
+    gap: 2px;
+  }
+
+  .sheet-tab {
+    flex: 1 1 auto;
+    font-size: 12px;
   }
 }
