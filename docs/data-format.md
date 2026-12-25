@@ -143,7 +143,7 @@
       ],
       "apps": [
         {"id": "claude-code", "name": "Claude Code", "type": "coding", "pricing": "paid",
-         "platforms": ["terminal", "desktop"], "blurb": {"zh": "…", "en": "…"}, "is_new": false,
+         "platforms": ["terminal", "desktop"], "url": "https://claude.com/product/claude-code", "blurb": {"zh": "…", "en": "…"}, "is_new": false,
          "compare": {"best_for": {"zh": "最適合誰", "en": "…"}, "highlight": {"zh": "一個特色", "en": "…"}}}
       ]
     }
@@ -153,6 +153,7 @@
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
 - `models` 最多 5 個，從 5 張排行一起挑，依最好的名次排序，同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行的顯示順序排列，網站顯示成「聊天 #1・做網頁 #3」。沒有模型時是空陣列，網站不顯示這一區。
+- `url` 是產品的 **官網連結**（只收 `https://`），從 **各家 AI 清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
 - `type`、`pricing`、`platforms` 從 **各家 AI 清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
@@ -212,6 +213,7 @@ companies:
         type: coding                       # 產品類型
         pricing: paid                      # free / paid
         platforms: [terminal, desktop]     # 在哪裡用
+        url: https://claude.com/product/claude-code   # 官網連結，必填，只填官方網址
         compare: true                      # 放進同類比較（每種類型 2–4 個主流產品）
 
 # config/terms.yaml
