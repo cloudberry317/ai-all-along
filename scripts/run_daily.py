@@ -43,6 +43,7 @@ GUIDANCE = (
     "（例如「全雙工」「代理式作業系統」「LLM」）就不通過，並寫出是哪個詞；"
     "改寫時用它能做什麼來說，不可以因此加上原文沒有的事。"
     "公司名、產品名，以及 AI、App、AI 模型、AI 代理人、開源、晶片、資料中心這種常見的詞不算術語，不要因此判不通過。"
+    "文字要短：標題約 20 個中文字，亮點句約 25 個字，摘要 2 句短句。太長不是不通過的理由，但重寫時要縮短，不可以變長。"
 )
 
 EXIT_OK, EXIT_NOTHING, EXIT_ERROR = 0, 1, 2
@@ -68,7 +69,8 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
             log.warning("沒有可用的每日精選，保留上一次的內容")
             return EXIT_NOTHING
         reviewed = review.review_items(
-            result.data["items"], kind="每日精選", sources=result.sources, guidance=GUIDANCE)
+            result.data["items"], kind="每日精選", sources=result.sources, guidance=GUIDANCE,
+            polish=make_brief.length_note)
         if not reviewed.items:
             log.warning("內容審查後沒有條目留下，保留上一次的內容")
             return EXIT_NOTHING

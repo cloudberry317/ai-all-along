@@ -210,3 +210,17 @@ def test_highlights_failure_keeps_old_highlights_and_publishes_the_brief(env, re
     assert latest(d)["date"] == "2026-12-12"
     assert (d / "highlights" / "latest.json").read_text(encoding="utf-8") == "previous"
     assert [p.name for p in (d / "highlights").iterdir()] == ["latest.json"]
+
+
+def test_long_titles_are_shortened_but_never_dropped(env):
+    d, state = env
+    item_id = "openai-2026-12-12-1"
+    long = pick("a1")
+    long["items"][0]["title"] = {"zh": "很長的標題" * 8, "en": "Title"}
+    short = {"id": item_id, "title": text("短標題"), "teaser": text("亮點"), "summary": text("摘要")}
+    state["replies"] = [long, verdict(item_id), {"items": [short]}, verdict(item_id)]
+    assert run_daily.run_daily(d, NOW) == 0
+    assert latest(d)["items"][0]["title"] == text("短標題")
+    state["replies"] = [long, verdict(item_id), {"items": []}]
+    assert run_daily.run_daily(d, NOW) == 0
+    assert latest(d)["items"][0]["title"]["zh"] == "很長的標題" * 8
