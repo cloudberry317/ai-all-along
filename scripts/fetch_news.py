@@ -171,13 +171,21 @@ def page_description(content: bytes | str) -> str:
 
 
 def _add_missing_summaries(articles: list[dict], sources: list[dict]) -> None:
-    """網頁來源的列表多半只有標題：要用到的那幾篇，再打開文章讀簡介。讀不到就維持只有標題。"""
-    html_ids = {s["id"] for s in sources if s.get("format") == "html"}
+    """網頁來源的列表多半只有標題：要用到的那幾篇，再打開文章讀簡介。讀不到就維持只有標題。
+
+    有些文章沒寫自己的簡介，放的是整個網站的介紹（和列表頁相同），那種不能當成新聞內容。
+    """
+    list_urls = {s["id"]: s["rss"] for s in sources if s.get("format") == "html"}
+    site_text: dict[str, str] = {}
     for a in articles:
-        if a["source"] not in html_ids or a["summary"]:
+        src = a["source"]
+        if src not in list_urls or a["summary"]:
             continue
         try:
-            a["summary"] = page_description(_get(a["url"]))
+            if src not in site_text:
+                site_text[src] = page_description(_get(list_urls[src]))
+            text = page_description(_get(a["url"]))
+            a["summary"] = "" if text == site_text[src] else text
         except Exception as e:
             log.warning("no summary for %s: %s", a["url"], e)
 

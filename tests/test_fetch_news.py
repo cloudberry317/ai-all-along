@@ -116,6 +116,8 @@ def test_html_source_without_summary_reads_it_from_the_article(monkeypatch, tmp_
     monkeypatch.setattr(fetch_news, "_get", lambda url: pages[url])
     sources = [{"id": "anthropic", "rss": "https://www.anthropic.com/news", "format": "html"}]
     assert [a["summary"] for a in fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)] == ["What it does."]
+    pages["https://www.anthropic.com/news"] = b'<meta name="description" content="What it does.">' + list_page
+    assert [a["summary"] for a in fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)] == [""]  # 整站的介紹
     del pages["https://www.anthropic.com/news/new-thing"]  # 文章打不開：保留只有標題的那則
     assert [a["summary"] for a in fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)] == [""]
 
