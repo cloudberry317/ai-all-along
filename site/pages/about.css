@@ -10,9 +10,9 @@
 
 .about-sec h2 {
   grid-row: 1 / span 4;
-  font-family: var(--font-serif);
+  font-family: var(--font-head);
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.4;
 }
 

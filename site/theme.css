@@ -1,19 +1,21 @@
 /* AI All Along — 共用樣式
- * 風格：封面故事（Cover Story）。規則見 mockups/DESIGN.md，色票同步在 mockups/design-tokens.css。
+ * 風格：區塊（Blocks）。規則見 mockups/DESIGN.md，色票同步在 mockups/design-tokens.css。
  */
 
 @font-face {
-  font-family: "Masthead Serif"; /* Noto Serif TC Black 的英數字，OFL 授權（fonts/OFL.txt） */
-  src: url("./fonts/noto-serif-tc-900-latin.woff2") format("woff2");
-  font-weight: 900;
+  font-family: "Site Latin"; /* Figtree 的英數字，OFL 授權（fonts/OFL.txt） */
+  src: url("./fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00C0-017F;
 }
 
 :root {
   color-scheme: light;
-  --canvas: #FFFFFF;
-  --band: #F2F4F7;
-  --tint: #E8EBF0;
+  --canvas: #EBEEF3;
+  --block: #FFFFFF;
+  --band: #F1F3F7;
+  --tint: #DFE3EA;
   --ink: #16171B;
   --ink-secondary: #3D414A;
   --ink-muted: #5D626C;
@@ -23,19 +25,24 @@
   --up: #14713F;
   --down: #B3341F;
 
-  --r-sm: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-full: 999px;
+  --gap: 14px;
   --pad: 40px;
   --content: 1160px;
-  --font-sans: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Masthead Serif", "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-sans: "Site Latin", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-head: "Site Latin", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --canvas: #121317;
-    --band: #1A1C21;
-    --tint: #282B33;
+    --canvas: #0D0E11;
+    --block: #1B1D23;
+    --band: #272A32;
+    --tint: #343842;
     --ink: #F4F5F7;
     --ink-secondary: #CDD1D9;
     --ink-muted: #A5ABB6;
@@ -49,9 +56,10 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #121317;
-  --band: #1A1C21;
-  --tint: #282B33;
+  --canvas: #0D0E11;
+  --block: #1B1D23;
+  --band: #272A32;
+  --tint: #343842;
   --ink: #F4F5F7;
   --ink-secondary: #CDD1D9;
   --ink-muted: #A5ABB6;
@@ -140,13 +148,11 @@ a:focus-visible,
   max-width: calc(var(--content) + var(--pad) * 2);
   margin: 0 auto;
   padding: 16px var(--pad);
-  /* 底線和內容等寬，不畫到兩側留白 */
-  background: linear-gradient(var(--hairline), var(--hairline)) bottom / calc(100% - var(--pad) * 2) 1px no-repeat;
 }
 
 .brand {
-  font-family: var(--font-serif);
-  font-weight: 900;
+  font-family: var(--font-head);
+  font-weight: 800;
   font-size: 27px;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -155,19 +161,19 @@ a:focus-visible,
 
 .head-nav {
   display: flex;
-  gap: 26px;
+  gap: 4px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .head-nav a {
-  padding: 8px 0;
-  border-bottom: 2px solid transparent;
+  padding: 6px 12px;
+  border-radius: var(--r-full);
 }
 
 .head-nav a:hover,
 .head-nav a.active {
-  border-bottom-color: currentColor;
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .head-tools {
@@ -194,7 +200,7 @@ a:focus-visible,
   min-width: 40px;
   padding: 6px 9px;
   border: none;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-full);
   background: transparent;
   font-size: 13.5px;
   font-weight: 600;
@@ -224,37 +230,6 @@ a:focus-visible,
   to { transform: rotate(360deg); }
 }
 
-/* 首頁：頂部列疊在封面上，站名放大成刊頭 */
-.has-cover .site-head {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  flex-wrap: wrap;
-  gap: 0 26px;
-  padding-top: 14px;
-  background: none;
-  color: var(--cover-ink);
-}
-
-.has-cover .brand {
-  order: 3;
-  flex-basis: 100%;
-  margin-left: -0.04em;
-  font-size: clamp(76px, 9.6vw, 124px);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-}
-
-.has-cover .head-stamp {
-  color: inherit;
-}
-
-.has-cover .head-btn:hover {
-  background: color-mix(in srgb, currentColor 16%, transparent);
-}
-
 /* 按下更新後的結果：固定在畫面下方，捲到哪裡都看得到，也不會推動內容 */
 .refresh-toast {
   position: fixed;
@@ -263,7 +238,7 @@ a:focus-visible,
   z-index: 60;
   transform: translateX(-50%);
   padding: 9px 16px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-full);
   background: var(--ink);
   color: var(--canvas);
   font-size: 13.5px;
@@ -316,13 +291,13 @@ a:focus-visible,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 20px;
-  padding: 44px 0 22px;
+  padding: 30px 4px 16px;
 }
 
 .page-title {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 48px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 38px;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -370,8 +345,9 @@ a:focus-visible,
   justify-content: space-between;
   gap: 14px;
   margin-top: 24px;
-  padding: 12px 18px;
-  background: var(--band);
+  padding: 10px 10px 10px 18px;
+  border-radius: var(--r-lg);
+  background: var(--block);
   font-size: 14px;
 }
 
@@ -397,9 +373,9 @@ a:focus-visible,
 }
 
 .sec-title {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 30px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 24px;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
@@ -459,51 +435,121 @@ a:focus-visible,
   display: grid;
   place-items: center;
   aspect-ratio: 1;
+  border-radius: var(--r-md);
   background: color-mix(in srgb, var(--thumb) 20%, var(--canvas));
   font-size: 46px;
 }
 
-.thumb-category {
+.logo-category {
   color: color-mix(in srgb, var(--thumb) 55%, var(--ink));
 }
 
-/* 本週焦點：上方色塊、下方標題 */
+/* 本週焦點：整塊顏色，標題在裡面 */
 .mini-covers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 22px;
+  gap: var(--gap);
 }
 
 .mini-cover {
-  display: block;
-}
-
-.mini-art {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 250px;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: var(--r-lg);
 }
 
-.mini-art .cover-art {
+.mini-cover .cover-art {
   position: absolute;
-  width: 46%;
-  left: 27%;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 26px;
+  right: 26px;
+  width: 84px;
 }
 
-.mini-cover .news-meta {
-  display: block;
-  margin-top: 5px;
+.mini-cover .news-headline {
+  position: relative;
 }
 
-a.mini-cover:hover h3,
-.news-row:hover .news-headline {
+a.mini-cover:hover .news-headline,
+.tile:hover .news-headline {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+}
+
+/* ---------- 區塊 ---------- */
+.block {
+  border-radius: var(--r-lg);
+  background: var(--block);
+}
+
+.block-title {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  background: var(--band);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pill-top {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.pill-link:hover {
+  opacity: 0.86;
+}
+
+/* 點開看細節的標題列 */
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:focus-visible {
+  border-radius: var(--r-lg);
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-muted);
+}
+
+details[open] > summary .chevron {
+  transform: rotate(180deg);
 }
 
 /* ---------- 新聞 ---------- */
@@ -519,7 +565,7 @@ a.mini-cover:hover h3,
 }
 
 .news-headline {
-  font-family: var(--font-serif);
+  font-family: var(--font-head);
   font-size: 19px;
   font-weight: 700;
   line-height: 1.45;
@@ -548,10 +594,11 @@ a.mini-cover:hover h3,
 .filter-btn,
 .board-tab {
   flex-shrink: 0;
-  min-height: 42px;
-  padding: 8px 15px;
-  border: 1.5px solid var(--hairline);
-  background: transparent;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: none;
+  border-radius: var(--r-full);
+  background: var(--block);
   color: var(--ink-secondary);
   font-size: 14.5px;
   font-weight: 600;
@@ -560,13 +607,12 @@ a.mini-cover:hover h3,
 
 .filter-btn:hover,
 .board-tab:hover {
-  border-color: var(--ink);
+  background: var(--tint);
   color: var(--ink);
 }
 
 .filter-btn.active,
 .board-tab.active {
-  border-color: var(--ink);
   background: var(--ink);
   color: var(--canvas);
 }
@@ -612,13 +658,13 @@ a.mini-cover:hover h3,
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .cover,
-  :root:not([data-theme="light"]) .mini-art {
+  :root:not([data-theme="light"]) .mini-cover {
     filter: brightness(0.9);
   }
 }
 
 :root[data-theme="dark"] .cover,
-:root[data-theme="dark"] .mini-art {
+:root[data-theme="dark"] .mini-cover {
   filter: brightness(0.9);
 }
 
@@ -646,8 +692,12 @@ a.mini-cover:hover h3,
   }
 
   .head-nav {
-    gap: 16px;
+    gap: 0;
     font-size: 14px;
+  }
+
+  .head-nav a {
+    padding: 6px 9px;
   }
 }
 
@@ -687,41 +737,16 @@ a.mini-cover:hover h3,
     display: none;
   }
 
-  .has-cover .site-head {
-    gap: 0;
-    padding-top: calc(4px + env(safe-area-inset-top));
-  }
-
-  .has-cover .head-tools {
-    width: 100%;
-    margin: 0;
-  }
-
-  .has-cover .refresh-btn {
-    margin-left: -7px;
-    margin-right: auto;
-  }
-
-  .has-cover .refresh-stamp {
-    display: inline;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .has-cover .brand {
-    padding: 0;
-    font-size: min(15.9vw, 110px);
-  }
-
   .main-canvas {
     padding-bottom: 28px;
   }
 
   .page-head {
-    padding: 24px 0 14px;
+    padding: 12px 4px 10px;
   }
 
   .page-title {
-    font-size: 34px;
+    font-size: 29px;
   }
 
   .sec-head {
@@ -729,7 +754,7 @@ a.mini-cover:hover h3,
   }
 
   .sec-title {
-    font-size: 24px;
+    font-size: 21px;
   }
 
   .news-headline {
@@ -804,12 +829,16 @@ a.mini-cover:hover h3,
   }
 
   .mob-tab-btn svg {
+    box-sizing: content-box;
     width: 22px;
     height: 22px;
+    padding: 3px 14px;
+    border-radius: var(--r-full);
   }
 
   .mob-tab-btn.active svg {
-    stroke-width: 2.6;
+    background: var(--tint);
+    stroke-width: 2.3;
   }
 }
 

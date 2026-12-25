@@ -17,9 +17,9 @@
 }
 
 .term-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-head);
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.35;
   text-wrap: balance;
   overflow-wrap: anywhere;

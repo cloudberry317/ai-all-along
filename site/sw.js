@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   "./i18n.js",
   "./brand.js",
   "./logos.js",
-  "./fonts/noto-serif-tc-900-latin.woff2",
+  "./fonts/figtree-latin.woff2",
   "./theme.css",
   "./first-visit.js",
   "./pages/focus-card.js",

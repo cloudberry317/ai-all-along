@@ -45,7 +45,7 @@ export async function render(container, ctx) {
     sourceName,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
-  const { newsThumb } = ctx.brand;
+  const { newsThumb, CHEVRON } = ctx.brand;
   const text = (value) => esc(spaced(t(value, lang)));
   const copy = BRIEF_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.brief, lang);
@@ -86,13 +86,7 @@ export async function render(container, ctx) {
         <div class="mini-covers" data-keep-scroll="brief-focus">
           ${highlights.items
             .filter(Boolean)
-            .map((item) => {
-              const inner = focusCardHtml(item, ctx, lang);
-              const safeUrl = sanitizeHttpUrl(item.url);
-              return safeUrl
-                ? `<a class="mini-cover" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-                : `<div class="mini-cover">${inner}</div>`;
-            })
+            .map((item) => focusCardHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true))
             .join("")}
         </div>
       </section>
@@ -124,19 +118,20 @@ export async function render(container, ctx) {
         const isTarget = highlightTargetId !== null && item.id === highlightTargetId;
         const safeUrl = sanitizeHttpUrl(item.url);
         const linkHtml = safeUrl
-          ? `<a class="news-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.sourceLink(sourceName(item.source)))}</a>`
+          ? `<a class="pill-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.sourceLink(sourceName(item.source)))}</a>`
           : "";
         return `
-          <article class="news-item${isTarget ? " is-target" : ""}" id="news-${esc(item.id)}">
-            ${newsThumb(item)}
-            <div>
-              <span class="cat-label">${esc(catName(item.category, lang))}</span>
+          <details class="block news-item${isTarget ? " is-target" : ""}" id="news-${esc(item.id)}"${isTarget ? " open" : ""}>
+            <summary>
+              ${newsThumb(item)}
               <h2 class="news-headline">${phraseHtml(t(item.title, lang), lang)}</h2>
-              <p class="teaser">${text(item.teaser)}</p>
+              ${CHEVRON}
+            </summary>
+            <div class="news-body">
               <p class="news-summary">${text(item.summary)}</p>
               ${linkHtml}
             </div>
-          </article>
+          </details>
         `;
       })
       .join("");

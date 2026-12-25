@@ -10,8 +10,8 @@ const RANKING_COPY = {
         "分數是 Arena 依實際使用紀錄計算的「淨提升」，涵蓋任務完成度、使用者評價、是否依指示調整等指標，不是投票；越高代表越能完成多步驟工作。計分方式不同，不能和其他排行的分數比較。",
       coding: "評比內容為依一句需求製作網頁或小型 App 的成果。AI 自行撰寫程式、完成多步驟工作的能力請見「AI 代理」。",
     },
-    legend: "▲▼ 是和上週相比的名次變化。名稱旁的 Max、High 等標示是測試時的設定，多半是思考程度，越高代表思考越久。",
-    barNote: (n) => `長條從 ${n} 分起算，方便看出差距。`,
+    howTitle: "分數說明",
+    legend: "▲▼ 是和上週相比的名次變化。",
     publishedPrefix: "排行發布日期：",
     noModels: "這張排行目前沒有資料。",
   },
@@ -23,8 +23,8 @@ const RANKING_COPY = {
         "Scores are Arena's “net improvement”, measured from real sessions: tasks completed, user feedback, following corrections and more. They are not votes and can't be compared with scores on other boards.",
       coding: "Compares web pages or small apps built from a single request. For writing code and multi-step work, see Agents.",
     },
-    legend: "▲▼ show the change in rank since last week. Tags such as Max or High are test settings, usually the thinking level; higher means the model thinks longer.",
-    barNote: (n) => `Bars start at ${n} so the gaps are visible.`,
+    howTitle: "About the scores",
+    legend: "▲▼ show the change in rank since last week.",
     publishedPrefix: "Published: ",
     noModels: "No ranking data for this board yet.",
   },
@@ -40,20 +40,11 @@ function sortBoards(boards) {
   return [...boards].sort((a, b) => order(a) - order(b));
 }
 
-/** 長條的起點：小數分數（AI 代理）從 0；Elo 分數從最低分往下取整數，差距才看得出來。 */
-function barStart(ratings) {
-  const low = Math.min(...ratings);
-  const high = Math.max(...ratings);
-  if (low >= 0 && high < 10) return 0;
-  const step = high - low > 60 ? 50 : 10;
-  return Math.floor((low - (high - low) * 0.3) / step) * step;
-}
-
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, formatWeek, sanitizeHttpUrl, splitModelName, rankDelta } =
     ctx.i18n;
-  const { logoSvg, organizationInfo, organizationLabel, organizationColor } = ctx.brand;
+  const { logoSvg, organizationInfo, organizationColors } = ctx.brand;
   const esc = ctx.escapeHtml;
   const copy = RANKING_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.ranking, lang);
@@ -80,48 +71,53 @@ export async function render(container, ctx) {
   const sourceUrl = sanitizeHttpUrl(ranking?.source?.url) || ARENA_SOURCE.url;
   const boardLabel = (board) => t(BOARD_NAMES[board.id] || board.name, lang);
 
-  const rowHtml = (m, start, high) => {
+  /** 前三名各一塊，第一名用公司代表色；第四名以後收成一張清單。 */
+  const podiumHtml = (m, index) => {
     const org = organizationInfo(m.organization);
-    const { base, setting } = splitModelName(m.name);
     const delta = rankDelta(m, lang);
-    const rating = Number(m.rating);
-    const width = Number.isFinite(rating) && high > start ? Math.max(2, ((rating - start) / (high - start)) * 100) : 0;
+    const colors = organizationColors(m.organization);
+    const style = index === 0 ? ` style="background:${colors.bg};color:${colors.ink}"` : "";
+    return `
+      <li class="block podium${index === 0 ? " podium-first" : ""}"${style}>
+        <span class="podium-top"><span class="r-num">${esc(m.rank)}</span><span class="logo-tile">${logoSvg(org.logo, org.name)}</span></span>
+        <h2 class="r-model">${esc(splitModelName(m.name).base)}</h2>
+        <span class="podium-foot"><span class="r-score">${esc(m.rating ?? "")}</span><span class="r-delta ${delta.cls}">${delta.html}</span></span>
+      </li>`;
+  };
+
+  const rowHtml = (m) => {
+    const org = organizationInfo(m.organization);
+    const delta = rankDelta(m, lang);
     return `
       <li class="rank-row">
         <span class="r-num">${esc(m.rank)}</span>
-        <span class="logo-tile">${logoSvg(org.logo, org.name)}</span>
-        <div class="r-name">
-          <h2 class="r-model">${esc(base)}${setting ? ` <span class="r-setting">${esc(setting)}</span>` : ""}</h2>
-          <p class="r-comp">${esc(organizationLabel(m.organization, lang))}</p>
-        </div>
+        ${logoSvg(org.logo, org.name)}
+        <h2 class="r-model">${esc(splitModelName(m.name).base)}</h2>
         <span class="r-delta ${delta.cls}">${delta.html}</span>
         <span class="r-score">${esc(m.rating ?? "")}</span>
-        <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%;background:${organizationColor(m.organization)}"></span></span>
       </li>`;
   };
 
   const renderPanelHtml = (board) => {
     const models = Array.isArray(board.models) ? board.models.filter(Boolean).slice(0, RANK_SOURCE_LIMIT) : [];
-    const ratings = models.map((m) => Number(m.rating)).filter(Number.isFinite);
-    const start = ratings.length ? barStart(ratings) : 0;
-    const high = ratings.length ? Math.max(...ratings) : 0;
     const notes = board.id === "agents" ? [copy.boardNotes.agents] : [copy.voteNote, copy.boardNotes[board.id]];
     const published = board.published ? `${copy.publishedPrefix}${formatDate(board.published, lang)}` : "";
 
     return `
-      <div class="rank-notes">
-        ${notes.filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
-      </div>
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<ol class="rank-list">${models.map((m) => rowHtml(m, start, high)).join("")}</ol>`
+          : `<ol class="podiums">${models.slice(0, 3).map(podiumHtml).join("")}</ol>
+             ${models.length > 3 ? `<ol class="block rank-list" start="4">${models.slice(3).map(rowHtml).join("")}</ol>` : ""}`
       }
-      <div class="rank-footnote">
-        <p>${esc(copy.legend)}${start > 0 ? esc((lang === "zh" ? "" : " ") + copy.barNote(start)) : ""}</p>
-        ${published ? `<p>${esc(published)}</p>` : ""}
-        <p><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
-      </div>
+      <details class="block rank-how">
+        <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
+        <div class="rank-how-body">
+          ${[...notes, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
+          ${published ? `<p>${esc(published)}</p>` : ""}
+        </div>
+      </details>
+      <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
     `;
   };
 
