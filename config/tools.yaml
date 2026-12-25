@@ -4,7 +4,7 @@
 # compare: true 表示放進同類比較（每種類型 2–4 個主流產品），2026-12-11 Claude 建議，請擁有者確認。
 # url（官網連結）：產品的官方網頁，只填 https 開頭的官方網址；網站的官網按鈕用它（2026-12-25 擁有者決定加上）。
 # 2026-12-25 擁有者同意：拿掉已停止服務的 Sora、Gemini 補上電腦程式、Codex 改成可免費用。
-# 產品改名時 name 寫成「新名稱 (舊名稱)」，id 不變，介紹文字才會沿用（NotebookLM 2026-07 改名 Gemini Notebook）。
+# 產品改名時 name 寫成「新名稱 (舊名稱)」，id 不變，介紹文字才會沿用。擁有者決定不用寫舊名的例外：Gemini Notebook（2026-07 前叫 NotebookLM，2026-12-25 決定）。
 # 「最近更新」在 config/app-updates.yaml。改了這兩個檔案，merge 後會自動重新部署上線。
 # arena_org：Arena 資料的 organization 欄位寫法；實作時對照資料確認。
 companies:
@@ -15,6 +15,7 @@ companies:
     apps:
       - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://claude.ai/", compare: true}
       - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [web, mobile, desktop, terminal], url: "https://claude.com/product/claude-code", compare: true}
+      - {id: claude-duet, name: Claude Duet, type: assistant, pricing: paid, platforms: [web, mobile, desktop], url: "https://claude.com/product/claude-duet", compare: true}
   - id: google
     brand: Gemini
     company: Google
@@ -22,7 +23,8 @@ companies:
     apps:
       - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://gemini.google.com/", compare: true}
       - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [mobile, desktop, terminal], url: "https://antigravity.google/", compare: true}
-      - {id: notebooklm, name: Gemini Notebook (NotebookLM), type: research, pricing: free, platforms: [web, mobile], url: "https://notebooklm.google.com/", compare: true}
+      - {id: notebooklm, name: Gemini Notebook, type: research, pricing: free, platforms: [web, mobile], url: "https://notebooklm.google.com/", compare: true}
+      - {id: gemini-agent, name: Gemini Agent, type: assistant, pricing: free, platforms: [web, mobile, desktop], url: "https://gemini.google/overview/agent/", compare: true}
   - id: openai
     brand: ChatGPT
     company: OpenAI

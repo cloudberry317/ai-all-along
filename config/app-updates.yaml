@@ -30,6 +30,17 @@ updates:
         zh: "新的安全檢查：拒絕執行會刪掉整個個人資料夾或整顆硬碟的指令（Mac、Linux）"
         en: "New safety check: refuses commands that would delete your home folder or whole disk (Mac, Linux)"
       url: "https://code.claude.com/docs/en/changelog"
+  claude-duet:
+    - date: "2026-12-21"
+      title:
+        zh: "可以自己選 AI 模型和思考程度（Team 方案要看公司設定）"
+        en: "Choose the AI model and how hard it thinks (on Team, if your organization allows it)"
+      url: "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+    - date: "2026-12-10"
+      title:
+        zh: "結束試用階段，不用再排隊等名額（付費方案）"
+        en: "Out of research preview, with no waitlist (paid plans)"
+      url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
   gemini:
     - date: "2026-12-15"
       title:
@@ -40,11 +51,6 @@ updates:
       title:
         zh: "Mac 版可以在聊天裡直接做出文件、簡報、試算表和 PDF"
         en: "The Mac app can create documents, slides, spreadsheets and PDFs right in the chat"
-      url: "https://gemini.google/release-notes/"
-    - date: "2026-12-14"
-      title:
-        zh: "新的 Gemini 代理：在同一段對話裡同時處理好幾件事（目前只在美國、加拿大、澳洲、韓國）"
-        en: "New Gemini agent handles several tasks in one conversation (US, Canada, Australia and South Korea for now)"
       url: "https://gemini.google/release-notes/"
   antigravity:
     - date: "2026-12-22"
@@ -73,6 +79,12 @@ updates:
         zh: "可以把資料變成互動網頁，例如時間軸或圖表（網頁版）"
         en: "Turn your sources into interactive sites, such as timelines or dashboards (on the web)"
       url: "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/"
+  gemini-agent:
+    - date: "2026-12-14"
+      title:
+        zh: "正式推出：在同一段對話裡同時處理好幾件事（目前只在美國、加拿大、澳洲、韓國）"
+        en: "Launched: handles several tasks in one conversation (US, Canada, Australia and South Korea for now)"
+      url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
   chatgpt:
     - date: "2026-12-23"
       title:
