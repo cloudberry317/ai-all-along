@@ -8,7 +8,7 @@ const HOME_COPY = {
     allBoards: "完整排行",
     highlights: "本週焦點",
     newApps: "本週新產品",
-    allMakers: "所有公司與產品",
+    allApps: "所有產品",
     newTerms: "本週新名詞",
     allTerms: "所有名詞",
   },
@@ -18,15 +18,16 @@ const HOME_COPY = {
     topBoard: "Top agent models",
     allBoards: "Full rankings",
     highlights: "Highlights",
-    newApps: "New apps this week",
-    allMakers: "All companies and apps",
-    newTerms: "New terms this week",
+    newApps: "New apps",
+    allApps: "All apps",
+    newTerms: "New terms",
     allTerms: "All terms",
   },
 };
 
 const MORE_PICKS = 4;
 const TOP_MODELS = 5;
+const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「所有…」看
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -133,47 +134,49 @@ export async function render(container, ctx) {
       </section>`
     : "";
 
-  const newAppsHtml = newApps.length
-    ? `
+  const newBlockHtml = (heading, linkText, linkHref, items) =>
+    items.length
+      ? `
       <div class="block home-new-block">
-        <div class="sec-head">
-          <h2 class="block-title">${esc(copy.newApps)}</h2>
-          <a class="sec-action" href="#/tools">${esc(copy.allMakers)}</a>
-        </div>
-        ${newApps
+        <h2 class="block-title">${esc(heading)}</h2>
+        ${items
+          .slice(0, NEW_ITEMS)
           .map(
-            ({ app, company }) => `
-              <a class="new-item" href="#/tools/apps/${encodeURIComponent(app.id || "")}">
-                ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-                <span>
-                  <strong>${esc(app.name)}</strong>
-                  <span class="new-item-sub">${esc(company.company)}</span>
+            ({ href, icon, name, sub }) => `
+              <a class="new-item" href="${esc(href)}">
+                ${icon}
+                <span class="new-item-text">
+                  <strong>${esc(name)}</strong>
+                  ${sub ? `<span class="new-item-sub">${esc(sub)}</span>` : ""}
                 </span>
               </a>`
           )
           .join("")}
+        <a class="sec-action" href="${linkHref}">${esc(linkText)}</a>
       </div>`
-    : "";
+      : "";
 
-  const newTermsHtml = newTerms.length
-    ? `
-      <div class="block home-new-block">
-        <div class="sec-head">
-          <h2 class="block-title">${esc(copy.newTerms)}</h2>
-          <a class="sec-action" href="#/terms">${esc(copy.allTerms)}</a>
-        </div>
-        ${newTerms
-          .map(
-            (term) => `
-              <a class="new-item" href="#/terms/${encodeURIComponent(term.id || "")}">
-                <span>
-                  <strong>${esc(term.name)}</strong>
-                </span>
-              </a>`
-          )
-          .join("")}
-      </div>`
-    : "";
+  const newAppsHtml = newBlockHtml(
+    copy.newApps,
+    copy.allApps,
+    "#/tools/apps",
+    newApps.map(({ app, company }) => ({
+      href: `#/tools/apps/${encodeURIComponent(app.id || "")}`,
+      icon: logoSvg(appLogoKey(app.id, company.id), app.name),
+      name: app.name,
+      sub: company.company,
+    }))
+  );
+  const newTermsHtml = newBlockHtml(
+    copy.newTerms,
+    copy.allTerms,
+    "#/terms",
+    newTerms.map((term) => {
+      // 「MCP（模型上下文協定）」拆成兩行：上面英文、下面中文
+      const [, name, sub] = String(term.name ?? "").match(/^(.+?)（(.+)）$/) ?? [null, term.name, ""];
+      return { href: `#/terms/${encodeURIComponent(term.id || "")}`, icon: "", name, sub };
+    })
+  );
 
   const dateText = formatCoverDate(brief?.date, lang);
   return `

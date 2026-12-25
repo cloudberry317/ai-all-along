@@ -152,37 +152,66 @@
 /* 本週新產品、新名詞 */
 .home-new {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
 }
 
 .home-new-block {
-  padding: 22px 24px 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+}
+
+.home-new-block > .block-title {
+  margin-bottom: 6px;
+}
+
+/* 兩塊的連結都貼在底部，項目數不同也對得齊 */
+.home-new-block > .sec-action {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .new-item {
   display: flex;
-  gap: 14px;
-  padding: 12px 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 0;
 }
 
-.new-item > span:last-child {
+.new-item-text {
   min-width: 0;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .new-item > .logo {
-  font-size: 36px;
+  font-size: 30px;
 }
 
 .new-item strong {
+  display: block;
   font-size: 16px;
 }
 
 .new-item-sub {
-  margin-left: 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink-muted);
+}
+
+/* 只有一塊時佔滿整排：名稱在左、說明在右 */
+.home-new-block:only-child {
+  grid-column: 1 / -1;
+}
+
+.home-new-block:only-child .new-item-text {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .new-item:hover strong {
@@ -223,6 +252,47 @@
 
   .home-sec {
     padding-top: 24px;
+  }
+
+  /* 其他精選每塊一樣高，標題最多三行；完整標題在每日精選 */
+  .home-sec .tiles:not(.focus-tiles) .tile:not(:nth-child(odd):last-child) {
+    min-height: 132px;
+  }
+
+  .home-sec .tile .news-headline {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .home-new {
+    gap: 12px;
+  }
+
+  .home-new-block {
+    padding: 16px 14px 10px;
+  }
+
+  .home-new-block > .block-title {
+    font-size: 17px;
+  }
+
+  .new-item {
+    gap: 8px;
+    min-height: 54px;
+  }
+
+  .new-item > .logo {
+    font-size: 22px;
+  }
+
+  .new-item strong {
+    font-size: 15px;
+  }
+
+  .new-item-sub {
+    font-size: 13px;
   }
 
   /* 排緊一點，一打開就看得到前五名 */

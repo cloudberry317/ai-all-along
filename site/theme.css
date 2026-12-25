@@ -193,9 +193,19 @@ a:focus-visible,
   white-space: nowrap;
 }
 
-.brand-icon {
-  width: 32px;
-  height: 32px;
+/* 網站標誌：去背，中間的 A 跟著文字顏色，深色和淺色都看得清楚 */
+.brand-mark {
+  flex-shrink: 0;
+  width: 41px;
+  height: 27px;
+}
+
+.brand-a1 {
+  stroke: #CC6B84;
+}
+
+.brand-a3 {
+  stroke: #D2A448;
 }
 
 .head-nav {
@@ -522,11 +532,11 @@ a.tile:hover .news-headline {
 
 /* 最後一排沒排滿時，拉寬補滿 */
 @media (max-width: 1000px) {
-  .tiles:not(.focus-tiles) {
+  .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .tiles:not(.focus-tiles) .tile:nth-child(odd):last-child {
+  .tiles .tile:nth-child(odd):last-child {
     grid-column: 1 / -1;
   }
 }
