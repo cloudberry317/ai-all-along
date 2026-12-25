@@ -289,16 +289,6 @@ export function platformsText(platforms, lang = "zh") {
     .join(sep);
 }
 
-export function formatModelRanks(ranks, lang = "zh") {
-  const sep = lang === "zh" ? "・" : " · ";
-  return (ranks || [])
-    .map((r) => {
-      const label = BOARD_NAMES[r.board] ? BOARD_NAMES[r.board][lang] : r.board;
-      return lang === "zh" ? `${label} 第 ${r.rank} 名` : `${label} No. ${r.rank}`;
-    })
-    .join(sep);
-}
-
 export function sourceName(sourceId) {
   return SOURCE_NAMES[sourceId] || sourceId;
 }
