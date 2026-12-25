@@ -10,7 +10,7 @@
 - **起始內容**：在 `main` 的 `data/seed/tools/latest.json`、`data/seed/terms/latest.json`，是事先寫好、擁有者看過的產品介紹、比較表和術語解釋（模型是空的，等排行資料）。每週更新第一次執行、`content` 分支還沒有這些檔案時，從起始內容開始，只補新的項目和模型。
 - 網站讀 `data/<種類>/latest.json`，找不到就顯示「準備中」。**不可以**在讀不到正式內容時改讀範例資料。
 - 讀檔只用網站骨架（`site/app.js`）提供的共用函式。網址加上 `?sample=1` 時，這個函式才改讀 `data/sample/<種類>/latest.json`，給開發和審查畫面用；正式網站不放這個參數的連結。
-- 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、各家 AI）。
+- 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、公司與產品）。排行的顯示名稱以網站語言檔 `site/i18n.js` 為準，資料裡的 `name` 只供參考；`scripts/` 的註解和提示詞仍有舊名「各家 AI」「AI 術語」，指的是同一件事。
 
 ## 共通規則
 
@@ -27,10 +27,10 @@
 | **每日精選** | `data/brief/latest.json`、`data/brief/YYYY-MM-DD.json` | `schemas/brief.schema.json` | 每日排程 |
 | **本週焦點** | `data/highlights/latest.json`、`data/highlights/YYYY-Www.json` | `schemas/highlights.schema.json` | 每日排程 |
 | **模型排行** | `data/ranking/latest.json`、`data/ranking/YYYY-Www.json` | `schemas/ranking.schema.json` | 每週排程 |
-| **各家 AI** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
-| **AI 術語** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
+| **公司與產品** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
+| **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
-| **各家 AI 清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者勾選 **產品提議**，PR |
+| **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者勾選 **產品提議**，PR |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者勾選 **術語提議**，PR |
 
 ## 新聞類別 id
@@ -68,9 +68,9 @@
 }
 ```
 
-- `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 3 則。
+- `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 7 則（第一則是 **封面故事**）。
 - `source` 是精選來源清單裡的 `id`。
-- 網站上 `teaser` 前面用小圖示標示，不顯示「亮點句」字樣。
+- 網站上 `teaser` 用粗體標示，不顯示「亮點句」字樣。
 
 ## 本週焦點 `data/highlights/*.json`
 
@@ -120,14 +120,14 @@
 }
 ```
 
-- `boards` 依顯示順序：`chat` 聊天、`agents` AI 代理、`coding` 做網頁（Web Apps；id 沿用舊名不改）、`images` 畫圖、`video` 影片。5 張都要有、順序不變；任何一張讀不到或格式異常時，整份排行這週不更新，網站照舊顯示上週的（ADR 0005）。
+- `boards` 依顯示順序：`chat` 聊天、`agents` AI 代理、`coding` 網頁製作（Web Apps；id 沿用舊名不改）、`images` 圖像生成、`video` 影片生成。5 張都要有、順序不變；任何一張讀不到或格式異常時，整份排行這週不更新，網站照舊顯示上週的（ADR 0005）。
 - 每張 `models` 最多 10 個，依 `rank` 排序。同一個模型只有一筆（思考程度最高的），`rank` 是合併後重新排的名次，可能和 Arena 不同。`name` 是程式整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
-- `rating` 是 Arena 的分數：聊天、做網頁、畫圖、影片是 Elo 分數（整數）；AI 代理排行的資料沒有 Elo，改用 Arena Agent 的 `score`（兩位小數，數字範圍和其他排行不同）。
+- `rating` 是 Arena 的分數：聊天、網頁製作、圖像生成、影片生成是 Elo 分數（整數）；AI 代理排行的資料沒有 Elo，改用 Arena Agent 的 `score`（兩位小數，數字範圍和其他排行不同）。
 - `previous_rank` 是同一個模型的上週名次，不管上週是哪個思考程度（同一週重跑時也是和上一週的檔案比），上週沒有就是 `null`（網站顯示「新上榜」）。
 - `published` 是 Arena 這張排行的發布日期，網站要顯示。出處標示規則見 ADR 0005。
 - 首頁取 `chat` 的前 5 名。
 
-## 各家 AI `data/tools/latest.json`
+## 公司與產品 `data/tools/latest.json`
 
 ```json
 {
@@ -144,7 +144,7 @@
       "apps": [
         {"id": "claude-code", "name": "Claude Code", "type": "coding", "pricing": "paid",
          "platforms": ["terminal", "desktop"], "url": "https://claude.com/product/claude-code", "blurb": {"zh": "…", "en": "…"}, "is_new": false,
-         "compare": {"best_for": {"zh": "最適合誰", "en": "…"}, "highlight": {"zh": "一個特色", "en": "…"}}}
+         "compare": {"best_for": {"zh": "適合對象", "en": "…"}, "highlight": {"zh": "主要特色", "en": "…"}}}
       ]
     }
   ]
@@ -152,23 +152,23 @@
 ```
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
-- `models` 最多 5 個，從 5 張排行一起挑，依最好的名次排序，同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行的顯示順序排列，網站顯示成「聊天 #1・做網頁 #3」。沒有模型時是空陣列，網站不顯示這一區。
+- `models` 最多 5 個，從 5 張排行一起挑，依最好的名次排序，同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行的顯示順序排列，網站顯示成「聊天 #1・網頁製作 #3」。沒有模型時是空陣列，網站不顯示這一區。
 - 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `Gemini Notebook (NotebookLM)`；`id` 不變。程式用兩個名稱比對新聞。
-- `url` 是產品的 **官網連結**（只收 `https://`），從 **各家 AI 清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
-- `type`、`pricing`、`platforms` 從 **各家 AI 清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
+- `url` 是產品的 **官網連結**（只收 `https://`），從 **公司與產品清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
+- `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
 - 模型的 `blurb` 由程式依 `ranks` 寫，不由 AI 寫。產品的介紹文字只在產品是新的或有重大更新時重寫，其他沿用上週。
 
-### 產品類型、價格、在哪裡用的 id
+### 產品類型、價格、支援平台的 id
 
 | 欄位 | id → 中文 / English |
 | --- | --- |
-| `type` | `chat` 聊天助理 Chat、`assistant` 個人助理 Assistant、`coding` 寫程式 Coding、`work` 辦公助手 Work、`research` 搜尋研究 Research、`creative` 畫圖影片 Creative |
-| `pricing` | `free` 可免費用 Free（有免費版就算，即使也有付費方案）、`paid` 需付費 Paid |
-| `platforms` | `web` 網頁 Web、`mobile` 手機 App Mobile、`desktop` 電腦程式 Desktop、`terminal` 終端機 Terminal、`in-app` 其他 App 裡 In other apps |
+| `type` | `chat` 聊天助理 Chat、`assistant` 個人助理 Assistant、`coding` 程式開發 Coding、`work` 辦公助手 Work、`research` 搜尋研究 Research、`creative` 影像創作 Creative |
+| `pricing` | `free` 提供免費版 Free plan（有免費版就算，即使也有付費方案）、`paid` 付費 Paid |
+| `platforms` | `web` 網頁版 Web、`mobile` 手機 App Mobile、`desktop` 電腦版 Desktop、`terminal` 終端機 Terminal、`in-app` 內建於其他 App Built into other apps |
 
-## AI 術語 `data/terms/latest.json`
+## 名詞解釋 `data/terms/latest.json`
 
 ```json
 {
@@ -187,7 +187,7 @@
 ```
 
 - `name` 只有一個字串，格式「英文（中文）」，中英文版都顯示它；`what`、`who`、`example` 才有中英文。
-- `is_new` 為 `true` 的術語是這週剛加入的，首頁「本週術語」顯示它；沒有就不顯示那一塊。
+- `is_new` 為 `true` 的術語是這週剛加入的，首頁「本週新名詞」顯示它；沒有就不顯示那一塊。
 
 ## 清單（`config/*.yaml`）
 
@@ -202,7 +202,7 @@ sources:
     rss: https://openai.com/news/rss.xml
     # format: html   # 沒有 RSS 時，rss 填新聞列表網頁，程式改讀網頁；讀不到就跳過並記錄
 
-# config/tools.yaml（各家 AI 清單）
+# config/tools.yaml（公司與產品清單）
 companies:
   - id: anthropic
     brand: Claude
@@ -213,7 +213,7 @@ companies:
         name: Claude Code
         type: coding                       # 產品類型
         pricing: paid                      # free / paid
-        platforms: [terminal, desktop]     # 在哪裡用
+        platforms: [terminal, desktop]     # 支援平台
         url: https://claude.com/product/claude-code   # 官網連結，必填，只填官方網址
         compare: true                      # 放進同類比較（每種類型 2–4 個主流產品）
 

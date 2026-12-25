@@ -2,28 +2,29 @@ const BOARD_ORDER = ["chat", "agents", "coding", "images", "video"];
 
 const TOOLS_COPY = {
   zh: {
-    viewTabsAria: "各家 AI 檢視方式",
+    viewTabsAria: "檢視方式",
     filterAria: "產品類型篩選",
     allTypes: "全部",
     overview: "模型與產品",
     models: "模型",
     apps: "產品",
     compare: "比較",
-    newThisWeek: "本週新加入",
-    noModels: "目前還沒有上榜模型。",
+    newThisWeek: "本週新增",
+    officialSite: "官方網站",
+    noModels: "目前沒有上榜的模型。",
     noAppTypeItems: "目前沒有這個類型的產品。",
     modelsListAria: "各家公司模型列表",
     appsListAria: "各家公司產品列表",
     compareRows: {
       company: "公司",
       pricing: "價格",
-      platforms: "在哪裡用",
-      bestFor: "最適合誰",
-      highlight: "一個特色",
+      platforms: "支援平台",
+      bestFor: "適合對象",
+      highlight: "主要特色",
     },
   },
   en: {
-    viewTabsAria: "AI Makers views",
+    viewTabsAria: "Views",
     filterAria: "Filter by app type",
     allTypes: "All",
     overview: "Models & Apps",
@@ -31,6 +32,7 @@ const TOOLS_COPY = {
     apps: "Apps",
     compare: "Compare",
     newThisWeek: "New this week",
+    officialSite: "Official site",
     noModels: "No ranked models yet.",
     noAppTypeItems: "No apps in this type yet.",
     modelsListAria: "Models by company",
@@ -38,7 +40,7 @@ const TOOLS_COPY = {
     compareRows: {
       company: "Company",
       pricing: "Pricing",
-      platforms: "Where to use",
+      platforms: "Platforms",
       bestFor: "Best for",
       highlight: "Highlight",
     },
@@ -77,7 +79,18 @@ export async function render(container, ctx) {
     formatTaipeiDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
+  const { sanitizeHttpUrl, spaced } = ctx.i18n;
+  const { logoSvg, appLogoKey, organizationInfo } = ctx.brand;
   const copy = TOOLS_COPY[lang];
+  const companyHead = (c) =>
+    `<h3 class="maker-group-title">${logoSvg(organizationInfo(c.id).logo, c.brand)}<span>${esc(companyTitle(c, lang))}</span></h3>`;
+  // 只有資料裡有官方網址的產品才顯示；開新分頁
+  const siteLink = (app) => {
+    const url = sanitizeHttpUrl(app?.url);
+    return url && url.startsWith("https://")
+      ? `<a class="site-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.officialSite)}<span class="sr-only"> ${esc(app.name)}</span></a>`
+      : "";
+  };
   const pageTitle = t(SHELL_I18N.nav.tools, lang);
 
   const tools = await ctx.fetchData("tools");
@@ -113,11 +126,16 @@ export async function render(container, ctx) {
   let activeMobTab = savedState.mobTab;
   let activeAppType = savedState.appType;
 
-  // 頁首日期用各家 AI 自己的更新時間（台灣日期），不用模型排行的週次
+  // 沒有任何產品的類型不列在篩選裡
+  const usedTypes = APP_TYPES.filter((type) =>
+    companies.some((c) => Array.isArray(c.apps) && c.apps.some((a) => a?.type === type.id))
+  );
+  if (!usedTypes.some((type) => type.id === activeAppType)) activeAppType = "all";
+
+  // 頁首日期用這一頁自己的更新時間（台灣日期），不用模型排行的週次
   const updatedText = formatTaipeiDate(tools?.generated_at, lang);
   const weekHtml = updatedText ? `<span class="page-date">${esc(updatedText)}</span>` : "";
 
-  const dot = lang === "zh" ? "・" : "·";
 
   const renderModelsColumnHtml = () => {
     const modelCompanies = companies.filter(
@@ -133,7 +151,7 @@ export async function render(container, ctx) {
         const models = c.models.slice(0, 5);
         return `
           <div class="maker-group" id="maker-models-${esc(c.id)}">
-            <h3 class="maker-group-title">${esc(companyTitle(c, lang))}</h3>
+            ${companyHead(c)}
             ${models
               .map((m) => {
                 const sorted = sortRanks(m?.ranks);
@@ -144,7 +162,7 @@ export async function render(container, ctx) {
                       <span>${esc(m?.name)}</span>
                       ${ranksText ? `<span class="maker-ranks">${esc(ranksText)}</span>` : ""}
                     </div>
-                    <p class="maker-desc">${esc(t(m?.blurb, lang))}</p>
+                    <p class="maker-desc">${esc(spaced(t(m?.blurb, lang)))}</p>
                   </div>
                 `;
               })
@@ -174,22 +192,24 @@ export async function render(container, ctx) {
     return appCompanies
       .map(({ company: c, apps }) => `
         <div class="maker-group" id="maker-apps-${esc(c.id)}">
-          <h3 class="maker-group-title">${esc(companyTitle(c, lang))}</h3>
+          ${companyHead(c)}
           ${apps
             .map((a) => {
               const platText = platformsText(a?.platforms, lang);
               return `
-                <div class="maker-entry">
+                <div class="maker-entry maker-app">
                   <div class="maker-entry-head">
+                    ${logoSvg(appLogoKey(a?.id, c.id), a?.name)}
                     <span>${esc(a?.name)}</span>
                     ${a?.is_new === true ? `<span class="new-mark">${esc(copy.newThisWeek)}</span>` : ""}
                   </div>
                   <div class="app-meta">
                     <span class="app-type-tag">${esc(appTypeName(a?.type, lang))}</span>
                     <span>${esc(pricingName(a?.pricing, lang))}</span>
-                    ${platText ? `<span class="app-meta-dot" aria-hidden="true">${esc(dot)}</span><span>${esc(platText)}</span>` : ""}
+                    ${platText ? `<span>${esc(platText)}</span>` : ""}
                   </div>
-                  <p class="maker-desc">${esc(t(a?.blurb, lang))}</p>
+                  <p class="maker-desc">${esc(spaced(t(a?.blurb, lang)))}</p>
+                  ${siteLink(a)}
                 </div>
               `;
             })
@@ -231,7 +251,7 @@ export async function render(container, ctx) {
                     <thead>
                       <tr>
                         <th scope="col"></th>
-                        ${items.map(({ app }) => `<th scope="col">${esc(app.name)}</th>`).join("")}
+                        ${items.map(({ app, company }) => `<th scope="col">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span>${esc(app.name)}</span></th>`).join("")}
                       </tr>
                     </thead>
                     <tbody>
@@ -255,16 +275,21 @@ export async function render(container, ctx) {
                         <th scope="row">${esc(rows.highlight)}</th>
                         ${items.map(({ app }) => `<td>${esc(t(app.compare.highlight, lang))}</td>`).join("")}
                       </tr>
+                      ${
+                        items.some(({ app }) => siteLink(app))
+                          ? `<tr><th scope="row">${esc(copy.officialSite)}</th>${items.map(({ app }) => `<td>${siteLink(app)}</td>`).join("")}</tr>`
+                          : ""
+                      }
                     </tbody>
                   </table>
                 </div>
 
-                <div class="compare-cards" tabindex="0" role="region" aria-label="${esc(type[lang])}">
+                <div class="compare-cards" data-keep-scroll="compare-${esc(type.id)}" tabindex="0" role="region" aria-label="${esc(type[lang])}">
                   ${items
                     .map(
                       ({ company, app }) => `
                         <article class="compare-card">
-                          <h3 class="compare-card-title">${esc(app.name)}</h3>
+                          <h3 class="compare-card-title">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span>${esc(app.name)}</span></h3>
                           <div class="compare-card-row">
                             <span class="compare-card-k">${esc(rows.company)}</span>
                             <span class="compare-card-v">${esc(company.company)}</span>
@@ -285,6 +310,7 @@ export async function render(container, ctx) {
                             <span class="compare-card-k">${esc(rows.highlight)}</span>
                             <span class="compare-card-v">${esc(t(app.compare.highlight, lang))}</span>
                           </div>
+                          ${siteLink(app)}
                         </article>
                       `
                     )
@@ -301,7 +327,7 @@ export async function render(container, ctx) {
   const renderOverviewHtml = () => {
     const filterButtonsHtml = [
       `<button type="button" class="filter-btn${activeAppType === "all" ? " active" : ""}" role="tab" aria-selected="${activeAppType === "all" ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="all">${esc(copy.allTypes)}</button>`,
-      ...APP_TYPES.map((a) => {
+      ...usedTypes.map((a) => {
         const isActive = activeAppType === a.id;
         return `<button type="button" class="filter-btn${isActive ? " active" : ""}" role="tab" aria-selected="${isActive ? "true" : "false"}" aria-controls="makers-apps-scroll" data-app-type="${esc(a.id)}">${esc(a[lang])}</button>`;
       }),
@@ -322,7 +348,7 @@ export async function render(container, ctx) {
           <div class="makers-col-head">
             <h2 class="makers-col-title">${esc(copy.apps)}</h2>
           </div>
-          <div class="filter-bar makers-col-filter" role="tablist" aria-label="${esc(copy.filterAria)}">
+          <div class="filter-bar makers-col-filter" data-keep-scroll="app-types" role="tablist" aria-label="${esc(copy.filterAria)}">
             ${filterButtonsHtml}
           </div>
           <div class="makers-col-scroll" data-keep-scroll="apps" id="makers-apps-scroll" tabindex="0" role="region" aria-label="${esc(copy.appsListAria)}">

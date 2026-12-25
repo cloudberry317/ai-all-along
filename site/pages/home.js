@@ -1,274 +1,219 @@
+import { focusCardHtml } from "./focus-card.js";
+
 const HOME_COPY = {
   zh: {
+    morePicks: "其他精選",
+    allPicks: (n) => `全部 ${n} 則`,
+    chatTop5: "聊天模型排行",
+    allBoards: "完整排行",
+    scoreNote: "分數來自大量真人投票，越高代表越多人認為回答較佳。箭頭是和上週相比的名次變化。",
+    points: (n) => `${n} 分`,
     highlights: "本週焦點",
-    dailyPicks: "每日精選",
-    chatTop5: "聊天排行前 5 名",
-    newAppsWeek: "本週新產品",
-    newTermsWeek: "本週術語",
-    viewAllPicks: (n) => `看全部 ${n} 則`,
-    viewAllRankings: (n) => `看 ${n} 張排行`,
-    viewAllMakers: "看各家 AI",
-    viewAllTerms: "看全部術語",
-    newOnBoard: "新上榜",
+    newApps: "本週新產品",
+    allMakers: "所有公司與產品",
+    newTerms: "本週新名詞",
+    allTerms: "所有名詞",
   },
   en: {
+    morePicks: "More picks",
+    allPicks: (n) => (n === 1 ? "1 pick" : `All ${n} picks`),
+    chatTop5: "Top chat models",
+    allBoards: "Full rankings",
+    scoreNote: "Scores come from large-scale human votes; higher is better. Arrows show the change in rank since last week.",
+    points: (n) => `${n} pts`,
     highlights: "Highlights",
-    dailyPicks: "Daily Picks",
-    chatTop5: "Chat Top 5",
-    newAppsWeek: "New Apps This Week",
-    newTermsWeek: "New Terms This Week",
-    viewAllPicks: (n) => (n === 1 ? "All 1 pick" : `All ${n} picks`),
-    viewAllRankings: (n) => (n === 1 ? "All 1 board" : `All ${n} boards`),
-    viewAllMakers: "All AI Makers",
-    viewAllTerms: "All terms",
-    newOnBoard: "New",
+    newApps: "New apps this week",
+    allMakers: "All companies and apps",
+    newTerms: "New terms this week",
+    allTerms: "All terms",
   },
 };
 
-function formatDelta(model, newLabel) {
-  if (model?.previous_rank === null || model?.previous_rank === undefined) {
-    return { cls: "new", text: newLabel };
-  }
-  const diff = Number(model.previous_rank) - Number(model.rank);
-  if (!Number.isFinite(diff)) return { cls: "same", text: "—" };
-  if (diff > 0) return { cls: "up", text: `+${diff}` };
-  if (diff < 0) return { cls: "down", text: `${diff}` };
-  return { cls: "same", text: "—" };
-}
+const MORE_PICKS = 6;
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const {
-    SHELL_I18N,
-    TEASER_ICON_SVG,
-    t,
-    formatDate,
-    formatWeek,
-    sanitizeHttpUrl,
-    catName,
-    sourceName,
-    companyTitle,
-  } = ctx.i18n;
-  const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
+  const { SHELL_I18N, t, spaced, phraseHtml, formatCoverDate, formatWeek, sanitizeHttpUrl, catName, sourceName, companyTitle, splitModelName, rankDelta } =
+    ctx.i18n;
+  const { coverArt, coverColors, coverStyle, newsThumb, logoSvg, organizationInfo, organizationLabel, organizationColors, appLogoKey } = ctx.brand;
+  const esc = ctx.escapeHtml;
+  const text = (value) => esc(spaced(t(value, lang)));
+  const title = (value) => phraseHtml(t(value, lang), lang);
   const copy = HOME_COPY[lang];
-  const pageTitle = t(SHELL_I18N.nav.home, lang);
 
-  const [brief, highlights, ranking, tools, terms] = await Promise.all([
-    ctx.fetchData("brief"),
-    ctx.fetchData("highlights"),
-    ctx.fetchData("ranking"),
-    ctx.fetchData("tools"),
-    ctx.fetchData("terms"),
-  ]);
+  const [brief, highlights, ranking, tools, terms] = await Promise.all(
+    ["brief", "highlights", "ranking", "tools", "terms"].map((kind) => ctx.fetchData(kind))
+  );
   if (ctx.isStale()) return;
 
-  const highlightItems = Array.isArray(highlights?.items) ? highlights.items : [];
-  const briefItems = Array.isArray(brief?.items) ? brief.items : [];
-  const top3 = briefItems.slice(0, 3);
-  const briefIds = new Set(briefItems.map((item) => item?.id).filter(Boolean));
+  const list = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
+  const picks = list(brief?.items);
+  const pickIds = new Set(picks.map((item) => item.id));
+  // 頭條已經在封面上，本週焦點不重複放
+  const focus = list(highlights?.items).filter((item) => item.id !== picks[0]?.id);
+  const chatBoard = list(ranking?.boards).find((b) => b.id === "chat");
+  const topModels = list(chatBoard?.models).slice(0, 5);
+  const newApps = list(tools?.companies).flatMap((company) =>
+    list(company.apps).filter((app) => app.is_new === true).map((app) => ({ app, company }))
+  );
+  const newTerms = list(terms?.terms).filter((term) => term.is_new === true);
 
-  const boards = Array.isArray(ranking?.boards) ? ranking.boards : [];
-  const chatBoard = boards.find((b) => b && b.id === "chat");
-  const chatTop5 = Array.isArray(chatBoard?.models) ? chatBoard.models.slice(0, 5) : [];
-
-  const newApps = [];
-  if (Array.isArray(tools?.companies)) {
-    for (const company of tools.companies) {
-      if (!company || !Array.isArray(company.apps)) continue;
-      for (const app of company.apps) {
-        if (app && app.is_new === true) {
-          newApps.push({ app, company });
-        }
-      }
-    }
-  }
-
-  const newTerms = Array.isArray(terms?.terms)
-    ? terms.terms.filter((term) => term && term.is_new === true)
-    : [];
-
-  const hasContent =
-    highlightItems.length > 0 ||
-    top3.length > 0 ||
-    chatTop5.length > 0 ||
-    newApps.length > 0 ||
-    newTerms.length > 0;
-
-  if (!hasContent) {
-    ctx.renderComingSoon(container, pageTitle);
+  if (picks.length + focus.length + topModels.length + newApps.length + newTerms.length === 0) {
+    ctx.renderComingSoon(container, t(SHELL_I18N.nav.home, lang));
     return;
   }
 
-  const pageDateRaw = brief?.date ? formatDate(brief.date, lang) : formatWeek(highlights?.week, lang);
-  const pageDateHtml = pageDateRaw
-    ? `<span class="page-date">${esc(pageDateRaw)}</span>`
+  const newsMeta = (item) =>
+    `<span class="cat-label">${esc(catName(item.category, lang))}</span>${esc(sourceName(item.source))}`;
+
+  const lead = picks[0];
+  const leadTitle = lead ? t(lead.title, lang) : "";
+  // 太長的標題縮小一級，手機封面才放得下（英文字母約是中文字的一半寬）
+  const isLong = leadTitle.length > (lang === "zh" ? 30 : 58);
+  const coverHtml = lead
+    ? `
+      <section class="cover bleed" style="${coverStyle(lead)}" data-bg="${coverColors(lead).bg}" data-ink="${coverColors(lead).ink}">
+        ${coverArt(lead)}
+        <a class="cover-story" href="#/brief/${encodeURIComponent(lead.id || "")}">
+          <span class="cover-meta">${esc(formatCoverDate(brief.date, lang))}</span>
+          <h1 class="cover-title${isLong ? " is-long" : ""}">${title(lead.title)}</h1>
+          <p class="cover-teaser">${text(lead.teaser)}</p>
+          <span class="cover-source">${esc(catName(lead.category, lang))}<span>${esc(sourceName(lead.source))}</span></span>
+        </a>
+      </section>`
+    : `<div class="page-head"><h1 class="page-title">${esc(t(SHELL_I18N.nav.home, lang))}</h1></div>`;
+
+  const others = picks.slice(1, 1 + MORE_PICKS);
+  const othersHtml = others.length
+    ? `
+      <section class="home-sec">
+        <div class="sec-head">
+          <h2 class="sec-title">${esc(copy.morePicks)}</h2>
+          <a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>
+        </div>
+        <div class="pick-grid">
+          ${others
+            .map(
+              (item) => `
+                <a class="news-row" href="#/brief/${encodeURIComponent(item.id || "")}">
+                  ${newsThumb(item)}
+                  <span class="news-text">
+                    <h3 class="news-headline">${title(item.title)}</h3>
+                    <span class="news-meta">${newsMeta(item)}</span>
+                  </span>
+                </a>`
+            )
+            .join("")}
+        </div>
+      </section>`
     : "";
 
-  const highlightsHtml =
-    highlightItems.length > 0
-      ? `
-        <section class="highlights-block">
-          <div class="sec-head">
-            <h2 class="sec-title">${esc(copy.highlights)}</h2>
-            ${highlights?.week ? `<span class="sec-meta">${esc(formatWeek(highlights.week, lang))}</span>` : ""}
-          </div>
-          <div class="highlights-list">
-            ${highlightItems
-              .map((item) => {
-                const inner = `
-                    <h3 class="hl-title">${esc(t(item?.title, lang))}</h3>
-                    <p class="teaser">${TEASER_ICON_SVG}<span>${esc(t(item?.teaser, lang))}</span></p>`;
-                // 今天的每日精選有這則就連到那一則；前幾天的條目直接開原文
-                if (briefIds.has(item?.id)) {
-                  return `<a class="highlight-item" href="#/brief/${encodeURIComponent(item.id)}">${inner}</a>`;
-                }
-                const safeUrl = sanitizeHttpUrl(item?.url);
-                return safeUrl
-                  ? `<a class="highlight-item" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-                  : `<div class="highlight-item">${inner}</div>`;
-              })
-              .join("")}
-          </div>
-        </section>
-      `
-      : "";
-
-  const dailyPicksHtml =
-    top3.length > 0
-      ? `
-        <section>
-          <div class="sec-head">
-            <h2 class="sec-title">${esc(copy.dailyPicks)}</h2>
-            <a class="sec-action" href="#/brief">${esc(copy.viewAllPicks(briefItems.length))}</a>
-          </div>
-          <div>
-            ${top3
-              .map(
-                (item) => `
-                  <a class="news-item clickable" href="#/brief/${encodeURIComponent(item.id || "")}">
-                    <div class="news-meta">
-                      <span class="cat-label">${esc(catName(item?.category, lang))}</span>
-                      <span class="news-source">${esc(sourceName(item?.source))}</span>
-                    </div>
-                    <h3 class="news-headline">${esc(t(item?.title, lang))}</h3>
-                    <p class="teaser">${TEASER_ICON_SVG}<span>${esc(t(item?.teaser, lang))}</span></p>
-                  </a>
-                `
-              )
-              .join("")}
-          </div>
-        </section>
-      `
-      : "";
-
-  const boardCount = boards.length;
-  const chatTop5Html =
-    chatTop5.length > 0
-      ? `
-        <section>
+  const rankingHtml = topModels.length
+    ? `
+      <section class="home-rank bleed">
+        <div>
           <div class="sec-head">
             <h2 class="sec-title">${esc(copy.chatTop5)}</h2>
-            <a class="sec-action" href="#/ranking">${esc(copy.viewAllRankings(boardCount))}</a>
+            <a class="sec-action" href="#/ranking">${esc(copy.allBoards)}</a>
           </div>
-          <div class="rank-list">
-            ${chatTop5
+          <p class="rank-explain">${esc(copy.scoreNote)}</p>
+          <ol class="top-models">
+            ${topModels
               .map((m) => {
-                const dl = formatDelta(m, copy.newOnBoard);
+                const org = organizationInfo(m.organization);
+                const { base } = splitModelName(m.name);
+                const delta = rankDelta(m, lang);
+                const colors = m === topModels[0] ? organizationColors(m.organization) : null;
+                const first = colors ? ` style="background:${colors.bg};color:${colors.ink}"` : "";
                 return `
-                  <a class="rank-row clickable" href="#/ranking">
-                    <div class="r-num">${esc(m?.rank)}</div>
-                    <div>
-                      <div class="r-model">${esc(m?.name)}</div>
-                      <div class="r-comp">${esc(m?.organization)}</div>
-                    </div>
-                    <div class="r-score">${esc(m?.rating)}</div>
-                    <div class="r-delta ${esc(dl.cls)}">${esc(dl.text)}</div>
-                  </a>
-                `;
+                  <li class="top-model"${first}>
+                    <span class="r-num">${esc(m.rank)}</span>
+                    <span class="logo-tile">${logoSvg(org.logo, org.name)}</span>
+                    <h3>${esc(base)}</h3>
+                    <span class="top-model-org">${esc(organizationLabel(m.organization, lang))} <span class="r-delta ${delta.cls}">${delta.html}</span></span>
+                    <span class="r-score">${m.rating == null ? "" : esc(copy.points(m.rating))}</span>
+                  </li>`;
               })
               .join("")}
-          </div>
-        </section>
-      `
-      : "";
-
-  const splitHtml =
-    dailyPicksHtml || chatTop5Html
-      ? `
-        <div class="home-split${dailyPicksHtml && chatTop5Html ? "" : " single-col"}">
-          ${dailyPicksHtml}
-          ${chatTop5Html}
+          </ol>
         </div>
-      `
-      : "";
+      </section>`
+    : "";
 
-  let newSectionHtml = "";
-  if (newApps.length > 0 || newTerms.length > 0) {
-    const single = newApps.length === 0 || newTerms.length === 0 ? " single-col" : "";
-    const leadClass = !highlightsHtml && !splitHtml ? " no-top-rule" : "";
-    newSectionHtml = `<section class="home-new-row${single}${leadClass}">`;
-
-    if (newApps.length > 0) {
-      newSectionHtml += `
-        <div>
-          <div class="sec-head">
-            <h2 class="sec-title">${esc(copy.newAppsWeek)}</h2>
-            <a class="sec-action" href="#/tools">${esc(copy.viewAllMakers)}</a>
-          </div>
-          <div>
-            ${newApps
-              .map(
-                ({ app, company }) => `
-                  <a class="mini-item" href="#/tools">
-                    <div class="mini-head">
-                      <span class="mini-title">${esc(app?.name)}</span>
-                      <span class="mini-sub">${esc(companyTitle(company, lang))}</span>
-                    </div>
-                    <p class="mini-desc">${esc(t(app?.blurb, lang))}</p>
-                  </a>
-                `
-              )
-              .join("")}
-          </div>
+  const focusHtml = focus.length
+    ? `
+      <section class="home-sec">
+        <div class="sec-head">
+          <h2 class="sec-title">${esc(copy.highlights)}</h2>
+          ${highlights?.week ? `<span class="sec-meta">${esc(formatWeek(highlights.week, lang))}</span>` : ""}
         </div>
-      `;
-    }
-
-    if (newTerms.length > 0) {
-      newSectionHtml += `
-        <div>
-          <div class="sec-head">
-            <h2 class="sec-title">${esc(copy.newTermsWeek)}</h2>
-            <a class="sec-action" href="#/terms">${esc(copy.viewAllTerms)}</a>
-          </div>
-          <div>
-            ${newTerms
-              .map(
-                (term) => `
-                  <a class="mini-item" href="#/terms/${encodeURIComponent(term?.id || "")}">
-                    <div class="mini-head">
-                      <span class="mini-title">${esc(term?.name)}</span>
-                    </div>
-                    <p class="mini-desc">${esc(t(term?.what, lang))}</p>
-                  </a>
-                `
-              )
-              .join("")}
-          </div>
+        <div class="mini-covers" data-keep-scroll="home-focus">
+          ${focus
+            .map((item) => {
+              const inner = focusCardHtml(item, ctx, lang);
+              // 今天的每日精選有這則就連到那一則；前幾天的條目直接開原文
+              if (pickIds.has(item.id)) {
+                return `<a class="mini-cover" href="#/brief/${encodeURIComponent(item.id)}">${inner}</a>`;
+              }
+              const url = sanitizeHttpUrl(item.url);
+              return url
+                ? `<a class="mini-cover" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                : `<div class="mini-cover">${inner}</div>`;
+            })
+            .join("")}
         </div>
-      `;
-    }
+      </section>`
+    : "";
 
-    newSectionHtml += `</section>`;
-  }
+  const newAppsHtml = newApps.length
+    ? `
+      <div>
+        <div class="sec-head">
+          <h2 class="sec-title">${esc(copy.newApps)}</h2>
+          <a class="sec-action" href="#/tools">${esc(copy.allMakers)}</a>
+        </div>
+        ${newApps
+          .map(
+            ({ app, company }) => `
+              <a class="new-item" href="#/tools/apps">
+                ${logoSvg(appLogoKey(app.id, company.id), app.name)}
+                <span>
+                  <strong>${esc(app.name)}</strong>
+                  <span class="new-item-sub">${esc(companyTitle(company, lang))}</span>
+                  <span class="new-item-desc">${text(app.blurb)}</span>
+                </span>
+              </a>`
+          )
+          .join("")}
+      </div>`
+    : "";
+
+  const newTermsHtml = newTerms.length
+    ? `
+      <div>
+        <div class="sec-head">
+          <h2 class="sec-title">${esc(copy.newTerms)}</h2>
+          <a class="sec-action" href="#/terms">${esc(copy.allTerms)}</a>
+        </div>
+        ${newTerms
+          .map(
+            (term) => `
+              <a class="new-item" href="#/terms/${encodeURIComponent(term.id || "")}">
+                <span>
+                  <strong>${esc(term.name)}</strong>
+                  <span class="new-item-desc">${text(term.what)}</span>
+                </span>
+              </a>`
+          )
+          .join("")}
+      </div>`
+    : "";
 
   return `
-    <div class="page-head">
-      <h1 class="page-title">${esc(pageTitle)}</h1>
-      ${pageDateHtml}
-    </div>
-    ${highlightsHtml}
-    ${splitHtml}
-    ${newSectionHtml}
+    ${coverHtml}
+    ${othersHtml}
+    ${rankingHtml}
+    ${focusHtml}
+    ${newAppsHtml || newTermsHtml ? `<section class="home-sec home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
   `;
 }

@@ -5,16 +5,12 @@
 
 export const SHELL_I18N = {
   siteName: "AI All Along",
-  tagline: {
-    zh: "自動更新 AI 最新開發資訊",
-    en: "AI developments, updated automatically",
-  },
   nav: {
     home: { zh: "首頁", en: "Home" },
     brief: { zh: "每日精選", en: "Daily Picks" },
     ranking: { zh: "模型排行", en: "Rankings" },
-    tools: { zh: "各家 AI", en: "AI Makers" },
-    terms: { zh: "AI 術語", en: "AI Terms" },
+    tools: { zh: "公司與產品", en: "Companies" },
+    terms: { zh: "名詞解釋", en: "Glossary" },
     about: { zh: "關於", en: "About" },
   },
   navAria: {
@@ -33,6 +29,12 @@ export const SHELL_I18N = {
   comingSoon: {
     zh: "準備中",
     en: "Coming soon",
+  },
+  footer: {
+    logos: {
+      zh: "各公司圖示與商標為各該公司所有，僅用於標示新聞、模型與產品的來源。",
+      en: "Logos and trademarks belong to their owners and only identify the company behind each story, model or app.",
+    },
   },
   loadFailed: {
     zh: "讀不到內容。請確認網路後按「更新」。",
@@ -62,31 +64,31 @@ export const CATEGORIES = [
 export const APP_TYPES = [
   { id: "chat", zh: "聊天助理", en: "Chat" },
   { id: "assistant", zh: "個人助理", en: "Assistant" },
-  { id: "coding", zh: "寫程式", en: "Coding" },
+  { id: "coding", zh: "程式開發", en: "Coding" },
   { id: "work", zh: "辦公助手", en: "Work" },
   { id: "research", zh: "搜尋研究", en: "Research" },
-  { id: "creative", zh: "畫圖影片", en: "Creative" },
+  { id: "creative", zh: "影像創作", en: "Creative" },
 ];
 
 export const PRICING_LABELS = {
-  free: { zh: "可免費用", en: "Free" },
-  paid: { zh: "需付費", en: "Paid" },
+  free: { zh: "提供免費版", en: "Free plan" },
+  paid: { zh: "付費", en: "Paid" },
 };
 
 export const PLATFORM_LABELS = {
-  web: { zh: "網頁", en: "Web" },
+  web: { zh: "網頁版", en: "Web" },
   mobile: { zh: "手機 App", en: "Mobile" },
-  desktop: { zh: "電腦程式", en: "Desktop" },
+  desktop: { zh: "電腦版", en: "Desktop" },
   terminal: { zh: "終端機", en: "Terminal" },
-  "in-app": { zh: "其他 App 裡", en: "In other apps" },
+  "in-app": { zh: "內建於其他 App", en: "Built into other apps" },
 };
 
 export const BOARD_NAMES = {
   chat: { zh: "聊天", en: "Chat" },
   agents: { zh: "AI 代理", en: "Agents" },
-  coding: { zh: "做網頁", en: "Web Apps" },
-  images: { zh: "畫圖", en: "Images" },
-  video: { zh: "影片", en: "Video" },
+  coding: { zh: "網頁製作", en: "Web Apps" },
+  images: { zh: "圖像生成", en: "Images" },
+  video: { zh: "影片生成", en: "Video" },
 };
 
 export const SOURCE_NAMES = {
@@ -109,8 +111,6 @@ export const ARENA_SOURCE = {
   },
 };
 
-export const TEASER_ICON_SVG = `<svg class="teaser-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75L9.55 6.45L14.25 8L9.55 9.55L8 14.25L6.45 9.55L1.75 8L6.45 6.45L8 1.75Z"/></svg>`;
-
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function t(value, lang = "zh") {
@@ -130,6 +130,73 @@ export function formatDate(isoDate, lang = "zh") {
   if (m < 1 || m > 12 || d < 1 || d > 31) return isoDate;
   if (lang === "zh") return `${y} 年 ${m} 月 ${d} 日`;
   return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+const WEEKDAYS = {
+  zh: ["日", "一", "二", "三", "四", "五", "六"],
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+};
+
+/** 封面用的日期：「12 月 25 日 星期五」/「Friday, Dec 25」。 */
+export function formatCoverDate(isoDate, lang = "zh") {
+  const m = typeof isoDate === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate) : null;
+  if (!m) return "";
+  const [y, mo, d] = m.slice(1).map(Number);
+  const weekday = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+  return lang === "zh"
+    ? `${mo} 月 ${d} 日 星期${WEEKDAYS.zh[weekday]}`
+    : `${WEEKDAYS.en[weekday]}, ${EN_MONTHS[mo - 1]} ${d}`;
+}
+
+/** 中文和英數字之間補一個空格（來源文字有時沒有），標題比較好讀。 */
+export function spaced(text) {
+  return String(text ?? "")
+    .replace(/([\u3400-\u9fff])([A-Za-z0-9])/g, "$1 $2")
+    .replace(/([A-Za-z0-9%])([\u3400-\u9fff])/g, "$1 $2");
+}
+
+/**
+ * 中文標題只在詞和詞之間換行（搭配 CSS word-break: keep-all），不會把「全雙工」拆成兩行。
+ * 回傳已跳脫的 HTML。瀏覽器不支援斷詞時照一般規則換行。
+ */
+export function phraseHtml(text, lang = "zh") {
+  const value = spaced(text);
+  // 「GPT-Live-1.2」這類帶數字的名稱不在連字號處斷行
+  const latin = (run) =>
+    escapeHtml(run).replace(/[A-Za-z0-9.]+(?:-[A-Za-z0-9.]+)+/g, (name) =>
+      /\d/.test(name) && name.length <= 16 ? `<span class="keep">${name}</span>` : name
+    );
+  if (lang !== "zh" || typeof Intl.Segmenter !== "function") return latin(value);
+  const words = new Intl.Segmenter("zh-Hant", { granularity: "word" });
+  // 斷詞器會拆開、但不該拆成兩行的詞
+  const keep = (html) => html.replace(/人工<wbr>智慧/g, "人工智慧").replace(/生成<wbr>式/g, "生成式");
+  return value.replace(/[\u3400-\u9fff]+|[^\u3400-\u9fff]+/g, (run) =>
+    /^[\u3400-\u9fff]/.test(run) ? keep([...words.segment(run)].map((w) => w.segment).join("<wbr>")) : latin(run)
+  );
+}
+
+/** 和上週比的名次變化。回傳 { cls, html }，箭頭另附文字給螢幕閱讀器。 */
+export function rankDelta(model, lang = "zh") {
+  const previous = model?.previous_rank;
+  if (previous === null || previous === undefined) {
+    return { cls: "new", html: lang === "zh" ? "新上榜" : "New" };
+  }
+  const diff = Number(previous) - Number(model.rank);
+  if (!Number.isFinite(diff) || diff === 0) {
+    return { cls: "same", html: lang === "zh" ? "持平" : "No change" };
+  }
+  const n = Math.abs(diff);
+  const spoken = lang === "zh" ? `${diff > 0 ? "上升" : "下降"} ${n} 名` : `${diff > 0 ? "Up" : "Down"} ${n}`;
+  return {
+    cls: diff > 0 ? "up" : "down",
+    html: `<span aria-hidden="true">${diff > 0 ? "▲" : "▼"}${n}</span><span class="sr-only">${spoken}</span>`,
+  };
+}
+
+/** 「GPT-6.3 Astra (Max)」→ 名稱「GPT-6.3 Astra」和設定「Max」。 */
+export function splitModelName(name) {
+  const m = /^(.*?)\s*\(([^()]+)\)$/.exec(String(name ?? ""));
+  return m ? { base: m[1], setting: m[2] } : { base: String(name ?? ""), setting: "" };
 }
 
 /** ISO 週「2026-W50」→「2026 年第 50 週」/「Week 50, 2026」；格式不對就原樣回傳。 */
