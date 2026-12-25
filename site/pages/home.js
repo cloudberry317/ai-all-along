@@ -1,4 +1,5 @@
 import { newsTileHtml } from "./news-tile.js";
+import { mountNewsSheet } from "./news-sheet.js";
 
 const HOME_COPY = {
   zh: {
@@ -31,7 +32,7 @@ const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「�
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, sanitizeHttpUrl, catName, splitModelName, thinkingLevel } =
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatMonthDay, sanitizeHttpUrl, catName, splitModelName, thinkingLevel } =
     ctx.i18n;
   const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -63,7 +64,7 @@ export async function render(container, ctx) {
   const lead = picks[0];
   const coverHtml = lead
     ? `
-      <a class="block cover" style="${coverStyle(lead)}" href="#/brief/${encodeURIComponent(lead.id || "")}">
+      <a class="block cover" data-story="${esc(lead.id)}" aria-haspopup="dialog" style="${coverStyle(lead)}" href="#/brief/${encodeURIComponent(lead.id || "")}">
         ${coverArt(lead)}
         <span class="cover-text">
           <h1 class="cover-title">${title(lead.title)}</h1>
@@ -124,10 +125,13 @@ export async function render(container, ctx) {
         <div class="tiles focus-tiles" data-keep-scroll="home-focus">
           ${focus
             .map((item) =>
-              // 今天的每日精選有這則就連到那一則；前幾天的條目直接開原文
-              pickIds.has(item.id)
-                ? newsTileHtml(item, ctx, lang, `#/brief/${encodeURIComponent(item.id)}`)
-                : newsTileHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true)
+              newsTileHtml(
+                item,
+                ctx,
+                lang,
+                pickIds.has(item.id) ? `#/brief/${encodeURIComponent(item.id)}` : sanitizeHttpUrl(item.url),
+                formatMonthDay(item.date, lang)
+              )
             )
             .join("")}
         </div>
@@ -179,7 +183,7 @@ export async function render(container, ctx) {
   );
 
   const dateText = formatCoverDate(brief?.date, lang);
-  return `
+  container.innerHTML = `
     <div class="home-date">${lead ? "" : `<h1 class="sr-only">${esc(t(SHELL_I18N.nav.home, lang))}</h1>`}${esc(dateText)}</div>
     <div class="bento">
       ${coverHtml}
@@ -189,4 +193,10 @@ export async function render(container, ctx) {
     ${focusHtml}
     ${newAppsHtml || newTermsHtml ? `<section class="home-sec home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
   `;
+
+  // 「下一則」的順序：今天的看完，接著是前幾天的本週焦點
+  mountNewsSheet(container, ctx, [
+    ...picks.map((item) => ({ ...item, date: brief.date })),
+    ...focus.filter((item) => !pickIds.has(item.id)),
+  ]);
 }

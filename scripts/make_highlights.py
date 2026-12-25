@@ -8,7 +8,7 @@
 - 一次 Gemini 呼叫（prompts/highlights.md）挑 3–5 則，照重要性排序。能挑的條目只有 1–2 則時
   不呼叫 Gemini，直接全部放進去。
 - 只能挑每日精選裡已有的條目：`id`、`date`、`category`、`url`、`source` 從原條目帶入，
-  標題和亮點句沿用原本的文字。
+  標題、亮點句和摘要沿用原本的文字。
 - 經內容審查（lib.review.review_items，kind="本週焦點"，原條目的摘要當對照）後才算數。
 - 一則都沒有時回傳 None（呼叫端不覆寫上一次的本週焦點）。
 - 週次用台灣時間的 ISO 週（和模型排行同一個算法），generated_at 用 UTC。
@@ -102,8 +102,15 @@ def make_highlights(items: list[dict], *, now: dt.datetime | None = None) -> dic
     return {
         "week": tw_week(now),
         "generated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "items": result.items[:MAX_ITEMS],
+        "items": [_with_summary(item, picked) for item in result.items[:MAX_ITEMS]],
     }
+
+
+def _with_summary(item: dict, picked: list[dict]) -> dict:
+    """帶上原條目的摘要，網站點開時顯示。每日精選那時已經審過，不用再審；舊條目沒有就不放。"""
+    summary = next(i.get("summary") for i in picked if i["id"] == item["id"])
+    ok = isinstance(summary, dict) and all(isinstance(summary.get(l), str) and summary[l].strip() for l in ("zh", "en"))
+    return {**item, "summary": {l: summary[l] for l in ("zh", "en")}} if ok else item
 
 
 def _pick(items: list[dict], week: str) -> list[dict]:
