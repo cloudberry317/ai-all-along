@@ -13,11 +13,6 @@
   gap: var(--gap);
 }
 
-.bento > .home-sec {
-  grid-column: 1 / -1;
-  grid-row: 2;
-}
-
 .bento:not(:has(.home-rank)) > .cover,
 .bento:not(:has(.cover)) > .home-rank {
   grid-column: 1 / -1;
@@ -77,8 +72,9 @@
   padding-top: 26px;
 }
 
-/* AI 代理排行 */
+/* AI 代理排行前五名：整塊都能點 */
 .home-rank {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 24px 24px 14px;
@@ -90,6 +86,22 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 8px;
+}
+
+.home-rank .sec-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+}
+
+.home-rank .sec-action:focus-visible {
+  outline: none;
+}
+
+.home-rank .sec-action:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
 }
 
 .top-models {
@@ -183,40 +195,64 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .bento > .home-sec {
-    grid-row: auto;
-  }
-
-  .home-rank {
-    margin-top: 12px;
-  }
 }
 
 @media (max-width: 760px) {
   .home-date {
-    padding: 8px 4px 10px;
+    padding: 4px 4px 8px;
     font-size: 14px;
   }
 
   .cover {
     gap: 14px;
-    min-height: 190px;
-    padding: 22px;
+    min-height: 0;
+    padding: 16px 20px;
   }
 
   .cover > .cover-art {
-    width: min(20vw, 84px);
+    width: 60px;
+  }
+
+  .cover-source {
+    margin-top: 6px;
   }
 
   .cover-title {
-    font-size: min(23px, 6.2vw);
+    font-size: min(21px, 5.8vw);
   }
 
   .home-sec {
     padding-top: 24px;
   }
 
+  /* 排緊一點，一打開就看得到前五名 */
   .home-rank {
-    padding: 20px 20px 10px;
+    padding: 12px 18px 8px;
+  }
+
+  .home-rank-head {
+    margin-bottom: 0;
+  }
+
+  .home-rank .block-title {
+    font-size: 17px;
+  }
+
+  .top-model {
+    grid-template-columns: 16px 24px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 5px 0;
+  }
+
+  .top-model .r-num {
+    font-size: 16px;
+  }
+
+  .top-model-name {
+    font-size: 15px;
+  }
+
+  .top-model > .logo {
+    font-size: 23px;
   }
 }
