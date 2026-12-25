@@ -686,12 +686,11 @@ details[open] > summary .chevron {
 .r-delta.down { color: var(--down); }
 .r-delta.same { color: var(--ink-muted); font-weight: 400; }
 .r-delta.new { color: var(--ink); }
-.new-mark { color: var(--accent); }
-
 /* 「GPT-Live-1.2」這類名稱不在連字號處斷行 */
 .keep { white-space: nowrap; }
 
 .new-mark {
+  color: var(--accent);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;

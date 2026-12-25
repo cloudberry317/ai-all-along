@@ -46,9 +46,8 @@
 
 .term-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 10px;
+  gap: 8px;
 }
 
 .term-name {

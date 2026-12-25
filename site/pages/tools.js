@@ -9,7 +9,7 @@ const TOOLS_COPY = {
     models: "模型",
     apps: "產品",
     compare: "比較",
-    newThisWeek: "本週新增",
+    newMark: "新",
     officialSite: "官方網站",
     appType: "類型",
     recentUpdates: "最近更新",
@@ -38,7 +38,7 @@ const TOOLS_COPY = {
     models: "Models",
     apps: "Apps",
     compare: "Compare",
-    newThisWeek: "New this week",
+    newMark: "New",
     officialSite: "Official site",
     appType: "Type",
     recentUpdates: "Recent updates",
@@ -303,7 +303,7 @@ export async function render(container, ctx) {
             ${logoSvg(appLogoKey(a.id, c.id), a.name)}
             <span class="app-tile-name">${esc(a.name)}</span>
             <span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span>
-            ${a.is_new === true ? `<span class="new-mark">${esc(copy.newThisWeek)}</span>` : ""}
+            ${a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : ""}
           </button>`
       )
       .join("")}</div>`;
