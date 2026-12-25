@@ -305,7 +305,7 @@
           ],
           "url": "https://antigravity.google/",
           "blurb": {
-            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理人同時幫你做事。",
+            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
             "en": "Google's AI coding tool where several AI agents can work for you at once."
           },
           "is_new": false,
@@ -315,7 +315,7 @@
               "en": "Developers who direct several AIs at once"
             },
             "highlight": {
-              "zh": "一個畫面管理多個 AI 代理人",
+              "zh": "一個畫面管理多個 AI 代理",
               "en": "Manages several AI agents in one place"
             }
           },
@@ -525,7 +525,7 @@
           ],
           "url": "https://openai.com/codex/",
           "blurb": {
-            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理人完成。",
+            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理完成。",
             "en": "OpenAI's AI coding tool that hands coding tasks to an AI agent."
           },
           "is_new": false,

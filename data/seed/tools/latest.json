@@ -19,18 +19,18 @@
           ],
           "url": "https://claude.ai/",
           "blurb": {
-            "zh": "Anthropic 的 AI 助理，擅長長文寫作與分析，並支援跨軟體語音輸入與即時口譯。",
-            "en": "Anthropic's AI assistant, great at writing and analysis, now with cross-app voice dictation and live translation."
+            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。",
+            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis."
           },
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "需要處理長篇文件或用語音快速寫作的人",
-              "en": "People working with long documents or writing via voice dictation"
+              "zh": "需要閱讀或撰寫長篇文件的人",
+              "en": "People who read or write long documents"
             },
             "highlight": {
-              "zh": "長文件理解力強，支援跨軟體語音聽寫",
-              "en": "Strong long-form comprehension and cross-app voice typing"
+              "zh": "長文寫作與文件分析",
+              "en": "Long-form writing and document analysis"
             }
           }
         },
@@ -82,18 +82,18 @@
           ],
           "url": "https://gemini.google.com/",
           "blurb": {
-            "zh": "Google 推出的 AI 聊天助理，採用全新的 Gemini Helium 模型，具備更高的效率與推理表現。",
-            "en": "Google's AI chat assistant, now powered by the Gemini Helium model for higher efficiency and better reasoning."
+            "zh": "Google 的 AI 聊天助理，可搭配 Google 的其他服務使用。",
+            "en": "Google's AI chat assistant that works with other Google services."
           },
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "常用 Google 服務且重視運作效率的人",
-              "en": "Heavy Google users looking for high efficiency"
+              "zh": "常用 Google 服務的人",
+              "en": "People who use Google services often"
             },
             "highlight": {
-              "zh": "採用全新的 Gemini Helium 模型，消耗更少記號但推理更好",
-              "en": "Uses the new Gemini Helium model for higher efficiency and improved reasoning"
+              "zh": "可搭配 Google 的其他服務",
+              "en": "Works with other Google services"
             }
           }
         },
@@ -109,7 +109,7 @@
           ],
           "url": "https://antigravity.google/",
           "blurb": {
-            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理人同時幫你做事。",
+            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
             "en": "Google's AI coding tool where several AI agents can work for you at once."
           },
           "is_new": false,
@@ -119,7 +119,7 @@
               "en": "Developers who direct several AIs at once"
             },
             "highlight": {
-              "zh": "一個畫面管理多個 AI 代理人",
+              "zh": "一個畫面管理多個 AI 代理",
               "en": "Manages several AI agents in one place"
             }
           }
@@ -170,18 +170,18 @@
           ],
           "url": "https://chatgpt.com/",
           "blurb": {
-            "zh": "OpenAI 推出的 AI 聊天助理，新支援透過手機鏡頭進行即時視訊對話與文字轉音訊功能。",
-            "en": "OpenAI's AI chat assistant, now supporting real-time video chat via camera feeds and text-to-audio generation."
+            "zh": "OpenAI 的 AI 聊天助理，能回答問題、寫作、看圖和產生圖片。",
+            "en": "OpenAI's AI chat assistant that answers questions, writes, reads images and creates them."
           },
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "喜歡即時影音互動與多媒體創作的人",
-              "en": "People who enjoy real-time audio-video interaction and media creation"
+              "zh": "想用一個工具處理各種日常問題的人",
+              "en": "People who want one tool for everyday questions"
             },
             "highlight": {
-              "zh": "支援即時視訊對話，並加入文字轉音訊模型",
-              "en": "Supports real-time video chat and adds a new text-to-audio model"
+              "zh": "聊天、寫作、看圖和產生圖片都能做",
+              "en": "Chats, writes, reads images and creates them"
             }
           }
         },
@@ -198,7 +198,7 @@
           ],
           "url": "https://openai.com/codex/",
           "blurb": {
-            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理人完成。",
+            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理完成。",
             "en": "OpenAI's AI coding tool that hands coding tasks to an AI agent."
           },
           "is_new": false,
@@ -260,18 +260,18 @@
           ],
           "url": "https://muse.ai/",
           "blurb": {
-            "zh": "Meta 的個人 AI 助理 App，推出新一代影音生成模型，並新增背景代理人互通功能。",
-            "en": "Meta's personal AI assistant app, adding new media generation models and background agent interoperability."
+            "zh": "Meta 的個人 AI 助理 App，協助處理日常事務，也能產生影像。",
+            "en": "Meta's personal AI assistant app that helps with daily tasks and can create visuals."
           },
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想要 AI 幫忙處理日常與影音創作的人",
-              "en": "People who want AI help with daily tasks and media creation"
+              "zh": "想要 AI 幫忙處理日常事務的人",
+              "en": "People who want AI help with daily tasks"
             },
             "highlight": {
-              "zh": "新增影音生成模型與背景代理人互通協調功能",
-              "en": "Adds media models and background communication between agents"
+              "zh": "能處理日常事務，也能產生影像",
+              "en": "Handles daily tasks and can create visuals"
             }
           }
         }
@@ -371,18 +371,18 @@
           ],
           "url": "https://github.com/features/copilot",
           "blurb": {
-            "zh": "在寫程式時即時提供建議的 AI 助手，現已正式原生整合至 Apple 開發工具 Xcode 中。",
-            "en": "An AI coding helper that suggests code as you type, now natively integrated into Apple's Xcode."
+            "zh": "寫程式時即時提供建議的 AI 助手，可在多種程式編輯器使用。",
+            "en": "An AI helper that suggests code as you type, available in many code editors."
           },
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "使用 Xcode 且想在編輯器獲得即時建議的開發者",
-              "en": "Developers using Xcode who want real-time suggestions"
+              "zh": "想在編輯器裡獲得即時建議的開發者",
+              "en": "Developers who want suggestions inside their editor"
             },
             "highlight": {
-              "zh": "正式原生整合至 Xcode 開發工具中",
-              "en": "Natively integrated into the Xcode development environment"
+              "zh": "可在多種程式編輯器使用",
+              "en": "Works in many code editors"
             }
           }
         }
