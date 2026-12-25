@@ -44,9 +44,10 @@ export async function render(container, ctx) {
   const list = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
   const picks = list(brief?.items);
   const pickIds = new Set(picks.map((item) => item.id));
-  // 頭條已經在封面上，本週焦點不重複放；右邊有日期，所以新的排前面
+  // 上面已經放了頭條和接著的幾則，本週焦點不重複放；右邊有日期，所以新的排前面
+  const shownIds = new Set(picks.slice(0, 1 + MORE_PICKS).map((item) => item.id));
   const focus = list(highlights?.items)
-    .filter((item) => item.id !== picks[0]?.id)
+    .filter((item) => !shownIds.has(item.id))
     .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
   const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
   const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);

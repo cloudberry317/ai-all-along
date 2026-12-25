@@ -2,11 +2,11 @@ const STORAGE_KEY = "ai-all-along:welcome-dismissed";
 
 const WELCOME_COPY = {
   zh: {
-    message: "本站每天自動整理 AI 新聞，每週更新模型排行。內容由 AI 撰寫並審查，詳見「設定」裡的說明。",
+    message: "AI 新聞每天更新，由 AI 撰寫與審查。詳見「設定」。",
     dismiss: "關閉",
   },
   en: {
-    message: "AI news every day and model rankings every week, gathered automatically. AI writes and checks the content; see Settings for details.",
+    message: "Daily AI news, written and checked by AI. See Settings.",
     dismiss: "Dismiss",
   },
 };
