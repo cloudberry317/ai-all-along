@@ -16,6 +16,10 @@
   --up: #14713F;
   --down: #B3341F;
   --bar-lift: 0%;
+  --tone-1: #CDEBDA;
+  --tone-2: #FAE3A6;
+  --tone-3: #E7D9F6;
+  --tone-4: #CCE2F6;
 
   --r-md: 16px;
   --r-lg: 22px;
@@ -45,6 +49,10 @@
     --up: #7FDDA0;
     --down: #FFA795;
     --bar-lift: 24%;
+    --tone-1: #1E574A;
+    --tone-2: #59463A;
+    --tone-3: #463F5E;
+    --tone-4: #254A68;
   }
 }
 
@@ -65,4 +73,8 @@
   --up: #7FDDA0;
   --down: #FFA795;
   --bar-lift: 24%;
+  --tone-1: #1E574A;
+  --tone-2: #59463A;
+  --tone-3: #463F5E;
+  --tone-4: #254A68;
 }
