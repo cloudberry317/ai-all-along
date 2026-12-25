@@ -12,8 +12,8 @@ positioning:
     en: "Long-running coding and knowledge work"
     url: "https://platform.claude.com/docs/en/models/overview"
   claude-sonnet-5-6:
-    zh: "日常主力，速度與能力最平衡"
-    en: "Everyday choice: best mix of speed and intelligence"
+    zh: "速度與能力最平衡"
+    en: "Best mix of speed and intelligence"
     url: "https://platform.claude.com/docs/en/models/overview"
   claude-opus-5-5:
     zh: "前一代 Opus，已由 5.6 版接替"
@@ -65,11 +65,11 @@ positioning:
     url: "https://developers.openai.com/api/docs/models/gpt-image-2"
   muse-wonder:
     zh: "自家最強系列，代辦個人與工作任務"
-    en: "Most capable line for personal and work tasks"
+    en: "Most capable line, does personal and work tasks for you"
     url: "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
   muse-video-2:
-    zh: "自家最強影片模型，可做 30 秒有聲影片"
-    en: "Most capable video model: 30-second clips with sound"
+    zh: "自家最強影片模型，最長 30 秒有聲影片"
+    en: "Most capable video model: up to 30-second clips with sound"
     url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
   muse-image-2:
     zh: "自家最強做圖模型，畫面更真實"
