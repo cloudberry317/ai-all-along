@@ -14,6 +14,10 @@
         "zh": "OpenAI 新旗艦模型，主打能獨立完成長任務。",
         "en": "OpenAI's new flagship, built to finish long tasks independently."
       },
+      "summary": {
+        "zh": "OpenAI 發表新的旗艦模型 GPT-6，能自己完成需要好幾個步驟的工作。付費用戶先用，之後開放給所有人。",
+        "en": "OpenAI released GPT-6, a flagship model that can finish multi-step work by itself. Paid users get it first, then everyone."
+      },
       "url": "https://openai.com/news/sample-h1",
       "source": "openai"
     },

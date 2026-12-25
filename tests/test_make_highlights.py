@@ -77,7 +77,7 @@ def test_week_uses_taiwan_time_and_reads_only_last_seven_days(fake_gemini, tmp_p
     assert [i["id"] for i in data["items"]] == ["b-2", "a-1", "b-1"]
     first = data["items"][0]
     assert first["date"] == "2026-12-08" and first["url"] == "https://example.com/b-2"
-    assert "summary" not in first and "published_at" not in first
+    assert first["summary"] == text("b-2 summary") and "published_at" not in first
     assert len(fake_gemini["calls"]) == 2  # 一次挑選 + 一次審查
 
 
