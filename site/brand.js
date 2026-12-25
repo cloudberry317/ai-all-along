@@ -152,11 +152,6 @@ export function organizationInfo(id) {
   return ORGANIZATIONS[String(id ?? "").toLowerCase()] || { name: String(id ?? ""), logo: null };
 }
 
-/** 第一名色塊用的整組顏色；沒有配色的公司用中性色。 */
-export function organizationColors(id) {
-  return PALETTES[organizationInfo(id).logo] || { bg: "var(--ink)", ink: "var(--canvas)" };
-}
-
 /** 可展開區塊右側的箭頭。 */
 export const CHEVRON =
   '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';

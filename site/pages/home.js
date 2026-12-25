@@ -4,7 +4,7 @@ const HOME_COPY = {
   zh: {
     morePicks: "其他精選",
     allPicks: (n) => `全部 ${n} 則`,
-    chatTop5: "聊天模型排行",
+    topBoard: "AI 代理排行",
     allBoards: "完整排行",
     highlights: "本週焦點",
     newApps: "本週新產品",
@@ -15,7 +15,7 @@ const HOME_COPY = {
   en: {
     morePicks: "More picks",
     allPicks: (n) => (n === 1 ? "1 pick" : `All ${n} picks`),
-    chatTop5: "Top chat models",
+    topBoard: "Top models for agents",
     allBoards: "Full rankings",
     highlights: "Highlights",
     newApps: "New apps this week",
@@ -47,8 +47,8 @@ export async function render(container, ctx) {
   const pickIds = new Set(picks.map((item) => item.id));
   // 頭條已經在封面上，本週焦點不重複放
   const focus = list(highlights?.items).filter((item) => item.id !== picks[0]?.id);
-  const chatBoard = list(ranking?.boards).find((b) => b.id === "chat");
-  const topModels = list(chatBoard?.models).slice(0, 5);
+  const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
+  const topModels = list(mainBoard?.models).slice(0, 5);
   const newApps = list(tools?.companies).flatMap((company) =>
     list(company.apps).filter((app) => app.is_new === true).map((app) => ({ app, company }))
   );
@@ -91,7 +91,7 @@ export async function render(container, ctx) {
     ? `
       <section class="block home-rank">
         <div class="home-rank-head">
-          <h2 class="block-title">${esc(copy.chatTop5)}</h2>
+          <h2 class="block-title">${esc(copy.topBoard)}</h2>
           <a class="sec-action" href="#/ranking">${esc(copy.allBoards)}</a>
         </div>
         <ol class="top-models">
@@ -103,7 +103,7 @@ export async function render(container, ctx) {
                   <span class="r-num">${esc(m.rank)}</span>
                   ${logoSvg(org.logo, org.name)}
                   <span class="top-model-name">${esc(splitModelName(m.name).base)}</span>
-                  <span class="r-score">${esc(m.rating ?? "")}</span>
+                  <span class="r-score">${esc(Number.isFinite(m.rating) ? m.rating.toFixed(2) : "")}</span>
                 </li>`;
             })
             .join("")}
