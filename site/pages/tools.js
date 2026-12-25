@@ -149,7 +149,7 @@ function closeOnSwipeDown(sheet) {
       const dx = event.touches[0].clientX - start.x;
       const dy = event.touches[0].clientY - start.y;
       if (!dragging) {
-        if (!dx && !dy) return;
+        if (dy <= Math.abs(dx) && Math.hypot(dx, dy) < 4) return; // 手指微動，還看不出方向
         // 第一下的方向決定是拉視窗還是捲內容
         if (dy <= Math.abs(dx) || !event.cancelable) {
           start = null;
@@ -175,9 +175,7 @@ function closeOnSwipeDown(sheet) {
 }
 
 // 打開視窗時多記一筆瀏覽紀錄，手機的返回鍵就會先關掉視窗，不會離開這一頁
-window.addEventListener("popstate", () => {
-  if (!history.state?.sheet) document.querySelector(".sheet[open]")?.close();
-});
+window.addEventListener("popstate", () => document.querySelector(".sheet[open]")?.close());
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -575,6 +573,8 @@ export async function render(container, ctx) {
   else {
     openItem = null;
     if (seg === "apps" && ctx.segments[1] && !ctx.isRefresh) openSheet({ kind: "app", id: ctx.segments[1] });
+    // 視窗開著時重新載入：視窗已經關了，把多記的那一筆收回來
+    if (history.state?.sheet && !sheet.open) history.back();
   }
   closeOnSwipeDown(sheet);
   // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關
