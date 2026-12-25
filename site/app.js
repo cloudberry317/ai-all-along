@@ -708,7 +708,7 @@ function bindEvents() {
   window.addEventListener("pageshow", refreshIfStale);
   window.addEventListener("online", refreshIfStale);
 
-  // 點到的新聞或名詞和目前網址相同時，瀏覽器不會換頁：重畫一次，照樣捲到那一則
+  // 點到的名詞和目前網址相同時，瀏覽器不會換頁：重畫一次，照樣捲到那一個
   document.addEventListener("click", (e) => {
     const link = e.target.closest?.('a[href^="#/"]');
     if (!link || link.getAttribute("href") !== window.location.hash || !parseRoute().subPath) return;

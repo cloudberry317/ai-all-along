@@ -466,8 +466,8 @@ export async function render(container, ctx) {
     listHash: "#/tools/apps",
   });
   panel.addEventListener("click", (event) => {
-    const { appId, makerId } = event.target.closest(".app-tile, .company-open")?.dataset || {};
-    if (appId || makerId) sheet.open(appId ? `app:${appId}` : `maker:${makerId}`);
+    const button = event.target.closest(".app-tile, .company-open");
+    if (button) sheet.open(button.dataset.appId ? `app:${button.dataset.appId}` : `maker:${button.dataset.makerId}`, button);
   });
 
   const syncTabStates = () => {

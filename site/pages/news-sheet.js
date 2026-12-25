@@ -48,14 +48,16 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
     if (!next) return;
     sheet.replace(next.dataset.next);
     // 按鈕重畫過，焦點要接著放在新的「下一則」；最後一則沒有，就放在關閉鍵
-    (sheet.element.querySelector("[data-next]") ?? sheet.element.querySelector("[data-close-sheet]")).focus();
+    (sheet.element.querySelector("[data-next]") ?? sheet.element.querySelector("[data-close-sheet]")).focus({
+      preventScroll: true,
+    });
   });
   for (const el of openers) {
     el.addEventListener("click", (event) => {
       // 用 Ctrl、⌘ 或 Shift 點：照瀏覽器原本的方式另開分頁
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      sheet.open(el.dataset.story);
+      sheet.open(el.dataset.story, el);
     });
   }
 }

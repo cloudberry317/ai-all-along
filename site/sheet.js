@@ -103,7 +103,8 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
   sheet.className = "sheet";
   sheet.setAttribute("aria-labelledby", "sheet-title");
   container.append(sheet);
-  let lastOpener = null;
+  let lastOpener = null; // 按下去打開視窗的地方，和當時打開的 key
+  let firstKey = "";
 
   const show = (key, scrollTop = 0) => {
     const content = html(key);
@@ -121,8 +122,9 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
     scroll = sheet.scrollTop;
   });
   sheet.addEventListener("close", () => {
-    // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
-    ((openKey && opener(openKey)) || lastOpener)?.focus({ preventScroll: true });
+    // 焦點還給剛才按的地方；按過「下一則」就放在那一則上；重畫過頁面、按鈕已經換新時重新找
+    const back = openKey === firstKey && lastOpener?.isConnected ? lastOpener : opener(openKey) || lastOpener;
+    back?.focus({ preventScroll: true });
     openKey = "";
     // 不是按返回鍵關的：把打開時多記的那一筆收回來
     if (history.state?.sheet) history.back();
@@ -148,8 +150,10 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
 
   return {
     element: sheet,
-    open(key) {
-      lastOpener = document.activeElement;
+    /** el 是按下去的那個連結或按鈕。 */
+    open(key, el) {
+      lastOpener = el;
+      firstKey = key;
       if (show(key)) history.pushState({ ...history.state, sheet: true }, "");
     },
     /** 視窗已經開著，換成另一則。 */
