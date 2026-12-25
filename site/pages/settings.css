@@ -127,15 +127,8 @@
   color: var(--ink-secondary);
 }
 
-.set-about-body p + p,
-.set-about-body li + li {
+.set-about-body p + p {
   margin-top: 8px;
-}
-
-.set-about-body ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .set-about-body strong {

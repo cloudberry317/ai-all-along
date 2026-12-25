@@ -12,7 +12,6 @@
   --ink-muted: #586A5C;
   --hairline: #E2DFC9;
   --accent: #8C5200;
-  --accent-ink: #FFFFFF;
   --up: #14713F;
   --down: #B3341F;
   --bar-lift: 0%;
@@ -45,7 +44,6 @@
     --ink-muted: #B3C3B4;
     --hairline: #2C5048;
     --accent: #F2C35B;
-    --accent-ink: #2A1D00;
     --up: #7FDDA0;
     --down: #FFA795;
     --bar-lift: 24%;
@@ -69,7 +67,6 @@
   --ink-muted: #B3C3B4;
   --hairline: #2C5048;
   --accent: #F2C35B;
-  --accent-ink: #2A1D00;
   --up: #7FDDA0;
   --down: #FFA795;
   --bar-lift: 24%;

@@ -21,7 +21,8 @@ const RANKING_COPY = {
         "分數是 Arena 依實際使用紀錄計算的「淨提升」，涵蓋任務完成度、使用者評價、是否依指示調整等指標，不是投票；越高代表越能完成多步驟工作。計分方式不同，不能和其他排行的分數比較。",
       coding: "評比內容為依一句需求製作網頁或小型 App 的成果。AI 自行撰寫程式、完成多步驟工作的能力請見「AI 代理」。",
     },
-    levelNote: "名稱旁的 Max、High 等是測試時的思考程度，每個模型取最高的一種；程度不同的模型不能直接比較。",
+    levelNote: "名稱旁的 Max、High 等是測試時的思考程度；程度不同的模型不能直接比較。",
+    oncePerModel: "同一個模型只列一次，取思考程度最高的一筆，名次由本站重新排列。",
     howTitle: "分數說明",
     legend: "▲▼ 是和上週相比的名次變化，沒有標示代表持平。",
     publishedPrefix: "排行發布日期：",
@@ -39,7 +40,8 @@ const RANKING_COPY = {
         "Scores are Arena's “net improvement”, measured from real sessions: tasks completed, user feedback, following corrections and more. They are not votes and can't be compared with scores on other boards.",
       coding: "Compares web pages or small apps built from a single request. For writing code and multi-step work, see Agents.",
     },
-    levelNote: "Max, High and so on are the thinking level used in the test; each model is shown at its highest. Models tested at different levels can't be compared directly.",
+    levelNote: "Max, High and so on are the thinking level used in the test. Models tested at different levels can't be compared directly.",
+    oncePerModel: "Each model is listed once, at its highest thinking level, and ranks are renumbered.",
     howTitle: "About the scores",
     legend: "▲▼ show the change in rank since last week; no mark means no change.",
     publishedPrefix: "Published: ",
@@ -60,7 +62,7 @@ function sortBoards(boards) {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, formatWeek, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
+  const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
     ctx.i18n;
   const { logoSvg, organizationInfo } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -125,13 +127,14 @@ export async function render(container, ctx) {
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<p class="rank-lead">${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}${models.some((m) => modelApps(splitModelName(m.name).base, lang)) ? `${lang === "zh" ? "" : " "}${esc(copy.leadApps)}` : ""}</p>
-             <ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
+          : `<ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
       }
       <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
+          <p>${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}${models.some((m) => modelApps(splitModelName(m.name).base, lang)) ? `${lang === "zh" ? "" : " "}${esc(copy.leadApps)}` : ""}</p>
           ${[...notes, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
+          <p>${esc(copy.oncePerModel)}</p>
           ${published ? `<p>${esc(published)}</p>` : ""}
         </div>
       </details>
@@ -149,7 +152,6 @@ export async function render(container, ctx) {
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
-      ${ranking.week ? `<span class="page-date">${esc(formatWeek(ranking.week, lang))}</span>` : ""}
     </div>
     <div class="board-tabs rank-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}

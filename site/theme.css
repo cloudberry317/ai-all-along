@@ -23,7 +23,6 @@
   --ink-muted: #586A5C;
   --hairline: #E2DFC9;
   --accent: #8C5200;
-  --accent-ink: #FFFFFF;
   --up: #14713F;
   --down: #B3341F;
   --bar-lift: 0%;
@@ -56,7 +55,6 @@
     --ink-muted: #B3C3B4;
     --hairline: #2C5048;
     --accent: #F2C35B;
-    --accent-ink: #2A1D00;
     --up: #7FDDA0;
     --down: #FFA795;
     --bar-lift: 24%;
@@ -80,7 +78,6 @@
   --ink-muted: #B3C3B4;
   --hairline: #2C5048;
   --accent: #F2C35B;
-  --accent-ink: #2A1D00;
   --up: #7FDDA0;
   --down: #FFA795;
   --bar-lift: 24%;
@@ -308,7 +305,6 @@ a:focus-visible,
     minmax(var(--pad), 1fr)
     minmax(0, var(--content))
     minmax(var(--pad), 1fr);
-  /* 內容載入前先佔住高度，頁尾才不會先出現在上面再被推下去 */
   min-height: calc(100vh - 60px);
   align-content: start;
 }
@@ -367,21 +363,6 @@ a:focus-visible,
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.site-foot {
-  max-width: calc(var(--content) + var(--pad) * 2);
-  margin: 0 auto;
-  padding: 20px var(--pad) 40px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-.site-foot::before {
-  content: "";
-  display: block;
-  margin-bottom: 18px;
-  border-top: 1px solid var(--hairline);
 }
 
 /* ---------- 細節視窗 ---------- */
@@ -603,13 +584,6 @@ html:has(.sheet[open]) {
   height: 1em;
   flex-shrink: 0;
   vertical-align: middle;
-}
-
-.logo-tile {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  color: var(--ink);
 }
 
 .logo-letter {
@@ -998,7 +972,8 @@ details[open] > summary .chevron {
     padding: 4px var(--pad);
   }
 
-  .site-foot {
+  /* 最後一塊不被底部導覽蓋住 */
+  .main-canvas {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
