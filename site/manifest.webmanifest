@@ -1,7 +1,7 @@
 {
   "name": "AI All Along",
   "short_name": "AI All Along",
-  "description": "自動更新 AI 最新開發資訊的網站 / AI developments, updated automatically.",
+  "description": "自動更新 AI 最新動態的網站 / AI developments, updated automatically.",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",

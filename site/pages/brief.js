@@ -19,16 +19,24 @@ export async function render(container, ctx) {
   }
 
   const items = brief.items.filter(Boolean).slice(0, 10).map((item) => ({ ...item, date: brief.date }));
-  // 從分享的連結打開某一則；重畫時不再理會網址
-  const wanted = ctx.isRefresh ? "" : (ctx.segments?.[0] ?? "").trim().replace(/^news-/, "");
-  const found = items.some((item) => item.id === wanted);
+  // 從分享的連結打開某一則
+  const wanted = (ctx.segments?.[0] ?? "").trim().replace(/^news-/, "");
+  const stories = [...items];
+  if (wanted && !items.some((item) => item.id === wanted)) {
+    // 本週焦點的新聞可能是前幾天的：不列在清單裡，但連結要打得開，「下一則」接今天的
+    const highlights = await ctx.fetchData("highlights");
+    if (ctx.isStale()) return;
+    const story = (Array.isArray(highlights?.items) ? highlights.items : []).find((item) => item?.id === wanted);
+    if (story) stories.unshift(story);
+  }
+  const expired = wanted && !ctx.isRefresh && !stories.some((item) => item.id === wanted);
 
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
       <span class="page-date">${esc(formatCoverDate(brief.date, lang))}</span>
     </div>
-    ${wanted && !found ? `<p class="brief-expired" role="status">${esc(EXPIRED[lang])}</p>` : ""}
+    ${expired ? `<p class="brief-expired" role="status">${esc(EXPIRED[lang])}</p>` : ""}
     <div class="news-list">
       ${items
         .map(
@@ -44,5 +52,6 @@ export async function render(container, ctx) {
         .join("")}
     </div>`;
 
-  mountNewsSheet(container, ctx, items, { linked: wanted, listHash: "#/brief" });
+  // 重畫時不再理會網址，看到一半的視窗才不會被換掉
+  mountNewsSheet(container, ctx, stories, { linked: ctx.isRefresh ? "" : wanted, listHash: "#/brief" });
 }
