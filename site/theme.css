@@ -66,6 +66,11 @@
   box-sizing: border-box;
 }
 
+/* 避免最後一行只剩一兩個字 */
+p {
+  text-wrap: pretty;
+}
+
 [hidden] {
   display: none !important;
 }

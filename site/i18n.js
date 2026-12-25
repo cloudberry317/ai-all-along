@@ -168,8 +168,10 @@ export function phraseHtml(text, lang = "zh") {
     );
   if (lang !== "zh" || typeof Intl.Segmenter !== "function") return latin(value);
   const words = new Intl.Segmenter("zh-Hant", { granularity: "word" });
+  // 斷詞器會拆開、但不該拆成兩行的詞
+  const keep = (html) => html.replace(/人工<wbr>智慧/g, "人工智慧").replace(/生成<wbr>式/g, "生成式");
   return value.replace(/[\u3400-\u9fff]+|[^\u3400-\u9fff]+/g, (run) =>
-    /^[\u3400-\u9fff]/.test(run) ? [...words.segment(run)].map((w) => w.segment).join("<wbr>") : latin(run)
+    /^[\u3400-\u9fff]/.test(run) ? keep([...words.segment(run)].map((w) => w.segment).join("<wbr>")) : latin(run)
   );
 }
 

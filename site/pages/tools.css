@@ -13,8 +13,8 @@
 .makers-col {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 130px);
-  min-height: 480px;
+  height: calc(100vh - 290px); /* 扣掉上方標題和按鈕，兩欄剛好停在視窗底部 */
+  min-height: 440px;
 }
 
 .makers-col-head {
@@ -103,7 +103,7 @@
 .app-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 8px;
+  gap: 0 12px;
   font-size: 13.5px;
   color: var(--ink-muted);
 }

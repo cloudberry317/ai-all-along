@@ -136,7 +136,6 @@ export async function render(container, ctx) {
   const updatedText = formatTaipeiDate(tools?.generated_at, lang);
   const weekHtml = updatedText ? `<span class="page-date">${esc(updatedText)}</span>` : "";
 
-  const dot = lang === "zh" ? "・" : "·";
 
   const renderModelsColumnHtml = () => {
     const modelCompanies = companies.filter(
@@ -207,7 +206,7 @@ export async function render(container, ctx) {
                   <div class="app-meta">
                     <span class="app-type-tag">${esc(appTypeName(a?.type, lang))}</span>
                     <span>${esc(pricingName(a?.pricing, lang))}</span>
-                    ${platText ? `<span class="app-meta-dot" aria-hidden="true">${esc(dot)}</span><span>${esc(platText)}</span>` : ""}
+                    ${platText ? `<span>${esc(platText)}</span>` : ""}
                   </div>
                   <p class="maker-desc">${esc(spaced(t(a?.blurb, lang)))}</p>
                   ${siteLink(a)}

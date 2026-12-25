@@ -73,10 +73,27 @@
 }
 
 @media (max-width: 760px) {
+  /* 小圖只和標題並排，內文用整個寬度 */
   .news-item {
-    grid-template-columns: 64px minmax(0, 1fr);
-    gap: 16px;
+    display: block;
     padding: 20px 0;
+  }
+
+  .news-item .thumb {
+    float: left;
+    width: 64px;
+    margin: 4px 14px 12px 0;
+  }
+
+  .news-item .cat-label,
+  .news-item .news-headline {
+    display: block;
+    overflow: hidden;
+  }
+
+  .news-item .teaser,
+  .news-item .news-summary {
+    clear: both;
   }
 
   .news-item.is-target {
