@@ -121,9 +121,18 @@ def parse_html(content: bytes | str, source: dict) -> list[dict]:
             "url": url,
             "source": source["id"],
             "published": _iso(published),
-            "summary": "",
+            "summary": _html_summary(a),
         })
     return items
+
+
+def _html_summary(link) -> str:
+    """連結裡標題下面的簡介；沒有就回傳空字串。"""
+    for p in link.find_all("p"):
+        text = _clean_text(str(p))
+        if text and not p.find("time"):
+            return text
+    return ""
 
 
 def _find_date_tag(link, max_levels: int = 4):
@@ -148,6 +157,29 @@ def fetch_source(source: dict) -> list[dict]:
     if source.get("format") == "html":
         return parse_html(content, source)
     return parse_rss(content, source)
+
+
+def page_description(content: bytes | str) -> str:
+    """文章網頁自己寫的簡介（meta description）；沒有就回傳空字串。"""
+    soup = BeautifulSoup(content, "lxml")
+    for attrs in ({"property": "og:description"}, {"name": "description"}):
+        tag = soup.find("meta", attrs=attrs)
+        text = _clean_text(tag.get("content", "")) if tag else ""
+        if text:
+            return text
+    return ""
+
+
+def _add_missing_summaries(articles: list[dict], sources: list[dict]) -> None:
+    """網頁來源的列表多半只有標題：要用到的那幾篇，再打開文章讀簡介。讀不到就維持只有標題。"""
+    html_ids = {s["id"] for s in sources if s.get("format") == "html"}
+    for a in articles:
+        if a["source"] not in html_ids or a["summary"]:
+            continue
+        try:
+            a["summary"] = page_description(_get(a["url"]))
+        except Exception as e:
+            log.warning("no summary for %s: %s", a["url"], e)
 
 
 def load_sources(path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
@@ -206,7 +238,7 @@ def window_start(data_dir: pathlib.Path, now: dt.datetime) -> dt.datetime:
             return max(now - MAX_WINDOW, min(now - WINDOW, last))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue  # 沒有這天的檔案或讀不到，看前一天
-    return now - WINDOW
+    return now - MAX_WINDOW  # 前兩天都沒有更新：看到上限，少漏一點新聞
 
 
 def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] | None = None,
@@ -226,7 +258,10 @@ def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] |
     articles: list[dict] = []
     for source in sources:
         try:
-            articles.extend(fetch_source(source))
+            found = fetch_source(source)
+            if not found:  # 網頁改版時常常不會出錯，只是一則都讀不到
+                log.warning("source %s returned no articles", source.get("id"))
+            articles.extend(found)
         except Exception as e:  # 單一來源壞掉不影響其他來源
             log.warning("skip source %s: %s", source.get("id"), e)
 
@@ -244,6 +279,7 @@ def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] |
         urls.add(a["url"])
         titles.add(key)
         result.append(a)
+    _add_missing_summaries(result, sources)
     return result
 
 

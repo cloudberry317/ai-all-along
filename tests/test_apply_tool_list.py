@@ -46,6 +46,14 @@ def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
     assert "updates" not in two and "compare" not in two
 
 
+def test_app_without_url_does_not_block_other_corrections():
+    data = {"generated_at": "x", "companies": [
+        {"id": "co", "brand": "B", "company": "Co", "models": [], "apps": [app("one")]}]}
+    facts = {k: v for k, v in cfg("one").items() if k != "url"}
+    out = apply_tool_list.apply(data, [{"id": "co", "brand": "B", "company": "Co", "apps": [facts]}], {}, {})
+    assert out["companies"][0]["apps"][0]["name"] == "New"
+
+
 def test_removed_companies_and_apps_disappear():
     data = {"generated_at": "x", "companies": [
         {"id": "gone", "brand": "G", "company": "G", "models": [], "apps": [app("g")]},

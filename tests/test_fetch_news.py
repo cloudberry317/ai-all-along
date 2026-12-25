@@ -83,8 +83,8 @@ def test_todays_own_brief_is_not_excluded(fake_net, tmp_path):
     ("2026-12-10", "2026-12-10T06:00:00Z", 30),  # 昨天比較早更新：從那時開始看，不漏新聞
     ("2026-12-10", "2026-12-10T15:00:00Z", 24),  # 至少看 24 小時
     ("2026-12-09", "2026-12-09T01:00:00Z", 48),  # 昨天沒更新：往前看，最多 48 小時
-    ("2026-12-11", "2026-12-11T01:00:00Z", 24),  # 今天的不算
-    ("2026-12-01", "2026-12-01T01:00:00Z", 24),
+    ("2026-12-11", "2026-12-11T01:00:00Z", 48),  # 今天的不算
+    ("2026-12-01", "2026-12-01T01:00:00Z", 48),  # 停更好幾天：一樣看 48 小時
 ])
 def test_window_starts_at_previous_brief(tmp_path, date, generated_at, hours):
     (tmp_path / "brief").mkdir()
@@ -109,6 +109,17 @@ def test_date_only_article_posted_after_last_run_is_kept(monkeypatch, tmp_path):
     assert [a["title"] for a in got] == ["after", "date-only"]
 
 
+def test_html_source_without_summary_reads_it_from_the_article(monkeypatch, tmp_path):
+    list_page = (FIX / "anthropic.html").read_bytes()
+    pages = {"https://www.anthropic.com/news": list_page,
+             "https://www.anthropic.com/news/new-thing": b'<meta property="og:description" content="What it does.">'}
+    monkeypatch.setattr(fetch_news, "_get", lambda url: pages[url])
+    sources = [{"id": "anthropic", "rss": "https://www.anthropic.com/news", "format": "html"}]
+    assert [a["summary"] for a in fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)] == ["What it does."]
+    del pages["https://www.anthropic.com/news/new-thing"]  # 文章打不開：保留只有標題的那則
+    assert [a["summary"] for a in fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)] == [""]
+
+
 def test_normalize_title():
     assert fetch_news.normalize_title("  New   Model Launched! ") == fetch_news.normalize_title("new model launched")
 
@@ -128,6 +139,7 @@ def test_parse_html_date_outside_link():
         ("risk-report-updates", "2026-12-09"),
         ("joint-statement", "2026-12-05"),
     ]
+    assert [i["summary"] for i in items] == ["Summary", ""]  # 有簡介就帶上，AI 才有內容可以寫
 
 
 def test_load_recent_items_skips_today_and_broken_entries(tmp_path):
