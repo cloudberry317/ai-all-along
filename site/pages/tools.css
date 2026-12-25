@@ -171,7 +171,7 @@
 }
 
 .sheet-app summary:focus-visible {
-  outline-offset: -2px;
+  outline-offset: 0;
 }
 
 .sheet-app-name {

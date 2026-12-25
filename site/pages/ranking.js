@@ -5,16 +5,16 @@ const RANK_SOURCE_LIMIT = 10;
 
 /**
  * 長條的起點：AI 代理的 0 分是所有參評模型的平均；其他排行是 Elo 分數，從 1000 分起算。
- * 起點寫在清單上方，長條長度才不會讓人誤會差距。
+ * 起點寫在「分數說明」，長條長度才不會讓人誤會差距。
  */
 const barBase = (boardId) => (boardId === "agents" ? 0 : 1000);
 
 const RANKING_COPY = {
   zh: {
     boardTabsAria: "排行類別",
-    leadAgents: "工作表現分數，長條從 0 分（模型平均）起算。",
-    leadVotes: "真人投票分數，長條從 1000 分起算。",
-    leadApps: "模型名稱下方是可使用的產品。",
+    barAgents: "長條從 0 分（模型平均）起算。",
+    barVotes: "長條從 1000 分起算。",
+    appsNote: "模型名稱下方是可使用的產品。",
     voteNote: "分數來自大量真人投票，越高代表越多人認為成果較佳。",
     boardNotes: {
       agents:
@@ -31,9 +31,9 @@ const RANKING_COPY = {
   },
   en: {
     boardTabsAria: "Ranking categories",
-    leadAgents: "Task scores; bars start at 0 (average).",
-    leadVotes: "Human votes; bars start at 1000.",
-    leadApps: "Apps that offer each model are listed under its name.",
+    barAgents: "Bars start at 0 (average).",
+    barVotes: "Bars start at 1000.",
+    appsNote: "Apps that offer each model are listed under its name.",
     voteNote: "Scores come from large-scale human votes; higher means more people preferred the result.",
     boardNotes: {
       agents:
@@ -132,9 +132,7 @@ export async function render(container, ctx) {
       <details class="block rank-how" id="rank-how">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
-          <p>${esc(board.id === "agents" ? copy.leadAgents : copy.leadVotes)}${models.some((m) => modelApps(splitModelName(m.name).base, lang)) ? `${lang === "zh" ? "" : " "}${esc(copy.leadApps)}` : ""}</p>
-          ${[...notes, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
-          <p>${esc(copy.oncePerModel)}</p>
+          ${[...notes, board.id === "agents" ? copy.barAgents : copy.barVotes, models.some((m) => modelApps(splitModelName(m.name).base, lang)) && copy.appsNote, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend, copy.oncePerModel].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
           ${published ? `<p>${esc(published)}</p>` : ""}
         </div>
       </details>

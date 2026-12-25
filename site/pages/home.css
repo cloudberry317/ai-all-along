@@ -1,21 +1,80 @@
 /* 首頁 */
 
 .home-date {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   padding: 26px 4px 12px;
   font-size: 15px;
   font-weight: 700;
 }
 
-/* 電腦版：封面佔三分之二，排行在右邊 */
-.bento {
+/* 電腦版：左邊新聞、右邊排行，下面是本週焦點和本週新增 */
+.home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: var(--gap);
 }
 
-.bento:not(:has(.home-rank)) > .cover,
-.bento:not(:has(.cover)) > .home-rank {
+.home-news {
+  display: grid;
+  align-content: start;
+  gap: var(--gap);
+}
+
+.home-new {
+  align-self: start;
+}
+
+/* 只剩一塊時補滿整排 */
+.home-grid > .home-list:last-child {
   grid-column: 1 / -1;
+}
+
+/* 新聞清單：一塊裡一列一則 */
+.home-list {
+  padding: 14px 24px;
+}
+
+.home-list > .block-title {
+  margin: 6px 0 4px;
+}
+
+.home-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-radius: 10px;
+}
+
+.home-row > .logo {
+  font-size: 28px;
+}
+
+.home-row-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.home-row-title:last-child {
+  grid-column: 2 / -1;
+}
+
+.home-row-date {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.home-row:hover .home-row-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .cover {
@@ -24,15 +83,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  min-height: 300px;
-  padding: 40px 52px 40px 44px;
+  min-height: 220px;
+  padding: 32px 44px 32px 36px;
 }
 
 /* 圖示放在標題右邊 */
 .cover > .cover-art {
   flex: none;
   order: 2;
-  width: 170px;
+  width: 130px;
 }
 
 .cover-text {
@@ -42,7 +101,7 @@
 
 .cover-title {
   font-family: var(--font-head);
-  font-size: 38px;
+  font-size: 32px;
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.01em;
@@ -66,10 +125,6 @@
   margin-top: 10px;
   font-size: 14px;
   font-weight: 700;
-}
-
-.home-sec {
-  padding-top: 26px;
 }
 
 /* AI 代理排行前五名：整塊都能點 */
@@ -221,10 +276,9 @@
 }
 
 @media (max-width: 1000px) {
-  .bento {
+  .home-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-
 }
 
 @media (max-width: 760px) {
@@ -251,20 +305,31 @@
     font-size: min(21px, 5.8vw);
   }
 
-  .home-sec {
-    padding-top: 24px;
+  .home-list {
+    padding: 8px 18px;
   }
 
-  /* 其他精選每塊一樣高，標題最多三行；完整標題在每日精選 */
-  .home-sec .tiles:not(.focus-tiles) .tile:not(:nth-child(odd):last-child) {
-    min-height: 132px;
+  .home-list > .block-title {
+    font-size: 17px;
   }
 
-  .home-sec .tile .news-headline {
+  .home-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 44px;
+    padding: 5px 0;
+  }
+
+  .home-row > .logo {
+    font-size: 23px;
+  }
+
+  .home-row-title {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
+    font-size: 15px;
   }
 
   .home-new-block {

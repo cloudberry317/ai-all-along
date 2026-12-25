@@ -1,9 +1,7 @@
-import { newsTileHtml } from "./news-tile.js";
 import { mountNewsSheet } from "./news-sheet.js";
 
 const HOME_COPY = {
   zh: {
-    morePicks: "其他精選",
     allPicks: (n) => `全部 ${n} 則`,
     topBoard: "AI 代理排行",
     allBoards: "完整排行",
@@ -14,7 +12,6 @@ const HOME_COPY = {
     allTerms: "所有名詞",
   },
   en: {
-    morePicks: "More picks",
     allPicks: (n) => (n === 1 ? "1 pick" : `All ${n} picks`),
     topBoard: "Top agent models",
     allBoards: "Full rankings",
@@ -26,13 +23,13 @@ const HOME_COPY = {
   },
 };
 
-const MORE_PICKS = 4;
+const MORE_PICKS = 3;
 const TOP_MODELS = 5;
 const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「所有…」看
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatMonthDay, sanitizeHttpUrl, catName, splitModelName, thinkingLevel } =
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatMonthDay, catName, splitModelName, thinkingLevel } =
     ctx.i18n;
   const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -47,8 +44,10 @@ export async function render(container, ctx) {
   const list = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
   const picks = list(brief?.items);
   const pickIds = new Set(picks.map((item) => item.id));
-  // 頭條已經在封面上，本週焦點不重複放
-  const focus = list(highlights?.items).filter((item) => item.id !== picks[0]?.id);
+  // 頭條已經在封面上，本週焦點不重複放；右邊有日期，所以新的排前面
+  const focus = list(highlights?.items)
+    .filter((item) => item.id !== picks[0]?.id)
+    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
   const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
   const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);
   const newApps = list(tools?.companies).flatMap((company) =>
@@ -75,21 +74,27 @@ export async function render(container, ctx) {
       ? `<p class="coming-soon">${esc(t(SHELL_I18N.loadFailed, lang))}</p>`
       : "";
 
+  // 清單窄，中文用「12/19」，標題才放得下
+  const shortDate = (iso) => (lang === "zh" ? String(iso ?? "").slice(5).replace("-", "/") : formatMonthDay(iso, lang));
+
+  /** 一塊新聞清單，一列一則：圖示、標題，本週焦點右邊多一個日期。 */
+  const newsRowsHtml = (items, { heading = "", withDate = false } = {}) => `
+      <section class="block home-list">
+        ${heading ? `<h2 class="block-title">${esc(heading)}</h2>` : ""}
+        ${items
+          .map(
+            (item) => `
+              <a class="home-row" href="#/brief/${encodeURIComponent(item.id || "")}" data-story="${esc(item.id)}" aria-haspopup="dialog">
+                ${ctx.brand.newsIcon(item)}
+                <span class="home-row-title">${title(item.title)}</span>
+                ${withDate ? `<time class="home-row-date" datetime="${esc(item.date)}">${esc(shortDate(item.date))}</time>` : ""}
+              </a>`
+          )
+          .join("")}
+      </section>`;
+
   const others = picks.slice(1, 1 + MORE_PICKS);
-  const othersHtml = others.length
-    ? `
-      <section class="home-sec">
-        <div class="sec-head">
-          <h2 class="sec-title">${esc(copy.morePicks)}</h2>
-          <a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>
-        </div>
-        <div class="tiles">
-          ${others
-            .map((item) => newsTileHtml(item, ctx, lang, `#/brief/${encodeURIComponent(item.id || "")}`))
-            .join("")}
-        </div>
-      </section>`
-    : "";
+  const othersHtml = others.length ? newsRowsHtml(others) : "";
 
   const rankingHtml = topModels.length
     ? `
@@ -116,27 +121,7 @@ export async function render(container, ctx) {
       </section>`
     : "";
 
-  const focusHtml = focus.length
-    ? `
-      <section class="home-sec">
-        <div class="sec-head">
-          <h2 class="sec-title">${esc(copy.highlights)}</h2>
-        </div>
-        <div class="tiles focus-tiles" data-keep-scroll="home-focus">
-          ${focus
-            .map((item) =>
-              newsTileHtml(
-                item,
-                ctx,
-                lang,
-                pickIds.has(item.id) ? `#/brief/${encodeURIComponent(item.id)}` : sanitizeHttpUrl(item.url),
-                formatMonthDay(item.date, lang)
-              )
-            )
-            .join("")}
-        </div>
-      </section>`
-    : "";
+  const focusHtml = focus.length ? newsRowsHtml(focus, { heading: copy.highlights, withDate: true }) : "";
 
   const newBlockHtml = (heading, linkText, linkHref, items) =>
     items.length
@@ -184,14 +169,17 @@ export async function render(container, ctx) {
 
   const dateText = formatCoverDate(brief?.date, lang);
   container.innerHTML = `
-    <div class="home-date">${lead ? "" : `<h1 class="sr-only">${esc(t(SHELL_I18N.nav.home, lang))}</h1>`}${esc(dateText)}</div>
-    <div class="bento">
-      ${coverHtml}
-      ${rankingHtml}
+    <div class="home-date">
+      ${lead ? "" : `<h1 class="sr-only">${esc(t(SHELL_I18N.nav.home, lang))}</h1>`}
+      <span>${esc(dateText)}</span>
+      ${picks.length ? `<a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>` : ""}
     </div>
-    ${othersHtml}
-    ${focusHtml}
-    ${newAppsHtml || newTermsHtml ? `<section class="home-sec home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
+    <div class="home-grid">
+      <div class="home-news">${coverHtml}${othersHtml}</div>
+      ${rankingHtml}
+      ${focusHtml}
+      ${newAppsHtml || newTermsHtml ? `<section class="home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
+    </div>
   `;
 
   // 「下一則」的順序：今天的看完，接著是前幾天的本週焦點
