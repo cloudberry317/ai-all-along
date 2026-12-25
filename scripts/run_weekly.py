@@ -18,7 +18,7 @@
 同一週可以重跑：
 - 模型排行的升降和「上一週」的檔案比，不和這週稍早的結果比；這週剛加入的產品、術語重跑後還是標「新」。
 - `--only-missing`（排程用）：這週已經寫好的部分不重做，只補前一次失敗的，省 Gemini 額度。
-  排行這次才補上時，各家 AI 也會跟著重做，名次才對得上。
+  排行比各家 AI 新、或還有產品沒寫成時，各家 AI 也會重做，名次才對得上。
 
 日期和 ISO 週次一律用台灣時間（Asia/Taipei）算。
 結束碼：0 沒有步驟失敗；1 有步驟失敗、但至少一塊已寫入（排程仍要把它們存起來）；2 有步驟失敗、一塊都沒寫入。
@@ -105,12 +105,16 @@ def run_weekly(
         return len(data["boards"])
 
     def tools():
-        if state["ranking"] is None:  # 這次有補上排行時一定要重做
-            skip_if_done("tools")
         before = done("tools")
+        rk = state["ranking"] or done("ranking")
+        # 排行比較新（名次會對不上），或清單上還有產品沒寫成時，要重做
+        behind = bool(before and rk and before["generated_at"] < rk["generated_at"])
+        listed = {a.get("id") for c in make_tools.load_tool_list(tools_path) for a in c.get("apps") or []}
+        if not behind and listed <= {a.get("id") for a in _apps(before)}:
+            skip_if_done("tools")
         data = make_tools.make_tools(
             make_tools.load_tool_list(tools_path),
-            ranking=state["ranking"] or done("ranking"),
+            ranking=rk,
             prev=data_dir / "tools" / "latest.json",
             seed_path=tools_seed,
             briefs=make_tools.load_recent_briefs(data_dir / "brief", now),

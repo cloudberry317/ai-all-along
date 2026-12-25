@@ -197,10 +197,10 @@ def test_model_blurb_only_says_what_the_rankings_show():
     assert make_tools.model_blurb("Anthropic", ranks) == {
         "zh": "Anthropic 的模型，最擅長自己一步步完成工作，也擅長做網頁和小 App、聊天和回答問題。",
         "en": "A model from Anthropic, strongest at finishing multi-step tasks on its own; "
-              "also good at building web pages and small apps and chatting and answering questions.",
+              "also good at building web pages and apps, as well as chat and Q&A.",
     }
     assert make_tools.model_blurb("Meta", [{"board": "video", "rank": 1}]) == {
-        "zh": "Meta 的模型，最擅長用文字產生影片。", "en": "A model from Meta, strongest at making videos from text."}
+        "zh": "Meta 的模型，擅長用文字產生影片。", "en": "A model from Meta, good at making videos from text."}
 
 
 def test_old_ai_written_model_blurbs_are_replaced(fake_gemini):
@@ -211,7 +211,12 @@ def test_old_ai_written_model_blurbs_are_replaced(fake_gemini):
     for ranking in (None, {"boards": [board("agents", [(1, "Claude Fable 5.2 (Max)", "anthropic")])]}):
         data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), ranking=ranking, prev=prev,
                                      seed_path=SEED_PATH, now=NOW)
-        assert company(data, "anthropic")["models"][0]["blurb"]["zh"] == "Anthropic 的模型，最擅長自己一步步完成工作。"
+        assert company(data, "anthropic")["models"][0]["blurb"]["zh"] == "Anthropic 的模型，擅長自己一步步完成工作。"
+
+
+def test_published_typo_is_fixed_when_text_is_reused():
+    text_ = {"zh": "處理行程和代辦事項，也能代辦訂位", "en": "plans"}
+    assert make_tools._text(text_)["zh"] == "處理行程和待辦事項，也能代辦訂位"
 
 
 def test_microsoft_models_use_arena_org_name(fake_gemini):

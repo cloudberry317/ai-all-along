@@ -259,7 +259,7 @@
             "desktop"
           ],
           "blurb": {
-            "zh": "Meta 的個人 AI 助理 App，可以幫你處理行程、訊息和日常代辦事情。",
+            "zh": "Meta 的個人 AI 助理 App，可以幫你處理行程、訊息和日常待辦事項。",
             "en": "Meta's personal AI assistant app that helps with plans, messages and everyday tasks."
           },
           "is_new": false,
@@ -269,7 +269,7 @@
               "en": "People who want AI help with everyday plans"
             },
             "highlight": {
-              "zh": "獨立的 App，專門幫你處理行程和代辦事項",
+              "zh": "獨立的 App，專門幫你處理行程和待辦事項",
               "en": "A standalone app focused on your plans and to-dos"
             }
           }

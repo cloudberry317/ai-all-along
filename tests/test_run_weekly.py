@@ -224,3 +224,30 @@ def test_only_missing_redoes_just_the_failed_parts(fake_gemini, monkeypatch, tmp
     assert fake_gemini == []  # 都寫好了，什麼都不做
     next_week = NOW + dt.timedelta(days=7)
     assert run_weekly.run_weekly(tmp_path, next_week, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_PARTIAL
+
+
+def test_only_missing_redoes_tools_that_are_behind_the_ranking(fake_gemini, monkeypatch, tmp_path):
+    def broken(subset):
+        raise make_ranking.RankingError("Arena 資料異常")
+
+    hour = dt.timedelta(hours=1)
+    tools = tmp_path / "tools" / "latest.json"
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)  # 各家 AI 已寫，但沒有排行
+    with monkeypatch.context() as m:  # 第二次補上排行，換各家 AI 失敗
+        m.setattr(run_weekly.make_tools, "make_tools", lambda *a, **k: None)
+        code = run_weekly.run_weekly(tmp_path, NOW + hour, ranking_loader=LOADER, only_missing=True)
+        assert code == run_weekly.EXIT_PARTIAL
+    assert not any(c["models"] for c in valid("tools", tools)["companies"])
+    assert run_weekly.run_weekly(tmp_path, NOW + 2 * hour, ranking_loader=LOADER, only_missing=True) == run_weekly.EXIT_OK
+    assert any(c["models"] for c in valid("tools", tools)["companies"])
+
+
+def test_only_missing_retries_an_app_without_text(fake_gemini, tmp_path):
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    path = tmp_path / "tools" / "latest.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    missing = data["companies"][0]["apps"].pop()["id"]  # 上次文字沒寫成，所以沒放
+    path.write_text(json.dumps(data), encoding="utf-8")
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER, only_missing=True)
+    app = next(a for a in run_weekly._apps(valid("tools", path)) if a["id"] == missing)
+    assert app["is_new"] is True

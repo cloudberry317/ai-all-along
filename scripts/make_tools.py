@@ -7,7 +7,7 @@
 做的事：
 - 讀取各家 AI 清單（config/tools.yaml）和這週的模型排行（make_ranking.py 的輸出）。
 - 讀取上一次的各家 AI 檔（--prev）；檔案不存在（第一次執行）時改讀起始內容
-  （data/seed/tools/latest.json），只補模型和新產品的文字。
+  （data/seed/tools/latest.json），只補新產品的文字。
 - **模型**：從 5 張排行依 `arena_org` 一起挑，最多 5 個，依最好的名次排序。同一模型的
   不同思考模式只算一個：整理後名稱去掉括號後相同就合併，每張排行取最好的名次。
   讀不到排行時，模型沿用上一次的內容。
@@ -193,9 +193,9 @@ def pick_models(ranking: dict | None, arena_org: list[str]) -> list[dict]:
 
 # 每張排行比的是什麼，寫模型介紹用。排在前面的（名次最好的）是強項。
 _STRENGTHS = {
-    "chat": ("聊天和回答問題", "chatting and answering questions"),
+    "chat": ("聊天和回答問題", "chat and Q&A"),
     "agents": ("自己一步步完成工作", "finishing multi-step tasks on its own"),
-    "coding": ("做網頁和小 App", "building web pages and small apps"),
+    "coding": ("做網頁和小 App", "building web pages and apps"),
     "images": ("用文字產生圖片", "making images from text"),
     "video": ("用文字產生影片", "making videos from text"),
 }
@@ -205,13 +205,12 @@ def model_blurb(company: str, ranks: list[dict]) -> dict[str, str]:
     """依上榜的排行寫一句模型介紹；名次最好的排前面。"""
     ordered = sorted(ranks, key=lambda r: (r["rank"], BOARD_ORDER.index(r["board"])))
     zh, en = zip(*(_STRENGTHS[r["board"]] for r in ordered))
-    zh_text = f"{company} 的模型，最擅長{zh[0]}"
-    en_text = f"A model from {company}, strongest at {en[0]}"
-    if len(zh) > 1:
-        zh_text += f"，也擅長{'、'.join(zh[1:])}"
-        *rest, last = en[1:]
-        en_text += f"; also good at {', '.join(rest)}{' and ' if rest else ''}{last}"
-    return {"zh": zh_text + "。", "en": en_text + "."}
+    if len(zh) == 1:  # 只上一張榜，看不出是不是最強項
+        return {"zh": f"{company} 的模型，擅長{zh[0]}。", "en": f"A model from {company}, good at {en[0]}."}
+    return {
+        "zh": f"{company} 的模型，最擅長{zh[0]}，也擅長{'、'.join(zh[1:])}。",
+        "en": f"A model from {company}, strongest at {en[0]}; also good at {', as well as '.join(en[1:])}.",
+    }
 
 
 # ---------- 主流程 ----------
@@ -429,12 +428,18 @@ def _valid_app(a) -> bool:
             and isinstance(a.get("platforms"), list) and a["platforms"])
 
 
+# 介紹文字會一直沿用，已經上線的錯字要在這裡改掉
+_TYPOS = {"代辦事項": "待辦事項", "日常代辦事情": "日常待辦事項"}
+
+
 def _text(value) -> dict[str, str] | None:
     if not isinstance(value, dict):
         return None
     zh, en = value.get("zh"), value.get("en")
     if not (isinstance(zh, str) and zh.strip() and isinstance(en, str) and en.strip()):
         return None
+    for wrong, right in _TYPOS.items():
+        zh = zh.replace(wrong, right)
     return {"zh": zh.strip(), "en": en.strip()}
 
 
