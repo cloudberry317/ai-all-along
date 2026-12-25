@@ -1,37 +1,7 @@
 {
   "week": "2026-W52",
-  "generated_at": "2026-12-25T06:52:26Z",
+  "generated_at": "2026-12-25T07:00:14Z",
   "items": [
-    {
-      "id": "the-verge-ai-2026-12-25-1",
-      "date": "2026-12-25",
-      "category": "products",
-      "title": {
-        "zh": "Rabbit R1 推出 OS3 軟體更新，主打能自動執行任務的新版作業系統",
-        "en": "Rabbit R1 gets a rebirth with OS3 software overhaul"
-      },
-      "teaser": {
-        "zh": "這款早期備受批評的 AI 專用硬體迎來重大更新，導入先前在電腦端上線、能自動執行任務的作業系統。",
-        "en": "Rabbit has updated the R1 with new software it calls a rebirth for the poorly received hardware."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
-      "source": "the-verge-ai"
-    },
-    {
-      "id": "ithome-2026-12-25-2",
-      "date": "2026-12-25",
-      "category": "products",
-      "title": {
-        "zh": "ChatGPT 與 Codex 新增文字轉音訊功能，可直接生成多層次立體聲配樂",
-        "en": "OpenAI adds text-to-audio generation for multi-track stereo mixing in ChatGPT and Codex"
-      },
-      "teaser": {
-        "zh": "付費用戶現在只要輸入文字指令，就能幫影片、遊戲或動畫產出音效與立體聲配樂。",
-        "en": "OpenAI introduces a text-to-audio model allowing users to generate sound effects and stereo music via text prompts."
-      },
-      "url": "https://www.ithome.com.tw/news/181651",
-      "source": "ithome"
-    },
     {
       "id": "the-verge-ai-2026-12-24-1",
       "date": "2026-12-24",
@@ -46,6 +16,21 @@
       },
       "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "source": "the-verge-ai"
+    },
+    {
+      "id": "openai-2026-12-19-1",
+      "date": "2026-12-19",
+      "category": "products",
+      "title": {
+        "zh": "OpenAI 推出 GPT-Live-1.2，ChatGPT 支援即時視訊對話",
+        "en": "OpenAI Introduces GPT-Live-1.2 with Real-Time Video Chat in ChatGPT"
+      },
+      "teaser": {
+        "zh": "透過手機鏡頭分享周遭畫面，ChatGPT 就能即時邊看邊聊。",
+        "en": "Users can now share live camera feeds with ChatGPT to have real-time, interactive conversations about what it sees."
+      },
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "openai"
     },
     {
       "id": "ithome-2026-12-24-1",
@@ -63,19 +48,19 @@
       "source": "ithome"
     },
     {
-      "id": "openai-2026-12-19-1",
-      "date": "2026-12-19",
+      "id": "techcrunch-ai-2026-12-25-1",
+      "date": "2026-12-25",
       "category": "products",
       "title": {
-        "zh": "OpenAI 推出 GPT-Live-1.2，ChatGPT 支援即時視訊對話",
-        "en": "OpenAI Introduces GPT-Live-1.2 with Real-Time Video Chat in ChatGPT"
+        "zh": "熱門待辦 app Things 開始支援 ChatGPT 與 Claude",
+        "en": "Things app now works with ChatGPT and Claude"
       },
       "teaser": {
-        "zh": "透過手機鏡頭分享周遭畫面，ChatGPT 就能即時邊看邊聊。",
-        "en": "Users can now share live camera feeds with ChatGPT to have real-time, interactive conversations about what it sees."
+        "zh": "使用者現在可以直接在 Things 裡讓 AI 管理行程。",
+        "en": "Users can now ask AI assistants to create tasks and manage schedules in Things."
       },
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "source": "openai"
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "source": "techcrunch-ai"
     }
   ]
 }
