@@ -54,7 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/ci/already_done.sh weekly.yml week 6
-      - name: Check out the content branch (create it if missing)
+      - name: Check out the content branch
         if: steps.recheck.outputs.action == 'run'
         run: bash scripts/ci/content_branch.sh checkout
       - uses: actions/setup-python@v5
