@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-all-along-v1";
+const CACHE_NAME = "ai-all-along-v2";
 const SW_PATH = new URL("./sw.js", self.location.href).pathname;
 
 const CORE_ASSETS = [
@@ -7,6 +7,11 @@ const CORE_ASSETS = [
   "./app.js",
   "./i18n.js",
   "./theme.css",
+  "./first-visit.js",
+  ...["home", "brief", "ranking", "tools", "terms", "about"].flatMap((page) => [
+    `./pages/${page}.js`,
+    `./pages/${page}.css`,
+  ]),
   "./manifest.webmanifest",
   "./icons/favicon.svg",
   "./icons/favicon-32.png",
@@ -20,10 +25,22 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) =>
+        cache.addAll(CORE_ASSETS.map((path) => new Request(path, { cache: "reload" })))
+      )
       .then(() => self.skipWaiting())
   );
 });
+
+// 換版時把舊快取裡的內容資料搬過來，離線的人才不會突然看不到內容
+async function moveData(oldName) {
+  const [from, to] = await Promise.all([caches.open(oldName), caches.open(CACHE_NAME)]);
+  for (const req of await from.keys()) {
+    if (!new URL(req.url).pathname.includes("/data/") || (await to.match(req.url))) continue;
+    const res = await from.match(req);
+    if (res) await to.put(req.url, res);
+  }
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -33,7 +50,7 @@ self.addEventListener("activate", (event) => {
         Promise.all(
           keys
             .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
+            .map((key) => moveData(key).finally(() => caches.delete(key)))
         )
       )
       .then(() => self.clients.claim())
@@ -53,8 +70,15 @@ async function trimCache(cache) {
   }
 }
 
+// 更新鍵（app.js 的 refreshData）用 cache: "reload" 讀 data/，代表一定要網路上的最新版。
+function isForcedDataRefresh(request, url) {
+  return request.cache === "reload" && url.pathname.includes("/data/");
+}
+
 async function fetchAndCache(request) {
-  const res = await fetch(request);
+  // 程式和樣式每次都向伺服器確認版本，避免剛上新版時新舊檔案混在一起
+  const revalidate = request.mode !== "navigate" && request.cache === "default";
+  const res = await (revalidate ? fetch(request, { cache: "no-cache" }) : fetch(request));
   if (res.ok) {
     try {
       const cache = await caches.open(CACHE_NAME);
@@ -119,5 +143,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(networkFirst(request));
+  event.respondWith(
+    isForcedDataRefresh(request, url)
+      ? fetchAndCache(request).catch(() => Response.error())
+      : networkFirst(request)
+  );
 });

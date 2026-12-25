@@ -34,6 +34,19 @@ export const SHELL_I18N = {
     zh: "準備中",
     en: "Coming soon",
   },
+  loadFailed: {
+    zh: "讀不到內容。請確認網路後按「更新」。",
+    en: "Couldn't load this. Check your connection, then select Refresh.",
+  },
+  refresh: {
+    button: { zh: "更新", en: "Refresh" },
+    aria: { zh: "更新，抓網站上最新的內容", en: "Refresh to get the latest published content" },
+    updatedAt: { zh: "{when} 更新", en: "Updated {when}" },
+    refreshing: { zh: "更新中…", en: "Refreshing…" },
+    updated: { zh: "已換上新內容", en: "New content loaded" },
+    current: { zh: "已經是最新內容", en: "Already up to date" },
+    failed: { zh: "連不上，請稍後再試", en: "Couldn't connect. Try again later" },
+  },
 };
 
 export const CATEGORIES = [
@@ -135,6 +148,26 @@ export function formatTaipeiDate(isoDateTime, lang = "zh") {
     timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
   }).format(d);
   return formatDate(ymd, lang);
+}
+
+/** UTC 時間 → 台灣時間的「今天 10:46」「昨天 10:46」「12 月 23 日 10:46」；格式不對回傳空字串。 */
+export function formatUpdatedAt(isoDateTime, lang = "zh", now = new Date()) {
+  const d = typeof isoDateTime === "string" ? new Date(isoDateTime) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  const parts = (value) =>
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(value).reduce((acc, p) => ({ ...acc, [p.type]: p.value }), {});
+  const p = parts(d);
+  const dayNumber = (x) => Date.UTC(Number(x.year), Number(x.month) - 1, Number(x.day)) / 86400000;
+  const daysAgo = dayNumber(parts(now)) - dayNumber(p);
+  const time = `${p.hour}:${p.minute}`;
+  if (daysAgo === 0) return lang === "zh" ? `今天 ${time}` : `today ${time}`;
+  if (daysAgo === 1) return lang === "zh" ? `昨天 ${time}` : `yesterday ${time}`;
+  return lang === "zh"
+    ? `${Number(p.month)} 月 ${Number(p.day)} 日 ${time}`
+    : `${EN_MONTHS[Number(p.month) - 1]} ${Number(p.day)}, ${time}`;
 }
 
 /** 只接受 http(s) 網址，其他回傳 null。 */

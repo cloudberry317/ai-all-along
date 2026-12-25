@@ -35,6 +35,7 @@
       <span class="brand-dot" aria-hidden="true"></span><span>AI All Along</span>
     </a>
     <div class="mob-ctrls">
+      <button type="button" class="mob-btn refresh-btn" data-refresh-btn><svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
       <button type="button" class="mob-btn" id="mob-lang">EN</button>
       <button type="button" class="mob-btn" id="mob-theme">系統</button>
       <a href="#/about" class="mob-btn" id="mob-about" data-page-btn="about" data-i18n="nav.about">關於</a>
@@ -75,6 +76,10 @@
       </div>
 
       <div class="side-bottom">
+        <div class="side-refresh">
+          <button type="button" class="side-ctrl-btn refresh-btn" data-refresh-btn><svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg><span data-i18n="refresh.button">更新</span></button>
+          <span class="refresh-text" data-refresh-text></span>
+        </div>
         <div class="side-controls">
           <button type="button" class="side-ctrl-btn" id="desk-lang">EN</button>
           <button type="button" class="side-ctrl-btn" id="desk-theme">系統</button>
@@ -83,10 +88,13 @@
     </aside>
 
     <main class="main-canvas" id="main-canvas" tabindex="-1">
+      <p class="refresh-text mob-refresh-text" data-refresh-text></p>
       <div id="first-visit-slot" hidden></div>
       <div id="page-content"></div>
     </main>
   </div>
+
+  <div class="refresh-toast" id="refresh-toast" role="status"></div>
 
   <!-- Mobile Bottom Navigation: 4 main pages -->
   <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="行動版導覽">
