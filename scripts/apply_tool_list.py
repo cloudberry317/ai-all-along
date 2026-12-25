@@ -7,7 +7,7 @@
 也不用再呼叫 Gemini。套用的內容：
 - config/tools.yaml：品牌、公司名，以及產品的名稱、類型、價格、支援平台、官網連結。
 - config/app-updates.yaml：每個產品的「最近更新」，新的在前面。
-- 清單上已經拿掉的公司、產品不再顯示。新加入的要等每週更新寫好介紹才會出現。
+- 清單上已經拿掉的公司、產品不再顯示，拿掉 compare 的產品不再放進比較。新加入的要等每週更新寫好介紹才會出現。
 
 結果不符合 schema 時不改檔案，並以結束碼 1 結束。
 """
@@ -46,6 +46,8 @@ def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]]) -> 
             recent = sorted(updates.get(app["id"]) or [], key=lambda u: u["date"], reverse=True)
             if recent:
                 app["updates"] = recent
+            if not facts.get("compare"):
+                app.pop("compare", None)
             apps.append(app)
         out.append({**company, "brand": cfg["brand"], "company": cfg["company"], "apps": apps})
     return {**data, "companies": out}

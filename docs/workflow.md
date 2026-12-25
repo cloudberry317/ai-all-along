@@ -110,7 +110,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 - **每日精選** 與 **本週焦點**（每天台灣時間 05:00 以後）、**模型排行**、**公司與產品** 與 **名詞解釋**（每週）由 GitHub Actions 產生，
   經 **內容審查** 通過後，commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
 - GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日、每週流程都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
-- 產品的事實資料和 **最近更新** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這兩個檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用上次的產品資料，所以 merge 後要看一下部署紀錄。
+- 產品的事實資料和 **最近更新** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這兩個檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
 - 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。
 - **產品提議**、**術語提議** 例外：每週流程只開一張 GitHub issue 列出建議（標 `proposal`、`needs-owner`），不直接改清單。
   擁有者在 issue 勾選後拿掉 `needs-owner`；Claude Code 的定時輪把勾選的項目照一般流程開 PR（`claude/` 分支、標 `manual-merge`），Antigravity 審查，擁有者 merge。

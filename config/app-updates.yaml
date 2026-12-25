@@ -22,9 +22,9 @@ updates:
   claude-code:
     - date: "2026-12-21"
       title:
-        zh: "預設模型換成 Claude Opus 5.6 和 Sonnet 5.6"
-        en: "Claude Opus 5.6 and Sonnet 5.6 are now the default models"
-      url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+        zh: "多數方案的預設模型換成 Claude Opus 5.6 和 Sonnet 5.6"
+        en: "Claude Opus 5.6 and Sonnet 5.6 are now the default models on most plans"
+      url: "https://code.claude.com/docs/en/changelog"
     - date: "2026-12-14"
       title:
         zh: "新的安全檢查：拒絕執行會刪掉整個個人資料夾或整顆硬碟的指令（Mac、Linux）"
@@ -54,8 +54,8 @@ updates:
       url: "https://antigravity.google/docs/changelog/"
     - date: "2026-12-21"
       title:
-        zh: "手機 App 上架 Android 和 iPhone：隨時看 AI 做到哪裡、回答問題、批准重要步驟"
-        en: "Mobile app for Android and iPhone: follow your agents, answer questions and approve key steps"
+        zh: "手機 App 上架 Android 和 iPhone：隨時看 AI 做到哪裡、回答問題、批准重要步驟（歐洲多數國家還不能用）"
+        en: "Mobile app for Android and iPhone: follow your agents, answer questions and approve key steps (not yet in most of Europe)"
       url: "https://antigravity.google/blog/antigravity-mobile/"
   notebooklm:
     - date: "2026-12-18"
@@ -137,14 +137,14 @@ updates:
   copilot:
     - date: "2026-08-18"
       title:
-        zh: "Copilot 換成新版 App；個人帳號要在 2026 年 12 月 31 日前登入新版，舊聊天才會保留"
-        en: "Copilot has a new app; sign in with your personal account by December 31, 2026 to keep old chats"
-      url: "https://support.microsoft.com/en-us/microsoft-365-copilot/troubleshoot-content-copilot-app"
+        zh: "改用新版 App，停用 Podcast 和 Deep Research；個人帳號要在 2026 年 12 月 31 日前登入新版，舊聊天才會保留"
+        en: "Moving to a new app, with Podcasts and Deep Research retired; sign in with your personal account by December 31, 2026 to keep old chats"
+      url: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
   github-copilot:
     - date: "2026-12-21"
       title:
-        zh: "可以選用 Claude Opus 5.6 和 Sonnet 5.6"
-        en: "Claude Opus 5.6 and Sonnet 5.6 are available to choose"
+        zh: "可以選用 Claude Opus 5.6 和 Sonnet 5.6（付費方案）"
+        en: "Claude Opus 5.6 and Sonnet 5.6 are available to choose (paid plans)"
       url: "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
     - date: "2026-12-16"
       title:
@@ -164,6 +164,6 @@ updates:
       url: "https://www.perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage"
     - date: "2026-11-24"
       title:
-        zh: "推出 Chrome 擴充功能，可以在自己的瀏覽器裡請它操作網頁"
-        en: "New Chrome extension lets it work on web pages in your own browser"
+        zh: "Chrome 擴充功能更新：可以在自己的瀏覽器裡請它操作網頁"
+        en: "Updated Chrome extension lets it work on web pages in your own browser"
       url: "https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension"

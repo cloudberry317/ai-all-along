@@ -30,7 +30,7 @@
 | **公司與產品** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
 | **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
-| **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者勾選 **產品提議**，PR |
+| **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品提議** 或 **產品更新檢查** 的項目，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者勾選 **術語提議**，PR |
 

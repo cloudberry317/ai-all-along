@@ -31,8 +31,8 @@ def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
     compare = {"best_for": {"zh": "人", "en": "p"}, "highlight": {"zh": "色", "en": "h"}}
     data = {"generated_at": "2026-12-25T00:00:00Z", "companies": [
         {"id": "co", "brand": "B", "company": "Old Co", "models": [{"id": "m"}],
-         "apps": [app("one", compare=compare, updates=[update("2026-01-01")]), app("two")]}]}
-    companies = [{"id": "co", "brand": "B", "company": "New Co", "apps": [cfg("one"), cfg("two"), cfg("three")]}]
+         "apps": [app("one", compare=compare, updates=[update("2026-01-01")]), app("two", compare=compare)]}]}
+    companies = [{"id": "co", "brand": "B", "company": "New Co", "apps": [{**cfg("one"), "compare": True}, cfg("two"), cfg("three")]}]
     out = apply_tool_list.apply(data, companies, {"one": [update("2026-12-01"), update("2026-12-20")]})
 
     assert out["generated_at"] == data["generated_at"]
@@ -43,7 +43,7 @@ def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
     assert (one["name"], one["pricing"], one["platforms"]) == ("New", "free", ["web", "mobile"])
     assert one["blurb"] == {"zh": "介紹", "en": "Intro"} and one["compare"] == compare
     assert [u["date"] for u in one["updates"]] == ["2026-12-20", "2026-12-01"]
-    assert "updates" not in two
+    assert "updates" not in two and "compare" not in two
 
 
 def test_removed_companies_and_apps_disappear():
