@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:41:48Z",
+  "generated_at": "2026-12-25T07:07:53Z",
   "companies": [
     {
       "id": "anthropic",
@@ -140,8 +140,10 @@
           "type": "coding",
           "pricing": "paid",
           "platforms": [
-            "terminal",
-            "desktop"
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
           ],
           "url": "https://claude.com/product/claude-code",
           "compare": {
@@ -288,7 +290,9 @@
           "type": "coding",
           "pricing": "free",
           "platforms": [
-            "desktop"
+            "mobile",
+            "desktop",
+            "terminal"
           ],
           "url": "https://antigravity.google/",
           "compare": {
@@ -453,9 +457,10 @@
           "type": "coding",
           "pricing": "free",
           "platforms": [
-            "terminal",
             "web",
-            "desktop"
+            "mobile",
+            "desktop",
+            "terminal"
           ],
           "url": "https://openai.com/codex/",
           "compare": {
@@ -558,6 +563,7 @@
           "type": "assistant",
           "pricing": "free",
           "platforms": [
+            "web",
             "mobile",
             "desktop"
           ],
@@ -578,14 +584,14 @@
     {
       "id": "xai",
       "brand": "Grok",
-      "company": "xAI",
+      "company": "SpaceXSI (xAI)",
       "models": [
         {
           "id": "grok-imagine-video-1-5",
           "name": "Grok Imagine Video 1.5",
           "blurb": {
-            "zh": "xAI 的模型，擅長用文字產生影片。",
-            "en": "A model from xAI, good at making videos from text."
+            "zh": "SpaceXSI (xAI) 的模型，擅長用文字產生影片。",
+            "en": "A model from SpaceXSI (xAI), good at making videos from text."
           },
           "ranks": [
             {
@@ -598,8 +604,8 @@
           "id": "grok-imagine-image-2-0",
           "name": "Grok Imagine Image 2.0",
           "blurb": {
-            "zh": "xAI 的模型，擅長用文字產生圖片。",
-            "en": "A model from xAI, good at making images from text."
+            "zh": "SpaceXSI (xAI) 的模型，擅長用文字產生圖片。",
+            "en": "A model from SpaceXSI (xAI), good at making images from text."
           },
           "ranks": [
             {
@@ -712,7 +718,7 @@
             "mobile",
             "desktop"
           ],
-          "url": "https://copilot.microsoft.com/"
+          "url": "https://copilot.com/"
         },
         {
           "id": "github-copilot",
@@ -725,8 +731,10 @@
           "type": "coding",
           "pricing": "free",
           "platforms": [
+            "web",
+            "mobile",
             "desktop",
-            "web"
+            "terminal"
           ],
           "url": "https://github.com/features/copilot",
           "compare": {
@@ -760,7 +768,8 @@
           "pricing": "free",
           "platforms": [
             "web",
-            "mobile"
+            "mobile",
+            "desktop"
           ],
           "url": "https://www.perplexity.ai/",
           "compare": {
