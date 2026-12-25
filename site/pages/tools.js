@@ -11,6 +11,7 @@ const TOOLS_COPY = {
     compare: "比較",
     newThisWeek: "本週新增",
     officialSite: "官方網站",
+    appType: "類型",
     recentUpdates: "最近更新",
     moreModels: (n) => `其他 ${n} 個模型`,
     close: "關閉",
@@ -36,6 +37,7 @@ const TOOLS_COPY = {
     compare: "Compare",
     newThisWeek: "New this week",
     officialSite: "Official site",
+    appType: "Type",
     recentUpdates: "Recent updates",
     moreModels: (n) => (n === 1 ? "1 more model" : `${n} more models`),
     close: "Close",
@@ -85,7 +87,7 @@ export async function render(container, ctx) {
     formatTaipeiDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
-  const { sanitizeHttpUrl, spaced, formatDate } = ctx.i18n;
+  const { sanitizeHttpUrl, spaced, phraseHtml, formatDate } = ctx.i18n;
   const { logoSvg, appLogoKey, organizationInfo, CHEVRON } = ctx.brand;
   const copy = TOOLS_COPY[lang];
   // 只有資料裡有官方網址的產品才顯示；開新分頁
@@ -157,9 +159,9 @@ export async function render(container, ctx) {
         <li class="model-row">
           <span class="model-text">
             <span class="model-name">${esc(m?.name)}</span>
-            ${position ? `<span class="model-position">${esc(spaced(position))}</span>` : ""}
+            ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
           </span>
-          ${best ? `<span class="pill${best.rank === 1 ? " pill-top" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
+          ${best ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
         </li>`;
     };
 
@@ -225,12 +227,16 @@ export async function render(container, ctx) {
         <button type="button" class="sheet-close" data-close-sheet aria-label="${esc(copy.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
-      <div class="sheet-pills">
-        ${[appTypeName(a.type, lang), pricingName(a.pricing, lang), platformsText(a.platforms, lang)]
-          .filter(Boolean)
-          .map((label) => `<span class="pill">${esc(label)}</span>`)
+      <dl class="sheet-facts">
+        ${[
+          [copy.appType, appTypeName(a.type, lang)],
+          [copy.compareRows.pricing, pricingName(a.pricing, lang)],
+          [copy.compareRows.platforms, platformsText(a.platforms, lang)],
+        ]
+          .filter(([, value]) => value)
+          .map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`)
           .join("")}
-      </div>
+      </dl>
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
       ${siteLink(a, "pill-link")}`;
   };
@@ -419,6 +425,8 @@ export async function render(container, ctx) {
     if (id) openSheet(id);
   });
   sheet.addEventListener("close", () => {
+    // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
+    panel.querySelector(`.app-tile[data-app-id="${CSS.escape(openAppId)}"]`)?.focus();
     openAppId = "";
   });
   // 看到一半時資料更新而重畫：把同一個產品的細節再打開

@@ -38,7 +38,8 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 14px;
+  margin: 0 -4px;
+  padding: 4px 14px 4px 4px;
   scrollbar-width: thin;
   scrollbar-color: var(--hairline) transparent;
 }
@@ -101,8 +102,21 @@
   display: block;
   font-size: 14px;
   line-height: 1.5;
-  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   color: var(--ink-secondary);
+}
+
+.model-rank {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.model-rank.is-first {
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .model-more summary {
@@ -144,9 +158,11 @@
 
 .app-tile-name {
   margin-top: 16px;
+  max-width: 100%;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .app-tile-type {
@@ -177,6 +193,10 @@
   color: var(--ink);
 }
 
+html:has(.sheet[open]) {
+  overflow: hidden;
+}
+
 .sheet::backdrop {
   background: rgb(0 0 0 / 0.55);
 }
@@ -197,6 +217,7 @@
   font-size: 22px;
   font-weight: 800;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .sheet-company {
@@ -226,15 +247,22 @@
   color: var(--ink-secondary);
 }
 
-.sheet-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+/* 名稱在左、內容在右，上下對齊 */
+.sheet-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-.sheet-pills .pill {
-  white-space: normal;
+.sheet-facts dt {
+  color: var(--ink-muted);
+}
+
+.sheet-facts dd {
+  margin: 0;
 }
 
 .sheet .block-title {
@@ -367,7 +395,8 @@
 
   .makers-col-scroll {
     overflow: visible;
-    padding-right: 0;
+    margin: 0;
+    padding: 0;
   }
 
   .makers-col-filter {

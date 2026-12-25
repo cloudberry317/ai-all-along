@@ -6,16 +6,15 @@ import { LOGOS, LOGO_SHAPES } from "./logos.js";
 
 /**
  * 排行資料的 organization（Arena 的小寫代號）→ 顯示名稱與圖示。沒列到的顯示原本的代號。
- * product 是讀者比較熟悉的產品名（例如很多人知道 ChatGPT，不知道 OpenAI）。
  */
 const ORGANIZATIONS = {
-  openai: { name: "OpenAI", product: "ChatGPT", logo: "openai" },
-  google: { name: "Google", product: "Gemini", logo: "gemini" },
-  anthropic: { name: "Anthropic", product: "Claude", logo: "claude" },
-  meta: { name: "Meta", product: "Meta AI", logo: "meta" },
-  xai: { name: "SpaceXSI (xAI)", product: "Grok", logo: "xai" },
+  openai: { name: "OpenAI", logo: "openai" },
+  google: { name: "Google", logo: "gemini" },
+  anthropic: { name: "Anthropic", logo: "claude" },
+  meta: { name: "Meta", logo: "meta" },
+  xai: { name: "SpaceXSI (xAI)", logo: "xai" },
   microsoft: { name: "Microsoft", logo: "microsoft" },
-  "microsoft-ai": { name: "Microsoft", product: "Copilot", logo: "microsoft" },
+  "microsoft-ai": { name: "Microsoft", logo: "microsoft" },
   bytedance: { name: "ByteDance", logo: "bytedance" },
   alibaba: { name: "Alibaba", logo: "alibaba" },
   kling: { name: "Kling", logo: "kling" },
@@ -156,13 +155,6 @@ export function organizationInfo(id) {
 /** 第一名色塊用的整組顏色；沒有配色的公司用中性色。 */
 export function organizationColors(id) {
   return PALETTES[organizationInfo(id).logo] || { bg: "var(--ink)", ink: "var(--canvas)" };
-}
-
-/** 「OpenAI（ChatGPT）」：公司名加上讀者熟悉的產品名。 */
-export function organizationLabel(id, lang = "zh") {
-  const { name, product } = organizationInfo(id);
-  if (!product) return name;
-  return lang === "zh" ? `${name}（${product}）` : `${name} (${product})`;
 }
 
 /** 可展開區塊右側的箭頭。 */

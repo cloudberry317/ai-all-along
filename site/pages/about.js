@@ -5,7 +5,7 @@ const ABOUT_COPY = {
       "AI All Along 是一個會自動更新 AI 最新開發資訊的網站，讓沒有時間研究 AI 的人也能掌握現況。",
     aiTitle: "內容如何產生",
     aiBody:
-      "新聞摘要、介紹與名詞解釋由 AI 撰寫，再由另一個 AI 對照原文審查，沒有人工逐則確認，仍可能有誤。重要資訊請以各則新聞附上的原文為準。",
+      "新聞由 AI 撰寫，再由另一個 AI 對照原文審查，沒有人工逐則確認，仍可能有誤。產品介紹、模型定位與名詞解釋由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
     guideTitle: "各頁內容",
     guideItems: [
       {
@@ -44,7 +44,7 @@ const ABOUT_COPY = {
       "AI All Along automatically updates with the latest AI developments so anyone—even without time to follow AI closely—can stay up to date at a glance.",
     aiTitle: "How the content is made",
     aiBody:
-      "AI writes the summaries, introductions and definitions, and a second AI checks them against the source. No person reviews each item, so mistakes are possible. For anything important, rely on the original article linked from each story.",
+      "AI writes the news, and a second AI checks it against the source. No person reviews each story, so mistakes are possible. App introductions, model descriptions and definitions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
     guideTitle: "How to read each page",
     guideItems: [
       {

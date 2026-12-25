@@ -10,7 +10,7 @@
 | **擁有者** | Cloudberry | 決定要做什麼、回答問題、勾選清單；手動 merge 改到重要檔案的 PR（見「自動 merge」）。 |
 | **作者 (Author)** | Claude Code 或 Antigravity | 開分支、寫 code 和文件、開 PR。 |
 | **審查者 (Reviewer)** | 另一個 AI 工具 | 對 PR 做 **程式碼審查**，留下審查意見。 |
-| **內容產生器** | GitHub Actions + Gemini | 每天 / 每週產生網站內容（不經 PR，見下方「自動內容」）。 |
+| **內容產生器** | GitHub Actions（每日內容用 Gemini，每週更新不用 AI） | 每天 / 每週產生網站內容（不經 PR，見下方「自動內容」）。 |
 | **內容審查者** | GitHub Actions + 第二次 Gemini 呼叫 | 對自動產生的內容做 **內容審查**（見 ADR 0002）。 |
 
 ## 分工
@@ -85,10 +85,10 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 為了讓擁有者一次處理完，第一版要擁有者 merge 的 PR 只出現在開頭和結尾，中間的都自動 merge：
 
 - **開頭**：規則檔 PR（Claude Code）、網站風格設計 PR（Antigravity，改到 `mockups/`）。
-- **結尾**：一個「排程 PR」，把每日、每週、清單提議的 GitHub Actions 設定一次放進去（issue #39）。各流程的程式本體先在前面的 issue 做好、自動 merge。
+- **結尾**：一個「排程 PR」，把每日、每週的 GitHub Actions 設定一次放進去（issue #39）。各流程的程式本體先在前面的 issue 做好、自動 merge。
 - 中間的 issue 不改受保護的路徑；真的需要改時，先在 issue 留言提出，等擁有者決定。
 
-**產品提議**、**術語提議** 的 PR 會改到 `config/`，所以一定是擁有者決定。
+**產品更新檢查** 的 PR 會改到 `config/` 和 `data/seed/`，內容一定是擁有者決定。
 
 ## 分支與 PR 規則
 
@@ -105,15 +105,14 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 
 ## 自動內容
 
-依 spec 與 ADR 0001、0002：
+依 spec 與 ADR 0001、0002、0008：
 
 - **每日精選** 與 **本週焦點**（每天台灣時間 05:00 以後）、**模型排行**、**公司與產品** 與 **名詞解釋**（每週）由 GitHub Actions 產生，
-  經 **內容審查** 通過後，commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
+  其中每日精選和本週焦點經 **內容審查** 通過後，和其他內容一起 commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
 - GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日、每週流程都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
-- 產品的事實資料和 **最近更新** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這兩個檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
+- 產品的事實資料、**最近更新** 和模型的 **定位** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`、`config/model-positioning.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這些檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新** 和 **定位**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
 - 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。
-- **產品提議**、**術語提議** 例外：每週流程只開一張 GitHub issue 列出建議（標 `proposal`、`needs-owner`），不直接改清單。
-  擁有者在 issue 勾選後拿掉 `needs-owner`；Claude Code 的定時輪把勾選的項目照一般流程開 PR（`claude/` 分支、標 `manual-merge`），Antigravity 審查，擁有者 merge。
+- **公司與產品** 和 **名詞解釋** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。每週更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Weekly update（Actions → Weekly update → Run workflow），不用等到週一。
 - 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
 
@@ -125,7 +124,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 
 ### 每一輪做什麼（依序）
 
-0. 先檢查：沒有可以審的 PR、要修的 PR、可以領的 issue 或清單提議，就直接結束，不做別的。
+0. 先檢查：沒有可以審的 PR、要修的 PR、可以領的 issue，就直接結束，不做別的。
 1. **審查** 另一個工具開的、還沒有審查結論（或作者在上次審查後有新 commit）的 PR。數量不限。
 2. **修改** 自己被打 ❌ 的 PR（同一個 PR 最多審 3 次，見上面）。
 3. **領新 issue**，一輪最多 **3** 張，必須全部符合：
@@ -135,8 +134,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
    - 「會改的檔案」不和自己其他 open PR 重疊。
    - 領的順序：issue 編號小的先。
    開 PR 時在說明寫 `Closes #<issue 編號>`，並照 issue 加上 `medium`／`hard` 和需要時的 `manual-merge` 標籤。
-4. **處理清單提議**（只有 Claude Code）：有 `proposal` 標籤、已經拿掉 `needs-owner` 的 issue，只把擁有者勾選的項目開成 PR；沒有勾任何項目就關掉 issue。這種 PR 不算進每輪 3 張的上限。
-5. **回報**：這一輪審了哪些 PR、開了哪些 PR、哪些在等擁有者。
+4. **回報**：這一輪審了哪些 PR、開了哪些 PR、哪些在等擁有者。
 
 ### 擁有者
 
@@ -152,7 +150,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 1. 所有標 `v1` 的 issue 都已關閉。
 2. 網站在 `cloudberry317.github.io/ai-all-along` 打得開，手機能加到主畫面（擁有者用自己的手機試一次）。
 3. 每日精選自動更新成功跑過一次。
-4. 每週更新（本週焦點、模型排行、公司與產品、名詞解釋、清單提議）成功跑過一次。
+4. 每週更新（本週焦點、模型排行、公司與產品、名詞解釋）成功跑過一次。
 
 Claude Code 的某一輪發現四件事都做到時，在這一輪的回報裡寫「第一階段完成，請關掉開發排程」（排程的回報會推播到擁有者的 Claude App）。
 擁有者關掉 Claude Code 的開發排程和 Antigravity 的 Automations（排程不會自己刪除）。網站內容的每日、每週自動更新繼續跑（那是網站本身）。

@@ -18,8 +18,8 @@
   grid-row: 2;
 }
 
-.bento > .cover:only-child,
-.bento > .home-rank:only-child {
+.bento:not(:has(.home-rank)) > .cover,
+.bento:not(:has(.cover)) > .home-rank {
   grid-column: 1 / -1;
 }
 
@@ -144,6 +144,11 @@
   display: flex;
   gap: 14px;
   padding: 12px 0;
+}
+
+.new-item > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .new-item > .logo {

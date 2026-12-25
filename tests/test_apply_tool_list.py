@@ -33,7 +33,7 @@ def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
         {"id": "co", "brand": "B", "company": "Old Co", "models": [{"id": "m"}],
          "apps": [app("one", compare=compare, updates=[update("2026-01-01")]), app("two", compare=compare)]}]}
     companies = [{"id": "co", "brand": "B", "company": "New Co", "apps": [{**cfg("one"), "compare": True}, cfg("two"), cfg("three")]}]
-    out = apply_tool_list.apply(data, companies, {"one": [update("2026-12-01"), update("2026-12-20")]})
+    out = apply_tool_list.apply(data, companies, {"one": [update("2026-12-01"), update("2026-12-20")]}, {})
 
     assert out["generated_at"] == data["generated_at"]
     company = out["companies"][0]
@@ -50,9 +50,18 @@ def test_removed_companies_and_apps_disappear():
     data = {"generated_at": "x", "companies": [
         {"id": "gone", "brand": "G", "company": "G", "models": [], "apps": [app("g")]},
         {"id": "co", "brand": "B", "company": "C", "models": [], "apps": [app("one"), app("old")]}]}
-    out = apply_tool_list.apply(data, [{"id": "co", "brand": "B", "company": "C", "apps": [cfg("one")]}], {})
+    out = apply_tool_list.apply(data, [{"id": "co", "brand": "B", "company": "C", "apps": [cfg("one")]}], {}, {})
     assert [c["id"] for c in out["companies"]] == ["co"]
     assert [a["id"] for a in out["companies"][0]["apps"]] == ["one"]
+
+
+def test_positioning_is_added_by_model_id_and_stale_lines_go():
+    data = {"generated_at": "x", "companies": [{"id": "co", "brand": "B", "company": "C", "apps": [], "models": [
+        {"id": "known", "name": "Known"}, {"id": "new", "name": "New", "positioning": {"zh": "舊", "en": "old"}}]}]}
+    lines = {"known": {"zh": "定位", "en": "Position", "url": "https://example.com/"}}
+    out = apply_tool_list.apply(data, [{"id": "co", "brand": "B", "company": "C", "apps": []}], {}, lines)
+    assert out["companies"][0]["models"] == [
+        {"id": "known", "name": "Known", "positioning": {"zh": "定位", "en": "Position"}}, {"id": "new", "name": "New"}]
 
 
 def test_real_config_applies_to_seed_and_passes_schema(tmp_path):
