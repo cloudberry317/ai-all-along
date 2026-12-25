@@ -215,3 +215,16 @@ def test_bad_official_url_is_left_out(bad):
     validate_schema(data)
     app = company(data, tools[0]["id"])["apps"][0]
     assert "url" not in app and app["blurb"]
+
+
+def test_pick_models_prefers_main_board():
+    def m(name, rank):
+        return {"organization": "google", "name": name, "rank": rank}
+
+    ranking = {"boards": [
+        {"id": "chat", "models": [m("Argon", 3), m("Neon", 4)]},
+        {"id": "agents", "models": [m("Neon", 6), m("Carbon", 7), m("Helium", 9)]},
+        {"id": "video", "models": [m("Omni", 1), m("Omni Lite", 5)]},
+    ]}
+    names = [x["name"] for x in make_tools.pick_models(ranking, ["google"])]
+    assert names == ["Neon", "Carbon", "Helium", "Omni", "Argon"]
