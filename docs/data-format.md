@@ -7,7 +7,7 @@
 
 - **正式內容**：只在 `content` 分支的 `data/`，由內容排程寫入。部署時和 `main` 的 `site/` 合在一起發布。
 - **範例資料**：在 `main` 的 `data/sample/`，路徑和格式與正式內容相同（例如 `data/sample/brief/latest.json`），只給開發畫面用。
-- **起始內容**：在 `main` 的 `data/seed/tools/latest.json`、`data/seed/terms/latest.json`，是事先寫好、擁有者看過的產品介紹、比較表和術語解釋（模型是空的，等排行資料）。每週更新第一次執行、`content` 分支還沒有這些檔案時，從起始內容開始，只補新的項目和模型。
+- **產品和術語的文字**：在 `main` 的 `data/seed/tools/latest.json`（產品介紹、比較；模型是空的，由排行產生）和 `data/seed/terms/latest.json`（名詞解釋），由 Claude 寫、擁有者同意後才改（ADR 0008）。每週更新照抄到 `content` 分支。清單加了新項目，這裡也要在同一個 PR 補上文字，否則測試不會過。
 - 網站讀 `data/<種類>/latest.json`，找不到就顯示「準備中」。**不可以**在讀不到正式內容時改讀範例資料。
 - 讀檔只用網站骨架（`site/app.js`）提供的共用函式。網址加上 `?sample=1` 時，這個函式才改讀 `data/sample/<種類>/latest.json`，給開發和審查畫面用；正式網站不放這個參數的連結。
 - 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、公司與產品）。排行的顯示名稱以網站語言檔 `site/i18n.js` 為準，資料裡的 `name` 只供參考；`scripts/` 的註解和提示詞仍有舊名「各家 AI」「AI 術語」，指的是同一件事。
@@ -30,10 +30,10 @@
 | **公司與產品** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
 | **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
-| **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品提議** 或 **產品更新檢查** 的項目，PR |
+| **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
-| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者勾選 **術語提議**，PR |
+| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 
 ## 新聞類別 id
 
@@ -155,15 +155,15 @@
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
 - `models` 最多 5 個，從 5 張排行一起挑，依最好的名次排序，同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行的顯示順序排列，網站顯示成「聊天 #1・網頁製作 #3」。沒有模型時是空陣列，網站不顯示這一區。
-- 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `Gemini Notebook (NotebookLM)`；`id` 不變。程式用兩個名稱比對新聞。
+- 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `Gemini Notebook (NotebookLM)`；`id` 不變。
 - `url` 是產品的 **官網連結**（只收 `https://`），從 **公司與產品清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
 - `updates` 是產品的 **最近更新**（1–3 則，新的在前）：`[{"date": "2026-12-21", "title": {"zh": "…", "en": "…"}, "url": "https://…"}]`，`url` 是官方網頁。沒有更新的產品沒有這個欄位。
-- `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品要等每週更新寫好介紹。
+- `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等每週更新，或手動觸發一次 Weekly update。
 - `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
 - 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
-- 模型的 `blurb` 由程式依 `ranks` 寫，不由 AI 寫；網站改用 `positioning` 後不再顯示它。產品的介紹文字只在產品是新的或有重大更新時重寫，其他沿用上週。
+- 模型的 `blurb` 由程式依 `ranks` 寫，不由 AI 寫；網站改用 `positioning` 後不再顯示它。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
 
 ### 產品類型、價格、支援平台的 id
 

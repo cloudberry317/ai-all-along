@@ -8,15 +8,16 @@
 - `tools/latest.json`
 - `terms/latest.json`
 
-每一步各自處理：某一步失敗（Gemini 出錯、額度用完、資料異常、不符合 schema）時，
+每一步各自處理：某一步失敗（資料異常、不符合 schema）時，
 那一塊一個檔案都不寫，保留上次的內容，其他步驟照常。
+- 都不呼叫 AI：產品和術語的文字讀 `main` 的 data/seed/，由 Claude 寫、擁有者同意後才放進去；
+  這裡只套上最新的排行和「新」標記。
 - 本週焦點不在這裡做，由每日排程（run_daily.py）每天重挑。
-- 各家 AI、AI 術語在資料夾裡還沒有檔案時從起始內容（data/seed/）產生，網站才不會停在「準備中」。
 - 模型排行失敗時，各家 AI 的模型沿用上一次的內容。
 
 同一週可以重跑：
 - 模型排行的升降和「上一週」的檔案比，不和這週稍早的結果比；這週剛加入的產品、術語重跑後還是標「新」。
-- `--only-missing`（排程用）：這週已經寫好的部分不重做，只補前一次失敗的，省 Gemini 額度。
+- `--only-missing`（排程用）：這週已經寫好的部分不重做，只補前一次失敗的。
   排行比各家 AI 新、或還有產品沒寫成時，各家 AI 也會重做，名次才對得上。
 
 日期和 ISO 週次一律用台灣時間（Asia/Taipei）算。
@@ -39,7 +40,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import make_ranking  # noqa: E402
 import make_terms  # noqa: E402
 import make_tools  # noqa: E402
-from lib import gemini  # noqa: E402
 
 log = logging.getLogger("run_weekly")
 
@@ -102,7 +102,6 @@ def run_weekly(
             ranking=rk,
             prev=data_dir / "tools" / "latest.json",
             seed_path=tools_seed,
-            briefs=make_tools.load_recent_briefs(data_dir / "brief", now),
             now=now,
         )
         if data is None:
@@ -215,9 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else None
     loader = make_ranking.load_dir_loader(pathlib.Path(args.ranking_input_dir)) if args.ranking_input_dir else None
-    code = run_weekly(args.data_dir, now, ranking_loader=loader, only_missing=args.only_missing)
-    log.info("Gemini 用量：%s", gemini.usage_summary())
-    return code
+    return run_weekly(args.data_dir, now, ranking_loader=loader, only_missing=args.only_missing)
 
 
 if __name__ == "__main__":

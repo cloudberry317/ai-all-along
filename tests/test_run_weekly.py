@@ -1,18 +1,16 @@
-"""scripts/run_weekly.py 的單元測試：不連網，Arena 用 tests/fixtures/ranking/，Gemini 用假的回覆。"""
+"""scripts/run_weekly.py 的單元測試：不連網，Arena 用 tests/fixtures/ranking/。"""
 import datetime as dt
 import json
 import pathlib
-import re
+import subprocess
 import sys
 
-import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import make_ranking  # noqa: E402
 import run_weekly  # noqa: E402
-from lib import gemini  # noqa: E402
 
 # 排程在 UTC 週日 23:xx 跑 = 台灣週一 2026-12-14，ISO 週 2026-W51
 NOW = dt.datetime(2026, 12, 13, 23, 20, tzinfo=dt.timezone.utc)
@@ -42,27 +40,7 @@ def valid(kind, path):
     return data
 
 
-@pytest.fixture
-def fake_gemini(monkeypatch):
-    """依回覆格式（schema）回答：寫各家 AI 文字；審查一律通過。"""
-    calls = []
-
-    def gen(prompt, schema=None, **kwargs):
-        calls.append(prompt)
-        props = (schema or {}).get("properties", {})
-        if "results" in props:
-            ids = dict.fromkeys(re.findall(r'"id": "([^"]+)"', prompt))
-            return {"results": [{"id": i, "pass": True, "problems": []} for i in ids]}
-        if "items" in props:
-            ids = dict.fromkeys(re.findall(r'"id": "((?:model|app):[a-z0-9-]+)"', prompt.split("回覆 JSON")[0]))
-            return {"items": [{"id": i, "blurb": text(i), "best_for": text(i), "highlight": text(i)} for i in ids]}
-        raise AssertionError("沒想到的 Gemini 呼叫")
-
-    monkeypatch.setattr(gemini, "generate_json", gen)
-    return calls
-
-
-def test_first_run_writes_every_block(fake_gemini, tmp_path):
+def test_first_run_writes_every_block(tmp_path):
     write_brief(tmp_path, "2026-12-13", ["a-1", "a-2", "a-3", "a-4"])
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     assert code == run_weekly.EXIT_OK
@@ -73,11 +51,11 @@ def test_first_run_writes_every_block(fake_gemini, tmp_path):
     tools = valid("tools", tmp_path / "tools" / "latest.json")
     assert any(c["models"] for c in tools["companies"])  # 模型來自這週的排行
     terms = valid("terms", tmp_path / "terms" / "latest.json")
-    assert terms["terms"]  # 沒有新名詞也從起始內容產出
+    assert terms["terms"]
     assert not list(tmp_path.rglob("*.tmp"))
 
 
-def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(fake_gemini, tmp_path):
+def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     old_ranking = (tmp_path / "ranking" / "latest.json").read_text(encoding="utf-8")
     old_models = {c["id"]: c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"]}
@@ -95,7 +73,7 @@ def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(fake_gemini, tm
     assert {c["id"]: c["models"] for c in tools["companies"]} == old_models
 
 
-def test_invalid_output_is_not_written(fake_gemini, monkeypatch, tmp_path):
+def test_invalid_output_is_not_written(monkeypatch, tmp_path):
     import make_terms
     monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: {"generated_at": "bad", "terms": []})
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
@@ -116,22 +94,19 @@ def test_every_step_failing_returns_error(monkeypatch, tmp_path):
     assert not any((tmp_path / k).exists() for k in ("ranking", "tools", "terms"))
 
 
-def test_ranking_does_not_need_gemini(monkeypatch, tmp_path):
-    def boom(prompt, **kw):
-        raise gemini.QuotaExhaustedError("quota")
-    monkeypatch.setattr(gemini, "generate_json", boom)
-    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
-    assert valid("ranking", tmp_path / "ranking" / "latest.json")["week"] == WEEK
+def test_weekly_run_never_calls_ai():
+    code = "import sys; sys.path.insert(0, 'scripts'); import run_weekly; sys.exit('lib.gemini' in sys.modules)"
+    assert subprocess.run([sys.executable, "-c", code], cwd=ROOT).returncode == 0
 
 
-def test_cli(fake_gemini, tmp_path):
+def test_cli(tmp_path):
     code = run_weekly.main(["--data-dir", str(tmp_path), "--ranking-input-dir", str(FIXTURES),
                             "--now", "2026-12-13T23:20:00Z"])
     assert code == 0
     valid("tools", tmp_path / "tools" / "latest.json")
 
 
-def test_rerun_in_the_same_week_still_compares_with_last_week(fake_gemini, tmp_path):
+def test_rerun_in_the_same_week_still_compares_with_last_week(tmp_path):
     week_ago = NOW - dt.timedelta(days=7)
     run_weekly.run_weekly(tmp_path, week_ago, ranking_loader=LOADER)
     # 上週檔案裡把聊天前兩名對調，這週就會有升降
@@ -147,7 +122,7 @@ def test_rerun_in_the_same_week_still_compares_with_last_week(fake_gemini, tmp_p
         assert [m["previous_rank"] for m in chat[:2]] == [2, 1]
 
 
-def test_rerun_in_the_same_week_keeps_new_marks(fake_gemini, tmp_path):
+def test_rerun_in_the_same_week_keeps_new_marks(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     for kind, pick in (("tools", lambda d: d["companies"][0]["apps"][0]), ("terms", lambda d: d["terms"][-1])):
         path = tmp_path / kind / "latest.json"
@@ -166,7 +141,7 @@ def test_rerun_in_the_same_week_keeps_new_marks(fake_gemini, tmp_path):
     assert not any(t["is_new"] for t in valid("terms", tmp_path / "terms" / "latest.json")["terms"])
 
 
-def test_only_missing_redoes_just_the_failed_parts(fake_gemini, monkeypatch, tmp_path):
+def test_only_missing_redoes_just_the_failed_parts(monkeypatch, tmp_path):
     write_brief(tmp_path, "2026-12-13", ["a-1", "a-2", "a-3"])
 
     def broken(subset):
@@ -181,14 +156,12 @@ def test_only_missing_redoes_just_the_failed_parts(fake_gemini, monkeypatch, tmp
     # 補上排行後，各家 AI 也跟著更新
     assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
 
-    fake_gemini.clear()
     assert run_weekly.run_weekly(tmp_path, later, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_OK
-    assert fake_gemini == []  # 都寫好了，什麼都不做
     next_week = NOW + dt.timedelta(days=7)
     assert run_weekly.run_weekly(tmp_path, next_week, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_PARTIAL
 
 
-def test_only_missing_redoes_tools_that_are_behind_the_ranking(fake_gemini, monkeypatch, tmp_path):
+def test_only_missing_redoes_tools_that_are_behind_the_ranking(monkeypatch, tmp_path):
     def broken(subset):
         raise make_ranking.RankingError("Arena 資料異常")
 
@@ -204,7 +177,7 @@ def test_only_missing_redoes_tools_that_are_behind_the_ranking(fake_gemini, monk
     assert any(c["models"] for c in valid("tools", tools)["companies"])
 
 
-def test_only_missing_retries_an_app_without_text(fake_gemini, tmp_path):
+def test_only_missing_retries_an_app_without_text(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     path = tmp_path / "tools" / "latest.json"
     data = json.loads(path.read_text(encoding="utf-8"))
