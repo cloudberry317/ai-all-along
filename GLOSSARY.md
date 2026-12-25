@@ -96,7 +96,7 @@ _Avoid_: 品牌、廠商、vendor
 _Avoid_: LLM、引擎
 
 **系列 (Series)**:
-同一家 **公司** 名稱相同、只差版本號的 **模型**，例如 Claude Opus 5.5 和 Claude Opus 5.6 都是 Claude Opus 系列。每個系列只有最新版是現行模型，被它取代的上一版叫 **前一代**（Previous versions）。
+同一家 **公司** 名稱相同、只差版本號的 **模型**，例如 Claude Opus 5.5 和 Claude Opus 5.6 都是 Claude Opus 系列。每個系列只有最新版是現行模型，被它取代的上一版叫 **前一代**（Previous models）。
 _Avoid_: 家族、舊模型
 
 **定位 (Positioning)**:

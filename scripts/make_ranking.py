@@ -52,7 +52,7 @@ BOARDS = [
     {"id": "agents", "name": {"zh": "AI 代理", "en": "Agents"}, "subset": "agent"},
     {"id": "coding", "name": {"zh": "網頁製作", "en": "Web Apps"}, "subset": "webdev"},
     {"id": "images", "name": {"zh": "圖像生成", "en": "Images"}, "subset": "text_to_image"},
-    {"id": "video", "name": {"zh": "影片", "en": "Video"}, "subset": "text_to_video"},
+    {"id": "video", "name": {"zh": "影片生成", "en": "Video"}, "subset": "text_to_video"},
 ]
 
 # 分數欄位：大部分子集是 Elo 的 rating（取整數）；agent 子集沒有 rating，
