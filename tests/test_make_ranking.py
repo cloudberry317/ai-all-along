@@ -212,31 +212,57 @@ def test_previous_rank_comparison_and_new_entries(fake_gemini):
 def test_previous_rank_ignores_name_style_changes():
     prev = {"boards": [{"id": "video", "models": [
         {"rank": 3, "raw_name": "gemini-omni-flash"}, {"rank": 5, "raw_name": "Grok Imagine Video 1.5"}]}]}
-    assert make_ranking._prev_rank_map(prev)["video"] == {"gemini-omni-flash": 1, "grok-imagine-video-1.5": 2}
+    assert make_ranking._prev_rank_map(prev)["video"] == {"gemini-omni-flash": 1, "grok-imagine-video-1-5": 2}
     assert make_ranking.split_effort("Gemini Omni Flash")[0] == "gemini-omni-flash"
 
 
 @pytest.mark.parametrize("raw, key, effort", [
-    ("GPT-6.3 Astra (Max)", "gpt-6.3-astra", "max"),
-    ("Gemini 4 Neon (xHigh)", "gemini-4-neon", "xhigh"),
-    ("Gemini 4 Neon (X-High)", "gemini-4-neon", "xhigh"),
-    ("Claude Opus 5.5 (thinking, high)", "claude-opus-5.5", "high"),
-    ("claude-opus-5-5-thinking", "claude-opus-5-5", "thinking"),
-    ("claude-opus-5-5-thinking-max", "claude-opus-5-5", "max"),
-    ("claude-opus-5-5-non-thinking", "claude-opus-5-5", "none"),
-    ("gpt-6-high", "gpt-6", "high"),
-    ("gpt-6-low", "gpt-6", "low"),
-    ("gemini-4-neon", "gemini-4-neon", None),
-    ("Dreamina Seedance 2.5 (720p)", "dreamina-seedance-2.5", None),
+    ("GPT-6.3 Astra (Max)", "gpt-6-3-astra", 7),
+    ("Gemini 4 Neon (xHigh)", "gemini-4-neon", 6),
+    ("Gemini 4 Neon (X-High)", "gemini-4-neon", 6),
+    ("GPT-6 (high effort)", "gpt-6", 5),
+    ("Claude Opus 5.5 (thinking, high)", "claude-opus-5-5", 5),
+    ("GPT-6 (Thinking, Low)", "gpt-6", 2),  # 有寫等級就看等級
+    ("Gemini 3 Flash (thinking-minimal)", "gemini-3-flash", 1),
+    ("Grok 4 Fast (Reasoning)", "grok-4-fast", make_ranking.THINKING),
+    ("Grok 4 Fast (Non-Reasoning)", "grok-4-fast", make_ranking.OFF),
+    ("Grok 4 Fast (non reasoning)", "grok-4-fast", make_ranking.OFF),
+    ("Claude Opus 5.5 (thinking off)", "claude-opus-5-5", make_ranking.OFF),
+    ("claude-opus-5-5-thinking", "claude-opus-5-5", make_ranking.THINKING),
+    ("claude-opus-4-1-20250805-thinking-16k", "claude-opus-4-1-20250805", make_ranking.THINKING),
+    ("claude-opus-5-5-thinking-max", "claude-opus-5-5", 7),
+    ("gemini-3-flash-thinking-minimal", "gemini-3-flash", 1),
+    ("claude-opus-5-5-non-thinking", "claude-opus-5-5", make_ranking.OFF),
+    ("grok-4-fast-non-reasoning", "grok-4-fast", make_ranking.OFF),
+    ("gpt-6-high", "gpt-6", 5),
+    ("gpt-6.1-sol-low", "gpt-6-1-sol", 2),
+    ("gpt-6.1-sol-medium", "gpt-6-1-sol", 3),
+    ("gemini-4-neon", "gemini-4-neon", make_ranking.UNLABELLED),
+    ("Dreamina Seedance 2.5 (720p)", "dreamina-seedance-2-5", make_ranking.UNLABELLED),
+    ("Claude Opus 5.5 (20261101)", "claude-opus-5-5", make_ranking.UNLABELLED),
     # 型號的一部分，不是思考程度
-    ("qwen-4-max", "qwen-4-max", None),
-    ("Qwen 4 Max", "qwen-4-max", None),
-    ("mistral-medium", "mistral-medium", None),
-    ("kling-4.0-20261103", "kling-4.0-20261103", None),
+    ("qwen-4-max", "qwen-4-max", make_ranking.UNLABELLED),
+    ("Qwen 4 Max", "qwen-4-max", make_ranking.UNLABELLED),
+    ("mistral-medium", "mistral-medium", make_ranking.UNLABELLED),
+    ("Mistral Medium 3.5", "mistral-medium-3-5", make_ranking.UNLABELLED),
+    ("GPT-6 mini (High)", "gpt-6-mini", 5),
+    ("Gemini 4 Neon (Preview)", "gemini-4-neon-preview", make_ranking.UNLABELLED),
+    ("Kling 4.0 (Turbo)", "kling-4-0-turbo", make_ranking.UNLABELLED),
+    ("kling-4.0-20261103", "kling-4-0-20261103", make_ranking.UNLABELLED),
 ])
 def test_split_effort(raw, key, effort):
-    expected = make_ranking._EFFORTS[effort] if effort else make_ranking.DEFAULT_EFFORT
-    assert make_ranking.split_effort(raw) == (key, expected)
+    assert make_ranking.split_effort(raw) == (key, effort)
+
+
+@pytest.mark.parametrize("names, kept", [
+    (["GPT-6 (Medium)", "GPT-6 (Thinking, Low)"], "GPT-6 (Medium)"),
+    (["Grok 4 Fast (Non-Reasoning)", "Grok 4 Fast (Reasoning)"], "Grok 4 Fast (Reasoning)"),
+    (["GPT-6 (Low)", "GPT-6"], "GPT-6"),
+    (["GPT-6", "GPT-6 (Medium)"], "GPT-6 (Medium)"),
+])
+def test_highest_effort_wins_over_better_rank(names, kept):
+    rows = [{"rank": i, "raw_name": n} for i, n in enumerate(names, 1)]
+    assert make_ranking.one_per_model(rows) == [{"rank": 1, "raw_name": kept}]
 
 
 def _rows(*items):

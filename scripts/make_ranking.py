@@ -9,7 +9,7 @@
   images (`text_to_image`)、video (`text_to_video`)。
 - 只取 `overall` 總榜類別（沒有 `category` 欄位或只有單一總榜類別時直接取該總榜），檢查必要欄位。
 - **同一個模型只留一筆**：Arena 把同一個模型的不同思考程度分開排（Max、High…），這裡只留思考程度最高的，
-  沒標思考程度的就留名次最好的；先合併再取前 10 名，名次照留下的模型重新排（1、2、3…）。
+  一樣高時留名次最好的；沒標思考程度的當作介於 low 和 medium。先合併再取前 10 名，名次照留下的模型重新排（1、2、3…）。
 - 與上一週排行依同張排行與同一個模型比對名次，填入 `previous_rank`（新上榜為 `null`）；
   上週的檔案也先照同樣的方法合併，換了思考程度不算新上榜。
   Arena 有時會改名稱的寫法（例如 `gemini-omni-flash` → `Gemini Omni Flash`），比對時不分大小寫、空格和連字號。
@@ -248,41 +248,63 @@ def _process_board(board: dict, raw_rows: Iterable[Mapping[str, Any]]) -> tuple[
     return published, top
 
 
-# 思考程度由低到高；沒標的當作 DEFAULT_EFFORT。
-_EFFORTS = {
-    "non-thinking": -1, "no-thinking": -1, "none": -1, "minimal": 1, "low": 2, "medium": 3,
-    "thinking": 4, "reasoning": 4, "high": 5, "xhigh": 6, "max": 7,
-}
-DEFAULT_EFFORT = 0
+# 思考程度由低到高。只寫 thinking、沒寫等級的算 THINKING；完全沒標的算 UNLABELLED；關掉思考的算 OFF。
+_LEVELS = {"minimal": 1.0, "low": 2.0, "medium": 3.0, "high": 5.0, "xhigh": 6.0, "max": 7.0}
+OFF, UNLABELLED, THINKING = 0.0, 2.5, 4.0
+_OFF_RE = re.compile(r"(?:^|-)(?:(?:non|no)-(?:thinking|reasoning)|(?:thinking|reasoning)-off|none)(?:-|$)")
+_EFFORT_WORDS = {*_LEVELS, "thinking", "reasoning", "effort", "mode", "non", "no", "none", "off"}
+_BUDGET_RE = re.compile(r"\d+k")  # thinking-32k 這種思考額度
 _PAREN_RE = re.compile(r"[(（]([^()（）]*)[)）]")
-# 沒有括號的舊寫法，例如 claude-opus-5-5-thinking、gpt-6-high。單獨的 -max、-medium、-low 可能是
-# 型號的一部分（qwen-4-max、mistral-medium），所以只在接著 thinking 或數字時才算思考程度。
+_RESOLUTION_OR_DATE_RE = re.compile(r"\d{3,4}p|[248]k|\d{8}|\d{4}-\d{2}-\d{2}")
+# 沒有括號的舊寫法，例如 claude-opus-5-5-thinking、gpt-6-high。單獨的 -max 可能是型號的一部分
+# （qwen-4-max），不算；-medium 前面要有數字才算（mistral-medium 是型號）。
 _SUFFIX_RE = re.compile(
-    r"-(?:(?P<mode>non-thinking|no-thinking|thinking|reasoning)(?:-(?P<level>max|xhigh|high|medium|low|minimal))?"
-    r"|(?P<high>xhigh|high)|(?<=\d-)(?P<other>medium|low|minimal))$"
+    r"-((?:non|no)-(?:thinking|reasoning)"
+    r"|(?:thinking|reasoning)(?:-(?:max|xhigh|high|medium|low|minimal|off|\d+k))?"
+    r"|xhigh|high|medium|low|minimal)$"
 )
 
 
-def split_effort(raw_name: str) -> tuple[str, int]:
+def _norm(text: str) -> str:
+    """大小寫、空格、底線、點、連字號的差別不算不同（5.5 和 5-5 一樣）。"""
+    return re.sub(r"[^\w]+|_+", "-", text.casefold()).strip("-").replace("x-high", "xhigh")
+
+
+def _effort(label: str) -> float | None:
+    """整理過的標籤是哪個思考程度；不是在講思考程度就回傳 None。"""
+    words = label.split("-")
+    if not all(w in _EFFORT_WORDS or _BUDGET_RE.fullmatch(w) for w in words):
+        return None
+    if _OFF_RE.search(label):
+        return OFF
+    levels = [_LEVELS[w] for w in words if w in _LEVELS]
+    if levels:  # 有寫等級就只看等級：(thinking, low) 是 low
+        return max(levels)
+    return THINKING if "thinking" in words or "reasoning" in words else None
+
+
+def split_effort(raw_name: str) -> tuple[str, float]:
     """把 Arena 的名稱拆成（同一個模型的比對用名稱, 思考程度）。
 
-    大小寫、空格、底線、連字號、括號裡的內容（思考程度、解析度…）不同，都算同一個模型。
+    括號裡是思考程度、解析度或日期的，算同一個模型；其他括號內容（例如 Preview）留在名稱裡，算不同模型。
     """
-    def norm(text: str) -> str:
-        return re.sub(r"[\s_-]+", "-", text.strip().casefold()).strip("-")
+    found: list[float] = []
 
-    found = []
-    for content in _PAREN_RE.findall(raw_name):
-        label = norm(content).replace("x-high", "xhigh")
-        if label in _EFFORTS:
-            found.append(_EFFORTS[label])
-        else:  # 例如 (thinking, high)、(high effort)
-            found += [_EFFORTS[t] for t in re.split(r"[^a-z]+", label) if t in _EFFORTS]
-    key = norm(_PAREN_RE.sub(" ", raw_name))
-    if match := _SUFFIX_RE.search(key):
-        found.append(_EFFORTS[match["level"] or match["mode"] or match["high"] or match["other"]])
+    def bracket(match: re.Match) -> str:
+        label = _norm(match[1])
+        effort = _effort(label)
+        if effort is not None:
+            found.append(effort)
+        elif not _RESOLUTION_OR_DATE_RE.fullmatch(label):
+            return f" {match[1]} "
+        return " "
+
+    key = _norm(_PAREN_RE.sub(bracket, raw_name))
+    match = _SUFFIX_RE.search(key)
+    if match and not (match[1] == "medium" and not re.search(r"\d", key[:match.start()])):
+        found.append(_effort(match[1]))
         key = key[:match.start()]
-    return key, max(found, default=DEFAULT_EFFORT)
+    return key, max(found, default=UNLABELLED)
 
 
 def one_per_model(rows: list[dict]) -> list[dict]:
@@ -290,7 +312,7 @@ def one_per_model(rows: list[dict]) -> list[dict]:
 
     rows 要已照名次排好。原本同名次的，重新排之後也同名次。
     """
-    best: dict[str, tuple[int, int]] = {}
+    best: dict[str, tuple[float, int]] = {}
     for index, row in enumerate(rows):
         key, effort = split_effort(row["raw_name"])
         if key not in best or effort > best[key][0]:
