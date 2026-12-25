@@ -32,6 +32,16 @@ self.addEventListener("install", (event) => {
   );
 });
 
+// 換版時把舊快取裡的內容資料搬過來，離線的人才不會突然看不到內容
+async function moveData(oldName) {
+  const [from, to] = await Promise.all([caches.open(oldName), caches.open(CACHE_NAME)]);
+  for (const req of await from.keys()) {
+    if (!new URL(req.url).pathname.includes("/data/") || (await to.match(req.url))) continue;
+    const res = await from.match(req);
+    if (res) await to.put(req.url, res);
+  }
+}
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -40,7 +50,7 @@ self.addEventListener("activate", (event) => {
         Promise.all(
           keys
             .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
+            .map((key) => moveData(key).finally(() => caches.delete(key)))
         )
       )
       .then(() => self.clients.claim())

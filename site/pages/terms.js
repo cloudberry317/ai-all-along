@@ -58,7 +58,7 @@ export async function render(container, ctx) {
     });
   });
 
-  const highlightTargetId = resolveTargetId(ctx.segments, sortedTerms);
+  const highlightTargetId = ctx.isRefresh ? null : resolveTargetId(ctx.segments, sortedTerms);
   const countText = formatTermCount(sortedTerms.length, lang, copy);
 
   const termsHtml = sortedTerms

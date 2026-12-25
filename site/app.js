@@ -18,12 +18,14 @@ let dataBasePrefix = "./data";
 const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms"];
 const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
 const REFRESH_NOTE_MS = 4000;
+const FETCH_TIMEOUT_MS = 12000; // 比 sw.js 的 5 秒長，讓一般讀取先有機會退回快取
 
 const dataCache = new Map();
 const failedKinds = new Set(); // 因為連線問題讀不到的資料和頁面（和「還沒有內容」不同）
 let lastCheckedAt = Date.now();
 let refreshing = null;
 let refreshNote = "";
+let pageKinds = new Set(); // 目前頁面用到哪些資料
 let refreshNoteTimer = 0;
 
 const loadedCssPages = new Map();
@@ -72,12 +74,18 @@ export async function fetchData(kind) {
     return dataCache.get(cacheKey);
   }
   const { payload, offline } = await loadKind(kind);
+  // 等待期間更新鍵可能已經放進更新的版本，不要用較早送出的結果蓋掉
+  if (dataCache.has(cacheKey)) {
+    return dataCache.get(cacheKey);
+  }
   if (payload) {
     dataCache.set(cacheKey, payload);
     failedKinds.delete(cacheKey);
     updateStamp();
   } else if (offline) {
     failedKinds.add(cacheKey);
+  } else {
+    failedKinds.delete(cacheKey);
   }
   return payload;
 }
@@ -100,7 +108,10 @@ async function loadKind(kind, { fresh = false } = {}) {
   let offline = false;
   for (const url of candidates) {
     try {
-      const res = await fetch(url, { cache: fresh ? "reload" : "no-cache" });
+      const res = await fetch(url, {
+        cache: fresh ? "reload" : "no-cache",
+        signal: AbortSignal.timeout?.(FETCH_TIMEOUT_MS),
+      });
       if (!res.ok) {
         if (res.status !== 404) offline = true;
         continue;
@@ -135,20 +146,26 @@ async function doRefresh() {
     DATA_KINDS.map(async (kind) => ({ kind, ...(await loadKind(kind, { fresh: true })) }))
   );
 
-  // 之前有東西沒讀到（資料或頁面程式）就算資料沒變也要重畫一次
-  let changed = failedKinds.size > 0;
-  for (const { kind, payload } of results) {
-    if (!payload) continue;
+  let changed = false; // 有任何新內容：決定顯示哪句結果
+  let rerender = [...failedKinds].some((key) => key.startsWith("page:")); // 目前頁面要不要重畫
+  for (const { kind, payload, offline } of results) {
     const key = dataCacheKey(kind);
-    if (JSON.stringify(dataCache.get(key)) !== JSON.stringify(payload)) changed = true;
-    dataCache.set(key, payload);
-    failedKinds.delete(key);
+    if (payload) {
+      const known = dataCache.has(key);
+      const differs = known && JSON.stringify(dataCache.get(key)) !== JSON.stringify(payload);
+      if (differs || failedKinds.has(key)) {
+        changed = true;
+        if (pageKinds.has(kind)) rerender = true;
+      }
+      dataCache.set(key, payload);
+    }
+    if (!offline) failedKinds.delete(key);
   }
 
   const failed = results.some((r) => r.offline);
-  if (!failed) lastCheckedAt = Date.now();
+  lastCheckedAt = failed ? 0 : Date.now(); // 失敗時，恢復連線或切回來就馬上再試
   updateStamp();
-  if (changed) await renderCurrentRoute({ preserveScroll: true });
+  if (rerender) await renderCurrentRoute({ preserveScroll: true, isRefresh: true });
   if (failed) return "failed";
   return changed ? "updated" : "current";
 }
@@ -177,7 +194,7 @@ function refreshIfStale() {
   refreshData();
 }
 
-/** 更新鍵旁的文字：平常顯示內容的更新時間，按下後短暫顯示結果。 */
+/** 更新鍵旁的內容更新時間，以及按下更新後短暫出現的結果。 */
 function updateStamp() {
   const copy = SHELL_I18N.refresh;
   const busy = refreshNote === "refreshing";
@@ -189,12 +206,16 @@ function updateStamp() {
     .pop();
   const when = i18n.formatUpdatedAt(latest, lang);
   const stamp = when ? t(copy.updatedAt, lang).replace("{when}", when) : "";
-  const text = refreshNote ? t(copy[refreshNote], lang) : stamp;
 
   document.querySelectorAll("[data-refresh-text]").forEach((el) => {
-    if (el.textContent !== text) el.textContent = text;
-    el.classList.toggle("is-note", Boolean(refreshNote));
+    if (el.textContent !== stamp) el.textContent = stamp;
   });
+  const toast = document.getElementById("refresh-toast");
+  if (toast) {
+    const note = refreshNote ? t(copy[refreshNote], lang) : "";
+    if (toast.textContent !== note) toast.textContent = note;
+    toast.classList.toggle("is-shown", Boolean(note));
+  }
   document.querySelectorAll("[data-refresh-btn]").forEach((btn) => {
     btn.classList.toggle("is-busy", busy);
     btn.setAttribute("aria-disabled", busy ? "true" : "false");
@@ -513,8 +534,9 @@ export function bindTablist(tablist, selector) {
  * Context passed to `site/pages/<name>.js` and `site/first-visit.js`:
  * `export async function render(container, ctx) { ... }`
  */
-function buildContext(route, seq) {
+function buildContext(route, seq, isRefresh) {
   return {
+    isRefresh, // 同一頁因為資料更新而重畫：頁面要保留篩選、不要再捲到指定條目
     page: route.page,
     subPath: route.subPath,
     segments: route.segments,
@@ -524,7 +546,10 @@ function buildContext(route, seq) {
     isSample: isSampleMode(),
     isStale: () => seq !== renderSeq,
     navigate,
-    fetchData,
+    fetchData: (kind) => {
+      if (seq === renderSeq) pageKinds.add(kind);
+      return fetchData(kind);
+    },
     bindTablist,
     renderComingSoon,
     comingSoonHtml,
@@ -533,8 +558,16 @@ function buildContext(route, seq) {
   };
 }
 
-async function renderCurrentRoute({ preserveScroll = false } = {}) {
+/** 重畫後找回同一個按鈕或連結用的選擇器；沒有可辨識的屬性就回傳空字串。 */
+function focusSelector(el) {
+  if (el.id) return `#${CSS.escape(el.id)}`;
+  const attr = [...el.attributes].find((a) => a.name.startsWith("data-") || a.name === "href");
+  return attr ? `${el.localName}[${attr.name}="${CSS.escape(attr.value)}"]` : "";
+}
+
+async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } = {}) {
   const seq = ++renderSeq;
+  pageKinds = new Set();
   const route = parseRoute();
 
   const pageContainer = document.getElementById("page-content");
@@ -546,6 +579,15 @@ async function renderCurrentRoute({ preserveScroll = false } = {}) {
         (firstVisitSlot && firstVisitSlot.contains(activeEl)))
   );
 
+  const keepFocus = isRefresh && focusWasInContent ? focusSelector(activeEl) : "";
+  const keepScroll = isRefresh
+    ? [...(pageContainer?.querySelectorAll("[data-keep-scroll]") ?? [])].map((el) => [
+        el.dataset.keepScroll,
+        el.scrollTop,
+        el.scrollLeft,
+      ])
+    : [];
+
   applyShellChrome(route.page);
 
   if (!pageContainer) return;
@@ -556,7 +598,7 @@ async function renderCurrentRoute({ preserveScroll = false } = {}) {
   ]);
   if (seq !== renderSeq) return;
 
-  const ctx = buildContext(route, seq);
+  const ctx = buildContext(route, seq, isRefresh);
   await runFirstVisitHook(ctx);
   if (seq !== renderSeq) return;
 
@@ -584,7 +626,18 @@ async function renderCurrentRoute({ preserveScroll = false } = {}) {
     renderComingSoon(pageContainer, getPageTitle(route.page));
   }
 
-  if (focusWasInContent) {
+  for (const [name, top, left] of keepScroll) {
+    const el = pageContainer.querySelector(`[data-keep-scroll="${name}"]`);
+    if (el) {
+      el.scrollTop = top;
+      el.scrollLeft = left;
+    }
+  }
+
+  const sameEl = keepFocus ? pageContainer.querySelector(keepFocus) : null;
+  if (sameEl) {
+    sameEl.focus({ preventScroll: true });
+  } else if (focusWasInContent) {
     const targetEl = pageContainer.querySelector(".is-target");
     if (targetEl) {
       if (!targetEl.hasAttribute("tabindex")) {
@@ -675,4 +728,5 @@ function bindEvents() {
 
 bindEvents();
 registerServiceWorkerIfPresent();
-renderCurrentRoute({ preserveScroll: true });
+// 畫完第一頁就把其他頁的資料也讀好：更新時間才正確，離線時也看得到
+renderCurrentRoute({ preserveScroll: true }).then(() => Promise.all(DATA_KINDS.map(fetchData)));
