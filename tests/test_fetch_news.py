@@ -128,3 +128,26 @@ def test_parse_html_date_outside_link():
         ("risk-report-updates", "2026-12-09"),
         ("joint-statement", "2026-12-05"),
     ]
+
+
+def test_load_recent_items_skips_today_and_broken_entries(tmp_path):
+    folder = tmp_path / "brief"
+    folder.mkdir()
+    now = dt.datetime(2026, 12, 11, 23, 0, tzinfo=dt.timezone.utc)  # 台灣 12-12
+
+    def put(date, items):
+        (folder / f"{date}.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+    good = {"title": {"zh": "標題", "en": "T"}, "teaser": {"zh": "亮點", "en": "t"},
+            "summary": {"zh": "摘要 GPT-Live-1.2", "en": "s"}, "url": "https://x.example/1"}
+    put("2026-12-12", [good])                                  # 今天：不算
+    put("2026-12-11", [good, {"title": None}, "壞的", {"title": {"zh": "沒有亮點"}}])
+    put("2026-12-05", [{**good, "title": {"zh": "第 7 天"}}])
+    put("2026-12-04", [{**good, "title": {"zh": "太舊"}}])
+    (folder / "2026-12-10.json").write_text("{壞掉", encoding="utf-8")
+    (folder / "2026-12-09.json").write_text("[]", encoding="utf-8")
+    assert fetch_news.load_recent_items(tmp_path, now) == [
+        {"date": "2026-12-11", "title": "標題", "teaser": "亮點", "summary": "摘要 GPT-Live-1.2"},
+        {"date": "2026-12-11", "title": "沒有亮點", "teaser": "", "summary": ""},
+        {"date": "2026-12-05", "title": "第 7 天", "teaser": "亮點", "summary": "摘要 GPT-Live-1.2"},
+    ]
+    assert fetch_news.load_seen_urls(tmp_path, now) == {"https://x.example/1"}
