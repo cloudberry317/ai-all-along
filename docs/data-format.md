@@ -25,7 +25,7 @@
 | 內容 | 路徑 | Schema | 誰寫 |
 | --- | --- | --- | --- |
 | **每日精選** | `data/brief/latest.json`、`data/brief/YYYY-MM-DD.json` | `schemas/brief.schema.json` | 每日排程 |
-| **本週焦點** | `data/highlights/latest.json`、`data/highlights/YYYY-Www.json` | `schemas/highlights.schema.json` | 每週排程 |
+| **本週焦點** | `data/highlights/latest.json`、`data/highlights/YYYY-Www.json` | `schemas/highlights.schema.json` | 每日排程 |
 | **模型排行** | `data/ranking/latest.json`、`data/ranking/YYYY-Www.json` | `schemas/ranking.schema.json` | 每週排程 |
 | **各家 AI** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
 | **AI 術語** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
@@ -92,7 +92,7 @@
 }
 ```
 
-- `items` 3–5 則（最少 1 則），從過去 7 天的每日精選挑出，`id` 和 `date` 是原本那一天的新聞條目。
+- `items` 3–5 則（最少 1 則），每天從過去 7 天的每日精選重挑，`id` 和 `date` 是原本那一天的新聞條目。
 - 首頁和每日精選頁最上面都只顯示標題和亮點句。
 
 ## 模型排行 `data/ranking/*.json`
@@ -121,7 +121,7 @@
 ```
 
 - `boards` 依顯示順序：`chat` 聊天、`agents` AI 代理、`coding` 做網頁（Web Apps；id 沿用舊名不改）、`images` 畫圖、`video` 影片。5 張都要有、順序不變；任何一張讀不到或格式異常時，整份排行這週不更新，網站照舊顯示上週的（ADR 0005）。
-- 每張 `models` 最多 10 個，依 `rank` 排序。同一個模型只有一筆（思考程度最高的），`rank` 是合併後重新排的名次，可能和 Arena 不同。`name` 是 AI 整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
+- 每張 `models` 最多 10 個，依 `rank` 排序。同一個模型只有一筆（思考程度最高的），`rank` 是合併後重新排的名次，可能和 Arena 不同。`name` 是程式整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
 - `rating` 是 Arena 的分數：聊天、做網頁、畫圖、影片是 Elo 分數（整數）；AI 代理排行的資料沒有 Elo，改用 Arena Agent 的 `score`（兩位小數，數字範圍和其他排行不同）。
 - `previous_rank` 是同一個模型的上週名次，不管上週是哪個思考程度（同一週重跑時也是和上一週的檔案比），上週沒有就是 `null`（網站顯示「新上榜」）。
 - `published` 是 Arena 這張排行的發布日期，網站要顯示。出處標示規則見 ADR 0005。

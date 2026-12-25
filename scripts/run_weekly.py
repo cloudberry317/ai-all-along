@@ -1,17 +1,16 @@
-"""每週排程的進入點：本週焦點 → 模型排行 → 各家 AI → AI 術語 → 寫檔。
+"""每週排程的進入點：模型排行 → 各家 AI → AI 術語 → 寫檔。
 
 用法：
     python scripts/run_weekly.py --data-dir <資料夾> [--only-missing] [--now 2026-12-13T23:20:00Z]
 
 <資料夾> 是 data 資料夾（排程會指到 content 分支的 data/，見 ADR 0007），會讀寫：
-- `highlights/YYYY-Www.json`、`highlights/latest.json`（讀 `brief/` 過去 7 天的每日精選）
 - `ranking/YYYY-Www.json`、`ranking/latest.json`
 - `tools/latest.json`
 - `terms/latest.json`
 
 每一步各自處理：某一步失敗（Gemini 出錯、額度用完、資料異常、不符合 schema）時，
 那一塊一個檔案都不寫，保留上次的內容，其他步驟照常。
-- 本週焦點一則都沒有（例如還沒有每日精選）時不覆寫，不算失敗。
+- 本週焦點不在這裡做，由每日排程（run_daily.py）每天重挑。
 - 各家 AI、AI 術語在資料夾裡還沒有檔案時從起始內容（data/seed/）產生，網站才不會停在「準備中」。
 - 模型排行失敗時，各家 AI 的模型沿用上一次的內容。
 
@@ -37,7 +36,6 @@ from collections.abc import Callable
 from jsonschema import Draft202012Validator, FormatChecker
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import make_highlights  # noqa: E402
 import make_ranking  # noqa: E402
 import make_terms  # noqa: E402
 import make_tools  # noqa: E402
@@ -53,10 +51,6 @@ EXIT_OK, EXIT_PARTIAL, EXIT_ERROR = 0, 1, 2
 
 class _Done(Exception):
     """這一步這週已經寫好（只補缺的時候用）。"""
-
-
-class _Skip(Exception):
-    """這一步沒有新內容可寫（不算失敗）。"""
 
 
 def run_weekly(
@@ -86,15 +80,6 @@ def run_weekly(
     def skip_if_done(kind: str) -> None:
         if only_missing and done(kind):
             raise _Done
-
-    def highlights():
-        skip_if_done("highlights")
-        items = make_highlights.load_recent_items(data_dir / "brief", now)
-        data = make_highlights.make_highlights(items, now=now)
-        if data is None:
-            raise _Skip("沒有可用的本週焦點")
-        _save(data_dir, "highlights", data, [f"{week}.json", "latest.json"])
-        return len(data["items"])
 
     def ranking():
         skip_if_done("ranking")
@@ -142,7 +127,7 @@ def run_weekly(
         _save(data_dir, "terms", data, ["latest.json"])
         return len(data["terms"])
 
-    steps = [("本週焦點", highlights), ("模型排行", ranking), ("各家 AI", tools), ("AI 術語", terms)]
+    steps = [("模型排行", ranking), ("各家 AI", tools), ("AI 術語", terms)]
     failed = []
     written = 0
     for name, step in steps:
@@ -152,8 +137,6 @@ def run_weekly(
             log.info("%s：已寫入（%d 項）", name, count)
         except _Done:
             log.info("%s：這週已經寫好，不重做", name)
-        except _Skip as e:
-            log.warning("%s：%s，保留上次的內容", name, e)
         except Exception as e:  # 任何失敗都只影響這一塊
             log.error("%s 失敗，保留上次的內容：%s: %s", name, type(e).__name__, e)
             failed.append(name)
@@ -223,7 +206,7 @@ def _save(data_dir: pathlib.Path, kind: str, data: dict, names: list[str]) -> No
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Run the weekly pipeline: highlights, rankings, AI Makers, AI Terms.")
+    p = argparse.ArgumentParser(description="Run the weekly pipeline: rankings, AI Makers, AI Terms.")
     p.add_argument("--data-dir", required=True, help="讀寫的 data 資料夾")
     p.add_argument("--ranking-input-dir", help="離線測試用：從本機目錄讀 Arena 各子集 <subset>.json")
     p.add_argument("--only-missing", action="store_true", help="這週已經寫好的部分不重做，只補還沒有的")

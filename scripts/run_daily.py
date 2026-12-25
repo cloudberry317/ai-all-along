@@ -1,17 +1,19 @@
-"""每日排程的進入點：抓新聞 → 產生每日精選 → 內容審查 → 寫檔。
+"""每日排程的進入點：抓新聞 → 產生每日精選 → 內容審查 → 寫檔 → 重挑本週焦點。
 
 用法：
     python scripts/run_daily.py --data-dir <資料夾> [--now 2026-12-11T23:00:00Z]
 
 <資料夾> 是含 brief/ 的 data 資料夾（排程會指到 content 分支的 data/，見 ADR 0007）。
 通過內容審查的每日精選寫成 <資料夾>/brief/YYYY-MM-DD.json 和 <資料夾>/brief/latest.json。
+接著從過去 7 天（含今天）的每日精選重挑本週焦點，寫成 <資料夾>/highlights/YYYY-Www.json 和 latest.json。
+本週焦點這一步失敗時只保留上一次的本週焦點，今天的每日精選照常發布，結束碼仍是 0。
 
 日期一律用台灣時間（Asia/Taipei）算，不用系統或 UTC 的日期。
 
 失敗或沒有可發布的內容時一個檔案都不寫（latest.json 維持上一次的內容和日期，網站照舊顯示）：
 - 沒有新聞、AI 沒挑出條目、或審查後一則都沒留下
 - Gemini 失敗（含每日額度用完）、抓新聞或寫檔出錯
-結束碼：0 已寫檔；1 沒有可發布的內容（沒寫檔）；2 出錯（沒寫檔）。
+結束碼：0 每日精選已寫檔；1 沒有可發布的內容（沒寫檔）；2 出錯（沒寫檔）。
 """
 from __future__ import annotations
 
@@ -28,12 +30,13 @@ from jsonschema import Draft202012Validator, FormatChecker
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fetch_news  # noqa: E402
 import make_brief  # noqa: E402
+import make_highlights  # noqa: E402
 from lib import gemini, review  # noqa: E402
 
 log = logging.getLogger("run_daily")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "schemas" / "brief.schema.json"
+SCHEMAS = ROOT / "schemas"
 GUIDANCE = (
     "亮點句不可誇大或下結論；摘要只寫原文有的事實；類別要符合內容。"
     "標題和亮點句要讓不懂技術的人看得懂：有一般人看不懂又沒有解釋的術語或縮寫"
@@ -70,8 +73,7 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
             log.warning("內容審查後沒有條目留下，保留上一次的內容")
             return EXIT_NOTHING
         brief = {**result.data, "items": reviewed.items}
-        _validate(brief)
-        _write(data_dir, date, brief)
+        _save(data_dir, "brief", date, brief)
     except gemini.QuotaExhaustedError as e:
         log.error("Gemini 每日額度用完，保留上一次的內容：%s", e)
         return EXIT_ERROR
@@ -79,25 +81,37 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
         log.error("每日精選失敗，保留上一次的內容：%s: %s", type(e).__name__, e)
         return EXIT_ERROR
     log.info("每日精選 %s 已寫入 %s（%d 則）", date, data_dir / "brief", len(brief["items"]))
+    _refresh_highlights(data_dir, now)
     return EXIT_OK
 
 
-def _validate(brief: dict) -> None:
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    errors = [e.message for e in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(brief)]
+def _refresh_highlights(data_dir: pathlib.Path, now: dt.datetime) -> None:
+    """重挑本週焦點。任何失敗都只記錄並保留上一次的，不影響已經寫好的每日精選。"""
+    try:
+        items = make_highlights.load_recent_items(data_dir / "brief", now)
+        data = make_highlights.make_highlights(items, now=now)
+        if data is None:
+            log.warning("沒有可用的本週焦點，保留上一次的")
+            return
+        _save(data_dir, "highlights", data["week"], data)
+        log.info("本週焦點 %s 已寫入（%d 則）", data["week"], len(data["items"]))
+    except Exception as e:
+        log.warning("本週焦點失敗，保留上一次的：%s: %s", type(e).__name__, e)
+
+
+def _save(data_dir: pathlib.Path, kind: str, name: str, data: dict) -> None:
+    """檢查 schema 後寫入 <kind>/<name>.json，最後寫 latest.json；用暫存檔換名，不會留下寫到一半的檔案。"""
+    schema = json.loads((SCHEMAS / f"{kind}.schema.json").read_text(encoding="utf-8"))
+    errors = [e.message for e in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(data)]
     if errors:
-        raise ValueError("每日精選不符合 schema：" + "；".join(errors[:3]))
-
-
-def _write(data_dir: pathlib.Path, date: str, brief: dict) -> None:
-    """先寫日期檔再寫 latest.json；每個檔案用暫存檔換名，不會留下寫到一半的檔案。"""
-    text = json.dumps(brief, ensure_ascii=False, indent=2) + "\n"
-    folder = data_dir / "brief"
+        raise ValueError(f"{kind} 不符合 schema：" + "；".join(errors[:3]))
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    folder = data_dir / kind
     folder.mkdir(parents=True, exist_ok=True)
-    for name in (f"{date}.json", "latest.json"):
-        tmp = folder / f".{name}.tmp"
+    for filename in (f"{name}.json", "latest.json"):
+        tmp = folder / f".{filename}.tmp"
         tmp.write_text(text, encoding="utf-8")
-        os.replace(tmp, folder / name)
+        os.replace(tmp, folder / filename)
 
 
 def main(argv: list[str] | None = None) -> int:

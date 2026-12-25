@@ -174,3 +174,39 @@ def test_recent_briefs_are_passed_to_the_picker(env, monkeypatch):
     assert run_daily.run_daily(d, NOW) == 0
     assert "昨天報過" in prompts[0] and "今天稍早" not in prompts[0]
     assert "全雙工" in prompts[1]  # 內容審查也會檢查標題夠不夠白話
+
+
+def brief_file(d, date, *ids):
+    items = [{"id": i, "category": "models", "title": text(i), "teaser": text(i), "summary": text(i),
+              "url": f"https://example.com/{i}", "source": "openai"} for i in ids]
+    (d / "brief" / f"{date}.json").write_text(json.dumps(
+        {"date": date, "generated_at": f"{date}T00:00:00Z", "items": items}), encoding="utf-8")
+
+
+def test_highlights_are_picked_again_every_day(env):
+    d, state = env
+    brief_file(d, "2026-12-11", "openai-old-1", "openai-old-2")
+    new, old = "openai-2026-12-12-1", "openai-old-2"
+    state["replies"] = [pick("a1"), verdict(new), {"ids": [new, old]}, verdict(new, old)]
+    assert run_daily.run_daily(d, NOW) == 0
+    assert state["replies"] == []
+    data = json.loads((d / "highlights" / "latest.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "schemas" / "highlights.schema.json").read_text(encoding="utf-8"))
+    assert Draft202012Validator(schema, format_checker=FormatChecker()).is_valid(data)
+    assert data["week"] == "2026-W50"
+    assert [(i["id"], i["date"]) for i in data["items"]] == [(new, "2026-12-12"), (old, "2026-12-11")]
+    assert json.loads((d / "highlights" / "2026-W50.json").read_text(encoding="utf-8")) == data
+
+
+@pytest.mark.parametrize("reply", [
+    gemini.QuotaExhaustedError("quota"), gemini.GeminiError("boom"), {"ids": []}, {"wrong": 1}])
+def test_highlights_failure_keeps_old_highlights_and_publishes_the_brief(env, reply):
+    d, state = env
+    brief_file(d, "2026-12-11", "openai-old-1", "openai-old-2")
+    (d / "highlights").mkdir()
+    (d / "highlights" / "latest.json").write_text("previous", encoding="utf-8")
+    state["replies"] = [pick("a1"), verdict("openai-2026-12-12-1"), reply]
+    assert run_daily.run_daily(d, NOW) == 0
+    assert latest(d)["date"] == "2026-12-12"
+    assert (d / "highlights" / "latest.json").read_text(encoding="utf-8") == "previous"
+    assert [p.name for p in (d / "highlights").iterdir()] == ["latest.json"]
