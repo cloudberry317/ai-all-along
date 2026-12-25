@@ -49,6 +49,9 @@ MAX_ITEMS = 10
 CATEGORIES = ["products", "models", "safety-policy", "use-cases",
               "companies", "chips-compute", "funding"]
 CATEGORY_CAP = {c: 3 for c in CATEGORIES} | {"products": 4}
+# 太長的上限（比提示詞要求的多留一點）：中文是全形字數（英數字算半個字），英文是單字數。
+# 超過時請 AI 縮短，但不會因此拿掉新聞。
+LENGTH_LIMITS = {"title": ("標題", 24, 12), "teaser": ("亮點句", 30, 18), "summary": ("摘要", 75, 42)}
 SUMMARY_CHARS = 600  # 每篇原文摘要最多送給 AI 的字數，省 token
 
 _TEXT = {
@@ -214,6 +217,23 @@ def _check_row(row, by_ref: dict[str, dict], used: set[str]) -> str:
         if _text(row.get(key)) is None:
             return f"{ref} 的 {key} 不是完整的中英文"
     return ""
+
+
+def zh_length(text: str) -> float:
+    """中文版面上大約幾個字寬：英文字母、數字和空格算半個字。"""
+    return sum(0.5 if ch.isascii() else 1 for ch in text)
+
+
+def length_note(item: dict) -> str:
+    """哪些文字太長、要縮到多少；都不長就回傳空字串。給內容審查的 polish 用。"""
+    notes = []
+    for key, (label, zh_max, en_max) in LENGTH_LIMITS.items():
+        text = item[key]
+        if zh_length(text["zh"]) > zh_max:
+            notes.append(f"{label}（{key}）的中文太長，縮到 {zh_max} 個字以內")
+        if len(text["en"].split()) > en_max:
+            notes.append(f"{label}（{key}）的英文太長，縮到 {en_max} 個單字以內")
+    return "；".join(notes)
 
 
 def _is_old_news(row: dict, recent_ids: set[str]) -> bool:

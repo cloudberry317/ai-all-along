@@ -212,3 +212,37 @@ def test_empty_single_string_rewrite_fails(fake):
 def test_fill_does_not_expand_placeholders_inside_values():
     out = review._fill("P:{problems}\nI:{items}", "k", "", "DATA", problems="看 {items}")
     assert out == "P:看 {items}\nI:DATA"
+
+
+def too_long(i):
+    return "標題太長" if len(i["title"]["zh"]) > 6 else ""
+
+
+def test_polish_shortens_items_that_passed(fake):
+    g = fake([verdicts(a=True, b=True), {"items": [item("a", zh="短標題")]}, verdicts(a=True)])
+    res = review.review_items([item("a", zh="很長很長的標題"), item("b", zh="短")], kind="每日精選",
+                              check_links=False, polish=too_long)
+    assert [i["title"]["zh"] for i in res.items] == ["短標題", "短"]
+    assert "a：標題太長" in g.prompts[1] and '"id": "b"' not in g.prompts[1]
+
+
+@pytest.mark.parametrize("replies", [
+    [{"items": []}],                                              # 沒有重寫
+    [{"items": [item("a", zh="改壞了")]}, verdicts(a=False)],      # 重寫後沒通過
+    [gemini.GeminiError("busy")],
+    [gemini.QuotaExhaustedError("quota")],
+    [{"items": [item("a", zh="短標題")]}, gemini.QuotaExhaustedError("quota")],
+])
+def test_polish_never_loses_an_item_that_passed(fake, replies):
+    fake([verdicts(a=True), *replies])
+    res = review.review_items([item("a", zh="很長很長的標題")], kind="每日精選", check_links=False, polish=too_long)
+    assert [i["title"]["zh"] for i in res.items] == ["很長很長的標題"]
+    assert res.dropped == [] and res.rewritten == []
+
+
+def test_polish_does_not_rescue_items_that_failed(fake):
+    fake([verdicts(a=False, b=True), {"items": [item("b", zh="短標題")]}, verdicts(b=True)])
+    res = review.review_items([item("a", zh="很長很長的標題"), item("b", zh="也是很長的標題")], kind="每日精選",
+                              check_links=False, polish=too_long)
+    assert [i["title"]["zh"] for i in res.items] == ["短標題"]
+    assert [d["id"] for d in res.dropped] == ["a"]
