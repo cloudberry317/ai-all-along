@@ -514,7 +514,9 @@ function focusSelector(el) {
 }
 
 function showLoading(container, page) {
-  shownPage = "";
+  shownPage = page;
+  const tip = document.getElementById("first-visit-slot");
+  if (tip) tip.hidden = true; // 只屬於首頁；回首頁時 first-visit.js 會再顯示
   container.innerHTML = `
     <div class="page-head"><h1 class="page-title">${escapeHtml(getPageTitle(page))}</h1></div>
     <p class="sec-meta" role="status">${escapeHtml(t(SHELL_I18N.loading, lang))}</p>`;
@@ -702,6 +704,19 @@ function bindEvents() {
   });
 }
 
+/** 剛上新版時，手機可能還留著舊的 index.html，裡面沒有各頁樣式的連結：補上。 */
+function ensurePageStyles() {
+  for (const page of KNOWN_PAGES) {
+    const href = `./pages/${page}.css`;
+    if (document.querySelector(`link[href="${href}"]`)) continue;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.append(link);
+  }
+}
+
+ensurePageStyles();
 bindEvents();
 registerServiceWorkerIfPresent();
 renderCurrentRoute({ preserveScroll: true }).then(warmUpPages);
