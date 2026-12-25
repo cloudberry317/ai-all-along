@@ -78,21 +78,17 @@ let sheetScroll = 0;
 
 const MAIN_BOARD = BOARD_ORDER[0];
 
-/** 這個模型上榜的排行：主要排行（AI 代理）在前，其他依名次；同名次時照 BOARD_ORDER。 */
-function sortRanks(ranks) {
-  if (!Array.isArray(ranks)) return [];
+/** 用來排順序的那一張排行：上了主要排行（AI 代理）就用它，否則用名次最好的；同名次時照 BOARD_ORDER。 */
+function keyRank(ranks) {
   const order = (r) => (BOARD_ORDER.includes(r.board) ? BOARD_ORDER.indexOf(r.board) : BOARD_ORDER.length);
-  const isMain = (r) => (r.board === MAIN_BOARD ? 0 : 1);
-  return ranks.filter(Boolean).sort((a, b) => isMain(a) - isMain(b) || a.rank - b.rank || order(a) - order(b));
+  const list = (Array.isArray(ranks) ? ranks : []).filter(Boolean);
+  return list.find((r) => r.board === MAIN_BOARD) || list.sort((a, b) => a.rank - b.rank || order(a) - order(b))[0] || null;
 }
-
-/** 公司區塊標出的那一張排行：上了主要排行就標主要排行，否則標名次最好的。 */
-const shownRank = (ranks) => sortRanks(ranks)[0] || null;
 
 /** 模型的排法：先列上了主要排行的（依名次），再依其他排行的最好名次。和 make_tools.py 相同。 */
 function sortModels(models) {
   const key = (m) => {
-    const r = shownRank(m.ranks);
+    const r = keyRank(m.ranks);
     return r ? (r.board === MAIN_BOARD ? 0 : 1000) + r.rank : Infinity;
   };
   return models.filter(Boolean).sort((a, b) => key(a) - key(b) || 0);
@@ -101,7 +97,7 @@ function sortModels(models) {
 /** 模型的種類；舊資料沒有 kind，從上榜的排行看。 */
 function modelKind(m) {
   if (MODEL_KINDS.includes(m.kind)) return m.kind;
-  const board = shownRank(m.ranks)?.board;
+  const board = keyRank(m.ranks)?.board;
   return board === "images" ? "image" : board === "video" ? "video" : "language";
 }
 
@@ -109,6 +105,77 @@ function modelKind(m) {
 function currentModels(models, kind) {
   return sortModels(models).filter((m) => m.previous !== true && modelKind(m) === kind);
 }
+
+/** 往下拉超過這個距離（px）或放開時夠快（px/ms），就關掉視窗。 */
+const SWIPE_CLOSE_PX = 100;
+const SWIPE_CLOSE_SPEED = 0.5;
+const SWIPE_OUT_MS = 180;
+
+/** 手指往下拉關掉視窗。內容已經捲到最上面、又是往下拉時才算，其他時候照常捲動。 */
+function closeOnSwipeDown(sheet) {
+  let start = null; // 手指按下的位置；null 表示這次不算
+  let dragging = false;
+  let distance = 0;
+  let speed = 0; // 最後一段的速度，往下是正的
+  let movedAt = 0;
+
+  const release = (close) => {
+    start = null;
+    if (!dragging) return;
+    dragging = false;
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sheet.style.transition = animate ? `transform ${SWIPE_OUT_MS}ms ease-out` : "";
+    sheet.style.transform = close ? "translateY(100%)" : "";
+    if (close) window.setTimeout(() => sheet.close(), animate ? SWIPE_OUT_MS : 0);
+  };
+
+  sheet.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length > 1) return release(false);
+      const { clientX: x, clientY: y } = event.touches[0];
+      const inside = y >= sheet.getBoundingClientRect().top;
+      start = inside && sheet.scrollTop <= 0 ? { x, y } : null;
+      distance = 0;
+      speed = 0;
+      movedAt = event.timeStamp;
+    },
+    { passive: true }
+  );
+  sheet.addEventListener(
+    "touchmove",
+    (event) => {
+      if (!start) return;
+      const dx = event.touches[0].clientX - start.x;
+      const dy = event.touches[0].clientY - start.y;
+      if (!dragging) {
+        if (dy <= Math.abs(dx) && Math.hypot(dx, dy) < 4) return; // 手指微動，還看不出方向
+        // 第一下的方向決定是拉視窗還是捲內容
+        if (dy <= Math.abs(dx) || !event.cancelable) {
+          start = null;
+          return;
+        }
+        dragging = true;
+        sheet.style.transition = "none";
+      }
+      event.preventDefault();
+      const next = Math.max(0, dy);
+      speed = (next - distance) / Math.max(1, event.timeStamp - movedAt);
+      movedAt = event.timeStamp;
+      distance = next;
+      sheet.style.transform = `translateY(${distance}px)`;
+    },
+    { passive: false }
+  );
+  sheet.addEventListener("touchend", (event) => {
+    const flicked = distance > 30 && speed > SWIPE_CLOSE_SPEED && event.timeStamp - movedAt < 100;
+    release(distance > SWIPE_CLOSE_PX || flicked);
+  });
+  sheet.addEventListener("touchcancel", () => release(false));
+}
+
+// 打開視窗時多記一筆瀏覽紀錄，手機的返回鍵就會先關掉視窗，不會離開這一頁
+window.addEventListener("popstate", () => document.querySelector(".sheet[open]")?.close());
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -119,7 +186,6 @@ export async function render(container, ctx) {
     appTypeName,
     pricingName,
     platformsText,
-    formatModelRanks,
     formatTaipeiDate,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
@@ -181,17 +247,14 @@ export async function render(container, ctx) {
   const brandHtml = (c) =>
     `${esc(c.brand)}${c.company && c.company !== c.brand ? ` <span class="company-name">${esc(c.company)}</span>` : ""}`;
 
-  /** 公司區塊只標一張排行；公司的細節裡列出每一張。label 是圖像、影片模型前面的種類。 */
-  const modelHtml = (m, { allRanks = false, label = "" } = {}) => {
-    const best = shownRank(m?.ranks);
-    const ranks = allRanks && best ? formatModelRanks(sortRanks(m.ranks), lang) : "";
+  /** 一個模型：名稱和一行定位。label 是右邊的種類，只有公司區塊的圖像、影片模型才有。 */
+  const modelHtml = (m, label = "") => {
     const position = m?.previous === true ? "" : t(m?.positioning, lang);
     return `
       <li class="model-row">
-        <span class="model-name">${label ? `<span class="model-kind">${esc(label)}</span><span>${esc(m?.name)}</span>` : esc(m?.name)}</span>
-        ${best && !allRanks ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
+        <span class="model-name">${esc(m?.name)}</span>
+        ${label ? `<span class="model-kind">${esc(label)}</span>` : ""}
         ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
-        ${ranks ? `<span class="model-ranks">${esc(ranks)}</span>` : ""}
       </li>`;
   };
 
@@ -209,7 +272,7 @@ export async function render(container, ctx) {
         const [languageRows, ...mediaRows] = MODEL_KINDS.map((kind) =>
           currentModels(c.models, kind)
             .slice(0, MODELS_SHOWN[kind])
-            .map((m) => modelHtml(m, { label: kind === "language" ? "" : copy.modelKinds[kind] }))
+            .map((m) => modelHtml(m, kind === "language" ? "" : copy.modelKinds[kind]))
             .join("")
         );
         const lists = [languageRows, mediaRows.join("")].filter(Boolean);
@@ -269,7 +332,7 @@ export async function render(container, ctx) {
         .map(
           ([title, models]) => `
       <h3 class="model-group">${esc(title)}</h3>
-      <ul class="model-list">${models.map((m) => modelHtml(m, { allRanks: true })).join("")}</ul>`
+      <ul class="model-list">${models.map((m) => modelHtml(m)).join("")}</ul>`
         )
         .join("")}`;
   };
@@ -485,19 +548,23 @@ export async function render(container, ctx) {
     openItem = html ? item : null;
     if (!html) return;
     sheet.innerHTML = html;
+    sheet.style.transform = "";
     sheet.showModal();
     sheet.scrollTop = scrollTop;
     sheetScroll = scrollTop;
   };
   panel.addEventListener("click", (event) => {
     const { appId, makerId } = event.target.closest(".app-tile, .company-open")?.dataset || {};
-    if (appId) openSheet({ kind: "app", id: appId });
-    else if (makerId) openSheet({ kind: "maker", id: makerId });
+    if (!appId && !makerId) return;
+    openSheet(appId ? { kind: "app", id: appId } : { kind: "maker", id: makerId });
+    if (sheet.open) history.pushState({ ...history.state, sheet: true }, "");
   });
   sheet.addEventListener("close", () => {
     // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
     if (openItem) panel.querySelector(`[data-${openItem.kind}-id="${CSS.escape(openItem.id)}"]`)?.focus({ preventScroll: true });
     openItem = null;
+    // 不是按返回鍵關的：把打開時多記的那一筆收回來
+    if (history.state?.sheet) history.back();
     // 從連結直接打開的：關掉後網址也改回清單，重新載入才不會又打開
     if (window.location.hash.startsWith("#/tools/apps/")) history.replaceState(history.state, "", "#/tools/apps");
   });
@@ -506,7 +573,10 @@ export async function render(container, ctx) {
   else {
     openItem = null;
     if (seg === "apps" && ctx.segments[1] && !ctx.isRefresh) openSheet({ kind: "app", id: ctx.segments[1] });
+    // 視窗開著時重新載入：視窗已經關了，把多記的那一筆收回來
+    if (history.state?.sheet && !sheet.open) history.back();
   }
+  closeOnSwipeDown(sheet);
   // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關
   sheet.addEventListener("click", (event) => {
     const box = sheet.getBoundingClientRect();
