@@ -422,6 +422,10 @@ html:has(.sheet[open]) {
   gap: 14px;
 }
 
+.sheet-head.no-logo {
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+
 .sheet-head > .logo {
   font-size: 52px;
 }
@@ -762,7 +766,6 @@ details[open] > summary .chevron {
 }
 
 /* ---------- 篩選與分頁 ---------- */
-.filter-bar,
 .board-tabs {
   display: flex;
   gap: 8px;
@@ -773,12 +776,10 @@ details[open] > summary .chevron {
   margin: 0 -4px 22px;
 }
 
-.filter-bar::-webkit-scrollbar,
 .board-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.filter-btn,
 .board-tab {
   flex-shrink: 0;
   min-height: 40px;
@@ -792,19 +793,16 @@ details[open] > summary .chevron {
   white-space: nowrap;
 }
 
-.filter-btn:hover,
 .board-tab:hover {
   background: var(--tint);
   color: var(--ink);
 }
 
-.filter-btn.active,
 .board-tab.active {
   background: var(--ink);
   color: var(--canvas);
 }
 
-.filter-btn:focus-visible,
 .board-tab:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 1px;
@@ -995,7 +993,6 @@ details[open] > summary .chevron {
   }
 
   /* 篩選列延伸到螢幕邊緣，看得出可以往右滑 */
-  .filter-bar,
   .board-tabs {
     margin: 0 calc(var(--pad) * -1) 18px;
     padding: 4px var(--pad);

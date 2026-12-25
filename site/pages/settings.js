@@ -21,7 +21,7 @@ const SETTINGS_COPY = {
       },
       {
         navKey: "tools",
-        desc: "依公司介紹模型與產品，可依產品類型篩選，或切換到「比較」對照同類產品。",
+        desc: "依公司介紹產品與模型，或切換到「比較」對照同類產品。",
       },
       {
         navKey: "terms",
@@ -59,7 +59,7 @@ const SETTINGS_COPY = {
       },
       {
         navKey: "tools",
-        desc: "Browse each company's Models and Apps, filter by app type, or switch to Compare for side-by-side comparisons of mainstream apps.",
+        desc: "Browse each company's apps and models, or switch to Compare for side-by-side comparisons of mainstream apps.",
       },
       {
         navKey: "terms",
