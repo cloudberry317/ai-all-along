@@ -27,6 +27,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lib import gemini  # noqa: E402
+from lib.names import name_variants  # noqa: E402
 
 log = logging.getLogger("propose")
 
@@ -250,7 +251,8 @@ def _index_tools(companies: list[dict]) -> dict:
             id_key = app_id.lower()
             name_key = app_name.lower()
             existing_ids.add(id_key)
-            existing_names.add(name_key)
+            name_keys = {name_key, *(n.lower() for n in name_variants(app_name))}
+            existing_names.update(name_keys)
             apps_by_id[id_key] = {
                 "id": app_id,
                 "name": app_name,
@@ -259,7 +261,7 @@ def _index_tools(companies: list[dict]) -> dict:
             }
             if is_compare:
                 compare_ids.add(id_key)
-                compare_names.add(name_key)
+                compare_names.update(name_keys)
                 if app_type in compare_by_type:
                     compare_by_type[app_type][id_key] = {
                         "id": app_id,

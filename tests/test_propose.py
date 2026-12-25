@@ -182,6 +182,12 @@ def test_missing_or_empty_brief_dir_skips_gemini_and_github(
     assert posts == []
 
 
+def test_renamed_app_is_known_by_either_name():
+    idx = propose._index_tools(propose.load_tools(ROOT / "config" / "tools.yaml"))
+    for key in ("existing_names", "compare_names"):
+        assert {"notebooklm", "gemini notebook", "claude code"} <= idx[key]
+
+
 def test_filter_apps_and_terms_dedup_and_validation():
     companies = propose.load_tools(ROOT / "config" / "tools.yaml")
     terms = propose.load_terms(ROOT / "config" / "terms.yaml")
