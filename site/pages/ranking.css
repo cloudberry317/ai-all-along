@@ -139,6 +139,9 @@
   .rank-row > .logo {
     font-size: 28px;
   }
+  .rank-row .r-model {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 370px) {

@@ -10,8 +10,8 @@ const barBase = (boardId) => (boardId === "agents" ? 0 : 1000);
 const RANKING_COPY = {
   zh: {
     boardTabsAria: "排行類別",
-    leadAgents: "分數代表工作表現，0 分是模型的平均。",
-    leadVotes: "分數來自真人投票，長條從 1000 分起算。",
+    leadAgents: "工作表現分數，長條從 0 分（模型平均）起算。",
+    leadVotes: "真人投票分數，長條從 1000 分起算。",
     voteNote: "分數來自大量真人投票，越高代表越多人認為成果較佳。",
     boardNotes: {
       agents:
@@ -21,12 +21,13 @@ const RANKING_COPY = {
     howTitle: "分數說明",
     legend: "▲▼ 是和上週相比的名次變化，沒有標示代表持平。",
     publishedPrefix: "排行發布日期：",
+    unchanged: "持平",
     noModels: "這張排行目前沒有資料。",
   },
   en: {
     boardTabsAria: "Ranking categories",
-    leadAgents: "Scores show how well tasks get done; 0 is the average model.",
-    leadVotes: "Scores come from human votes; bars start at 1000.",
+    leadAgents: "Task scores; bars start at 0 (average).",
+    leadVotes: "Human votes; bars start at 1000.",
     voteNote: "Scores come from large-scale human votes; higher means more people preferred the result.",
     boardNotes: {
       agents:
@@ -36,6 +37,7 @@ const RANKING_COPY = {
     howTitle: "About the scores",
     legend: "▲▼ show the change in rank since last week; no mark means no change.",
     publishedPrefix: "Published: ",
+    unchanged: "No change",
     noModels: "No ranking data for this board yet.",
   },
 };
@@ -95,7 +97,7 @@ export async function render(container, ctx) {
         <div class="r-main">
           <div class="r-line">
             <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(splitModelName(m.name).base)}</h2>
-            ${delta.cls === "same" ? "" : `<span class="r-delta ${delta.cls}">${delta.html}</span>`}
+            ${delta.cls === "same" ? `<span class="sr-only">${esc(copy.unchanged)}</span>` : `<span class="r-delta ${delta.cls}">${delta.html}</span>`}
           </div>
           <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%"></span></span>
         </div>
