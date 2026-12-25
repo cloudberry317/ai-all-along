@@ -155,7 +155,7 @@
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
 - `models` 最多 5 個，從 5 張排行一起挑：先是上了 `agents` 的，依名次；再用其他排行的最好名次補。同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行資料檔裡的順序排列，網站顯示成「AI 代理 第 1 名・聊天 第 6 名」。沒有模型時是空陣列，網站不顯示這一區。
-- 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `Gemini Notebook (NotebookLM)`；`id` 不變。
+- 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `New Name (Old Name)`；`id` 不變。擁有者決定不寫舊名時就只寫新名稱（Gemini Notebook，2026-12-25）。
 - `url` 是產品的 **官網連結**（只收 `https://`），從 **公司與產品清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
 - `updates` 是產品的 **最近更新**（1–3 則，新的在前）：`[{"date": "2026-12-21", "title": {"zh": "…", "en": "…"}, "url": "https://…"}]`，`url` 是官方網頁。沒有更新的產品沒有這個欄位。
 - `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等每週更新，或手動觸發一次 Weekly update。

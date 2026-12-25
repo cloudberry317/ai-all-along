@@ -61,6 +61,33 @@
               "en": "Reads and edits the project right in the terminal"
             }
           }
+        },
+        {
+          "id": "claude-duet",
+          "name": "Claude Duet",
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://claude.com/product/claude-duet",
+          "blurb": {
+            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。電腦版只有 Mac。",
+            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over. The desktop app is Mac only."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "信件、會議和待辦事項很多的上班族",
+              "en": "Workers juggling email, meetings and to-dos"
+            },
+            "highlight": {
+              "zh": "不用開口，也會主動追進度、先起草稿",
+              "en": "Follows up and starts drafts without being asked"
+            }
+          }
         }
       ]
     },
@@ -126,7 +153,7 @@
         },
         {
           "id": "notebooklm",
-          "name": "Gemini Notebook (NotebookLM)",
+          "name": "Gemini Notebook",
           "type": "research",
           "pricing": "free",
           "platforms": [
@@ -147,6 +174,33 @@
             "highlight": {
               "zh": "只根據你上傳的資料回答",
               "en": "Answers only from the sources you upload"
+            }
+          }
+        },
+        {
+          "id": "gemini-agent",
+          "name": "Gemini Agent",
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://gemini.google/overview/agent/",
+          "blurb": {
+            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
+            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Gmail 和 Google 日曆的人（台灣還不能用）",
+              "en": "People who use Gmail and Google Calendar (not yet in Taiwan)"
+            },
+            "highlight": {
+              "zh": "免費，一段對話同時處理好幾件事",
+              "en": "Free, and handles several tasks in one conversation"
             }
           }
         }
