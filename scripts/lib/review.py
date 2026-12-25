@@ -218,7 +218,11 @@ def _rewrite(items, problems, kind, sources, guidance, text_fields=()) -> dict[s
     out = {}
     originals = {i["id"]: i for i in items}
     for row in rows if isinstance(rows, list) else []:
+        # 輸入是 {"item": …, "source": …}，AI 有時照同樣的外殼回覆
+        if isinstance(row, dict) and isinstance(row.get("item"), dict):
+            row = row["item"]
         if not isinstance(row, dict) or row.get("id") not in originals:
+            log.warning("重寫的回覆對不上條目，略過：%.200s", json.dumps(row, ensure_ascii=False))
             continue
         merged = _merge_text(originals[row["id"]], row, text_fields)
         if merged is not None:

@@ -70,9 +70,11 @@ jobs:
         id: run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 排程重試時只補這週還沒寫好的部分，省 Gemini 額度；手動觸發則全部重做。
+          EXTRA_ARGS: ${{ github.event_name == 'schedule' && '--only-missing' || '' }}
         run: |
           set +e
-          python scripts/run_weekly.py --data-dir content/data
+          python scripts/run_weekly.py --data-dir content/data $EXTRA_ARGS
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           # 0 全部成功；1 有步驟失敗（其他步驟已寫入，照樣 commit）；2 全部失敗

@@ -7,15 +7,17 @@
 做的事：
 - 讀取各家 AI 清單（config/tools.yaml）和這週的模型排行（make_ranking.py 的輸出）。
 - 讀取上一次的各家 AI 檔（--prev）；檔案不存在（第一次執行）時改讀起始內容
-  （data/seed/tools/latest.json），只補模型和新產品的文字。
+  （data/seed/tools/latest.json），只補新產品的文字。
 - **模型**：從 5 張排行依 `arena_org` 一起挑，最多 5 個，依最好的名次排序。同一模型的
   不同思考模式只算一個：整理後名稱去掉括號後相同就合併，每張排行取最好的名次。
   讀不到排行時，模型沿用上一次的內容。
+- **模型介紹**由程式依它上榜的排行寫（擅長聊天、畫圖…），不交給 AI：排行資料只有名稱和名次，
+  AI 沒有別的根據，只會照名字亂猜（例如把 Fable 寫成「擅長說故事」）。
 - **產品**：type、pricing、platforms、compare 從清單照抄；上一次沒有的產品標 is_new。
-- **介紹文字**只在項目是新的、或過去 7 天的每日精選提到它有重大更新時才重寫，其他沿用。
-  需要寫的項目合併成一次 Gemini 呼叫（prompts/tools.md），新寫的文字再送內容審查
+- **產品文字**只在產品是新的、或過去 7 天的每日精選提到它有重大更新時才重寫，其他沿用。
+  需要寫的產品合併成一次 Gemini 呼叫（prompts/tools.md），新寫的文字再送內容審查
   （lib.review.review_items，kind="各家 AI"，check_links=False）。
-- Gemini 或內容審查失敗時不中斷：沿用舊文字，還沒有文字的新項目這週先不放，下週再補。
+- Gemini 或內容審查失敗時不中斷：沿用舊文字，還沒有文字的新產品這週先不放，下週再補。
 """
 from __future__ import annotations
 
@@ -49,7 +51,7 @@ MAX_NEWS_PER_ITEM = 5
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _PAREN_RE = re.compile(r"\s*[(（][^()（）]*[)）]")
 _REVIEW_GUIDANCE = (
-    "「各家 AI」給不懂技術的一般人看：blurb 用一句白話介紹這個模型或產品能做什麼；"
+    "「各家 AI」給不懂技術的一般人看：blurb 用一句白話介紹這個產品能做什麼；"
     "best_for 寫最適合誰、highlight 寫一個特色，都要簡短；不可誇大、不可寫沒有根據的比較或價格。"
 )
 
@@ -189,6 +191,28 @@ def pick_models(ranking: dict | None, arena_org: list[str]) -> list[dict]:
     return unique[:MAX_MODELS]
 
 
+# 每張排行比的是什麼，寫模型介紹用。排在前面的（名次最好的）是強項。
+_STRENGTHS = {
+    "chat": ("聊天和回答問題", "chat and Q&A"),
+    "agents": ("自己一步步完成工作", "finishing multi-step tasks on its own"),
+    "coding": ("做網頁和小 App", "building web pages and apps"),
+    "images": ("用文字產生圖片", "making images from text"),
+    "video": ("用文字產生影片", "making videos from text"),
+}
+
+
+def model_blurb(company: str, ranks: list[dict]) -> dict[str, str]:
+    """依上榜的排行寫一句模型介紹；名次最好的排前面。"""
+    ordered = sorted(ranks, key=lambda r: (r["rank"], BOARD_ORDER.index(r["board"])))
+    zh, en = zip(*(_STRENGTHS[r["board"]] for r in ordered))
+    if len(zh) == 1:  # 只上一張榜，看不出是不是最強項
+        return {"zh": f"{company} 的模型，擅長{zh[0]}。", "en": f"A model from {company}, good at {en[0]}."}
+    return {
+        "zh": f"{company} 的模型，最擅長{zh[0]}，也擅長{'、'.join(zh[1:])}。",
+        "en": f"A model from {company}, strongest at {en[0]}; also good at {', as well as '.join(en[1:])}.",
+    }
+
+
 # ---------- 主流程 ----------
 
 def make_tools(
@@ -223,15 +247,15 @@ def make_tools(
         if ranking is None:
             picked = [
                 {"id": m["id"], "name": m["name"], "ranks": m["ranks"]}
-                for m in old_models.values() if _text(m.get("blurb")) and m.get("ranks")
+                for m in old_models.values() if m.get("ranks")
             ]
         else:
             picked = pick_models(ranking, cfg.get("arena_org") or [])
 
-        models = []
-        for m in picked:
-            old = old_models.get(m["id"])
-            models.append({**m, "blurb": _text((old or {}).get("blurb")), "_old": old is not None})
+        models = [
+            {"id": m["id"], "name": m["name"], "blurb": model_blurb(cfg["company"], m["ranks"]), "ranks": m["ranks"]}
+            for m in picked
+        ]
 
         apps = []
         for a in cfg.get("apps") or []:
@@ -262,14 +286,6 @@ def make_tools(
     out_companies = []
     for d in drafts:
         cfg = d["cfg"]
-        models = []
-        for m in d["models"]:
-            new = texts.get(f"model:{m['id']}")
-            blurb = new["blurb"] if new else m["blurb"]
-            if blurb is None:
-                log.warning("模型 %s 沒有介紹文字，這週先不放", m["id"])
-                continue
-            models.append({"id": m["id"], "name": m["name"], "blurb": blurb, "ranks": m["ranks"]})
         apps = []
         for a in d["apps"]:
             new = texts.get(f"app:{a['id']}")
@@ -294,7 +310,7 @@ def make_tools(
             "id": cfg["id"],
             "brand": cfg["brand"],
             "company": cfg["company"],
-            "models": models,
+            "models": d["models"],
             "apps": apps,
         })
 
@@ -305,22 +321,14 @@ def make_tools(
 
 
 def _write_texts(drafts: list[dict], briefs: list[dict]) -> dict[str, dict]:
-    """一次 Gemini 呼叫寫新項目和有重大更新的項目，再經內容審查。回傳 {key: 文字}。"""
+    """一次 Gemini 呼叫寫新產品和有重大更新的產品，再經內容審查。回傳 {key: 文字}。"""
     new_items: list[dict] = []
     maybe_updated: list[dict] = []
     for d in drafts:
         company = f"{d['cfg']['brand']}（{d['cfg']['company']}）"
-        for m in d["models"]:
-            row = {"id": f"model:{m['id']}", "kind": "model", "name": m["name"], "company": company}
-            if not m["_old"] or m["blurb"] is None:
-                new_items.append(row)
-            else:
-                news = _related_news(m["name"], briefs)
-                if news:
-                    maybe_updated.append({**row, "current": {"blurb": m["blurb"]}, "news": news})
         for a in d["apps"]:
             row = {
-                "id": f"app:{a['id']}", "kind": "app", "name": a["name"], "company": company,
+                "id": f"app:{a['id']}", "name": a["name"], "company": company,
                 "type": a["type"], "compare": "compare" in a,
             }
             incomplete = a["blurb"] is None or (
@@ -375,9 +383,13 @@ def _write_texts(drafts: list[dict], briefs: list[dict]) -> dict[str, dict]:
     if not generated:
         return {}
 
+    # 有更新的產品附上原本的文字和新聞，審查才對照得到根據，不會把新聞寫的新功能當成亂寫
+    sources = {
+        r["id"]: json.dumps({"current": r["current"], "news": r["news"]}, ensure_ascii=False) for r in maybe_updated
+    }
     try:
         result = review.review_items(
-            generated, kind="各家 AI", guidance=_REVIEW_GUIDANCE, check_links=False,
+            generated, kind="各家 AI", sources=sources, guidance=_REVIEW_GUIDANCE, check_links=False,
         )
     except gemini.GeminiError as e:
         log.warning("各家 AI 的內容審查失敗，新文字這週先不用：%s", e)
@@ -416,12 +428,18 @@ def _valid_app(a) -> bool:
             and isinstance(a.get("platforms"), list) and a["platforms"])
 
 
+# 介紹文字會一直沿用，已經上線的錯字要在這裡改掉
+_TYPOS = {"代辦事項": "待辦事項", "日常代辦事情": "日常待辦事項"}
+
+
 def _text(value) -> dict[str, str] | None:
     if not isinstance(value, dict):
         return None
     zh, en = value.get("zh"), value.get("en")
     if not (isinstance(zh, str) and zh.strip() and isinstance(en, str) and en.strip()):
         return None
+    for wrong, right in _TYPOS.items():
+        zh = zh.replace(wrong, right)
     return {"zh": zh.strip(), "en": en.strip()}
 
 

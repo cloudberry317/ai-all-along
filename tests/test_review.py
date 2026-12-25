@@ -80,6 +80,14 @@ def test_rewrite_then_pass(fake):
     assert "改好的中文" in g.prompts[2] and "原本的中文" not in g.prompts[2]
 
 
+def test_rewrite_wrapped_like_the_input_is_accepted(fake):
+    # 輸入是 {"item": …, "source": …}，AI 照同樣的外殼回覆也要收得到
+    fake([verdicts(b=False), {"items": [{"item": item("b", zh="改好的中文", en="Fixed"), "source": ""}]},
+          verdicts(b=True)])
+    res = review.review_items([item("b")], kind="各家 AI", check_links=False)
+    assert res.rewritten == ["b"] and res.items[0]["title"]["zh"] == "改好的中文"
+
+
 def test_rewrite_still_fails_is_dropped(fake):
     fake([
         verdicts(a=False, b=True),
