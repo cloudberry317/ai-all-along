@@ -1,8 +1,4 @@
-/* AI Makers (各家 AI) */
-
-.makers-tabs-desk {
-  display: flex;
-}
+/* 公司與產品 */
 
 .makers-tabs-mob {
   display: none;
@@ -10,271 +6,200 @@
 
 .makers-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 36px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 48px;
 }
 
 .makers-col {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 220px);
-  min-height: 440px;
+  height: calc(100vh - 130px);
+  min-height: 480px;
 }
 
 .makers-col-head {
-  flex-shrink: 0;
   padding-bottom: 10px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 3px solid var(--ink);
 }
 
 .makers-col-title {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  letter-spacing: 0.02em;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.3;
 }
 
 .makers-col-filter {
   flex-shrink: 0;
-  margin-bottom: 18px;
+  margin-top: 12px;
+  margin-bottom: 6px;
 }
 
 .makers-col-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 10px;
-  border-radius: var(--r-sm);
+  padding-right: 14px;
   scrollbar-width: thin;
   scrollbar-color: var(--hairline) transparent;
 }
 
-.makers-col-scroll::-webkit-scrollbar {
-  width: 5px;
-}
-
-.makers-col-scroll::-webkit-scrollbar-thumb {
-  background: var(--hairline);
-  border-radius: 999px;
-}
-
 .maker-group {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--hairline);
 }
 
 .maker-group:last-child {
   border-bottom: none;
-  padding-bottom: 4px;
-  margin-bottom: 0;
 }
 
 .maker-group-title {
-  margin: 0 0 14px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.35;
 }
 
-.maker-entry {
-  margin-bottom: 16px;
+.maker-group-title .logo {
+  font-size: 34px;
 }
 
-.maker-entry:last-child {
-  margin-bottom: 0;
+.maker-entry + .maker-entry {
+  margin-top: 16px;
 }
 
 .maker-entry-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  font-size: 14.5px;
-  font-weight: 600;
+  gap: 2px 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.maker-app {
+  position: relative;
+  padding-left: 50px;
+}
+
+.maker-app .maker-entry-head > .logo {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  font-size: 34px;
 }
 
 .maker-ranks {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
 
 .app-meta {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 7px;
-  margin-top: 4px;
-  font-size: 12px;
+  gap: 0 8px;
+  font-size: 13.5px;
   color: var(--ink-muted);
-  line-height: 1.5;
 }
 
 .app-type-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  border: 1px solid var(--hairline);
-  border-radius: 5px;
-  padding: 0 6px;
-  line-height: 1.55;
-}
-
-.app-meta-dot {
-  opacity: 0.65;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .maker-desc {
-  margin: 5px 0 0;
-  font-size: 13.5px;
+  margin-top: 2px;
   color: var(--ink-secondary);
-  line-height: 1.65;
 }
 
-/* Compare Tab (同類比較) */
-.compare-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 38px;
+.site-link {
+  display: inline-block;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-muted);
+  text-underline-offset: 4px;
 }
 
-.compare-section {
-  padding-bottom: 34px;
-  border-bottom: 1px solid var(--hairline);
+.site-link:hover {
+  text-decoration-thickness: 2px;
 }
 
-.compare-section:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+/* 比較 */
+.compare-section + .compare-section {
+  margin-top: 52px;
 }
 
 .compare-type-title {
-  margin: 0 0 16px;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 900;
 }
 
 .compare-table-wrap {
+  position: relative;
   overflow-x: auto;
-  border-radius: var(--r-sm);
 }
 
 .compare-table {
   width: 100%;
-  min-width: 520px;
-  border-collapse: collapse;
+  min-width: 640px;
   table-layout: fixed;
-  font-size: 13.5px;
+  border-collapse: collapse;
+  border-top: 3px solid var(--ink);
 }
 
 .compare-table th,
 .compare-table td {
+  padding: 12px 18px 12px 0;
+  border-bottom: 1px solid var(--hairline);
   text-align: left;
   vertical-align: top;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--hairline);
-  line-height: 1.6;
-  overflow-wrap: break-word;
 }
 
-.compare-table th:first-child,
-.compare-table td:first-child {
-  width: 108px;
-  padding-left: 0;
-  color: var(--ink-muted);
+.compare-table th:first-child {
+  width: 100px;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 12.5px;
+  color: var(--ink-muted);
 }
 
 .compare-table thead th {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
-  padding-top: 2px;
-  padding-bottom: 12px;
+  padding: 16px 18px 14px 0;
+  font-size: 17px;
+}
+
+.compare-table thead .logo,
+.compare-card-title .logo {
+  margin-right: 10px;
+  font-size: 30px;
 }
 
 .compare-table td {
   color: var(--ink-secondary);
 }
 
-.compare-table tbody tr:last-child th,
-.compare-table tbody tr:last-child td {
-  border-bottom: none;
+.compare-table .site-link {
+  padding: 0;
 }
 
 .compare-cards {
   display: none;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 4px;
-  border-radius: var(--r-md);
-  scrollbar-width: none;
 }
 
-.compare-cards::-webkit-scrollbar {
-  display: none;
-}
-
-.compare-card {
-  flex: 0 0 82%;
-  scroll-snap-align: start;
-  background: var(--sidebar-bg);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-md);
-  padding: 15px 16px;
-}
-
-.compare-card-title {
-  margin: 0 0 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--hairline);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-  overflow-wrap: break-word;
-}
-
-.compare-card-row {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 8px;
-  padding: 5px 0;
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.compare-card-k {
-  color: var(--ink-muted);
-  font-weight: 600;
-  font-size: 12px;
-}
-
-.compare-card-v {
-  color: var(--ink-secondary);
-  overflow-wrap: break-word;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-  .makers-split {
-    gap: 24px;
-  }
-}
-
-/* Mobile Layout (≤ 700px) */
-@media (max-width: 700px) {
-  .makers-tabs-desk {
+@media (max-width: 760px) {
+  .makers-tabs-desk,
+  .makers-col-head,
+  .makers-col.mob-hidden,
+  .compare-table-wrap {
     display: none;
   }
 
@@ -287,28 +212,77 @@
   }
 
   .makers-col {
+    display: block;
     height: auto;
     min-height: 0;
-  }
-
-  .makers-col-head {
-    display: none;
-  }
-
-  .makers-col-scroll {
-    overflow-y: visible;
-    padding-right: 0;
   }
 
   .makers-col.mob-hidden {
     display: none;
   }
 
-  .compare-table-wrap {
-    display: none;
+  .makers-col-scroll {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .makers-col-filter {
+    margin-top: 0;
+  }
+
+  .maker-group {
+    padding: 18px 0;
+  }
+
+  .maker-ranks {
+    margin-left: 0;
+    flex-basis: 100%;
+    font-weight: 500;
+  }
+
+  .compare-section + .compare-section {
+    margin-top: 34px;
   }
 
   .compare-cards {
+    position: relative; /* 卡片裡的隱藏文字留在捲動範圍內，不撐寬頁面 */
     display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-right: calc(var(--pad) * -1);
+    padding-right: var(--pad);
+  }
+
+  .compare-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .compare-card {
+    flex: 0 0 64%;
+    scroll-snap-align: start;
+    padding: 18px;
+    background: var(--band);
+  }
+
+  .compare-card-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+
+  .compare-card-row {
+    padding: 7px 0;
+    border-top: 1px solid var(--hairline);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .compare-card-k {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-muted);
   }
 }

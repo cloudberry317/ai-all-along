@@ -1,146 +1,99 @@
-/* Daily Picks (每日精選) */
+/* 每日精選 */
 
-/* Highlights (本週焦點) */
-.highlights-block {
-  padding-bottom: 30px;
-  margin-bottom: 34px;
-  border-bottom: 1px solid var(--hairline);
+.brief-expired {
+  margin-bottom: 18px;
+  padding: 12px 18px;
+  background: var(--band);
 }
 
-.highlights-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.highlight-item {
-  display: block;
-  text-align: left;
-  border: none;
-  background: transparent;
-  padding: 2px 0;
-  color: inherit;
-  border-radius: var(--r-sm);
-  cursor: pointer;
-}
-
-.highlight-item:hover .hl-title,
-.highlight-item:focus-visible .hl-title {
-  color: var(--accent);
-}
-
-.hl-title {
-  margin: 0 0 8px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  overflow-wrap: break-word;
-  transition: color 0.15s ease;
-}
-
-/* News Items (新聞條目) */
 .news-item {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--hairline);
-  scroll-margin-top: 72px;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 26px 0;
+  border-top: 1px solid var(--hairline);
+  scroll-margin-top: 24px;
 }
 
-.news-item:first-child {
-  padding-top: 0;
+.news-item .thumb {
+  font-size: 64px;
 }
 
-.news-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
+.news-item .cat-label {
+  font-size: 14px;
 }
 
-.news-item.is-target {
-  background: var(--accent-soft);
-  border-radius: var(--r-sm);
-  padding: 18px 16px;
-  margin: 0 -16px;
-  border-bottom-color: transparent;
+.news-item .news-headline {
+  margin: 2px 0 8px;
+  font-size: 24px;
+  line-height: 1.4;
 }
 
-.news-item.is-target:focus {
-  outline: none;
-}
-
-.news-item.is-target:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.news-item.is-target .news-source,
-.news-item.is-target .news-link {
-  color: var(--ink-secondary);
-}
-
-.news-headline {
-  margin: 0 0 9px;
-  font-size: 17px;
+.teaser {
+  max-width: 44em;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  max-width: 60ch;
-  overflow-wrap: break-word;
-  transition: color 0.15s ease;
 }
 
 .news-summary {
-  margin: 10px 0 12px;
-  font-size: 14.5px;
+  max-width: 44em;
+  margin: 6px 0 10px;
+  font-size: 16px;
+  line-height: 1.8;
   color: var(--ink-secondary);
-  line-height: 1.75;
-  max-width: 60ch;
-  overflow-wrap: break-word;
 }
 
 .news-link {
   display: inline-block;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-muted);
-  border-bottom: 1px solid var(--hairline);
-  padding-bottom: 1px;
-  border-radius: 3px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-muted);
+  text-underline-offset: 4px;
 }
 
-.news-link:hover,
-.news-link:focus-visible {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.news-link:hover {
+  text-decoration-thickness: 2px;
 }
 
-/* Tablet & Mobile Responsive */
-@media (max-width: 900px) {
-  .highlights-list {
-    grid-template-columns: 1fr;
-    gap: 18px;
+/* 從首頁點進來的那一則 */
+.news-item.is-target {
+  margin: 0 -20px;
+  padding: 26px 20px;
+  background: var(--band);
+  outline: none;
+}
+
+.brief-focus {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 3px solid var(--ink);
+}
+
+@media (max-width: 760px) {
+  .news-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
   }
-}
 
-@media (max-width: 700px) {
   .news-item.is-target {
-    margin: 0 -8px;
-    padding: 16px 12px;
+    margin: 0 -10px;
+    padding: 20px 10px;
   }
 
-  .news-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 6px 0;
-    border-bottom: none;
-    text-decoration: underline;
-    text-decoration-color: var(--hairline);
-    text-underline-offset: 4px;
+  .news-item .thumb {
+    font-size: 34px;
   }
 
-  .news-link:hover,
-  .news-link:focus-visible {
-    text-decoration-color: var(--accent);
+  .news-item .news-headline {
+    font-size: 20px;
+  }
+
+  .brief-focus {
+    margin-top: 24px;
+    padding-top: 26px;
   }
 }

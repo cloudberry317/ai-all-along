@@ -1,38 +1,25 @@
+import { focusCardHtml } from "./focus-card.js";
+
 const BRIEF_COPY = {
   zh: {
-    contentDatePrefix: "內容日期：",
+    expired: "這則新聞已不在最新一期。以下是最新的每日精選。",
     highlights: "本週焦點",
     filterAria: "新聞類別篩選",
     allCategories: "全部",
-    noCategoryItems: "今天這個類別沒有新聞條目。",
-    sourceLink: "原文連結",
+    noCategoryItems: "今天沒有這個類別的新聞。",
+    sourceLink: (source) => `閱讀原文（${source}）`,
   },
   en: {
-    contentDatePrefix: "Content date: ",
+    expired: "That story is no longer in the latest edition. Here are the newest picks.",
     highlights: "Highlights",
     filterAria: "Filter by news category",
     allCategories: "All",
     noCategoryItems: "No news items in this category today.",
-    sourceLink: "Original source",
+    sourceLink: (source) => `Read the original (${source})`,
   },
 };
 
 let lastCategory = "all"; // 資料更新後重畫時，保留讀者選的類別
-
-function sanitizeHttpUrl(rawUrl) {
-  if (typeof rawUrl !== "string") return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.href;
-    }
-  } catch {
-    // Invalid URL
-  }
-  return null;
-}
 
 function resolveTargetId(segments, items) {
   const raw = Array.isArray(segments) && typeof segments[0] === "string" ? segments[0].trim() : "";
@@ -48,14 +35,18 @@ export async function render(container, ctx) {
   const {
     SHELL_I18N,
     CATEGORIES,
-    TEASER_ICON_SVG,
     t,
-    formatDate,
+    spaced,
+    phraseHtml,
+    formatCoverDate,
+    sanitizeHttpUrl,
     formatWeek,
     catName,
     sourceName,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
+  const { newsThumb } = ctx.brand;
+  const text = (value) => esc(spaced(t(value, lang)));
   const copy = BRIEF_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.brief, lang);
 
@@ -78,29 +69,29 @@ export async function render(container, ctx) {
   lastCategory = activeCategory;
   let highlightTargetId = ctx.isRefresh ? null : resolveTargetId(ctx.segments, items);
 
-  const dateText = brief.date ? formatDate(brief.date, lang) : "";
+  // 連結指到前幾天的新聞時說清楚，不要默默顯示別的內容
+  const isExpired = Boolean(ctx.segments?.[0]) && !ctx.isRefresh && highlightTargetId === null;
+  const dateText = formatCoverDate(brief.date, lang);
   const dateHtml = dateText
-    ? `<span class="page-date">${esc(copy.contentDatePrefix)}${esc(dateText)}</span>`
+    ? `<span class="page-date">${esc(dateText)}</span>`
     : "";
 
   const highlightsHtml = hasHighlights
     ? `
-      <section class="highlights-block">
+      <section class="brief-focus">
         <div class="sec-head">
           <h2 class="sec-title">${esc(copy.highlights)}</h2>
           ${highlights.week ? `<span class="sec-meta">${esc(formatWeek(highlights.week, lang))}</span>` : ""}
         </div>
-        <div class="highlights-list">
+        <div class="mini-covers" data-keep-scroll="brief-focus">
           ${highlights.items
+            .filter(Boolean)
             .map((item) => {
-              const safeUrl = sanitizeHttpUrl(item?.url);
-              const inner = `
-                <h3 class="hl-title">${esc(t(item?.title, lang))}</h3>
-                <p class="teaser">${TEASER_ICON_SVG}<span>${esc(t(item?.teaser, lang))}</span></p>
-              `;
+              const inner = focusCardHtml(item, ctx, lang);
+              const safeUrl = sanitizeHttpUrl(item.url);
               return safeUrl
-                ? `<a class="highlight-item" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-                : `<div class="highlight-item">${inner}</div>`;
+                ? `<a class="mini-cover" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                : `<div class="mini-cover">${inner}</div>`;
             })
             .join("")}
         </div>
@@ -133,18 +124,18 @@ export async function render(container, ctx) {
         const isTarget = highlightTargetId !== null && item.id === highlightTargetId;
         const safeUrl = sanitizeHttpUrl(item.url);
         const linkHtml = safeUrl
-          ? `<a class="news-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.sourceLink)}</a>`
+          ? `<a class="news-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(copy.sourceLink(sourceName(item.source)))}</a>`
           : "";
         return `
           <article class="news-item${isTarget ? " is-target" : ""}" id="news-${esc(item.id)}">
-            <div class="news-meta">
+            ${newsThumb(item)}
+            <div>
               <span class="cat-label">${esc(catName(item.category, lang))}</span>
-              <span class="news-source">${esc(sourceName(item.source))}</span>
+              <h2 class="news-headline">${phraseHtml(t(item.title, lang), lang)}</h2>
+              <p class="teaser">${text(item.teaser)}</p>
+              <p class="news-summary">${text(item.summary)}</p>
+              ${linkHtml}
             </div>
-            <h2 class="news-headline">${esc(t(item.title, lang))}</h2>
-            <p class="teaser">${TEASER_ICON_SVG}<span>${esc(t(item.teaser, lang))}</span></p>
-            <p class="news-summary">${esc(t(item.summary, lang))}</p>
-            ${linkHtml}
           </article>
         `;
       })
@@ -156,13 +147,14 @@ export async function render(container, ctx) {
       <h1 class="page-title">${esc(pageTitle)}</h1>
       ${dateHtml}
     </div>
-    ${highlightsHtml}
+    ${isExpired ? `<p class="brief-expired" role="status">${esc(copy.expired)}</p>` : ""}
     <div class="filter-bar" data-keep-scroll="brief-filter" role="tablist" aria-label="${esc(copy.filterAria)}">
       ${filterButtonsHtml}
     </div>
     <div class="news-list" id="brief-news-list" role="tabpanel" aria-labelledby="brief-tab-${esc(activeCategory)}">
       ${renderNewsItemsHtml()}
     </div>
+    ${highlightsHtml}
   `;
 
   const filterBar = container.querySelector(".filter-bar");

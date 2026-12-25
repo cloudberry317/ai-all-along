@@ -2,16 +2,16 @@ const TERMS_COPY = {
   zh: {
     countUnit: "個名詞",
     newThisWeek: "本週新加入",
-    termWhat: "是什麼",
-    termWho: "誰會用到",
-    termExample: "一個例子",
+    termWhat: "定義",
+    termWho: "適用對象",
+    termExample: "應用實例",
   },
   en: {
     countUnitSingular: "term",
     countUnitPlural: "terms",
     newThisWeek: "New this week",
-    termWhat: "What it is",
-    termWho: "Who uses it",
+    termWhat: "Definition",
+    termWho: "Relevant to",
     termExample: "Example",
   },
 };
