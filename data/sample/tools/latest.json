@@ -26,7 +26,11 @@
               "board": "coding",
               "rank": 1
             }
-          ]
+          ],
+          "positioning": {
+            "zh": "前一代 Opus，已由 5.6 版接替",
+            "en": "Previous Opus, now replaced by version 5.6"
+          }
         },
         {
           "id": "claude-sonnet-5-5",
@@ -48,7 +52,11 @@
               "board": "coding",
               "rank": 4
             }
-          ]
+          ],
+          "positioning": {
+            "zh": "前一代 Sonnet，已由 5.6 版接替",
+            "en": "Previous Sonnet, now replaced by version 5.6"
+          }
         }
       ],
       "apps": [
@@ -192,7 +200,11 @@
               "board": "coding",
               "rank": 3
             }
-          ]
+          ],
+          "positioning": {
+            "zh": "兼顧深度與效率，處理複雜工作",
+            "en": "Balances depth and efficiency for complex work"
+          }
         },
         {
           "id": "imagen-5",

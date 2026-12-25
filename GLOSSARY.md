@@ -94,6 +94,10 @@ _Avoid_: 品牌、廠商、vendor
 一家 **公司** 推出、在背後負責思考和產生內容的 AI 本體，例如 Claude Opus、Gemini 4；**模型排行** 比的是它。
 _Avoid_: LLM、引擎
 
+**定位 (Positioning)**:
+用一行話說一個 **模型** 在自家產品線的位置、適合做什麼，依官方說明寫（`config/model-positioning.yaml`）。
+_Avoid_: 模型介紹、排名、評價
+
 **產品 (App)**:
 一家 **公司** 推出、讓人直接打開來用的 AI 產品，例如 Claude Code、Gemini App、Antigravity。
 _Avoid_: 工具、Tool、服務

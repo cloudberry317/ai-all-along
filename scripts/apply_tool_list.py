@@ -7,6 +7,7 @@
 也不用再呼叫 Gemini。套用的內容：
 - config/tools.yaml：品牌、公司名，以及產品的名稱、類型、價格、支援平台、官網連結。
 - config/app-updates.yaml：每個產品的「最近更新」，新的在前面。
+- config/model-positioning.yaml：每個模型的「定位」；還沒寫定位的模型沒有這個欄位。
 - 清單上已經拿掉的公司、產品不再顯示，拿掉 compare 的產品不再放進比較。新加入的要等每週更新寫好介紹才會出現。
 
 結果不符合 schema 時不改檔案，並以結束碼 1 結束。
@@ -23,12 +24,14 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "config" / "tools.yaml"
 UPDATES = ROOT / "config" / "app-updates.yaml"
+POSITIONING = ROOT / "config" / "model-positioning.yaml"
 SCHEMA = ROOT / "schemas" / "tools.schema.json"
 
 APP_FIELDS = ("name", "type", "pricing", "platforms", "url")
 
 
-def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]]) -> dict:
+def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]],
+          positioning: dict[str, dict]) -> dict:
     listed = {c["id"]: c for c in companies}
     out = []
     for company in data["companies"]:
@@ -49,7 +52,14 @@ def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]]) -> 
             if not facts.get("compare"):
                 app.pop("compare", None)
             apps.append(app)
-        out.append({**company, "brand": cfg["brand"], "company": cfg["company"], "apps": apps})
+        models = []
+        for model in company["models"]:
+            model = {k: v for k, v in model.items() if k != "positioning"}
+            line = positioning.get(model["id"])
+            if line:
+                model["positioning"] = {"zh": line["zh"], "en": line["en"]}
+            models.append(model)
+        out.append({**company, "brand": cfg["brand"], "company": cfg["company"], "models": models, "apps": apps})
     return {**data, "companies": out}
 
 
@@ -60,7 +70,8 @@ def _yaml(path: pathlib.Path) -> dict:
 def main(argv: list[str]) -> int:
     path = pathlib.Path(argv[0])
     data = json.loads(path.read_text(encoding="utf-8"))
-    result = apply(data, _yaml(TOOLS)["companies"], _yaml(UPDATES)["updates"])
+    result = apply(data, _yaml(TOOLS)["companies"], _yaml(UPDATES)["updates"],
+                   _yaml(POSITIONING)["positioning"])
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     errors = [e.message for e in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(result)]
     if errors:

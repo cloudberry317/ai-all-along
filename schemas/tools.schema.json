@@ -60,6 +60,9 @@
                 "blurb": {
                   "$ref": "#/$defs/text"
                 },
+                "positioning": {
+                  "$ref": "#/$defs/text"
+                },
                 "ranks": {
                   "type": "array",
                   "minItems": 1,
