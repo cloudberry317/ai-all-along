@@ -342,18 +342,19 @@ a:focus-visible,
   border-radius: var(--r-lg);
   background: var(--block);
   font-size: 14px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .welcome-tip-dismiss {
   flex-shrink: 0;
   min-height: 40px;
-  padding: 6px 12px;
+  padding: 6px 16px;
   border: none;
-  background: transparent;
+  border-radius: var(--r-full);
+  background: var(--band);
   font-size: 14px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* ---------- 區塊標題 ---------- */

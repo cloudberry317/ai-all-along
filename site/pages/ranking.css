@@ -45,6 +45,7 @@
 
 .podium .r-model {
   margin-top: 26px;
+  overflow-wrap: anywhere;
   font-family: var(--font-head);
   font-size: 20px;
   font-weight: 800;
@@ -76,6 +77,7 @@
   align-items: center;
   gap: 12px;
   min-height: 56px;
+  padding: 6px 0;
 }
 
 .rank-row .r-num {

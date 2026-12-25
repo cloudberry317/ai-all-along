@@ -55,6 +55,7 @@
 }
 
 .company-title {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -83,23 +84,24 @@
   list-style: none;
 }
 
+/* 名稱和名次一行，定位在下面用整塊的寬度 */
 .model-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 12px;
   padding: 9px 0;
 }
 
 .model-name {
-  display: block;
+  overflow-wrap: anywhere;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
 }
 
 .model-position {
-  display: block;
+  grid-column: 1 / -1;
   font-size: 14px;
   line-height: 1.5;
   word-break: keep-all;
@@ -108,7 +110,6 @@
 }
 
 .model-rank {
-  flex-shrink: 0;
   font-size: 14px;
   color: var(--ink-muted);
   white-space: nowrap;
@@ -154,6 +155,10 @@
 .app-tile > .logo {
   margin-bottom: auto;
   font-size: 44px;
+}
+
+.app-tile:focus-visible {
+  outline-offset: 1px;
 }
 
 .app-tile-name {
@@ -466,5 +471,18 @@ html:has(.sheet[open]) {
     margin: auto 0 0;
     padding: 22px 20px calc(26px + env(safe-area-inset-bottom));
     border-radius: 28px 28px 0 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .app-tile {
+    padding: 12px;
+  }
+}
+
+/* 電腦版沒有左右滑，篩選鍵放不下就換行 */
+@media (min-width: 761px) {
+  .makers-col-filter {
+    flex-wrap: wrap;
   }
 }

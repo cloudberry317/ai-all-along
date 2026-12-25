@@ -51,7 +51,7 @@ export async function render(slot, ctx) {
   slot.hidden = false;
   slot.innerHTML = `
     <div class="welcome-tip" role="status">
-      <span>${esc(copy.message)}</span>
+      <span>${ctx.i18n.phraseHtml(copy.message, lang)}</span>
       <button type="button" class="welcome-tip-dismiss" id="dismiss-welcome">${esc(copy.dismiss)}</button>
     </div>
   `;

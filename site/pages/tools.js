@@ -66,6 +66,7 @@ const MODELS_SHOWN = 3;
 
 /** 目前打開細節的產品。 */
 let openAppId = "";
+let sheetScroll = 0;
 
 /** 這個模型名次最好的一張排行；同名次時照排行的顯示順序。 */
 function bestRank(ranks) {
@@ -157,11 +158,9 @@ export async function render(container, ctx) {
       const position = t(m?.positioning, lang);
       return `
         <li class="model-row">
-          <span class="model-text">
-            <span class="model-name">${esc(m?.name)}</span>
-            ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
-          </span>
+          <span class="model-name">${esc(m?.name)}</span>
           ${best ? `<span class="model-rank${best.rank === 1 ? " is-first" : ""}">${esc(formatModelRanks([best], lang))}</span>` : ""}
+          ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
         </li>`;
     };
 
@@ -412,12 +411,15 @@ export async function render(container, ctx) {
   const panel = container.querySelector("#makers-panel");
 
   const sheet = container.querySelector(".sheet");
-  const openSheet = (id) => {
+  sheet.addEventListener("scroll", () => {
+    sheetScroll = sheet.scrollTop;
+  });
+  const openSheet = (id, scrollTop = 0) => {
     const company = companies.find((c) => c.apps?.some((a) => a?.id === id));
     if (!company) return;
     sheet.innerHTML = sheetHtml({ company, app: company.apps.find((a) => a?.id === id) });
     sheet.showModal();
-    sheet.scrollTop = 0;
+    sheet.scrollTop = scrollTop;
     openAppId = id;
   };
   panel.addEventListener("click", (event) => {
@@ -430,7 +432,7 @@ export async function render(container, ctx) {
     openAppId = "";
   });
   // 看到一半時資料更新而重畫：把同一個產品的細節再打開
-  if (ctx.isRefresh && openAppId) openSheet(openAppId);
+  if (ctx.isRefresh && openAppId) openSheet(openAppId, sheetScroll);
   else openAppId = "";
   // 按關閉鍵或點視窗外面都能關掉
   sheet.addEventListener("click", (event) => {
