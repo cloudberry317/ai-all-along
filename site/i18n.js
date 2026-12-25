@@ -20,10 +20,15 @@ export const SHELL_I18N = {
   },
   controls: {
     switchToOtherLang: { zh: "EN", en: "繁中" },
-    langAria: { zh: "切換為英文", en: "Switch to Traditional Chinese" },
+    langAria: { zh: "EN，切換為英文", en: "繁中, switch to Traditional Chinese" },
     themeAuto: { zh: "系統", en: "System" },
     themeLight: { zh: "淺色", en: "Light" },
     themeDark: { zh: "深色", en: "Dark" },
+    themeNotes: {
+      auto: { zh: "跟隨系統的深淺色", en: "Theme follows your device" },
+      light: { zh: "已切換為淺色", en: "Light theme" },
+      dark: { zh: "已切換為深色", en: "Dark theme" },
+    },
     themeAria: { zh: "切換深淺色主題", en: "Switch theme" },
   },
   loading: {
@@ -286,14 +291,6 @@ export function formatModelRanks(ranks, lang = "zh") {
 
 export function sourceName(sourceId) {
   return SOURCE_NAMES[sourceId] || sourceId;
-}
-
-export function companyTitle(company, lang = "zh") {
-  if (!company) return "";
-  if (company.brand === company.company) return company.brand;
-  return lang === "zh"
-    ? `${company.brand}（${company.company}）`
-    : `${company.brand} (${company.company})`;
 }
 
 export function escapeHtml(str) {

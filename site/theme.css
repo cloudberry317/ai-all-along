@@ -258,6 +258,9 @@ a:focus-visible,
     minmax(var(--pad), 1fr)
     minmax(0, var(--content))
     minmax(var(--pad), 1fr);
+  /* 內容載入前先佔住高度，頁尾才不會先出現在上面再被推下去 */
+  min-height: calc(100vh - 60px);
+  align-content: start;
 }
 
 .main-canvas {
@@ -450,6 +453,7 @@ a:focus-visible,
 }
 
 .tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -459,6 +463,15 @@ a:focus-visible,
 
 .tile > .logo {
   font-size: 34px;
+}
+
+.tile-external {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
 }
 
 .tile .news-headline {
@@ -505,6 +518,10 @@ a.tile:hover .news-headline {
   color: var(--canvas);
   font-size: 14.5px;
   font-weight: 700;
+}
+
+.pill-link:focus-visible {
+  outline-color: var(--ink);
 }
 
 .pill-link:hover {
@@ -681,7 +698,8 @@ details[open] > summary .chevron {
   }
 
   .site-head {
-    gap: 8px;
+    flex-wrap: wrap; /* 系統字體放很大時換行，按鈕不會跑到畫面外 */
+    gap: 0 8px;
     padding-top: 6px;
     padding-bottom: 6px;
   }
@@ -850,7 +868,7 @@ details[open] > summary .chevron {
 /* 很窄的手機（約 320px）：英文版的按鈕也要放得下 */
 @media (max-width: 359px) {
   .site-head {
-    gap: 4px;
+    gap: 0 4px;
   }
 
   .brand {

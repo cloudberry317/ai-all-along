@@ -86,7 +86,12 @@ export async function render(container, ctx) {
         <div class="tiles focus-tiles" data-keep-scroll="brief-focus">
           ${highlights.items
             .filter(Boolean)
-            .map((item) => newsTileHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true))
+            .map((item) =>
+              // 今天的新聞留在站內，跳到上面那一則；前幾天的才開原文
+              items.some((pick) => pick?.id === item.id)
+                ? newsTileHtml(item, ctx, lang, `#/brief/${encodeURIComponent(item.id)}`)
+                : newsTileHtml(item, ctx, lang, sanitizeHttpUrl(item.url), true)
+            )
             .join("")}
         </div>
       </section>

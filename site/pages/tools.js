@@ -110,11 +110,10 @@ export async function render(container, ctx) {
   }
 
   const subPath = typeof ctx.subPath === "string" ? ctx.subPath : "";
-  if (subPath !== lastSubPath) {
+  const seg = typeof ctx.segments?.[0] === "string" ? ctx.segments[0].trim() : "";
+  // 網址有指定分頁時，每次點進來都要照做；沒有指定就保留上次看的分頁
+  if (subPath !== lastSubPath || (seg && !ctx.isRefresh)) {
     lastSubPath = subPath;
-    const seg = Array.isArray(ctx.segments) && typeof ctx.segments[0] === "string"
-      ? ctx.segments[0].trim()
-      : "";
     if (seg === "compare") {
       savedState.view = "compare";
       savedState.mobTab = "compare";
@@ -431,13 +430,22 @@ export async function render(container, ctx) {
     // 重畫過頁面時，瀏覽器找不到原本的按鈕，自己把焦點還給它
     panel.querySelector(`.app-tile[data-app-id="${CSS.escape(openAppId)}"]`)?.focus();
     openAppId = "";
+    // 從連結直接打開的：關掉後網址也改回清單，重新載入才不會又打開
+    if (window.location.hash.startsWith("#/tools/apps/")) history.replaceState(history.state, "", "#/tools/apps");
   });
   // 看到一半時資料更新而重畫：把同一個產品的細節再打開
   if (ctx.isRefresh && openAppId) openSheet(openAppId, sheetScroll);
-  else openAppId = "";
-  // 按關閉鍵或點視窗外面都能關掉
+  else {
+    openAppId = "";
+    if (seg === "apps" && ctx.segments[1] && !ctx.isRefresh) openSheet(ctx.segments[1]);
+  }
+  // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關
   sheet.addEventListener("click", (event) => {
-    if (event.target === sheet || event.target.closest("[data-close-sheet]")) sheet.close();
+    const box = sheet.getBoundingClientRect();
+    const outside =
+      event.target === sheet &&
+      (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+    if (outside || event.target.closest("[data-close-sheet]")) sheet.close();
   });
 
   const syncTabStates = () => {
