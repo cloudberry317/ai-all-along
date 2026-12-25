@@ -329,34 +329,31 @@ export async function render(container, ctx) {
                   </table>
                 </div>
 
-                <div class="compare-cards" data-keep-scroll="compare-${esc(type.id)}" tabindex="0" role="region" aria-label="${esc(type[lang])}">
+                <div class="block compare-list">
                   ${items
                     .map(
                       ({ company, app }) => `
-                        <article class="block compare-card">
-                          <h3 class="compare-card-title">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span>${esc(app.name)}</span></h3>
-                          <div class="compare-card-row">
-                            <span class="compare-card-k">${esc(rows.company)}</span>
-                            <span class="compare-card-v">${esc(company.company)}</span>
-                          </div>
-                          <div class="compare-card-row">
-                            <span class="compare-card-k">${esc(rows.pricing)}</span>
-                            <span class="compare-card-v">${esc(pricingName(app.pricing, lang))}</span>
-                          </div>
-                          <div class="compare-card-row">
-                            <span class="compare-card-k">${esc(rows.platforms)}</span>
-                            <span class="compare-card-v">${esc(platformsText(app.platforms, lang))}</span>
-                          </div>
-                          <div class="compare-card-row">
-                            <span class="compare-card-k">${esc(rows.bestFor)}</span>
-                            <span class="compare-card-v">${esc(t(app.compare.best_for, lang))}</span>
-                          </div>
-                          <div class="compare-card-row">
-                            <span class="compare-card-k">${esc(rows.highlight)}</span>
-                            <span class="compare-card-v">${esc(t(app.compare.highlight, lang))}</span>
-                          </div>
+                        <details class="compare-item" id="compare-${esc(app.id)}">
+                          <summary>
+                            ${logoSvg(appLogoKey(app.id, company.id), app.name)}
+                            <span class="compare-item-app">
+                              <span class="compare-item-name">${esc(app.name)}</span>
+                              <span class="compare-item-price">${esc(pricingName(app.pricing, lang))}</span>
+                            </span>
+                            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${esc(t(app.compare.best_for, lang))}</span>
+                            ${CHEVRON}
+                          </summary>
+                          <dl class="compare-item-body">
+                            ${[
+                              [rows.highlight, t(app.compare.highlight, lang)],
+                              [rows.platforms, platformsText(app.platforms, lang)],
+                              [rows.company, company.company],
+                            ]
+                              .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+                              .join("")}
+                          </dl>
                           ${siteLink(app)}
-                        </article>
+                        </details>
                       `
                     )
                     .join("")}

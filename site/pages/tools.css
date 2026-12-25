@@ -399,8 +399,7 @@ html:has(.sheet[open]) {
   font-size: 17px;
 }
 
-.compare-table thead .logo,
-.compare-card-title .logo {
+.compare-table thead .logo {
   margin-right: 10px;
   font-size: 30px;
 }
@@ -413,7 +412,7 @@ html:has(.sheet[open]) {
   padding: 0;
 }
 
-.compare-cards {
+.compare-list {
   display: none;
 }
 
@@ -457,46 +456,82 @@ html:has(.sheet[open]) {
     margin-top: 34px;
   }
 
-  .compare-cards {
-    position: relative; /* 卡片裡的隱藏文字留在捲動範圍內，不撐寬頁面 */
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    margin-right: calc(var(--pad) * -1);
-    padding-right: var(--pad);
+  .compare-list {
+    display: block;
+    padding: 4px 16px;
   }
 
-  .compare-cards::-webkit-scrollbar {
-    display: none;
-  }
-
-  .compare-card {
-    flex: 0 0 64%;
-    scroll-snap-align: start;
-    padding: 18px;
-  }
-
-  .compare-card-title {
-    display: flex;
-    align-items: center;
-    margin-bottom: 6px;
-    font-size: 17px;
-  }
-
-  .compare-card-row {
-    padding: 7px 0;
+  .compare-item + .compare-item {
     border-top: 1px solid var(--hairline);
+  }
+
+  .compare-item summary {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.5fr) 20px;
+    gap: 10px;
+    align-items: center;
+    min-height: 64px;
+    padding: 12px 0;
+  }
+
+  /* 列左右沒有內距，外框往外畫才不會壓到圖示 */
+  .compare-item summary:focus-visible {
+    border-radius: 12px;
+    outline-offset: 2px;
+  }
+
+  .compare-item summary .logo {
+    font-size: 28px;
+  }
+
+  .compare-item-name,
+  .compare-item-price {
+    display: block;
+    line-height: 1.35;
+  }
+
+  .compare-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: break-word;
+  }
+
+  .compare-item-price {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .compare-item-for {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  /* 點開的內容對齊產品名稱 */
+  .compare-item-body {
+    margin: 0;
+    padding: 0 0 4px 38px;
     font-size: 14.5px;
     line-height: 1.55;
   }
 
-  .compare-card-k {
-    display: block;
+  .compare-item-body div {
+    padding-bottom: 8px;
+  }
+
+  .compare-item-body dt {
     font-size: 13px;
     color: var(--ink-muted);
   }
+
+  .compare-item-body dd {
+    margin: 0;
+  }
+
+  .compare-item .site-link {
+    margin: 0 0 8px 38px;
+  }
+
   .company-block {
     padding: 18px 18px 10px;
   }
