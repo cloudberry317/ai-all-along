@@ -210,7 +210,9 @@ def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] |
     result, urls, titles = [], set(), set()
     for a in articles:
         published = dt.datetime.strptime(a["published"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-        if not (cutoff <= published <= now):
+        # 只有日期的來源（例如 Anthropic）時間是 00:00，實際可能是那天任何時候發布，所以算到那天結束。
+        latest = published + dt.timedelta(days=1) if published.time() == dt.time(0) else published
+        if published > now or latest < cutoff:
             continue
         key = normalize_title(a["title"])
         if a["url"] in seen_urls or a["url"] in urls or key in titles:

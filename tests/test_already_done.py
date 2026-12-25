@@ -130,6 +130,8 @@ def test_workflow_uses_the_names_the_script_looks_for(name, period):
     assert COMMIT in [s.get("name") for s in jobs["update"]["steps"]]
     assert jobs["deploy"]["uses"].endswith("/deploy.yml")
     called = yaml.safe_load((ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8"))
-    assert "deploy" in called["jobs"]
+    # 只重新部署時 update 是跳過的；沒有明寫 if，GitHub 會連發布一起跳過
+    assert "!cancelled()" in jobs["deploy"]["if"]
+    assert all("!cancelled()" in called["jobs"][j]["if"] for j in ("build", "deploy"))
     for job_name in ("check", "update"):
         assert any(f"already_done.sh {name}.yml {period} " in s.get("run", "") for s in jobs[job_name]["steps"])

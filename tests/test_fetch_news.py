@@ -92,6 +92,23 @@ def test_window_starts_at_previous_brief(tmp_path, date, generated_at, hours):
     assert fetch_news.window_start(tmp_path, NOW) == NOW - dt.timedelta(hours=hours)
 
 
+def test_date_only_article_posted_after_last_run_is_kept(monkeypatch, tmp_path):
+    # 12-10 21:00 更新過；同一天 22:00 才發布、但只標日期（00:00）的文章，隔天要抓得到
+    (tmp_path / "brief").mkdir()
+    (tmp_path / "brief" / "2026-12-11.json").write_text(
+        json.dumps({"generated_at": "2026-12-10T21:00:00Z", "items": []}))
+    now = dt.datetime(2026, 12, 11, 21, 0, tzinfo=dt.timezone.utc)
+
+    def article(name, published):
+        return {"title": name, "url": f"https://x.com/{name}", "source": "s", "published": published, "summary": ""}
+
+    monkeypatch.setattr(fetch_news, "fetch_source", lambda source: [
+        article("date-only", "2026-12-10T00:00:00Z"), article("old-date", "2026-12-09T00:00:00Z"),
+        article("before", "2026-12-10T20:00:00Z"), article("after", "2026-12-10T22:00:00Z")])
+    got = fetch_news.fetch_recent(tmp_path, now=now, sources=[{"id": "s"}])
+    assert [a["title"] for a in got] == ["after", "date-only"]
+
+
 def test_normalize_title():
     assert fetch_news.normalize_title("  New   Model Launched! ") == fetch_news.normalize_title("new model launched")
 
