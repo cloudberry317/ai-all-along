@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-25T21:56:01Z",
+  "items": [
+    {
+      "id": "ithome-2026-12-26-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "荷蘭法院下令 Meta 停售智慧眼鏡",
+        "en": "Dutch court orders Meta to halt smart glasses sales"
+      },
+      "teaser": {
+        "zh": "法院認為 Meta 智慧眼鏡設計恐引發隱私侵害，Meta 將提出上訴。",
+        "en": "Court rules the glasses threaten systemic privacy, and Meta plans to appeal."
+      },
+      "summary": {
+        "zh": "荷蘭阿姆斯特丹地方法院發布臨時禁令，要求 Meta 立即停止在當地銷售涉案智慧眼鏡。路透社報導指出，Meta 對此裁決不服，已決定提出上訴。",
+        "en": "An Amsterdam court issued a preliminary injunction requiring Meta to stop selling its smart glasses in the Netherlands over privacy concerns. Reuters reports that Meta has decided to appeal the decision."
+      },
+      "url": "https://www.ithome.com.tw/news/181672",
+      "source": "ithome",
+      "published_at": "2026-12-25T12:12:01Z"
+    },
+    {
+      "id": "ithome-2026-12-26-2",
+      "category": "products",
+      "title": {
+        "zh": "GitHub Copilot 支援在 JetBrains 排程 AI 任務",
+        "en": "GitHub Copilot adds task scheduling to JetBrains"
+      },
+      "teaser": {
+        "zh": "開發者現在可指定 AI 代理在特定時間執行例行任務，並自動審核低風險操作。",
+        "en": "Developers can now schedule AI agents for routine tasks and auto-approve low-risk actions."
+      },
+      "summary": {
+        "zh": "GitHub 為 JetBrains 整合開發環境推出更新，開發者能透過 Cron 排程指派 AI 代理執行任務。系統同時提供 AI 輔助核准功能，能自動評估風險並放行低風險操作。",
+        "en": "GitHub updated its Copilot tool for JetBrains IDEs, allowing developers to use Cron schedules for AI tasks. It also officially introduces AI-assisted approvals for low-risk tool calls."
+      },
+      "url": "https://www.ithome.com.tw/news/181679",
+      "source": "ithome",
+      "published_at": "2026-12-25T06:12:10Z"
+    },
+    {
+      "id": "ithome-2026-12-26-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Anthropic 透過 AI 掃描協助修補開源漏洞",
+        "en": "Anthropic AI scanner helps patch open-source bugs"
+      },
+      "teaser": {
+        "zh": "AI 漏洞工具通報上萬個問題，維護者已修補逾四千個。",
+        "en": "An AI vulnerability scanner reported over 10,000 risks, with maintainers patching thousands."
+      },
+      "summary": {
+        "zh": "Anthropic 公布漏洞掃描工具成果，在兩個月內通報上萬個高風險問題，開源專案維護者已修補逾 4,300 個。",
+        "en": "Anthropic shared initial results from its vulnerability scanning tool, which flagged thousands of high-risk bugs over two months. Open-source maintainers have already fixed over 4,300 of those reported issues."
+      },
+      "url": "https://www.ithome.com.tw/news/181668",
+      "source": "ithome",
+      "published_at": "2026-12-25T12:12:43Z"
+    },
+    {
+      "id": "ithome-2026-12-26-4",
+      "category": "safety-policy",
+      "title": {
+        "zh": "微軟揭露 AI 網攻手法，五天推論成本僅 30 美元",
+        "en": "Microsoft details AI cyberattacks costing just $30"
+      },
+      "teaser": {
+        "zh": "研究指出駭客利用曝露的伺服器與 AI 代理發動攻擊，展現極低廉的自主網攻成本。",
+        "en": "Research shows hackers using exposed servers and AI agents for ultra-low-cost automated attacks."
+      },
+      "summary": {
+        "zh": "微軟公布最新資安研究，發現有駭客利用配置不當的伺服器與 AI 代理人發動攻擊。透過分析相關對話與配置，微軟揭露了這種自動化網攻的運作方式與超低廉成本。",
+        "en": "Microsoft released security research detailing how attackers used misconfigured servers and AI agents. The findings shed light on the mechanics and extremely low cost of automated AI-driven cyberattacks."
+      },
+      "url": "https://www.ithome.com.tw/news/181673",
+      "source": "ithome",
+      "published_at": "2026-12-25T12:12:44Z"
+    },
+    {
+      "id": "ithome-2026-12-26-5",
+      "category": "companies",
+      "title": {
+        "zh": "Arctic Wolf 將併購資安新創 RAD Security",
+        "en": "Arctic Wolf to acquire security startup RAD Security"
+      },
+      "teaser": {
+        "zh": "資安服務商將納入 AI 使用管控技術，擴大防護企業內部使用的 AI 工具。",
+        "en": "The security firm is acquiring AI tool governance technology to protect enterprise deployments."
+      },
+      "summary": {
+        "zh": "資安營運服務業者 Arctic Wolf 宣布將併購專精於 AI 使用管控技術的 RAD Security。雙方計畫將相關技術整合至旗下平臺，藉此延伸防護範圍至企業使用的 AI 工具與代理。",
+        "en": "Security operations provider Arctic Wolf announced an agreement to acquire RAD Security, which specializes in AI usage governance. The tech will be integrated into its platform to secure enterprise AI tools and agents."
+      },
+      "url": "https://www.ithome.com.tw/news/181604",
+      "source": "ithome",
+      "published_at": "2026-12-25T08:12:00Z"
+    }
+  ]
+}
