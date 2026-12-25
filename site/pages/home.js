@@ -29,11 +29,10 @@ const MORE_PICKS = 6;
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, spaced, phraseHtml, formatCoverDate, sanitizeHttpUrl, catName, companyTitle, splitModelName } =
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, sanitizeHttpUrl, catName, splitModelName } =
     ctx.i18n;
   const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
-  const text = (value) => esc(spaced(t(value, lang)));
   const title = (value) => phraseHtml(t(value, lang), lang);
   const copy = HOME_COPY[lang];
 
@@ -69,7 +68,9 @@ export async function render(container, ctx) {
           <span class="cover-source">${esc(catName(lead.category, lang))}</span>
         </span>
       </a>`
-    : "";
+    : ctx.loadFailed("brief")
+      ? `<p class="coming-soon">${esc(t(SHELL_I18N.loadFailed, lang))}</p>`
+      : "";
 
   const others = picks.slice(1, 1 + MORE_PICKS);
   const othersHtml = others.length
@@ -140,12 +141,11 @@ export async function render(container, ctx) {
         ${newApps
           .map(
             ({ app, company }) => `
-              <a class="new-item" href="#/tools/apps">
+              <a class="new-item" href="#/tools/apps/${encodeURIComponent(app.id || "")}">
                 ${logoSvg(appLogoKey(app.id, company.id), app.name)}
                 <span>
                   <strong>${esc(app.name)}</strong>
-                  <span class="new-item-sub">${esc(companyTitle(company, lang))}</span>
-                  <span class="new-item-desc">${text(app.blurb)}</span>
+                  <span class="new-item-sub">${esc(company.company)}</span>
                 </span>
               </a>`
           )
@@ -166,7 +166,6 @@ export async function render(container, ctx) {
               <a class="new-item" href="#/terms/${encodeURIComponent(term.id || "")}">
                 <span>
                   <strong>${esc(term.name)}</strong>
-                  <span class="new-item-desc">${text(term.what)}</span>
                 </span>
               </a>`
           )

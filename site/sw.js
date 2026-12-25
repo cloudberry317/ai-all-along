@@ -111,7 +111,19 @@ async function offlineFallback(request) {
   return Response.error();
 }
 
-async function networkFirst(request) {
+/** 先給了舊內容，後來網路上的又不一樣：告訴頁面換上新的。 */
+async function notifyIfChanged(before, network) {
+  try {
+    const [oldText, res] = await Promise.all([before.text(), network]);
+    if (!res.ok || (await res.text()) === oldText) return;
+    const pages = await self.clients.matchAll({ type: "window" });
+    pages.forEach((page) => page.postMessage({ type: "data-changed" }));
+  } catch {
+    // 網路最後還是沒回來：維持舊內容
+  }
+}
+
+async function networkFirst(request, event) {
   const network = fetchAndCache(request);
   let timer;
   const timeout = new Promise((resolve) => {
@@ -125,7 +137,8 @@ async function networkFirst(request) {
     // 網路超過時間還沒回來：有快取就先用快取，網路回來後照樣更新快取
     const cached = await caches.match(request.url);
     if (cached) {
-      network.catch(() => {});
+      const isData = new URL(request.url).pathname.includes("/data/");
+      event.waitUntil(isData ? notifyIfChanged(cached.clone(), network) : network.catch(() => {}));
       return cached;
     }
     return await network;
@@ -150,6 +163,6 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     isForcedDataRefresh(request, url)
       ? fetchAndCache(request).catch(() => Response.error())
-      : networkFirst(request)
+      : networkFirst(request, event)
   );
 });

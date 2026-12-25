@@ -8,6 +8,7 @@ const STORAGE_THEME_KEY = "ai-all-along:theme";
 const VALID_SLUG_RE = /^[a-z][a-z0-9-]*$/;
 const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "about"]);
 const THEME_MODES = ["auto", "light", "dark"];
+const SCROLL_SAVE_MS = 200;
 const THEME_COLORS = { light: "#EBEEF3", dark: "#0D0E11" };
 
 let lang = readStoredValue(STORAGE_LANG_KEY, ["zh", "en"], "zh");
@@ -19,6 +20,7 @@ let dataBasePrefix = "./data";
 const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms"];
 const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
 const REFRESH_NOTE_MS = 4000;
+const THEME_NOTE_MS = 2000;
 const LOADING_DELAY_MS = 120;
 const FETCH_TIMEOUT_MS = 12000; // 比 sw.js 的 5 秒長，讓一般讀取先有機會退回快取
 
@@ -29,6 +31,10 @@ let refreshing = null;
 let refreshNote = "";
 let pageKinds = new Set(); // 目前頁面用到哪些資料
 let refreshNoteTimer = 0;
+let themeNote = ""; // 按深淺色鍵後短暫出現的說明
+let themeNoteTimer = 0;
+let scrollSaveTimer = 0;
+let navigating = false; // 換頁還沒畫好時不記捲動位置，免得記到別頁的
 
 let shownPage = ""; // 畫面上目前是哪一頁的內容
 
@@ -200,13 +206,8 @@ function refreshIfStale() {
 function updateStamp() {
   const copy = SHELL_I18N.refresh;
   const busy = refreshNote === "refreshing";
-  const latest = [...dataCache.entries()]
-    .filter(([key]) => key.startsWith(isSampleMode() ? "sample:" : "prod:"))
-    .map(([, payload]) => payload?.generated_at)
-    .filter((v) => typeof v === "string")
-    .sort()
-    .pop();
-  const when = i18n.formatUpdatedAt(latest, lang);
+  // 用每日精選的時間：排行或產品剛更新、新聞卻是昨天的時候，不能寫成「今天更新」
+  const when = i18n.formatUpdatedAt(dataCache.get(dataCacheKey("brief"))?.generated_at, lang);
   const stamp = when ? t(copy.updatedAt, lang).replace("{when}", when) : "";
 
   document.querySelectorAll("[data-refresh-text]").forEach((el) => {
@@ -214,7 +215,7 @@ function updateStamp() {
   });
   const toast = document.getElementById("refresh-toast");
   if (toast) {
-    const note = refreshNote ? t(copy[refreshNote], lang) : "";
+    const note = refreshNote ? t(copy[refreshNote], lang) : themeNote;
     if (toast.textContent !== note) toast.textContent = note;
     toast.classList.toggle("is-shown", Boolean(note));
   }
@@ -493,6 +494,7 @@ function buildContext(route, seq, isRefresh) {
     isSample: isSampleMode(),
     isStale: () => seq !== renderSeq,
     navigate,
+    loadFailed: (kind) => failedKinds.has(dataCacheKey(kind)),
     fetchData: (kind) => {
       if (seq === renderSeq) pageKinds.add(kind);
       return fetchData(kind);
@@ -529,7 +531,8 @@ function warmUpPages() {
   DATA_KINDS.forEach((kind) => fetchData(kind));
 }
 
-async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } = {}) {
+/** `scrollTop`：按上一頁或重新載入時，要回到的捲動位置。 */
+async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, scrollTop = 0 } = {}) {
   const seq = ++renderSeq;
   pageKinds = new Set();
   const route = parseRoute();
@@ -631,15 +634,40 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
     }
   }
 
-  if (!preserveScroll && !route.subPath) {
-    window.scrollTo({ top: 0, behavior: "instant" });
+  // 有指定條目的頁面會自己捲到那一則
+  if (!preserveScroll && !pageContainer.querySelector(".is-target")) {
+    window.scrollTo({ top: scrollTop, behavior: "instant" });
   }
+  navigating = false;
+}
+
+/** 把目前的捲動位置記在這一筆瀏覽紀錄裡，按上一頁時才能回到原本看到的地方。 */
+function saveScroll() {
+  window.clearTimeout(scrollSaveTimer);
+  if (navigating) return;
+  history.replaceState({ ...history.state, scrollTop: window.scrollY }, "");
+}
+
+function savedScroll() {
+  return Number(history.state?.scrollTop) || 0;
 }
 
 function registerServiceWorkerIfPresent() {
   if (!("serviceWorker" in navigator) || !window.isSecureContext) {
     return;
   }
+  // 第一次來時，資料在 service worker 接手前就讀完了，沒有存下來：接手後再讀一次，離線才看得到
+  if (!navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      () => DATA_KINDS.forEach((kind) => loadKind(kind)),
+      { once: true }
+    );
+  }
+  // 網路慢時先顯示了舊內容，新的到了再換上
+  navigator.serviceWorker.addEventListener("message", (event) => {
+    if (event.data?.type === "data-changed") refreshData();
+  });
   window.addEventListener("load", async () => {
     try {
       const res = await fetch("./sw.js", { method: "HEAD", cache: "no-store" });
@@ -655,20 +683,45 @@ function registerServiceWorkerIfPresent() {
 function toggleLang() {
   lang = lang === "zh" ? "en" : "zh";
   writeStoredValue(STORAGE_LANG_KEY, lang);
-  renderCurrentRoute({ preserveScroll: true });
+  themeNote = "";
+  renderCurrentRoute({ preserveScroll: true, isRefresh: true }); // 保留篩選和展開的內容
 }
 
 function toggleTheme() {
-  const nextIdx = (THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length;
-  themeMode = THEME_MODES[nextIdx];
+  // 從「系統」按下去一定先換成相反的顏色，第一下就看得出變化
+  const system = darkMedia.matches ? "dark" : "light";
+  const order = ["auto", system === "dark" ? "light" : "dark", system];
+  themeMode = order[(order.indexOf(themeMode) + 1) % order.length];
   writeStoredValue(STORAGE_THEME_KEY, themeMode);
   applyTheme();
+
+  themeNote = t(SHELL_I18N.controls.themeNotes[themeMode], lang);
+  updateStamp();
+  window.clearTimeout(themeNoteTimer);
+  themeNoteTimer = window.setTimeout(() => {
+    themeNote = "";
+    updateStamp();
+  }, THEME_NOTE_MS);
 }
 
 function bindEvents() {
   window.addEventListener("hashchange", () => {
-    renderCurrentRoute({ preserveScroll: false });
+    window.clearTimeout(scrollSaveTimer);
+    navigating = true;
+    renderCurrentRoute({ scrollTop: savedScroll() }); // 新開的頁面沒有紀錄，從最上面開始
   });
+  // 換頁後才畫內容，瀏覽器自己恢復的位置會不對，由這裡處理
+  history.scrollRestoration = "manual";
+  window.addEventListener(
+    "scroll",
+    () => {
+      window.clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = window.setTimeout(saveScroll, SCROLL_SAVE_MS);
+    },
+    { passive: true }
+  );
+  document.addEventListener("click", saveScroll, true);
+  window.addEventListener("pagehide", saveScroll);
 
   if (typeof darkMedia.addEventListener === "function") {
     darkMedia.addEventListener("change", () => {
@@ -688,10 +741,11 @@ function bindEvents() {
   window.addEventListener("pageshow", refreshIfStale);
   window.addEventListener("online", refreshIfStale);
 
-  document.querySelectorAll('#brand, [data-page-btn="home"]').forEach((el) => {
+  // 已經在這一頁時，再按一次就回到最上面
+  document.querySelectorAll("#brand, [data-page-btn]").forEach((el) => {
     el.addEventListener("click", (e) => {
       const route = parseRoute();
-      if (route.page === "home" && !route.subPath) {
+      if (route.page === (el.dataset.pageBtn || "home") && !route.subPath) {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -719,4 +773,4 @@ function ensurePageStyles() {
 ensurePageStyles();
 bindEvents();
 registerServiceWorkerIfPresent();
-renderCurrentRoute({ preserveScroll: true }).then(warmUpPages);
+renderCurrentRoute({ scrollTop: savedScroll() }).then(warmUpPages);
