@@ -32,6 +32,7 @@
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
 | **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
+| 模型系列的例外 | `config/model-series.yaml` | `schemas/model-series.schema.json` | Claude 依官方說明寫，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 
@@ -154,7 +155,7 @@
 ```
 
 - 網站標題顯示「`brand`（`company`）」，例如「Claude（Anthropic）」。兩區的標題是「模型 Models」「產品 Apps」。
-- `models` 最多 5 個，從 5 張排行一起挑：先是上了 `agents` 的，依名次；再用其他排行的最好名次補。同一個模型的不同思考模式只算一個。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，依排行資料檔裡的順序排列，網站顯示成「AI 代理 第 1 名・聊天 第 6 名」。沒有模型時是空陣列，網站不顯示這一區。
+- `models` 最多 30 個，從 5 張排行的完整名單挑，現行模型在前、前一代在後；各自先是上了 `agents` 的，依名次，再依其他排行的最好名次。同一個模型的不同思考模式只算一個。`kind` 是 `language`／`image`／`video`；被取代的上一版有 `previous: true`，現行模型沒有這個欄位。每個系列只有一個現行模型，由名稱裡的版本號判斷，例外寫在 `config/model-series.yaml`。`ranks` 是它上榜的每張排行（`board` 同模型排行的 id）和名次，算法和模型排行相同，但可能超過第 10 名；依排行資料檔裡的順序排列，網站顯示成「AI 代理 第 1 名・聊天 第 6 名」。沒有模型時是空陣列，網站不顯示這一區。
 - 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `New Name (Old Name)`；`id` 不變。擁有者決定不寫舊名時就只寫新名稱（Gemini Notebook，2026-12-25）。
 - `url` 是產品的 **官網連結**（只收 `https://`），從 **公司與產品清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
 - `updates` 是產品的 **最近更新**（1–3 則，新的在前）：`[{"date": "2026-12-21", "title": {"zh": "…", "en": "…"}, "url": "https://…"}]`，`url` 是官方網頁。沒有更新的產品沒有這個欄位。

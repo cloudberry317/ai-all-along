@@ -186,3 +186,27 @@ def test_only_missing_retries_an_app_without_text(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER, only_missing=True)
     app = next(a for a in run_weekly._apps(valid("tools", path)) if a["id"] == missing)
     assert app["is_new"] is True
+
+
+def test_models_below_the_top_ten_reach_the_makers_page(monkeypatch, tmp_path):
+    def loader(subset):
+        rows = LOADER(subset)
+        if subset != "agent":
+            return rows
+        overall = [r for r in rows if r["organization"] != "TestOrg"]
+        filler = [{**overall[0], "rank": 10 + i, "model_name": f"Filler {i}", "organization": "Other"} for i in range(9)]
+        return overall + filler + [{**overall[0], "rank": 40, "model_name": "DeepSeek-V9", "organization": "DeepSeek"}]
+
+    def names():
+        companies = valid("tools", tmp_path / "tools" / "latest.json")["companies"]
+        return [m["name"] for c in companies if c["id"] == "deepseek" for m in c["models"]]
+
+    assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=loader) == run_weekly.EXIT_OK
+    boards = valid("ranking", tmp_path / "ranking" / "latest.json")["boards"]
+    assert max(len(b["models"]) for b in boards) <= 10
+    assert "DeepSeek-V9" in names()
+    # 排行已寫好、只補公司與產品時，也要重讀完整名單
+    (tmp_path / "tools" / "latest.json").unlink()
+    later = NOW + dt.timedelta(hours=1)
+    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=loader, only_missing=True) == run_weekly.EXIT_OK
+    assert "DeepSeek-V9" in names()

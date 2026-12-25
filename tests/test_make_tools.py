@@ -58,10 +58,42 @@ def test_thinking_modes_merge_and_take_best_rank_per_board():
     assert models[1]["ranks"] == [{"board": "chat", "rank": 6}, {"board": "coding", "rank": 2}]
 
 
-def test_pick_models_caps_at_five_sorted_by_best_rank():
-    ranking = {"boards": [board("chat", [(i, f"Model {i}", "Google") for i in range(1, 9)])]}
-    models = make_tools.pick_models(ranking, ["google"])  # 大小寫不拘
-    assert [m["name"] for m in models] == [f"Model {i}" for i in range(1, 6)]
+def test_split_version():
+    names = {"Gemini 3.1 Flash Image": {"series": "Gemini Nano Banana", "version": 2}}
+    cases = {
+        "Claude Opus 5.6": ("claude opus", 5.6), "Claude 3.7 Sonnet": ("claude sonnet", 3.7),
+        "GPT-6.2 Sol": ("gpt sol", 6.2), "GPT-Image-2.6 Flare": ("gpt image flare", 2.6),
+        "DeepSeek-V4.1-Flash": ("deepseek flash", 4.1), "Gemini 3.1 Pro Preview": ("gemini pro", 3.1),
+        "Muse Wonder": ("muse wonder", None), "o3": ("o3", None), "GPT OSS 120B": ("gpt oss 120b", None),
+        "Gemini 3.1 Flash Image": ("gemini nano banana", 2.0),
+    }
+    assert {n: make_tools.split_version(n, names) for n in cases} == cases
+    assert make_tools.base_name("DeepSeek-V4.1-Flash-20261214 (Max)") == "DeepSeek-V4.1-Flash"
+
+
+def test_each_series_keeps_only_the_newest_as_current():
+    ranking = {"boards": [
+        board("agents", [(1, "Claude Fable 5.2", "Anthropic"), (2, "Claude Opus 5.5", "Anthropic"),
+                         (3, "Claude Opus 5.6", "Anthropic"), (4, "Claude Opus 5", "Anthropic"),
+                         (5, "Claude Pro 4.9", "Anthropic")]),
+        board("chat", [(12, "Claude Sonnet 5.6", "Anthropic"), (300, "Claude Opus 3", "Anthropic"),
+                       (90, "Claude Tiny 5", "Anthropic")]),
+        board("images", [(1, "GPT-Image-2.5 Flare", "Anthropic"), (2, "GPT-Image-2.6 Flare", "Anthropic"),
+                         (3, "GPT-Image-2", "Anthropic")]),
+    ]}
+    models = make_tools.pick_models(ranking, ["anthropic"], {"replaced": ["GPT-Image-2"], "names": {}})
+    assert [(m["name"], m["kind"]) for m in models if not m.get("previous")] == [
+        ("Claude Fable 5.2", "language"), ("Claude Opus 5.6", "language"),
+        ("GPT-Image-2.6 Flare", "image"), ("Claude Sonnet 5.6", "language")]
+    # 前一代：緊接的上一版、整個系列停在舊的大版本、官方說已淘汰的；更舊的和名次太後面的不列
+    assert [m["name"] for m in models if m.get("previous")] == [
+        "Claude Opus 5.5", "Claude Pro 4.9", "GPT-Image-2.5 Flare", "GPT-Image-2"]
+
+
+def test_newest_version_is_listed_even_when_only_the_old_one_ranks_high():
+    ranking = {"boards": [board("coding", [(5, "Grok 4.6", "xAI"), (99, "Grok 4.7", "xAI")])]}
+    models = make_tools.pick_models(ranking, ["xai"])
+    assert [(m["name"], m.get("previous", False)) for m in models] == [("Grok 4.7", False), ("Grok 4.6", True)]
 
 
 def test_first_run_uses_approved_texts(tmp_path):
@@ -227,4 +259,4 @@ def test_pick_models_prefers_main_board():
         {"id": "video", "models": [m("Omni", 1), m("Omni Lite", 5)]},
     ]}
     names = [x["name"] for x in make_tools.pick_models(ranking, ["google"])]
-    assert names == ["Neon", "Carbon", "Helium", "Omni", "Argon"]
+    assert names == ["Neon", "Carbon", "Helium", "Omni", "Argon", "Omni Lite"]

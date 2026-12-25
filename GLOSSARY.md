@@ -94,6 +94,10 @@ _Avoid_: 品牌、廠商、vendor
 一家 **公司** 推出、在背後負責思考和產生內容的 AI 本體，例如 Claude Opus、Gemini 4；**模型排行** 比的是它。
 _Avoid_: LLM、引擎
 
+**系列 (Series)**:
+同一家 **公司** 名稱相同、只差版本號的 **模型**，例如 Claude Opus 5.5 和 Claude Opus 5.6 都是 Claude Opus 系列。每個系列只有最新版是現行模型，被它取代的上一版叫 **前一代**（Previous versions）。
+_Avoid_: 家族、舊模型
+
 **定位 (Positioning)**:
 用一行話說一個 **模型** 在自家產品線的位置、適合做什麼，依官方說明寫（`config/model-positioning.yaml`）。
 _Avoid_: 模型介紹、排名、評價

@@ -9,8 +9,9 @@
 - **產品文字**（介紹、比較）一律讀 `data/seed/tools/latest.json`：由 Claude 寫、擁有者同意後才進 `main`，
   這裡不呼叫 AI、不改寫。清單上有但還沒有介紹文字的產品先不放。
 - 讀取上一次的各家 AI 檔（--prev），用來判斷哪些產品是新的；第一次執行時沒有這個檔，都不算新。
-- **模型**：從 5 張排行依 `arena_org` 一起挑，最多 5 個，先列上了 AI 代理排行的，再用其他排行的最好名次補。同一模型的
-  不同思考模式只算一個：整理後名稱去掉括號後相同就合併，每張排行取最好的名次。
+- **模型**：從 5 張排行的完整名單依 `arena_org` 挑，每個系列（Claude Opus、GPT Sol…）只把最新版當現行模型，
+  緊接的上一版標 `previous`（網站放在「前一代」）。只挑名次夠前面的系列（LISTED_RANKS），太舊的不列。
+  名稱看不出來的例外寫在 config/model-series.yaml。同一模型的不同思考模式只算一個。
   讀不到排行時，模型沿用上一次的內容。
 - **模型介紹**由程式依它上榜的排行寫（擅長聊天、畫圖…），不交給 AI：排行資料只有名稱和名次，
   AI 沒有別的根據，只會照名字亂猜（例如把 Fable 寫成「擅長說故事」）。
@@ -32,11 +33,15 @@ log = logging.getLogger("make_tools")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_TOOLS = ROOT / "config" / "tools.yaml"
+DEFAULT_SERIES = ROOT / "config" / "model-series.yaml"
 DEFAULT_SEED = ROOT / "data" / "seed" / "tools" / "latest.json"
 
 BOARD_ORDER = ["chat", "agents", "coding", "images", "video"]
 MAIN_BOARD = "agents"
-MAX_MODELS = 5
+MAX_MODELS = 30
+# 一個系列在任一張排行進到這個名次，才列在公司與產品；AI 代理排行只收較新的模型，所以整張都算。
+LISTED_RANKS = {"agents": 1000, "coding": 60, "chat": 20, "images": 20, "video": 15}
+KINDS = {"chat": "language", "agents": "language", "coding": "language", "images": "image", "video": "video"}
 
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _PAREN_RE = re.compile(r"\s*[(（][^()（）]*[)）]")
@@ -85,8 +90,28 @@ def _apps(data) -> list[dict]:
 # ---------- 模型 ----------
 
 def base_name(name: str) -> str:
-    """去掉括號裡的模式或思考程度：「Claude Opus 5.5 (thinking)」→「Claude Opus 5.5」。"""
-    return re.sub(r"\s+", " ", _PAREN_RE.sub("", name)).strip()
+    """去掉括號裡的模式或思考程度，以及結尾的日期：「Claude Opus 5.5 (thinking)」→「Claude Opus 5.5」。"""
+    return re.sub(r"-\d{8}$", "", re.sub(r"\s+", " ", _PAREN_RE.sub("", name)).strip())
+
+
+_VERSION_RE = re.compile(r"(?<![\w.])v?(\d+(?:\.\d+)?)(?![\w.])", re.I)
+
+
+def split_version(name: str, names: dict | None = None) -> tuple[str, float | None]:
+    """把模型名稱拆成（系列, 版本）：「GPT-6.2 Sol」→（gpt sol, 6.2）；沒有版本號時版本是 None。"""
+    fixed = (names or {}).get(name)
+    if fixed:
+        return fixed["series"].lower(), float(fixed["version"])
+    text = name.replace("-", " ")
+    match = _VERSION_RE.search(text)
+    if match:
+        text = text[:match.start()] + text[match.end():]
+    series = re.sub(r"\b(?:preview|beta)\b", "", text.lower())
+    return " ".join(series.split()), float(match[1]) if match else None
+
+
+def load_series(path: pathlib.Path = DEFAULT_SERIES) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
 def slug(name: str) -> str:
@@ -94,14 +119,16 @@ def slug(name: str) -> str:
     return s or "model"
 
 
-def pick_models(ranking: dict | None, arena_org: list[str]) -> list[dict]:
-    """從排行挑這家公司的模型：[{id, name, ranks}]，最多 5 個。
+def pick_models(ranking: dict | None, arena_org: list[str], series: dict | None = None) -> list[dict]:
+    """從排行的完整名單挑這家公司的模型：[{id, name, kind, ranks, previous?}]。
 
-    先挑上了主要排行（AI 代理）的，依名次；不夠再用其他排行的最好名次補（2026-12-25 擁有者決定）。
+    現行模型在前，前一代在後；各自先排上了主要排行（AI 代理）的，依名次，再排其他排行的最好名次
+    （2026-12-25 擁有者決定）。
     """
     orgs = {o.strip().lower() for o in arena_org or [] if isinstance(o, str)}
     if not orgs or not isinstance(ranking, dict):
         return []
+    series = series or {}
     merged: dict[str, dict] = {}
     for board in ranking.get("boards") or []:
         board_id = board.get("id") if isinstance(board, dict) else None
@@ -120,32 +147,44 @@ def pick_models(ranking: dict | None, arena_org: list[str]) -> list[dict]:
             display = base_name(name)
             if not display:
                 continue
-            key = display.lower()
-            entry = merged.setdefault(key, {"id": slug(display), "name": display, "best": {}})
+            # 名稱寫法不同但 id 相同的算同一個模型
+            entry = merged.setdefault(slug(display), {"name": display, "kind": KINDS[board_id], "best": {}})
             if rank < entry["best"].get(board_id, rank + 1):
                 entry["best"][board_id] = rank
 
-    models = []
-    for entry in merged.values():
-        ranks = [{"board": b, "rank": entry["best"][b]} for b in BOARD_ORDER if b in entry["best"]]
-        models.append({"id": entry["id"], "name": entry["name"], "ranks": ranks})
+    groups: dict[tuple[str, str], list[dict]] = {}  # （種類, 系列）→ 新到舊
+    newest_major: dict[tuple[str, str], int] = {}  # （種類, 名稱第一個字）→ 最新的大版本
+    for model_id, entry in merged.items():
+        name, version = split_version(entry["name"], series.get("names"))
+        family = (entry["kind"], name.split(" ")[0])
+        newest_major[family] = max(newest_major.get(family, 0), int(version or 0))
+        groups.setdefault((entry["kind"], name), []).append({
+            "id": model_id, "name": entry["name"], "kind": entry["kind"], "version": version, "family": family,
+            "ranks": [{"board": b, "rank": entry["best"][b]} for b in BOARD_ORDER if b in entry["best"]],
+        })
+
+    def listed(m: dict) -> bool:
+        return any(r["rank"] <= LISTED_RANKS[r["board"]] for r in m["ranks"])
+
+    current, previous = [], []
+    for models in groups.values():
+        models.sort(key=lambda m: m["version"] or 0, reverse=True)
+        newest, older = models[0], models[1:2]
+        outdated = newest["version"] is not None and int(newest["version"]) < newest_major[newest["family"]]
+        if outdated or newest["name"] in (series.get("replaced") or []):
+            previous += [newest] if listed(newest) else []  # 整個系列都被新的一代取代
+        elif any(listed(m) for m in [newest, *older]):
+            current.append(newest)
+            previous += [m for m in older if listed(m)]
 
     def sort_key(m: dict) -> tuple:
         main = next((r["rank"] for r in m["ranks"] if r["board"] == MAIN_BOARD), None)
         best = main if main is not None else min(r["rank"] for r in m["ranks"])
         return (main is None, best, -len(m["ranks"]), m["name"].lower())
 
-    models.sort(key=sort_key)
-
-    # 不同名稱剛好得到同一個 id 時，只留名次較好的
-    seen: set[str] = set()
-    unique = []
-    for m in models:
-        if m["id"] in seen:
-            continue
-        seen.add(m["id"])
-        unique.append(m)
-    return unique[:MAX_MODELS]
+    picked = [(m, {}) for m in sorted(current, key=sort_key)]
+    picked += [(m, {"previous": True}) for m in sorted(previous, key=sort_key)]
+    return [{k: m[k] for k in ("id", "name", "kind", "ranks")} | mark for m, mark in picked][:MAX_MODELS]
 
 
 # 每張排行比的是什麼，寫模型介紹用。排在前面的（名次最好的）是強項。
@@ -195,6 +234,7 @@ def make_tools(
     base_by_id = {c.get("id"): c for c in (before or {}).get("companies") or [] if isinstance(c, dict)}
     known = {a.get("id") for a in _apps(before)}
     texts = load_texts(seed_path)
+    series = load_series()
 
     out_companies = []
     for cfg in companies_cfg:
@@ -202,11 +242,8 @@ def make_tools(
             old_models = (base_by_id.get(cfg["id"]) or {}).get("models") or []
             picked = [m for m in old_models if isinstance(m, dict) and m.get("ranks")]
         else:
-            picked = pick_models(ranking, cfg.get("arena_org") or [])
-        models = [
-            {"id": m["id"], "name": m["name"], "blurb": model_blurb(cfg["company"], m["ranks"]), "ranks": m["ranks"]}
-            for m in picked
-        ]
+            picked = pick_models(ranking, cfg.get("arena_org") or [], series)
+        models = [{**m, "blurb": model_blurb(cfg["company"], m["ranks"])} for m in picked]
 
         apps = []
         for a in cfg.get("apps") or []:
@@ -279,7 +316,7 @@ def _text(value) -> dict[str, str] | None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Generate AI Makers JSON from config/tools.yaml and the rankings.")
     p.add_argument("--tools", default=str(DEFAULT_TOOLS), help="各家 AI 清單 YAML 路徑")
-    p.add_argument("--ranking", help="這週的模型排行 JSON（讀不到時模型沿用上一次）")
+    p.add_argument("--ranking", help="模型排行 JSON，要用完整名單才挑得到前 10 名以外的模型（讀不到時模型沿用上一次）")
     p.add_argument("--prev", help="上一次的各家 AI JSON（判斷哪些產品是新的；讀不到排行時沿用裡面的模型）")
     p.add_argument("--seed", default=str(DEFAULT_SEED), help="產品文字 JSON 路徑")
     p.add_argument("--now", help="現在時間（ISO 8601），測試用")

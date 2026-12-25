@@ -13,6 +13,7 @@
             "zh": "目前最強的 Claude 模型，擅長寫程式與複雜任務。",
             "en": "Claude's strongest model, great at coding and complex tasks."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -39,6 +40,7 @@
             "zh": "速度與能力平衡的 Claude 模型，適合日常工作。",
             "en": "A balanced Claude model for everyday work."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -218,6 +220,7 @@
             "zh": "Google 的影片模型，可以產生帶聲音的短片。",
             "en": "Google's video model that makes short clips with sound."
           },
+          "kind": "video",
           "ranks": [
             {
               "board": "video",
@@ -232,6 +235,7 @@
             "zh": "Google 的旗艦模型，什麼都能做，還能看圖、聽音。",
             "en": "Google's flagship model that handles text, images and audio."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -258,6 +262,7 @@
             "zh": "Google 的畫圖模型，擅長照片般的真實感。",
             "en": "Google's image model, strong at photo-realism."
           },
+          "kind": "image",
           "ranks": [
             {
               "board": "images",
@@ -272,6 +277,7 @@
             "zh": "Google 的輕量模型，速度快、價格低。",
             "en": "Google's lightweight model: fast and cheap."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -478,6 +484,7 @@
             "zh": "OpenAI 的畫圖模型，圖中文字也寫得清楚。",
             "en": "OpenAI's image model with crisp text inside images."
           },
+          "kind": "image",
           "ranks": [
             {
               "board": "images",
@@ -492,6 +499,7 @@
             "zh": "OpenAI 的旗艦模型，推理和長任務都很強。",
             "en": "OpenAI's flagship model, strong at reasoning and long tasks."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -510,6 +518,7 @@
             "zh": "OpenAI 專門寫程式的模型版本。",
             "en": "OpenAI's coding-focused model."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "coding",
@@ -524,6 +533,7 @@
             "zh": "OpenAI 的影片模型，畫面連貫自然。",
             "en": "OpenAI's video model with smooth, coherent scenes."
           },
+          "kind": "video",
           "ranks": [
             {
               "board": "video",
@@ -654,6 +664,7 @@
             "zh": "Meta 的開放模型，可以下載後自己架設。",
             "en": "Meta's open model that you can download and self-host."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -759,6 +770,7 @@
             "zh": "xAI 的旗艦模型，可以即時讀取 X 上的內容。",
             "en": "xAI's flagship model with live access to posts on X."
           },
+          "kind": "language",
           "ranks": [
             {
               "board": "chat",
@@ -777,6 +789,7 @@
             "zh": "xAI 的畫圖模型，風格多變。",
             "en": "xAI's image model with a wide range of styles."
           },
+          "kind": "image",
           "ranks": [
             {
               "board": "images",

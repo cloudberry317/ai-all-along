@@ -39,7 +39,7 @@
           },
           "models": {
             "type": "array",
-            "maxItems": 5,
+            "maxItems": 30,
             "items": {
               "type": "object",
               "required": [
@@ -59,6 +59,16 @@
                 },
                 "blurb": {
                   "$ref": "#/$defs/text"
+                },
+                "kind": {
+                  "enum": [
+                    "language",
+                    "image",
+                    "video"
+                  ]
+                },
+                "previous": {
+                  "const": true
                 },
                 "positioning": {
                   "$ref": "#/$defs/text"
