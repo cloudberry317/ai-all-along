@@ -621,6 +621,14 @@ details[open] > summary .chevron {
   font-variant-numeric: tabular-nums;
 }
 
+/* 模型名稱旁的思考程度 */
+.r-level {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
 .r-delta {
   font-size: 13px;
   font-weight: 700;

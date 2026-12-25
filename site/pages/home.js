@@ -29,7 +29,7 @@ const MORE_PICKS = 6;
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, sanitizeHttpUrl, catName, splitModelName } =
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, sanitizeHttpUrl, catName, splitModelName, thinkingLevel } =
     ctx.i18n;
   const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -103,7 +103,7 @@ export async function render(container, ctx) {
                 <li class="top-model">
                   <span class="r-num">${esc(m.rank)}</span>
                   ${logoSvg(org.logo, org.name)}
-                  <span class="top-model-name">${esc(splitModelName(m.name).base)}</span>
+                  <span class="top-model-name">${esc(splitModelName(m.name).base)}${thinkingLevel(m.name) ? ` <span class="r-level">${esc(thinkingLevel(m.name))}</span>` : ""}</span>
                   <span class="r-score">${esc(Number.isFinite(m.rating) ? m.rating.toFixed(2) : "")}</span>
                 </li>`;
             })

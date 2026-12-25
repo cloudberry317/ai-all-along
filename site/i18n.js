@@ -208,6 +208,12 @@ export function splitModelName(name) {
   return m ? { base: m[1], setting: m[2] } : { base: String(name ?? ""), setting: "" };
 }
 
+/** 名稱括號裡的思考程度，例如「Max」；括號裡是解析度、日期等其他設定時回傳空字串。 */
+export function thinkingLevel(name) {
+  const { setting } = splitModelName(name);
+  return /^(x?high|max|medium|low|minimal|thinking)$/i.test(setting) ? setting : "";
+}
+
 /** ISO 週「2026-W50」→「2026 年第 50 週」/「Week 50, 2026」；格式不對就原樣回傳。 */
 export function formatWeek(isoWeek, lang = "zh") {
   const m = typeof isoWeek === "string" ? /^(\d{4})-W(\d{2})$/.exec(isoWeek) : null;

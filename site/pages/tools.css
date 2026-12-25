@@ -120,19 +120,56 @@
   color: var(--ink);
 }
 
-.model-more summary {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-secondary);
+.model-ranks {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
 }
 
-.model-more .chevron {
-  width: 18px;
-  height: 18px;
+/* 整個公司區塊都能點：按鈕的可點範圍撐滿區塊 */
+.company-block {
+  position: relative;
+}
+
+.company-open {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  letter-spacing: inherit;
+}
+
+.company-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.company-open:focus-visible {
+  outline: none;
+}
+
+.company-open:focus-visible::after {
+  border-radius: var(--r-lg);
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.company-title .chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-muted);
+  transform: rotate(-90deg);
+  pointer-events: none; /* 點箭頭也算點到整塊的按鈕 */
+}
+
+.company-block:hover .chevron {
+  color: var(--ink);
 }
 
 /* 產品：像手機桌面的 App 圖示，點開看細節 */
