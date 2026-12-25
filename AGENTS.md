@@ -51,8 +51,8 @@ AI 工具的免費額度有限，做事時照這些規則：
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
 - 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`、`.agents/`。
 - 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
-- 決定內容品質的主要提示詞（每日精選、內容審查、各家 AI、本週焦點）。
-- 跨很多頁面或版面複雜的工作（例如首頁、各家 AI 頁、整站檢查）。
+- 決定內容品質的主要提示詞（每日精選、內容審查、公司與產品、本週焦點）。
+- 跨很多頁面或版面複雜的工作（例如首頁、公司與產品 頁、整站檢查）。
 - 拿不準的時候。
 
 子代理設定在 `.claude/agents/`（Claude Code）和 `.agents/agents/`（Antigravity），兩邊格式不同，不需要內容相同。

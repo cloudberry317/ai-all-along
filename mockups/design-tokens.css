@@ -1,62 +1,53 @@
-/* AI All Along — Locked Design Tokens
- * Light Mode: 米白粉紅 (Warm Cream & Dusty Rose)
- * Dark Mode:  黑金 (Obsidian & Champagne Gold)
- * Layout:     溫潤伴讀 (Soft Companion)
- */
-
+/* 封面故事的共用色票，和 site/theme.css 開頭同步。用法見 DESIGN.md。 */
 :root {
-  /* Light Mode: 米白粉紅 */
-  --canvas: #F3EAE0;
-  --sidebar-bg: #E9DDD2;
-  --tint: #DFD0C3;
-  --ink: #261D20;
-  --ink-secondary: #5B4C50;
-  --ink-muted: #8A7A7F;
-  --hairline: rgba(38, 29, 32, 0.10);
-  --accent: #B84D69;
-  --accent-soft: #EDD6DC;
+  color-scheme: light;
+  --canvas: #FFFFFF;
+  --band: #F2F4F7;
+  --tint: #E8EBF0;
+  --ink: #16171B;
+  --ink-secondary: #3D414A;
+  --ink-muted: #5D626C;
+  --hairline: #DFE2E7;
+  --accent: #C3281B;
   --accent-ink: #FFFFFF;
-  --up: #257354;
-  --down: #B64242;
+  --up: #14713F;
+  --down: #B3341F;
 
-  /* Geometry, Layout & Typography */
-  --r-sm: 8px;
-  --r-md: 11px;
-  --sidebar-width: 214px;
-  --canvas-max: 1040px;
-  --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --r-sm: 6px;
+  --pad: 40px;
+  --content: 1160px;
+  --font-sans: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Masthead Serif", "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Dark Mode: 黑金 */
-    --canvas: #0F0E0D;
-    --sidebar-bg: #161513;
-    --tint: #22201C;
-    --ink: #F5F1E8;
-    --ink-secondary: #B9B1A3;
-    --ink-muted: #827A6E;
-    --hairline: rgba(212, 175, 106, 0.14);
-    --accent: #D4AF6A;
-    --accent-soft: rgba(212, 175, 106, 0.13);
-    --accent-ink: #161513;
-    --up: #58C492;
-    --down: #E87A72;
+    color-scheme: dark;
+    --canvas: #121317;
+    --band: #1A1C21;
+    --tint: #282B33;
+    --ink: #F4F5F7;
+    --ink-secondary: #CDD1D9;
+    --ink-muted: #A5ABB6;
+    --hairline: #2E3139;
+    --accent: #FF8370;
+    --accent-ink: #2B0A05;
+    --up: #54CE8C;
+    --down: #FF8C78;
   }
 }
 
 :root[data-theme="dark"] {
-  /* Dark Mode: 黑金 */
-  --canvas: #0F0E0D;
-  --sidebar-bg: #161513;
-  --tint: #22201C;
-  --ink: #F5F1E8;
-  --ink-secondary: #B9B1A3;
-  --ink-muted: #827A6E;
-  --hairline: rgba(212, 175, 106, 0.14);
-  --accent: #D4AF6A;
-  --accent-soft: rgba(212, 175, 106, 0.13);
-  --accent-ink: #161513;
-  --up: #58C492;
-  --down: #E87A72;
+  color-scheme: dark;
+  --canvas: #121317;
+  --band: #1A1C21;
+  --tint: #282B33;
+  --ink: #F4F5F7;
+  --ink-secondary: #CDD1D9;
+  --ink-muted: #A5ABB6;
+  --hairline: #2E3139;
+  --accent: #FF8370;
+  --accent-ink: #2B0A05;
+  --up: #54CE8C;
+  --down: #FF8C78;
 }

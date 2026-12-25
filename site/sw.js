@@ -6,8 +6,12 @@ const CORE_ASSETS = [
   "./index.html",
   "./app.js",
   "./i18n.js",
+  "./brand.js",
+  "./logos.js",
+  "./fonts/noto-serif-tc-900-latin.woff2",
   "./theme.css",
   "./first-visit.js",
+  "./pages/focus-card.js",
   ...["home", "brief", "ranking", "tools", "terms", "about"].flatMap((page) => [
     `./pages/${page}.js`,
     `./pages/${page}.css`,

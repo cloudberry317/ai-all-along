@@ -1,4 +1,5 @@
 import * as i18n from "./i18n.js";
+import * as brand from "./brand.js";
 
 const { SHELL_I18N, t, escapeHtml } = i18n;
 
@@ -7,7 +8,7 @@ const STORAGE_THEME_KEY = "ai-all-along:theme";
 const VALID_SLUG_RE = /^[a-z][a-z0-9-]*$/;
 const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "about"]);
 const THEME_MODES = ["auto", "light", "dark"];
-const THEME_COLORS = { light: "#F3EAE0", dark: "#0F0E0D" };
+const THEME_COLORS = { light: "#FFFFFF", dark: "#121317" };
 
 let lang = readStoredValue(STORAGE_LANG_KEY, ["zh", "en"], "zh");
 let themeMode = readStoredValue(STORAGE_THEME_KEY, THEME_MODES, "auto");
@@ -291,21 +292,24 @@ function applyTheme() {
     label = t(controls.themeDark, lang);
   }
 
-  const deskThemeBtn = document.getElementById("desk-theme");
-  const mobThemeBtn = document.getElementById("mob-theme");
-  if (deskThemeBtn) {
-    deskThemeBtn.innerHTML = `${icon}<span>${escapeHtml(label)}</span>`;
-    deskThemeBtn.setAttribute("aria-label", `${t(controls.themeAria, lang)}: ${label}`);
+  const themeBtn = document.getElementById("theme-btn");
+  if (themeBtn) {
+    themeBtn.innerHTML = `${icon}<span class="theme-label">${escapeHtml(label)}</span>`;
+    themeBtn.setAttribute("aria-label", `${t(controls.themeAria, lang)}: ${label}`);
   }
-  if (mobThemeBtn) {
-    mobThemeBtn.textContent = label;
-    mobThemeBtn.setAttribute("aria-label", `${t(controls.themeAria, lang)}: ${label}`);
-  }
+  syncCover();
+}
 
-  const themeColorMeta = document.getElementById("theme-color-meta");
-  if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", THEME_COLORS[getEffectiveTheme()]);
-  }
+/** 首頁的封面會延伸到頂部列底下：頂部列和手機狀態列的顏色跟著當天封面走。 */
+function syncCover() {
+  const cover = document.querySelector("#page-content .cover");
+  const root = document.documentElement;
+  root.classList.toggle("has-cover", Boolean(cover));
+  if (cover) root.style.setProperty("--cover-ink", cover.dataset.ink);
+  else root.style.removeProperty("--cover-ink");
+  document
+    .getElementById("theme-color-meta")
+    ?.setAttribute("content", cover ? cover.dataset.bg : THEME_COLORS[getEffectiveTheme()]);
 }
 
 function getPageTitle(page) {
@@ -327,23 +331,18 @@ function applyShellChrome(activePage) {
   const skipBtn = document.getElementById("skip-to-content");
   if (skipBtn) skipBtn.textContent = t(SHELL_I18N.navAria.skipToContent, lang);
 
-  const taglineEl = document.getElementById("side-tagline");
-  if (taglineEl) taglineEl.textContent = t(SHELL_I18N.tagline, lang);
-
-  const sideNav = document.getElementById("side-nav");
-  if (sideNav) sideNav.setAttribute("aria-label", t(SHELL_I18N.navAria.primary, lang));
+  const headNav = document.getElementById("head-nav");
+  if (headNav) headNav.setAttribute("aria-label", t(SHELL_I18N.navAria.primary, lang));
 
   const mobNav = document.getElementById("mobile-bottom-nav");
   if (mobNav) mobNav.setAttribute("aria-label", t(SHELL_I18N.navAria.mobile, lang));
 
   const langText = t(SHELL_I18N.controls.switchToOtherLang, lang);
   const langAria = t(SHELL_I18N.controls.langAria, lang);
-  for (const id of ["desk-lang", "mob-lang"]) {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.textContent = langText;
-      btn.setAttribute("aria-label", langAria);
-    }
+  const langBtn = document.getElementById("lang-btn");
+  if (langBtn) {
+    langBtn.textContent = langText;
+    langBtn.setAttribute("aria-label", langAria);
   }
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -355,16 +354,9 @@ function applyShellChrome(activePage) {
     if (node) el.textContent = t(node, lang);
   });
 
-  for (const brandId of ["desk-brand", "mob-brand"]) {
-    const brand = document.getElementById(brandId);
-    if (brand) {
-      if (activePage === "home") {
-        brand.setAttribute("aria-current", "page");
-      } else {
-        brand.removeAttribute("aria-current");
-      }
-    }
-  }
+  const brandLink = document.getElementById("brand");
+  if (activePage === "home") brandLink?.setAttribute("aria-current", "page");
+  else brandLink?.removeAttribute("aria-current");
 
   document.querySelectorAll("[data-page-btn]").forEach((el) => {
     const isActive = el.dataset.pageBtn === activePage;
@@ -555,6 +547,7 @@ function buildContext(route, seq, isRefresh) {
     comingSoonHtml,
     escapeHtml,
     i18n,
+    brand,
   };
 }
 
@@ -626,6 +619,8 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false } 
     renderComingSoon(pageContainer, getPageTitle(route.page));
   }
 
+  syncCover();
+
   for (const [name, top, left] of keepScroll) {
     const el = pageContainer.querySelector(`[data-keep-scroll="${name}"]`);
     if (el) {
@@ -694,12 +689,8 @@ function bindEvents() {
     });
   }
 
-  for (const id of ["desk-lang", "mob-lang"]) {
-    document.getElementById(id)?.addEventListener("click", toggleLang);
-  }
-  for (const id of ["desk-theme", "mob-theme"]) {
-    document.getElementById(id)?.addEventListener("click", toggleTheme);
-  }
+  document.getElementById("lang-btn")?.addEventListener("click", toggleLang);
+  document.getElementById("theme-btn")?.addEventListener("click", toggleTheme);
 
   document.querySelectorAll("[data-refresh-btn]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -710,15 +701,15 @@ function bindEvents() {
   window.addEventListener("pageshow", refreshIfStale);
   window.addEventListener("online", refreshIfStale);
 
-  for (const id of ["desk-brand", "mob-brand"]) {
-    document.getElementById(id)?.addEventListener("click", (e) => {
+  document.querySelectorAll('#brand, [data-page-btn="home"]').forEach((el) => {
+    el.addEventListener("click", (e) => {
       const route = parseRoute();
       if (route.page === "home" && !route.subPath) {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
-  }
+  });
 
   document.getElementById("skip-to-content")?.addEventListener("click", () => {
     const main = document.getElementById("main-canvas");
