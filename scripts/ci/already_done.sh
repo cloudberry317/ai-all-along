@@ -7,7 +7,7 @@
 # 由這個腳本決定這一次要做什麼，輸出 action 給 GITHUB_OUTPUT：
 # - run：更新內容。手動觸發一律是 run；排程則是時間到了，而且今天（day）或
 #   本週（week，從週一算起）還沒更新成功。前一次失敗（例如 Gemini 忙線）時，下一次就會再試。
-# - redeploy：內容已經更新好，但部署失敗。只重新部署，不重新產生內容。
+# - redeploy：內容已經更新好，但最近一次部署失敗。只重新部署，不重新產生內容。
 # - skip：太早（台灣時間還沒到「最早幾點」，留給後面的排程，新聞才夠新），或已經做完。
 #
 # 「更新成功」的意思是 update 這個 job 成功，而且裡面「Commit to the content branch」真的有跑。
@@ -49,7 +49,10 @@ since=$(date -u -d "$start_day 00:00 +0800" +%Y-%m-%dT%H:%M:%SZ)
 runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?created=>=$since&per_page=100" \
   --jq '.workflow_runs | sort_by(.id) | reverse | .[].id')
 
-deployed=false
+# 由新到舊找兩件事：有沒有更新成功（done_by），和最近一次部署的結果（last_deploy）。
+# 更新成功那次可能因為內容沒有變動而沒部署；更早只成功一部分的那次有部署但失敗，所以要繼續往前找。
+done_by=""
+last_deploy=""
 for id in $runs; do
   [ "$id" != "${GITHUB_RUN_ID:-}" ] || continue
   # deploy.yml 是被呼叫的流程，它的 job 名稱是「deploy / <job>」。
@@ -59,16 +62,23 @@ for id in $runs; do
       ( [ .jobs[] | select(.name == "deploy" or (.name | startswith("deploy / "))) ] as $d
         | if any($d[]; .name == "deploy / deploy" and .conclusion == "success") then "ok"
           elif any($d[]; .conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") then "failed"
+          elif any($d[]; .conclusion != "skipped") then "running"
+          elif ($d | length) == 0 then "unlisted"
           else "none" end )
     ] | "\(.[0]) \(.[1])"')
   read -r updated deploy <<<"$state"
-  # 更新的那次或之後的任何一次部署成功，網站上就是最新的內容。
-  if [ "$deploy" = ok ]; then deployed=true; fi
-  if [ "$updated" = true ]; then
-    if [ "$deployed" = false ] && [ "$deploy" = failed ]; then
-      out "從 $start_day（台灣時間）起已經更新內容，但部署失敗（執行 $id），只重新部署" redeploy
-    fi
-    out "從 $start_day（台灣時間）起已經更新成功（執行 $id），跳過" skip
+  # 還沒列出部署的 job：剛更新成功的正要部署，其他的不會部署。
+  if [ "$deploy" = unlisted ]; then
+    if [ "$updated" = true ]; then deploy=running; else deploy=none; fi
   fi
+  if [ "$updated" = true ] && [ -z "$done_by" ]; then done_by="$id"; fi
+  if [ "$deploy" != none ] && [ -z "$last_deploy" ]; then last_deploy="$deploy"; fi
+  if [ -n "$done_by" ] && [ -n "$last_deploy" ]; then break; fi
 done
+if [ -n "$done_by" ]; then
+  if [ "$last_deploy" = failed ]; then
+    out "從 $start_day（台灣時間）起已經更新內容（執行 $done_by），但部署失敗，只重新部署" redeploy
+  fi
+  out "從 $start_day（台灣時間）起已經更新成功（執行 $done_by），跳過" skip
+fi
 out "從 $start_day（台灣時間）起還沒有更新成功，照常執行" run

@@ -46,6 +46,10 @@ SKIPPED = [job("check", "success"), job("update", "skipped"), job("deploy", "ski
 # 排到隊時才發現不用跑：update 是 success，但裡面的步驟都跳過
 NOOP = [job("check", "success"), job("update", "success", [(COMMIT, "skipped")]), job("deploy", "skipped")]
 FAILED = [job("check", "success"), job("update", "failure", [(COMMIT, "success")]), job("deploy", "skipped")]
+# 更新成功但內容沒有變動，不用部署
+UNCHANGED = updated()[:2] + [job("deploy", "skipped")]
+# 只成功一部分（照樣 commit、部署），部署也失敗
+PARTLY_DEPLOY_FAILED = updated("failure", update="failure")
 REDEPLOYED = [job("check", "success"), job("update", "skipped"),
               job("deploy / build", "success"), job("deploy / deploy", "success")]
 
@@ -99,13 +103,22 @@ def test_runs_when_nothing_succeeded_yet(tmp_path, now):
     ([updated()], "skip"),
     ([FAILED, updated(), SKIPPED, NOOP], "skip"),
     ([updated(None)], "skip"),  # 正在部署
-    ([updated()[:2] + [job("deploy", "skipped")]], "skip"),  # 內容沒有變動，不用部署
+    ([UNCHANGED], "skip"),
     ([updated("failure")], "redeploy"),
     ([updated("cancelled")], "redeploy"),
     ([updated()[:2] + [job("deploy / build", "failure"), job("deploy / deploy", "skipped")]], "redeploy"),
     ([updated("failure"), NOOP, SKIPPED], "redeploy"),
     ([updated("failure"), REDEPLOYED, SKIPPED], "skip"),
     ([updated(), updated("failure")], "redeploy"),  # 手動再更新一次，但沒部署成功
+    # 第一次只成功一部分又部署失敗，下一次全部成功但內容沒有變動、沒有部署
+    ([PARTLY_DEPLOY_FAILED, UNCHANGED], "redeploy"),
+    ([PARTLY_DEPLOY_FAILED, UNCHANGED, SKIPPED, NOOP], "redeploy"),
+    ([PARTLY_DEPLOY_FAILED, UNCHANGED, REDEPLOYED], "skip"),
+    ([PARTLY_DEPLOY_FAILED, UNCHANGED, updated(None)[:1] + updated(None)[2:]], "skip"),  # 正在重新部署
+    ([PARTLY_DEPLOY_FAILED, updated()[:2]], "skip"),  # 剛更新好，部署的 job 還沒列出來
+    ([updated("failure"), [job("check", None)]], "redeploy"),  # 另一個排程才剛開始
+    ([updated(update="failure"), UNCHANGED], "skip"),
+    ([PARTLY_DEPLOY_FAILED], "run"),
 ])
 def test_action(tmp_path, runs, action):
     assert run(tmp_path, "2026-12-25T07:00", runs)[0] == action
