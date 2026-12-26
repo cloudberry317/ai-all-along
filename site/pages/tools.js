@@ -1,3 +1,4 @@
+import { mountPager } from "../pager.js";
 import { mountSheet, sheetHeadHtml } from "../sheet.js";
 
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
@@ -5,6 +6,8 @@ const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const TOOLS_COPY = {
   zh: {
     viewTabsAria: "檢視方式",
+    typeTabsAria: "產品類型",
+    app: "產品",
     companies: "公司",
     compare: "比較",
     newMark: "新",
@@ -25,6 +28,8 @@ const TOOLS_COPY = {
   },
   en: {
     viewTabsAria: "Views",
+    typeTabsAria: "App types",
+    app: "App",
     companies: "Companies",
     compare: "Compare",
     newMark: "New",
@@ -50,6 +55,9 @@ let view = "companies";
 
 /** 剛才是不是從公司列表點進公司頁：是的話，「返回」就回到列表原本看到的地方。 */
 let openedFromList = false;
+
+/** 同類比較目前看的產品類型。 */
+let compareType = "";
 
 /** 公司區塊放幾個語言模型；其他的和圖像、影片模型點開看（2026-12-25 擁有者決定）。 */
 const MODELS_SHOWN = 3;
@@ -236,106 +244,100 @@ export async function render(container, ctx) {
   }
   openedFromList = false;
 
-  const renderCompareHtml = () => {
+  /** 同類比較：一次看一種產品類型，產品由上往下排，數量不限；左右滑或按類型切換。 */
+  const compareGroups = APP_TYPES.map((type) => ({
+    type,
+    items: companies.flatMap((company) =>
+      appsOf(company)
+        .filter((a) => a.type === type.id && a.compare?.best_for && a.compare?.highlight)
+        .map((app) => ({ company, app }))
+    ),
+  })).filter((group) => group.items.length >= 2);
+  const compareStart = () => Math.max(0, compareGroups.findIndex(({ type }) => type.id === compareType));
+
+  const compareTableHtml = ({ type, items }) => {
     const rows = copy.compareRows;
-    const sections = APP_TYPES.map((type) => {
-      const items = [];
-      for (const c of companies) {
-        const apps = Array.isArray(c.apps) ? c.apps : [];
-        for (const a of apps) {
-          if (a && a.type === type.id && a.compare && a.compare.best_for && a.compare.highlight) {
-            items.push({ company: c, app: a });
-          }
-        }
-      }
-      return { type, items };
-    }).filter((s) => s.items.length >= 2);
-
-    if (sections.length === 0) {
-      return `<p class="coming-soon">${esc(t(SHELL_I18N.comingSoon, lang))}</p>`;
-    }
-
     return `
-      <div class="compare-sections">
-        ${sections
+      <div class="block compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>${[copy.app, rows.bestFor, rows.highlight, rows.pricing, rows.platforms].map((label) => `<th scope="col">${esc(label)}</th>`).join("")}<th scope="col"><span class="sr-only">${esc(copy.officialSite)}</span></th></tr>
+          </thead>
+          <tbody>
+            ${items
+              .map(
+                ({ company, app }) => `
+            <tr>
+              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-price">${esc(company.company)}</span></span></span></th>
+              <td>${esc(t(app.compare.best_for, lang))}</td>
+              <td>${esc(t(app.compare.highlight, lang))}</td>
+              <td>${esc(pricingName(app.pricing, lang))}</td>
+              <td>${esc(platformsText(app.platforms, lang))}</td>
+              <td>${siteLink(app)}</td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+  };
+
+  const compareListHtml = ({ items }) => {
+    const rows = copy.compareRows;
+    return `
+      <div class="block compare-list">
+        ${items
           .map(
-            ({ type, items }) => `
-              <section class="compare-section">
-                <h2 class="sec-title compare-type-title">${esc(type[lang])}</h2>
-
-                <div class="block compare-table-wrap" tabindex="0" role="region" aria-label="${esc(type[lang])}">
-                  <table class="compare-table">
-                    <thead>
-                      <tr>
-                        <th scope="col"></th>
-                        ${items.map(({ app, company }) => `<th scope="col">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span>${esc(app.name)}</span></th>`).join("")}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row">${esc(rows.company)}</th>
-                        ${items.map(({ company }) => `<td>${esc(company.company)}</td>`).join("")}
-                      </tr>
-                      <tr>
-                        <th scope="row">${esc(rows.pricing)}</th>
-                        ${items.map(({ app }) => `<td>${esc(pricingName(app.pricing, lang))}</td>`).join("")}
-                      </tr>
-                      <tr>
-                        <th scope="row">${esc(rows.platforms)}</th>
-                        ${items.map(({ app }) => `<td>${esc(platformsText(app.platforms, lang))}</td>`).join("")}
-                      </tr>
-                      <tr>
-                        <th scope="row">${esc(rows.bestFor)}</th>
-                        ${items.map(({ app }) => `<td>${esc(t(app.compare.best_for, lang))}</td>`).join("")}
-                      </tr>
-                      <tr>
-                        <th scope="row">${esc(rows.highlight)}</th>
-                        ${items.map(({ app }) => `<td>${esc(t(app.compare.highlight, lang))}</td>`).join("")}
-                      </tr>
-                      ${
-                        items.some(({ app }) => siteLink(app))
-                          ? `<tr><th scope="row">${esc(copy.officialSite)}</th>${items.map(({ app }) => `<td>${siteLink(app)}</td>`).join("")}</tr>`
-                          : ""
-                      }
-                    </tbody>
-                  </table>
-                </div>
-
-                <div class="block compare-list">
-                  ${items
-                    .map(
-                      ({ company, app }) => `
-                        <details class="compare-item" id="compare-${esc(app.id)}">
-                          <summary>
-                            ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-                            <span class="compare-item-app">
-                              <span class="compare-item-name">${esc(app.name)}</span>
-                              <span class="compare-item-price">${esc(pricingName(app.pricing, lang))}</span>
-                            </span>
-                            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${esc(t(app.compare.best_for, lang))}</span>
-                            ${CHEVRON}
-                          </summary>
-                          <dl class="compare-item-body">
-                            ${[
-                              [rows.highlight, t(app.compare.highlight, lang)],
-                              [rows.platforms, platformsText(app.platforms, lang)],
-                              [rows.company, company.company],
-                            ]
-                              .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
-                              .join("")}
-                          </dl>
-                          ${siteLink(app)}
-                        </details>
-                      `
-                    )
-                    .join("")}
-                </div>
-              </section>
-            `
+            ({ company, app }) => `
+        <details class="compare-item" id="compare-${esc(app.id)}">
+          <summary>
+            ${logoSvg(appLogoKey(app.id, company.id), app.name)}
+            <span class="compare-item-app">
+              <span class="compare-item-name">${esc(app.name)}</span>
+              <span class="compare-item-price">${esc(pricingName(app.pricing, lang))}</span>
+            </span>
+            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${esc(t(app.compare.best_for, lang))}</span>
+            ${CHEVRON}
+          </summary>
+          <dl class="compare-item-body">
+            ${[
+              [rows.highlight, t(app.compare.highlight, lang)],
+              [rows.platforms, platformsText(app.platforms, lang)],
+              [rows.company, company.company],
+            ]
+              .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+              .join("")}
+          </dl>
+          ${siteLink(app)}
+        </details>`
           )
           .join("")}
+      </div>`;
+  };
+
+  const renderCompareHtml = () => {
+    if (compareGroups.length === 0) return `<p class="coming-soon">${esc(t(SHELL_I18N.comingSoon, lang))}</p>`;
+    const start = compareStart();
+    return `
+      <div class="type-tabs" role="tablist" aria-label="${esc(copy.typeTabsAria)}">
+        ${compareGroups.map(({ type }, i) => `<button type="button" role="tab" id="type-tab-${type.id}" aria-selected="${i === start}" aria-controls="type-panel-${type.id}" class="type-tab${i === start ? " active" : ""}">${esc(type[lang])}</button>`).join("")}
       </div>
-    `;
+      <div class="pager">
+        ${compareGroups.map((group) => `<div class="pager-page" id="type-panel-${group.type.id}" role="tabpanel" aria-labelledby="type-tab-${group.type.id}">${compareTableHtml(group)}${compareListHtml(group)}</div>`).join("")}
+      </div>`;
+  };
+
+  const bindCompare = () => {
+    const pager = panel.querySelector(".pager");
+    if (!pager) return;
+    ctx.bindTablist(panel.querySelector(".type-tabs"), ".type-tab");
+    mountPager(pager, {
+      tabs: [...panel.querySelectorAll(".type-tab")],
+      start: compareStart(),
+      onShow: (index) => {
+        compareType = compareGroups[index].type.id;
+      },
+    });
   };
 
   const renderBodyHtml = () => (view === "compare" ? renderCompareHtml() : renderCompaniesHtml());
@@ -358,6 +360,7 @@ export async function render(container, ctx) {
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) openedFromList = true;
   });
 
+  bindCompare();
   ctx.bindTablist(tabs, ".board-tab");
   tabs.addEventListener("click", (event) => {
     const next = event.target.closest(".board-tab")?.dataset.view;
@@ -370,5 +373,6 @@ export async function render(container, ctx) {
     });
     panel.setAttribute("aria-labelledby", `makers-tab-${view}`);
     panel.innerHTML = renderBodyHtml();
+    bindCompare();
   });
 }

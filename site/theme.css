@@ -948,12 +948,12 @@ details[open] > summary .chevron {
 }
 
 /* ---------- 動畫 ---------- */
-/* 換頁（motion.js）：只有內容滑動，底色和底部導覽不動。電腦版畫面寬，只移一小段加淡入 */
-.main-canvas {
+/* 換頁（motion.js，進行中才有 data-slide）：只有內容滑動，底色和底部導覽不動。電腦版畫面寬，只移一小段加淡入 */
+html[data-slide] .main-canvas {
   view-transition-name: page;
 }
 
-.mobile-bottom-nav {
+html[data-slide] .mobile-bottom-nav {
   view-transition-name: tab-bar;
 }
 
@@ -1013,6 +1013,7 @@ button.block,
 .new-item,
 .app-icon,
 .board-tab,
+.type-tab,
 .pill-link,
 .pill-quiet,
 .head-btn,
@@ -1032,6 +1033,7 @@ button.block:active,
 .new-item:active,
 .app-icon:active,
 .board-tab:active,
+.type-tab:active,
 .pill-link:active,
 .pill-quiet:active,
 .head-btn:active,
