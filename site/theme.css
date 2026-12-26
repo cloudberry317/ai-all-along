@@ -407,10 +407,6 @@ html:has(.sheet[open]) {
   gap: 14px;
 }
 
-.sheet-head.no-logo {
-  grid-template-columns: minmax(0, 1fr) 44px;
-}
-
 .sheet-head > .logo {
   font-size: 52px;
 }

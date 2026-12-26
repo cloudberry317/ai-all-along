@@ -255,6 +255,10 @@ export function parseRoute(hash = window.location.hash) {
   };
 }
 
+function routeHash({ page, segments }) {
+  return `#/${[page, ...segments.map(encodeURIComponent)].join("/")}`;
+}
+
 function getEffectiveTheme() {
   if (themeMode === "light" || themeMode === "dark") return themeMode;
   return darkMedia.matches ? "dark" : "light";
@@ -500,13 +504,15 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
   const seq = ++renderSeq;
   pageKinds = new Set();
   const route = parseRoute();
+  const cameFrom = shownRoute;
 
   const pageContainer = document.getElementById("page-content");
   const firstVisitSlot = document.getElementById("first-visit-slot");
   const activeEl = document.activeElement;
   const focusWasInContent = Boolean(
     activeEl &&
-      ((pageContainer && pageContainer.contains(activeEl)) ||
+      (activeEl.id === "main-canvas" ||
+        (pageContainer && pageContainer.contains(activeEl)) ||
         (firstVisitSlot && firstVisitSlot.contains(activeEl)))
   );
 
@@ -584,7 +590,9 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
       }
       targetEl.focus({ preventScroll: true });
     } else {
-      document.getElementById("main-canvas")?.focus({ preventScroll: true });
+      // 返回上一層時，焦點回到剛才點的那個連結（例如公司列表裡的那一家）
+      const back = !isRefresh && cameFrom?.subPath ? pageContainer.querySelector(`a[href="${CSS.escape(routeHash(cameFrom))}"]`) : null;
+      (back ?? document.getElementById("main-canvas"))?.focus({ preventScroll: true });
     }
   }
 
