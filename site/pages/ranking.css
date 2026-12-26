@@ -88,6 +88,22 @@
   text-align: right;
 }
 
+/* 第一次看到一張排行時，長條由上到下依序從左邊長出來 */
+@media (prefers-reduced-motion: no-preference) {
+  .rank-pager:not(.is-still) .r-bar > span {
+    animation: bar-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both paused;
+  }
+
+  .rank-pager:not(.is-still) .is-shown .r-bar > span {
+    animation-play-state: running;
+    animation-delay: calc(0.12s + var(--row) * 0.03s);
+  }
+}
+
+@keyframes bar-grow {
+  from { width: 0; }
+}
+
 .rank-how {
   margin-top: var(--gap);
 }

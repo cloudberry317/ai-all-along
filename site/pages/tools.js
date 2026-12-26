@@ -130,8 +130,8 @@ export async function render(container, ctx) {
   const companyBlockHtml = (c) => {
     const icons = appsOf(c)
       .map(
-        (a) => `
-              <li><a class="app-icon" href="#/tools/apps/${encodeURIComponent(a.id)}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</a></li>`
+        (a, i) => `
+              <li><a class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}" href="#/tools/apps/${encodeURIComponent(a.id)}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</a></li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
@@ -175,13 +175,13 @@ export async function render(container, ctx) {
     const appsHtml = apps
       .map(
         (a) => `
-        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
+        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
       )
       .join("");
     return `
     <div class="company-page">
       <a class="back-link" href="#/tools">${CHEVRON}${esc(pageTitle)}</a>
-      <div class="company-cover" style="${cover.style}"><h1>${esc(c.company)}</h1>${cover.art}</div>
+      <div class="company-cover" data-morph="company:${esc(c.id)}" style="${cover.style}"><h1>${esc(c.company)}</h1>${cover.art}</div>
       ${apps.length ? `<ul class="app-tiles" data-count="${apps.length}">${appsHtml}</ul>` : ""}
       ${
         current.length || previous.length
@@ -219,6 +219,7 @@ export async function render(container, ctx) {
       opener: (id) => container.querySelector(`[data-app="${CSS.escape(id)}"]`),
       isRefresh: ctx.isRefresh,
       linked: seg === "apps" ? segId : "",
+      settled: ctx.settled,
     });
     container.querySelector(".app-tiles")?.addEventListener("click", (event) => {
       const tile = event.target.closest("[data-app]");

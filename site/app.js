@@ -1,5 +1,6 @@
 import * as i18n from "./i18n.js";
 import * as brand from "./brand.js";
+import { changePage } from "./motion.js";
 
 const { SHELL_I18N, t, escapeHtml } = i18n;
 
@@ -28,6 +29,8 @@ const dataCache = new Map();
 const failedKinds = new Set(); // 因為連線問題讀不到的資料和頁面（和「還沒有內容」不同）
 let lastCheckedAt = Date.now();
 let refreshing = null;
+let shownRoute = null; // 目前畫面上的網址，決定換頁往哪邊滑
+let warmedUp = false; // 其他頁的程式和內容都準備好了
 let refreshNote = "";
 let pageKinds = new Set(); // 目前頁面用到哪些資料
 let refreshNoteTimer = 0;
@@ -439,8 +442,9 @@ export function bindTablist(tablist, selector) {
  * Context passed to `site/pages/<name>.js` and `site/first-visit.js`:
  * `export async function render(container, ctx) { ... }`
  */
-function buildContext(route, seq, isRefresh) {
+function buildContext(route, seq, isRefresh, settled) {
   return {
+    settled, // 換頁動畫進行中才有：動畫結束時完成
     isRefresh, // 同一頁因為資料更新而重畫：頁面要保留篩選、不要再捲到指定條目
     page: route.page,
     segments: route.segments,
@@ -479,12 +483,14 @@ function showLoading(container, page) {
 
 /** 第一頁畫好後，先把其他頁的程式和內容準備好：切換時不用等網路，更新時間正確，離線也看得到。 */
 function warmUpPages() {
-  KNOWN_PAGES.forEach((page) => loadPageModule(page));
-  DATA_KINDS.forEach((kind) => fetchData(kind));
+  const jobs = [...[...KNOWN_PAGES].map(loadPageModule), ...DATA_KINDS.map(fetchData)];
+  Promise.allSettled(jobs).then(() => {
+    warmedUp = true;
+  });
 }
 
 /** `scrollTop`：按上一頁或重新載入時，要回到的捲動位置。 */
-async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, scrollTop = 0 } = {}) {
+async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, scrollTop = 0, settled } = {}) {
   if (isRefresh && navigating) {
     // 換頁還沒畫好就遇到資料更新或切換語言：照換頁的方式畫完，才不會丟掉要去的位置
     isRefresh = false;
@@ -531,7 +537,7 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
   const pageMod = await loadPageModule(route.page);
   if (seq !== renderSeq) return;
 
-  const ctx = buildContext(route, seq, isRefresh);
+  const ctx = buildContext(route, seq, isRefresh, settled);
   await runFirstVisitHook(ctx);
   if (seq !== renderSeq) return;
 
@@ -550,6 +556,7 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
 
   window.clearTimeout(loadingTimer);
   shownPage = route.page;
+  shownRoute = route;
   syncThemeColor();
 
   // 先恢復展開的區塊，捲動位置才會對
@@ -642,7 +649,10 @@ function bindEvents() {
   window.addEventListener("hashchange", () => {
     window.clearTimeout(scrollSaveTimer);
     navigating = true;
-    renderCurrentRoute({ scrollTop: savedScroll() }); // 新開的頁面沒有紀錄，從最上面開始
+    // 新開的頁面沒有紀錄，從最上面開始
+    changePage(shownRoute, parseRoute(), (settled) => renderCurrentRoute({ scrollTop: savedScroll(), settled }), {
+      ready: warmedUp && failedKinds.size === 0,
+    });
   });
   // 換頁後才畫內容，瀏覽器自己恢復的位置會不對，由這裡處理
   history.scrollRestoration = "manual";
