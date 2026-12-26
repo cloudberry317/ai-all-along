@@ -241,3 +241,34 @@ def test_models_below_the_top_ten_reach_the_makers_page(monkeypatch, tmp_path):
     boards = valid("ranking", tmp_path / "ranking" / "latest.json")["boards"]
     assert max(len(b["models"]) for b in boards) <= 10
     assert "DeepSeek-V9" in names()
+
+
+def test_missing_app_texts_keep_the_old_file_and_the_other_steps_still_write(tmp_path):
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    before = files(tmp_path)
+    for kind in ("ranking", "terms"):
+        (tmp_path / kind / "latest.json").unlink()
+    code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER, tools_seed=tmp_path / "missing.json")
+    assert code == run_weekly.EXIT_PARTIAL
+    assert files(tmp_path) == before  # 產品留著舊檔，排行和名詞照常寫回來
+
+
+def test_terms_added_on_two_days_of_a_week_stay_sorted(tmp_path):
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    path = tmp_path / "terms" / "latest.json"
+    full = valid("terms", path)
+    by_name = sorted((t["name"].lower(), t["id"]) for t in full["terms"])
+    early, late = by_name[1][1], by_name[-1][1]
+
+    def add_on(days, *not_yet):
+        """那天之前還沒有 not_yet 這幾個名詞。"""
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["terms"] = [t for t in data["terms"] if t["id"] not in not_yet]
+        path.write_text(json.dumps(data), encoding="utf-8")
+        run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=days), ranking_loader=LOADER)
+        return [t["id"] for t in valid("terms", path)["terms"]]
+
+    add_on(1, late)
+    ids = add_on(3, early)
+    # 兩個都是新的，排最前面，彼此照字母，不照加入的先後；其餘也照字母
+    assert ids == [early, late] + [i for _, i in by_name if i not in (early, late)]

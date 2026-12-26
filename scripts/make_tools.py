@@ -119,7 +119,7 @@ def load_series(path: pathlib.Path = DEFAULT_SERIES) -> dict:
 
 
 def slug(name: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    s = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("+", "-plus")).strip("-")
     return s or "model"
 
 
