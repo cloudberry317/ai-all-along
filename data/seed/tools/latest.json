@@ -317,7 +317,17 @@
             "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
             "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
           },
-          "is_new": false
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Facebook、Instagram、WhatsApp 的人",
+              "en": "People who already use Facebook, Instagram or WhatsApp"
+            },
+            "highlight": {
+              "zh": "不用另外裝 App，在聊天軟體裡就能問",
+              "en": "No extra app needed: ask right inside your chat apps"
+            }
+          }
         },
         {
           "id": "muse",
@@ -395,7 +405,17 @@
             "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 Premium 以上的方案。",
             "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs a Premium plan or higher."
           },
-          "is_new": false
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想把跨工具、跨網站的工作交給 AI 的人",
+              "en": "People who want AI to handle work across tools and websites"
+            },
+            "highlight": {
+              "zh": "可以同時用好幾個 Bot 分工合作",
+              "en": "Run several Bots that share the work"
+            }
+          }
         }
       ]
     },
