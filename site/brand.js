@@ -56,7 +56,7 @@ const LOGO_VIEW = {
 };
 
 /** 圖案左邊離圖框有空白的圖示：看得到的左緣在 x 多少。靠左排列時從這裡開始畫，才會和下面的字切齊。 */
-const LOGO_LEFT = { codex: 3, claudeduet: 0, gemini: 1, grokbot: 1.6, metaai: 0.6, perplexity: 1.5 };
+const LOGO_LEFT = { codex: 3, claudeduet: 0, gemini: 1, grokbot: 1.6, metaai: 0.6, microsoft: 2, perplexity: 1.5 };
 
 /** Claude Duet 的方塊幾乎是白色，在白色區塊上看不見邊：加一圈淡框。 */
 const TILE_EDGE = `<rect x=".4" y=".4" width="23.2" height="23.2" rx="5.2" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".8"/>`;

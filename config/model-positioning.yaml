@@ -113,7 +113,7 @@ positioning:
     en: "Images from text, or edits using several references"
     url: "https://docs.grok.com/developers/model-capabilities/imagine"
   deepseek-v4-1-flash:
-    zh: "加強代理能力，處理耗時的複雜工作"
+    zh: "加強 AI 代理能力，處理耗時的複雜工作"
     en: "Stronger agent skills for long, complex tasks"
     url: "https://api-docs.deepseek.com/updates"
   deepseek-v4-pro:

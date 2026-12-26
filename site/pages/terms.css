@@ -53,6 +53,12 @@
   word-break: keep-all; /* 中文名稱整段換行，不拆開 */
 }
 
+/* 名稱後段整段換到下一行；長到一行放不下時，才在段內換行 */
+.term-name .keep {
+  display: inline-block;
+  white-space: normal;
+}
+
 /* 全形括號右邊本來就有空白，往左收一點 */
 .term-name .new-mark {
   margin-left: -5px;
@@ -104,6 +110,21 @@
 @media (min-width: 761px) {
   .term-what {
     min-height: 3.2em;
+  }
+
+  /* 同一排兩塊都收合時一樣高（名稱可能換成兩行）；有一塊打開時，另一塊不跟著拉長 */
+  .term-block:nth-child(odd):not([open]):has(+ .term-block:not([open])),
+  .term-block:nth-child(odd):not([open]) + .term-block:not([open]) {
+    align-self: stretch;
+  }
+
+  .term-block:not([open]) summary {
+    height: 100%;
+  }
+
+  /* 同一排的標題從同一個高度開始 */
+  .term-text {
+    align-self: flex-start;
   }
 }
 

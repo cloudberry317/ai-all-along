@@ -169,3 +169,14 @@
     padding: 0 10px;
   }
 }
+
+/* 最窄的手機：英文的選項收窄一點，「Appearance」才排得在同一行 */
+@media (max-width: 359px) {
+  :lang(en) .set-row {
+    column-gap: 8px;
+  }
+
+  :lang(en) .set-option span {
+    padding: 0 5px;
+  }
+}
