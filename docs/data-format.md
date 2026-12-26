@@ -109,7 +109,8 @@
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "note": {"zh": "同一個模型只留一筆，名次由 AI All Along 重新排列", "en": "One entry per model; ranks renumbered by AI All Along"}
   },
   "boards": [
     {
@@ -129,6 +130,7 @@
 - 每張 `models` 最多 10 個，依 `rank` 排序。同一個模型只有一筆（思考程度最高的），`rank` 是合併後重新排的名次，可能和 Arena 不同。`name` 是程式整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
 - `rating` 是 Arena 的分數：聊天、網頁製作、圖像生成、影片生成是 Elo 分數（整數）；AI 代理排行的資料沒有 Elo，改用 Arena Agent 的 `score`（兩位小數，數字範圍和其他排行不同）。
 - `previous_rank` 是同一個模型一週前的名次，不管當時是哪個思考程度；比的是 7 天前或更早的最新一份排行檔（看 `generated_at`），不是前一天。那份沒有這個模型就是 `null`（網站顯示「新上榜」）。
+- `week` 是這份內容最後一次有變動的那一週：每天檢查，沒有變動就不寫檔，所以可能比這一週舊。
 - `published` 是 Arena 這張排行的發布日期，網站要顯示。出處標示規則見 ADR 0005。
 - 首頁取 `agents` 的前 5 名。
 
@@ -208,7 +210,7 @@ sources:
     lang: en            # en / zh
     site: https://openai.com/news/
     rss: https://openai.com/news/rss.xml
-    # format: html   # 沒有 RSS 時，rss 填新聞列表網頁，程式改讀網頁；讀不到就跳過並記錄
+    # format: html   # 沒有 RSS 時，rss 填新聞列表網頁，程式改讀網頁；列表沒有簡介時會打開文章讀簡介；讀不到就跳過並記錄
 
 # config/tools.yaml（公司與產品清單）
 companies:
