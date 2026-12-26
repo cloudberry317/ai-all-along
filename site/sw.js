@@ -9,6 +9,8 @@ const CORE_ASSETS = [
   "./brand.js",
   "./logos.js",
   "./model-apps.js",
+  "./motion.js",
+  "./pager.js",
   "./fonts/figtree-latin.woff2",
   "./theme.css",
   "./first-visit.js",

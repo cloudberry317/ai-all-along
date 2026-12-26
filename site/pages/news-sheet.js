@@ -41,6 +41,7 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
     isRefresh: ctx.isRefresh,
     linked,
     listHash,
+    settled: ctx.settled,
   });
   sheet.element.classList.add("news-sheet");
   sheet.element.addEventListener("click", (event) => {

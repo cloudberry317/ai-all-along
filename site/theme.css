@@ -366,7 +366,12 @@ a:focus-visible,
 
 /* ---------- 細節視窗 ---------- */
 
+/* 位置自己寫：有些瀏覽器一關掉就取消對話框的固定位置，滑出去的動畫會跳開 */
 .sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: fit-content;
   box-sizing: border-box;
   width: min(520px, calc(100vw - 32px));
   max-height: 86vh;
@@ -724,6 +729,31 @@ details[open] > summary .chevron {
   outline-offset: 1px;
 }
 
+/* ---------- 左右滑的內容（pager.js） ---------- */
+/* 幾頁並排，左右各多出頁面邊距，滑動時內容才會從螢幕邊緣進出；一次只滑一頁 */
+.pager {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin: 0 calc(var(--pad) * -1);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.pager::-webkit-scrollbar {
+  display: none;
+}
+
+.pager-page {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 var(--pad) 4px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
 /* ---------- 排行共用 ---------- */
 .r-num,
 .r-score {
@@ -917,12 +947,169 @@ details[open] > summary .chevron {
   }
 }
 
+/* ---------- 動畫 ---------- */
+/* 換頁（motion.js）：只有內容滑動，底色和底部導覽不動。電腦版畫面寬，只移一小段加淡入 */
+.main-canvas {
+  view-transition-name: page;
+}
+
+.mobile-bottom-nav {
+  view-transition-name: tab-bar;
+}
+
+html {
+  --slide-new: 56px;
+  --slide-old: -56px;
+  --slide-fade: 0;
+  --slide-old-y: 0px;
+}
+
+html[data-slide="back"] {
+  --slide-new: -56px;
+  --slide-old: 56px;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+::view-transition-group(page) {
+  animation: none;
+}
+
+::view-transition-old(page),
+::view-transition-new(page) {
+  height: auto;
+  mix-blend-mode: normal;
+  animation: page-out 0.32s cubic-bezier(0.3, 0.7, 0.1, 1) both;
+}
+
+::view-transition-new(page) {
+  animation-name: page-in;
+}
+
+@keyframes page-in {
+  from { transform: translateX(var(--slide-new)); opacity: var(--slide-fade); }
+}
+
+@keyframes page-out {
+  from { transform: translateY(var(--slide-old-y)); }
+  to { transform: translate(var(--slide-old), var(--slide-old-y)); opacity: var(--slide-fade); }
+}
+
+/* 按住時微微縮小，放開彈回來 */
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.block,
+button.block,
+.company-block,
+.home-rank,
+.home-row,
+.new-item,
+.app-icon,
+.board-tab,
+.pill-link,
+.pill-quiet,
+.head-btn,
+.mob-tab-btn {
+  transition: scale 0.35s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+a.block:active,
+button.block:active,
+.company-block:has(.company-open:active),
+.home-rank:has(.sec-action:active) {
+  scale: 0.97;
+  transition: scale 0.1s ease-out;
+}
+
+.home-row:active,
+.new-item:active,
+.app-icon:active,
+.board-tab:active,
+.pill-link:active,
+.pill-quiet:active,
+.head-btn:active,
+.mob-tab-btn:active {
+  scale: 0.95;
+  transition: scale 0.1s ease-out;
+}
+
+/* 細節視窗：手機從下面滑上來，電腦淡入 */
+.sheet {
+  transition:
+    transform 0.3s cubic-bezier(0.3, 0.7, 0.1, 1),
+    opacity 0.3s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.sheet::backdrop {
+  transition: opacity 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+.sheet.is-still,
+.sheet.is-still::backdrop {
+  transition: none;
+}
+
+.sheet:not([open]) {
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sheet:not([open])::backdrop {
+  opacity: 0;
+}
+
+@starting-style {
+  .sheet[open] {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    --slide-new: 100%;
+    --slide-old: -100%;
+    --slide-fade: 1;
+  }
+
+  html[data-slide="back"] {
+    --slide-new: -100%;
+    --slide-old: 100%;
+  }
+
+  .sheet:not([open]) {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      transform: translateY(100%);
+      opacity: 1;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
+  *, *::before, *::after, ::backdrop {
     transition: none !important;
     animation: none !important;
   }

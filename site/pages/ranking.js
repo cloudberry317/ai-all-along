@@ -1,4 +1,5 @@
 import { modelApps } from "../model-apps.js";
+import { mountPager } from "../pager.js";
 
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const RANK_SOURCE_LIMIT = 10;
@@ -85,14 +86,12 @@ export async function render(container, ctx) {
     boards.find((b) => b.id === lastSelectedBoardId) ||
     boards[0];
 
-  let activeBoardId = initialBoard.id;
-  lastSelectedBoardId = activeBoardId;
 
   const sourceUrl = sanitizeHttpUrl(ranking?.source?.url) || ARENA_SOURCE.url;
   const boardLabel = (board) => t(BOARD_NAMES[board.id] || board.name, lang);
 
   /** 每個模型同一種排法；長條是分數，最長的是這張排行的最高分。 */
-  const rowHtml = (m, board, top) => {
+  const rowHtml = (m, i, board, top) => {
     const org = organizationInfo(m.organization);
     const delta = rankDelta(m, lang);
     const level = thinkingLevel(m.name, board.id);
@@ -102,7 +101,7 @@ export async function render(container, ctx) {
     const modelName = splitModelName(m.name).base;
     const apps = modelApps(modelName, lang);
     return `
-      <li class="rank-row org-${esc(org.logo || "none")}">
+      <li class="rank-row org-${esc(org.logo || "none")}" style="--row:${i}">
         <span class="r-num">${esc(m.rank)}</span>
         ${logoSvg(org.logo, org.name)}
         <div class="r-main">
@@ -127,9 +126,9 @@ export async function render(container, ctx) {
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<ol class="block rank-list">${models.map((m) => rowHtml(m, board, top)).join("")}</ol>`
+          : `<ol class="block rank-list">${models.map((m, i) => rowHtml(m, i, board, top)).join("")}</ol>`
       }
-      <details class="block rank-how" id="rank-how">
+      <details class="block rank-how" id="rank-how-${esc(board.id)}">
         <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
         <div class="rank-how-body">
           ${[...notes, board.id === "agents" ? copy.barAgents : copy.barVotes, models.some((m) => modelApps(splitModelName(m.name).base, lang)) && copy.appsNote, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend, copy.oncePerModel].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
@@ -142,8 +141,8 @@ export async function render(container, ctx) {
 
   const tabsHtml = boards
     .map((b) => {
-      const isActive = b.id === activeBoardId;
-      return `<button type="button" role="tab" id="board-tab-${esc(b.id)}" aria-selected="${isActive ? "true" : "false"}" aria-controls="ranking-panel" class="board-tab${isActive ? " active" : ""}" data-board="${esc(b.id)}">${esc(boardLabel(b))}</button>`;
+      const isActive = b === initialBoard;
+      return `<button type="button" role="tab" id="board-tab-${esc(b.id)}" aria-selected="${isActive ? "true" : "false"}" aria-controls="ranking-panel-${esc(b.id)}" class="board-tab${isActive ? " active" : ""}" data-board="${esc(b.id)}">${esc(boardLabel(b))}</button>`;
     })
     .join("");
 
@@ -154,27 +153,23 @@ export async function render(container, ctx) {
     <div class="board-tabs rank-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}
     </div>
-    <div id="ranking-panel" role="tabpanel" aria-labelledby="board-tab-${esc(activeBoardId)}">
-      ${renderPanelHtml(initialBoard)}
+    <div class="pager rank-pager${ctx.isRefresh ? " is-still" : ""}">
+      ${boards
+        .map(
+          (b) => `
+      <div class="pager-page" id="ranking-panel-${esc(b.id)}" role="tabpanel" aria-labelledby="board-tab-${esc(b.id)}">${renderPanelHtml(b)}</div>`
+        )
+        .join("")}
     </div>
   `;
 
   const tabBar = container.querySelector(".board-tabs");
-  const panel = container.querySelector("#ranking-panel");
   ctx.bindTablist(tabBar, ".board-tab[data-board]");
-  tabBar.addEventListener("click", (event) => {
-    const btn = event.target.closest(".board-tab[data-board]");
-    const nextBoard = btn && boards.find((b) => b.id === btn.dataset.board);
-    if (!nextBoard || nextBoard.id === activeBoardId) return;
-
-    activeBoardId = nextBoard.id;
-    lastSelectedBoardId = activeBoardId;
-    tabBar.querySelectorAll(".board-tab[data-board]").forEach((el) => {
-      const isActive = el.dataset.board === activeBoardId;
-      el.classList.toggle("active", isActive);
-      el.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
-    panel.setAttribute("aria-labelledby", `board-tab-${activeBoardId}`);
-    panel.innerHTML = renderPanelHtml(nextBoard);
+  mountPager(container.querySelector(".pager"), {
+    tabs: [...tabBar.querySelectorAll(".board-tab[data-board]")],
+    start: boards.indexOf(initialBoard),
+    onShow: (index) => {
+      lastSelectedBoardId = boards[index].id;
+    },
   });
 }
