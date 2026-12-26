@@ -117,18 +117,27 @@
   color: var(--ink);
 }
 
-/* 產品圖示：一家公司最多 4 個，排成一排，比公司名往右縮一點；每格和名稱一樣寬，圖示在名稱正中間。點了和點區塊一樣，打開公司頁 */
+/* 產品圖示：一家公司最多 4 個，排成一排。圖示中心的距離都是 --step，第一個的中心離公司名左緣 --first，
+   所以每家公司的圖示上下也對齊；圖示在名稱正中間。點了和點區塊一樣，打開公司頁 */
 .app-icons {
+  --step: 76px;
+  --first: 28px;
   display: flex;
-  gap: 24px;
-  margin: 10px 0 8px;
-  padding: 0 0 0 6px;
+  margin: 10px 0 8px calc(var(--first) - var(--step) / 2);
+  padding: 0;
   list-style: none;
   pointer-events: none; /* 點圖示也算點到整塊的連結 */
 }
 
+@media (min-width: 900px) {
+  .app-icons {
+    --step: 92px;
+  }
+}
+
 .app-icon {
   position: relative;
+  flex: 0 0 var(--step);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -144,6 +153,11 @@
   font-size: 38px;
 }
 
+/* 名稱太長就換行，不碰到隔壁的名稱 */
+.app-icon > span:not(.new-mark) {
+  max-width: calc(var(--step) - 10px);
+}
+
 /* 圖示右邊、上緣切齊，不佔位置 */
 .app-icon .new-mark {
   position: absolute;
@@ -151,13 +165,9 @@
   left: calc(50% + 21px);
 }
 
-/* 「New」比「新」長，字小一點才不會碰到旁邊的圖示 */
+/* 「New」比「新」長，字小一點才不會超出區塊 */
 .app-icon .new-mark:lang(en) {
   font-size: 10px;
-}
-
-.app-icon:lang(en):has(.new-mark):not(:last-child) {
-  margin-right: 4px;
 }
 
 /* 公司頁：大色塊、產品、模型 */
@@ -588,11 +598,6 @@ a.update-row:hover span {
     padding: 18px 18px 10px;
   }
 
-  .app-icons {
-    gap: 22px;
-    padding-right: 6px;
-  }
-
   .company-page {
     padding-top: 0;
   }
@@ -625,12 +630,16 @@ a.update-row:hover span {
 /* 最窄的手機：字小一點，四個產品才排得進一排 */
 @media (max-width: 359px) {
   .app-icons {
-    gap: 18px;
-    padding-right: 8px;
+    --step: 65px;
+    --first: 26px;
   }
 
   .app-icon {
     font-size: 11.5px;
+  }
+
+  .app-icon > span:not(.new-mark) {
+    max-width: calc(var(--step) - 6px);
   }
 
   .app-icon .logo {
