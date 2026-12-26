@@ -148,7 +148,7 @@ export async function render(container, ctx) {
     const icons = appsOf(c)
       .map(
         (a, i) => `
-              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name, { flushLeft: true })}<span>${esc(a.name)}</span>${newMark(a)}</li>`
+              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
