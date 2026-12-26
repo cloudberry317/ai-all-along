@@ -72,7 +72,7 @@
   color: var(--ink-secondary);
 }
 
-/* 整個公司區塊都能點：按鈕的可點範圍撐滿區塊 */
+/* 整個公司區塊都能點：連結的可點範圍撐滿區塊 */
 .company-block {
   position: relative;
 }
@@ -110,39 +110,34 @@
   height: 20px;
   color: var(--ink-muted);
   transform: rotate(-90deg);
-  pointer-events: none; /* 點箭頭也算點到整塊的按鈕 */
+  pointer-events: none; /* 點箭頭也算點到整塊的連結 */
 }
 
 .company-block:hover .chevron {
   color: var(--ink);
 }
 
-/* 產品圖示：一家公司最多 4 個，排成一排；點圖示會打開公司頁和那個產品 */
+/* 產品圖示：一家公司最多 4 個，排成一排，圖示和名稱在每一格置中；點了和點區塊一樣，打開公司頁 */
 .app-icons {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 104px));
   gap: 8px;
   margin: 10px 0 8px;
   padding: 0;
   list-style: none;
+  pointer-events: none; /* 點圖示也算點到整塊的連結 */
 }
 
 .app-icon {
   position: relative;
-  z-index: 1; /* 在整塊的按鈕上面 */
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  width: 100%;
-  height: 100%;
   padding: 4px 0;
-  border: none;
-  border-radius: 12px;
-  background: none;
   font-size: 13px;
   line-height: 1.35;
-  text-align: left;
+  text-align: center;
   color: var(--ink-secondary);
 }
 
@@ -150,18 +145,11 @@
   font-size: 38px;
 }
 
+/* 貼在圖示右上角，不佔位置，圖示才會留在正中間 */
 .app-icon .new-mark {
   position: absolute;
-  top: 2px;
-  left: 42px;
-}
-
-.app-icon:hover > span:not(.new-mark) {
-  color: var(--ink);
-}
-
-.app-icon:focus-visible {
-  outline-offset: 2px;
+  top: -10px;
+  left: min(50% + 18px, 100% - 20px); /* 窄手機的最後一格，不會超出區塊 */
 }
 
 /* 公司頁：大色塊、產品、模型 */
