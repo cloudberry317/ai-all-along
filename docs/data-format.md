@@ -223,7 +223,7 @@ companies:
         pricing: paid                      # free / paid
         platforms: [terminal, desktop]     # 支援平台
         url: https://claude.com/product/claude-code   # 官網連結，必填，只填官方網址
-        compare: true                      # 放進同類比較（每種類型 2–4 個主流產品）
+        compare: true                      # 放進同類比較（每種類型至少 2 個主流產品）
 
 # config/terms.yaml
 terms:
