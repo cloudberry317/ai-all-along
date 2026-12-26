@@ -32,6 +32,7 @@ const APP_LOGOS = {
   codex: "codex",
   claude: "claude",
   "claude-code": "claudecode",
+  "claude-duet": "claudeduet",
   gemini: "gemini",
   antigravity: "antigravity",
   notebooklm: "notebooklm",
