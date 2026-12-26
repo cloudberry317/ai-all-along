@@ -148,8 +148,24 @@ updates:
   grok-app:
     - date: "2026-10-03"
       title:
-        zh: "專家模式改用新模型 Grok 4.7；個人助理 Grok Bot 可以在網頁版使用（付費方案）"
-        en: "Expert mode now uses Grok 4.7; the Grok Bot assistant is on the web (paid plans)"
+        zh: "專家模式改用新模型 Grok 4.7"
+        en: "Expert mode now uses Grok 4.7"
+      url: "https://grok.com/product/grok/changelog"
+  grok-bot:
+    - date: "2026-12-14"
+      title:
+        zh: "可以在對話裡製作網頁 App，並直接發布"
+        en: "Build a web app in chat and publish it"
+      url: "https://grok.com/product/bot/changelog"
+    - date: "2026-12-08"
+      title:
+        zh: "推薦的商品可以加入購物車，再請 Grok Bot 結帳"
+        en: "Add suggested products to a cart, then ask Grok Bot to check out"
+      url: "https://grok.com/product/bot/changelog"
+    - date: "2026-10-03"
+      title:
+        zh: "可以在 grok.com 網頁版使用（SuperGrok Plus 和 SuperGrok Heavy 方案）"
+        en: "Now on the web at grok.com (SuperGrok Plus and SuperGrok Heavy plans)"
       url: "https://grok.com/product/grok/changelog"
   deepseek-chat:
     - date: "2026-12-14"

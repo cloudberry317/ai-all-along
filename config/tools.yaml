@@ -46,6 +46,7 @@ companies:
     arena_org: [xAI]
     apps:
       - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], url: "https://grok.com/", compare: true}
+      - {id: grok-bot, name: Grok Bot, type: assistant, pricing: paid, platforms: [web, mobile, desktop], url: "https://grok.com/product/bot"}
   - id: deepseek
     brand: DeepSeek
     company: DeepSeek

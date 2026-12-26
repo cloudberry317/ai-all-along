@@ -379,6 +379,23 @@
               "en": "Sees real-time posts on X"
             }
           }
+        },
+        {
+          "id": "grok-bot",
+          "name": "Grok Bot",
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://grok.com/product/bot",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要付費方案，網頁版只開放部分方案。",
+            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs a paid plan; the web version is limited to some plans."
+          },
+          "is_new": false
         }
       ]
     },
