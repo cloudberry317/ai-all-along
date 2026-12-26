@@ -47,7 +47,7 @@ def test_first_run_writes_every_block(tmp_path):
 
     assert not (tmp_path / "highlights").exists()  # 本週焦點由每日排程做
     rk = valid("ranking", tmp_path / "ranking" / "latest.json")
-    assert rk["week"] == WEEK and (tmp_path / "ranking" / f"{WEEK}.json").exists()
+    assert rk["week"] == WEEK and (tmp_path / "ranking" / "2026-12-14.json").exists()
     tools = valid("tools", tmp_path / "tools" / "latest.json")
     assert any(c["models"] for c in tools["companies"])  # 模型來自這週的排行
     terms = valid("terms", tmp_path / "terms" / "latest.json")
@@ -67,9 +67,8 @@ def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(tmp_path):
     code = run_weekly.run_weekly(tmp_path, later, ranking_loader=broken)
     assert code == run_weekly.EXIT_PARTIAL
     assert (tmp_path / "ranking" / "latest.json").read_text(encoding="utf-8") == old_ranking
-    assert not (tmp_path / "ranking" / "2026-W52.json").exists()
+    assert not (tmp_path / "ranking" / "2026-12-21.json").exists()
     tools = valid("tools", tmp_path / "tools" / "latest.json")
-    assert tools["generated_at"].startswith("2026-12-20")
     assert {c["id"]: c["models"] for c in tools["companies"]} == old_models
 
 
@@ -94,7 +93,7 @@ def test_every_step_failing_returns_error(monkeypatch, tmp_path):
     assert not any((tmp_path / k).exists() for k in ("ranking", "tools", "terms"))
 
 
-def test_weekly_run_never_calls_ai():
+def test_run_never_calls_ai():
     code = "import sys; sys.path.insert(0, 'scripts'); import run_weekly; sys.exit('lib.gemini' in sys.modules)"
     assert subprocess.run([sys.executable, "-c", code], cwd=ROOT).returncode == 0
 
@@ -106,20 +105,45 @@ def test_cli(tmp_path):
     valid("tools", tmp_path / "tools" / "latest.json")
 
 
-def test_rerun_in_the_same_week_still_compares_with_last_week(tmp_path):
-    week_ago = NOW - dt.timedelta(days=7)
-    run_weekly.run_weekly(tmp_path, week_ago, ranking_loader=LOADER)
-    # 上週檔案裡把聊天前兩名對調，這週就會有升降
-    path = tmp_path / "ranking" / "2026-W50.json"
-    last = json.loads(path.read_text(encoding="utf-8"))
-    first, second = last["boards"][0]["models"][:2]
+def swap_top_two(path):
+    """把聊天排行前兩名對調，之後和這份比就會有升降。"""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    first, second = data["boards"][0]["models"][:2]
     first["raw_name"], second["raw_name"] = second["raw_name"], first["raw_name"]
-    path.write_text(json.dumps(last), encoding="utf-8")
+    path.write_text(json.dumps(data), encoding="utf-8")
 
-    for _ in range(2):  # 第二次是同一週重跑
-        assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER) == run_weekly.EXIT_OK
-        chat = valid("ranking", tmp_path / "ranking" / "latest.json")["boards"][0]["models"]
-        assert [m["previous_rank"] for m in chat[:2]] == [2, 1]
+
+def chat_previous_ranks(data_dir):
+    chat = valid("ranking", data_dir / "ranking" / "latest.json")["boards"][0]["models"]
+    return [m["previous_rank"] for m in chat[:2]]
+
+
+def test_ranks_are_compared_with_a_week_ago_not_yesterday(tmp_path):
+    folder = tmp_path / "ranking"
+    run_weekly.run_weekly(tmp_path, NOW - dt.timedelta(days=7), ranking_loader=LOADER)
+    swap_top_two(folder / "2026-12-07.json")
+    # 改成每天跑以前的檔名是週次，照樣要認得
+    (folder / "2026-12-07.json").rename(folder / "2026-W50.json")
+    run_weekly.run_weekly(tmp_path, NOW - dt.timedelta(days=1), ranking_loader=LOADER)
+    assert chat_previous_ranks(tmp_path) == [None, None]  # 前一份才 6 天，還沒滿一週
+
+    for days in range(7):  # 每天都和一週前比，不拿昨天的檔案來比
+        assert run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=days), ranking_loader=LOADER) == run_weekly.EXIT_OK
+        assert chat_previous_ranks(tmp_path) == [2, 1]
+    # 12/14 那份滿一週了，改和它比，名次一樣
+    run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=7), ranking_loader=LOADER)
+    assert chat_previous_ranks(tmp_path) == [1, 2]
+
+
+def files(data_dir):
+    return {str(p.relative_to(data_dir)): p.read_text(encoding="utf-8") for p in data_dir.rglob("*.json")}
+
+
+def test_nothing_is_written_when_nothing_changed(tmp_path):
+    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
+    before = files(tmp_path)
+    assert run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=1), ranking_loader=LOADER) == run_weekly.EXIT_OK
+    assert files(tmp_path) == before
 
 
 def test_rerun_in_the_same_week_keeps_new_marks(tmp_path):
@@ -141,51 +165,45 @@ def test_rerun_in_the_same_week_keeps_new_marks(tmp_path):
     assert not any(t["is_new"] for t in valid("terms", tmp_path / "terms" / "latest.json")["terms"])
 
 
-def test_only_missing_redoes_just_the_failed_parts(monkeypatch, tmp_path):
-    write_brief(tmp_path, "2026-12-13", ["a-1", "a-2", "a-3"])
-
-    def broken(subset):
-        raise make_ranking.RankingError("Arena 資料異常")
-
-    assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken) == run_weekly.EXIT_PARTIAL
-    before = {k: (tmp_path / k / "latest.json").read_text(encoding="utf-8") for k in ("terms",)}
-    later = NOW + dt.timedelta(hours=1)
-    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=LOADER, only_missing=True) == run_weekly.EXIT_OK
-    for kind, content in before.items():
-        assert (tmp_path / kind / "latest.json").read_text(encoding="utf-8") == content
-    # 補上排行後，公司與產品也跟著更新
-    assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
-
-    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_OK
-    next_week = NOW + dt.timedelta(days=7)
-    assert run_weekly.run_weekly(tmp_path, next_week, ranking_loader=broken, only_missing=True) == run_weekly.EXIT_PARTIAL
-
-
-def test_only_missing_redoes_tools_that_are_behind_the_ranking(monkeypatch, tmp_path):
+def test_retry_after_arena_failure_updates_the_models_too(tmp_path):
     def broken(subset):
         raise make_ranking.RankingError("Arena 資料異常")
 
     hour = dt.timedelta(hours=1)
-    tools = tmp_path / "tools" / "latest.json"
-    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)  # 公司與產品已寫，但沒有排行
-    with monkeypatch.context() as m:  # 第二次補上排行，換公司與產品失敗
+    assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken) == run_weekly.EXIT_PARTIAL
+    terms = (tmp_path / "terms" / "latest.json").read_text(encoding="utf-8")
+    assert run_weekly.run_weekly(tmp_path, NOW + hour, ranking_loader=LOADER) == run_weekly.EXIT_OK
+    assert (tmp_path / "terms" / "latest.json").read_text(encoding="utf-8") == terms
+    assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
+
+    # 其他部分都好了，Arena 讀不到仍算失敗，後面的排程才會再試
+    before = files(tmp_path)
+    assert run_weekly.run_weekly(tmp_path, NOW + 2 * hour, ranking_loader=broken) == run_weekly.EXIT_PARTIAL
+    assert files(tmp_path) == before
+
+
+def test_retry_after_companies_failed_catches_up_with_the_ranking(monkeypatch, tmp_path):
+    with monkeypatch.context() as m:
         m.setattr(run_weekly.make_tools, "make_tools", lambda *a, **k: None)
-        code = run_weekly.run_weekly(tmp_path, NOW + hour, ranking_loader=LOADER, only_missing=True)
-        assert code == run_weekly.EXIT_PARTIAL
-    assert not any(c["models"] for c in valid("tools", tools)["companies"])
-    assert run_weekly.run_weekly(tmp_path, NOW + 2 * hour, ranking_loader=LOADER, only_missing=True) == run_weekly.EXIT_OK
-    assert any(c["models"] for c in valid("tools", tools)["companies"])
+        assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER) == run_weekly.EXIT_PARTIAL
+    later = NOW + dt.timedelta(hours=1)
+    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=LOADER) == run_weekly.EXIT_OK
+    assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
 
 
-def test_only_missing_retries_an_app_without_text(tmp_path):
+def test_an_app_added_midweek_is_new_until_the_week_ends(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     path = tmp_path / "tools" / "latest.json"
     data = json.loads(path.read_text(encoding="utf-8"))
-    missing = data["companies"][0]["apps"].pop()["id"]  # 上次文字沒寫成，所以沒放
+    added = data["companies"][0]["apps"].pop()["id"]  # 當作週一還沒有這個產品
     path.write_text(json.dumps(data), encoding="utf-8")
-    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER, only_missing=True)
-    app = next(a for a in run_weekly._apps(valid("tools", path)) if a["id"] == missing)
-    assert app["is_new"] is True
+
+    def new_after(days):
+        run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=days), ranking_loader=LOADER)
+        return [a["id"] for a in run_weekly._apps(valid("tools", path)) if a["is_new"]]
+
+    assert [new_after(d) for d in (2, 3, 6)] == [[added]] * 3  # 週三加入，到週日都是新的
+    assert new_after(7) == []
 
 
 def test_models_below_the_top_ten_reach_the_makers_page(monkeypatch, tmp_path):
@@ -204,9 +222,4 @@ def test_models_below_the_top_ten_reach_the_makers_page(monkeypatch, tmp_path):
     assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=loader) == run_weekly.EXIT_OK
     boards = valid("ranking", tmp_path / "ranking" / "latest.json")["boards"]
     assert max(len(b["models"]) for b in boards) <= 10
-    assert "DeepSeek-V9" in names()
-    # 排行已寫好、只補公司與產品時，也要重讀完整名單
-    (tmp_path / "tools" / "latest.json").unlink()
-    later = NOW + dt.timedelta(hours=1)
-    assert run_weekly.run_weekly(tmp_path, later, ranking_loader=loader, only_missing=True) == run_weekly.EXIT_OK
     assert "DeepSeek-V9" in names()

@@ -95,7 +95,7 @@ def test_runs_when_nothing_succeeded_yet(tmp_path, now):
     ([NOOP], "run"),
     ([FAILED], "run"),
     ([[job("check", "success"), job("update", None, [(COMMIT, None)])]], "run"),  # 還在更新，不算
-    ([updated(update="failure")], "run"),  # 每週更新只成功一部分
+    ([updated(update="failure")], "run"),  # 排行更新只成功一部分
     ([updated()], "skip"),
     ([FAILED, updated(), SKIPPED, NOOP], "skip"),
     ([updated(None)], "skip"),  # 正在部署
@@ -123,7 +123,7 @@ def test_week_starts_on_monday_in_taiwan(tmp_path, now):
     assert "created=>=2026-12-20T16:00:00Z" in calls[0]
 
 
-@pytest.mark.parametrize("name, period", [("daily", "day"), ("weekly", "week")])
+@pytest.mark.parametrize("name, period", [("daily", "day"), ("weekly", "day")])
 def test_workflow_uses_the_names_the_script_looks_for(name, period):
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8"))
     jobs = wf["jobs"]

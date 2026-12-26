@@ -7,7 +7,7 @@
 
 - **正式內容**：只在 `content` 分支的 `data/`，由內容排程寫入。部署時和 `main` 的 `site/` 合在一起發布。
 - **範例資料**：在 `main` 的 `data/sample/`，路徑和格式與正式內容相同（例如 `data/sample/brief/latest.json`），只給開發畫面用。
-- **產品和術語的文字**：在 `main` 的 `data/seed/tools/latest.json`（產品介紹、比較；模型是空的，由排行產生）和 `data/seed/terms/latest.json`（名詞解釋），由 Claude 寫、擁有者同意後才改（ADR 0008）。每週更新照抄到 `content` 分支。清單加了新項目，這裡也要在同一個 PR 補上文字，否則測試不會過。
+- **產品和術語的文字**：在 `main` 的 `data/seed/tools/latest.json`（產品介紹、比較；模型是空的，由排行產生）和 `data/seed/terms/latest.json`（名詞解釋），由 Claude 寫、擁有者同意後才改（ADR 0008）。排行更新時照抄到 `content` 分支。清單加了新項目，這裡也要在同一個 PR 補上文字，否則測試不會過。
 - 網站讀 `data/<種類>/latest.json`，找不到就顯示「準備中」。**不可以**在讀不到正式內容時改讀範例資料。
 - 讀檔只用網站骨架（`site/app.js`）提供的共用函式。網址加上 `?sample=1` 時，這個函式才改讀 `data/sample/<種類>/latest.json`，給開發和審查畫面用；正式網站不放這個參數的連結。
 - 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、公司與產品）。排行的顯示名稱以網站語言檔 `site/i18n.js` 為準，資料裡的 `name` 只供參考。
@@ -26,9 +26,9 @@
 | --- | --- | --- | --- |
 | **每日精選** | `data/brief/latest.json`、`data/brief/YYYY-MM-DD.json` | `schemas/brief.schema.json` | 每日排程 |
 | **本週焦點** | `data/highlights/latest.json`、`data/highlights/YYYY-Www.json` | `schemas/highlights.schema.json` | 每日排程 |
-| **模型排行** | `data/ranking/latest.json`、`data/ranking/YYYY-Www.json` | `schemas/ranking.schema.json` | 每週排程 |
-| **公司與產品** | `data/tools/latest.json` | `schemas/tools.schema.json` | 每週排程 |
-| **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 每週排程 |
+| **模型排行** | `data/ranking/latest.json`、`data/ranking/YYYY-MM-DD.json`（有變動的日子才有） | `schemas/ranking.schema.json` | 排行更新（每天） |
+| **公司與產品** | `data/tools/latest.json` | `schemas/tools.schema.json` | 排行更新（每天） |
+| **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 排行更新（每天） |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
 | **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
@@ -125,10 +125,10 @@
 }
 ```
 
-- `boards` 在檔案裡的順序：`chat` 聊天、`agents` AI 代理、`coding` 網頁製作（Web Apps；id 沿用舊名不改）、`images` 圖像生成、`video` 影片生成。5 張都要有、順序不變（網站另外把 `agents` 排到第一個顯示）；任何一張讀不到或格式異常時，整份排行這週不更新，網站照舊顯示上週的（ADR 0005）。
+- `boards` 在檔案裡的順序：`chat` 聊天、`agents` AI 代理、`coding` 網頁製作（Web Apps；id 沿用舊名不改）、`images` 圖像生成、`video` 影片生成。5 張都要有、順序不變（網站另外把 `agents` 排到第一個顯示）；任何一張讀不到或格式異常時，整份排行就不更新，網站照舊顯示上一次的（ADR 0005）。
 - 每張 `models` 最多 10 個，依 `rank` 排序。同一個模型只有一筆（思考程度最高的），`rank` 是合併後重新排的名次，可能和 Arena 不同。`name` 是程式整理過的名稱（模式或思考程度放括號、保留英文），`raw_name` 是 Arena 原始的 `model_name`。
 - `rating` 是 Arena 的分數：聊天、網頁製作、圖像生成、影片生成是 Elo 分數（整數）；AI 代理排行的資料沒有 Elo，改用 Arena Agent 的 `score`（兩位小數，數字範圍和其他排行不同）。
-- `previous_rank` 是同一個模型的上週名次，不管上週是哪個思考程度（同一週重跑時也是和上一週的檔案比），上週沒有就是 `null`（網站顯示「新上榜」）。
+- `previous_rank` 是同一個模型一週前的名次，不管當時是哪個思考程度；比的是 7 天前或更早的最新一份排行檔（看 `generated_at`），不是前一天。那份沒有這個模型就是 `null`（網站顯示「新上榜」）。
 - `published` 是 Arena 這張排行的發布日期，網站要顯示。出處標示規則見 ADR 0005。
 - 首頁取 `agents` 的前 5 名。
 
@@ -161,12 +161,12 @@
 - 產品改名時，`name` 寫成「新名稱 (舊名稱)」，例如 `New Name (Old Name)`；`id` 不變。擁有者決定不寫舊名時就只寫新名稱（Gemini Notebook，2026-12-25）。
 - `url` 是產品的 **官網連結**（只收 `https://`），從 **公司與產品清單** 照抄；沒有這個欄位時，網站不顯示官網按鈕。
 - `updates` 是產品的 **最近更新**（1–3 則，新的在前）：`[{"date": "2026-12-21", "title": {"zh": "…", "en": "…"}, "url": "https://…"}]`，`url` 是官方網頁。沒有更新的產品沒有這個欄位。
-- `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等每週更新，或手動觸發一次 Weekly update。
+- `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等隔天的排行更新，或手動觸發一次 Rankings update。
 - `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
 - 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
-- 2026-12-26 以前的資料，模型還有不再使用的 `blurb`；下次每週更新就會拿掉。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
+- 2026-12-26 以前的資料，模型還有不再使用的 `blurb`；下次更新就會拿掉。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
 
 ### 產品類型、價格、支援平台的 id
 

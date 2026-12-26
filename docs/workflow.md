@@ -10,7 +10,7 @@
 | **擁有者** | Cloudberry | 決定要做什麼、回答問題、選要做的項目；決定「merge」一節列出的例外。 |
 | **作者 (Author)** | Claude Code | 開分支、寫 code 和文件、開 PR，審查通過後 merge。 |
 | **審查者 (Reviewer)** | Claude Code 的 `reviewer` 子代理（沒有參與寫作） | 對 PR 做 **程式碼審查**，留下審查意見。 |
-| **內容產生器** | GitHub Actions（每日內容用 Gemini，每週更新不用 AI） | 每天 / 每週產生網站內容（不經 PR，見下方「自動內容」）。 |
+| **內容產生器** | GitHub Actions（每日內容用 Gemini，排行更新不用 AI） | 每天產生網站內容（不經 PR，見下方「自動內容」）。 |
 | **內容審查者** | GitHub Actions + 第二次 Gemini 呼叫 | 對自動產生的內容做 **內容審查**（見 ADR 0002）。 |
 
 ## 模型
@@ -69,18 +69,18 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 
 依 spec 與 ADR 0001、0002、0008：
 
-- **每日精選** 與 **本週焦點**（每天台灣時間 05:00 以後）、**模型排行**、**公司與產品** 與 **名詞解釋**（每週）由 GitHub Actions 產生，
+- **每日精選** 與 **本週焦點**（每天台灣時間 05:00 以後）、**模型排行**、**公司與產品** 與 **名詞解釋**（每天，有變動才更新）由 GitHub Actions 產生，
   其中每日精選和本週焦點經 **內容審查** 通過後，和其他內容一起 commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
-- GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日、每週流程都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
+- GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日更新和排行更新都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
 - 產品的事實資料、**最近更新** 和模型的 **定位** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`、`config/model-positioning.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這些檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新** 和 **定位**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
 - 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。
-- **公司與產品** 和 **名詞解釋** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。每週更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/model-series.yaml`、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Weekly update（Actions → Weekly update → Run workflow），不用等到週一。
+- **公司與產品** 和 **名詞解釋** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。排行更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/model-series.yaml`、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Rankings update（Actions → Rankings update → Run workflow，檔名仍是 `weekly.yml`），不用等到隔天。
 - 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
 
 ### content 分支不見了
 
-`content` 是網站正式內容的唯一來源，不可以刪除。找不到它時，每日、每週更新和部署都會停止並顯示失敗；分支還在但少了任何一種內容時，部署會停止。兩種情況網站都保留原本的內容。
+`content` 是網站正式內容的唯一來源，不可以刪除。找不到它時，每日更新、排行更新和部署都會停止並顯示失敗；分支還在但少了任何一種內容時，部署會停止。兩種情況網站都保留原本的內容。
 
 還原方法：
 1. 查刪除前的最後一個 commit：`gh api "repos/cloudberry317/ai-all-along/activity?ref=refs/heads/content"`，找 `branch_deletion` 那一筆的 `before`。
