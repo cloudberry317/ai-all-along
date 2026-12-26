@@ -46,6 +46,12 @@ const APP_LOGOS = {
   perplexity: "perplexity",
 };
 
+/** 原圖四周留白特別多，或自己帶底色方塊的圖示：調整取景範圍，讓它看起來和其他圖示一樣大。 */
+const LOGO_VIEW = {
+  codex: "2.2 2.2 19.6 19.6",
+  claudeduet: "-1.5 -1.5 27 27",
+};
+
 /** 封面配色：bg 底色、art 圖案、ink 文字。文字和底色的對比都在 4.5 以上。 */
 const PALETTES = {
   openai: { bg: "#A8E6C9", art: "#0B5A44", ink: "#06281D" },
@@ -179,7 +185,7 @@ export function logoSvg(key, fallbackName = "") {
     const letter = Array.from(String(fallbackName).trim())[0] || "";
     return `<span class="logo logo-letter" aria-hidden="true"><span>${letter.replace(/[<>&"']/g, "").toUpperCase()}</span></span>`;
   }
-  return `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}</svg>`;
+  return `<svg class="logo" viewBox="${LOGO_VIEW[key] ?? "0 0 24 24"}" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}</svg>`;
 }
 
 export function appLogoKey(appId, companyId) {

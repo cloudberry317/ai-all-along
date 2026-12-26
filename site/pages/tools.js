@@ -134,12 +134,12 @@ export async function render(container, ctx) {
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
-  /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點產品圖示會打開公司頁和那個產品。 */
+  /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
     const icons = appsOf(c)
       .map(
         (a, i) => `
-              <li><a class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}" href="#/tools/apps/${encodeURIComponent(a.id)}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</a></li>`
+              <li class="app-icon"${i ? "" : ` data-morph="company:${esc(c.id)}"`}>${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
@@ -356,7 +356,7 @@ export async function render(container, ctx) {
   const panel = container.querySelector("#makers-panel");
 
   panel.addEventListener("click", (event) => {
-    const link = event.target.closest(".company-open, .app-icon");
+    const link = event.target.closest(".company-open");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) openedFromList = true;
   });
 
