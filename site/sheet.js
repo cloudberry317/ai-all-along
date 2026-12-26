@@ -20,7 +20,6 @@ export function sheetHeadHtml(logoHtml, titleHtml, subHtml, lang) {
 /** 往下拉超過這個距離（px）或放開時夠快（px/ms），就關掉視窗。 */
 const SWIPE_CLOSE_PX = 100;
 const SWIPE_CLOSE_SPEED = 0.5;
-const SWIPE_OUT_MS = 180;
 
 /** 手指往下拉關掉視窗。內容已經捲到最上面、又是往下拉時才算，其他時候照常捲動。 */
 function closeOnSwipeDown(sheet) {
@@ -34,10 +33,10 @@ function closeOnSwipeDown(sheet) {
     start = null;
     if (!dragging) return;
     dragging = false;
-    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sheet.style.transition = animate ? `transform ${SWIPE_OUT_MS}ms ease-out` : "";
+    // 從手指放開的地方滑出去或彈回來（動畫在 theme.css）
+    sheet.style.transition = "";
     sheet.style.transform = close ? "translateY(100%)" : "";
-    if (close) window.setTimeout(() => sheet.close(), animate ? SWIPE_OUT_MS : 0);
+    if (close) sheet.close();
   };
 
   sheet.addEventListener(
@@ -143,12 +142,17 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
   closeOnSwipeDown(sheet);
 
   // 看到一半時資料更新而重畫：把同一個再打開
-  sheet.classList.toggle("is-still", isRefresh); // 原本就開著的，不要再滑一次
+  if (isRefresh) {
+    sheet.classList.add("is-still"); // 原本就開著的，不要再滑一次；關掉時照常
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => sheet.classList.remove("is-still")));
+  }
   if (!isRefresh || !openKey || !show(openKey, scroll)) {
     openKey = "";
     if (linked && !isRefresh) {
-      if (settled) settled.then(() => sheet.isConnected && show(linked));
-      else show(linked);
+      if (settled) {
+        openKey = linked; // 還在滑就重畫時，重畫的那一次會打開
+        settled.then(() => sheet.isConnected && show(linked));
+      } else show(linked);
     }
     // 視窗開著時重新載入：視窗已經關了，把多記的那一筆收回來
     if (history.state?.sheet && !sheet.open) history.back();
@@ -158,7 +162,6 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
     element: sheet,
     /** el 是按下去的那個連結或按鈕。 */
     open(key, el) {
-      sheet.classList.remove("is-still");
       lastOpener = el;
       firstKey = key;
       if (show(key)) history.pushState({ ...history.state, sheet: true }, "");

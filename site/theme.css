@@ -366,7 +366,12 @@ a:focus-visible,
 
 /* ---------- 細節視窗 ---------- */
 
+/* 位置自己寫：有些瀏覽器一關掉就取消對話框的固定位置，滑出去的動畫會跳開 */
 .sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: fit-content;
   box-sizing: border-box;
   width: min(520px, calc(100vw - 32px));
   max-height: 86vh;
@@ -962,10 +967,6 @@ html {
 html[data-slide="back"] {
   --slide-new: -56px;
   --slide-old: 56px;
-}
-
-::view-transition {
-  pointer-events: none; /* 動畫中就可以按下一個 */
 }
 
 ::view-transition-group(*) {
