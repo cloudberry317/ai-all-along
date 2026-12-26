@@ -64,28 +64,25 @@ export async function render(container, ctx) {
       const termId = term?.id ?? "";
       const isTarget = highlightTargetId !== null && termId === highlightTargetId;
       const idAttr = termId ? ` id="term-${esc(termId)}"` : "";
-      const newMarkHtml =
-        term?.is_new === true
-          ? `<span class="new-mark">${esc(copy.newMark)}</span>`
-          : "";
+      const mark = term?.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "";
+      // 括號裡的中文名稱和「新」不拆開，「新」才不會自己掉到下一行
+      const [, head, tail] = /^(.*?)(（[^（]*|[^\s（]*)$/.exec(term?.name ?? "") ?? ["", "", ""];
+      const nameHtml = `${esc(head)}<span class="keep">${esc(tail)}${mark && !tail.startsWith("（") ? "&ensp;" : ""}${mark}</span>`;
 
       return `
         <details class="block term-block${isTarget ? " is-target" : ""}"${idAttr}${isTarget ? " open" : ""}>
           <summary>
             <span class="term-text">
-              <span class="term-head">
-                <h2 class="term-name">${esc(term?.name ?? "")}</h2>
-                ${newMarkHtml}
-              </span>
-              <span class="term-what">${esc(t(term?.what, lang))}</span>
+              <h2 class="term-name">${nameHtml}</h2>
+              <span class="term-what">${ctx.i18n.phraseHtml(t(term?.what, lang), lang)}</span>
             </span>
             ${ctx.brand.CHEVRON}
           </summary>
           <div class="term-body">
             <h3 class="term-k">${esc(copy.termWho)}</h3>
-            <p>${esc(t(term?.who, lang))}</p>
+            <p>${ctx.i18n.phraseHtml(t(term?.who, lang), lang)}</p>
             <h3 class="term-k">${esc(copy.termExample)}</h3>
-            <p>${esc(t(term?.example, lang))}</p>
+            <p>${ctx.i18n.phraseHtml(t(term?.example, lang), lang)}</p>
           </div>
         </details>
       `;

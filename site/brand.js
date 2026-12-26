@@ -49,9 +49,17 @@ const APP_LOGOS = {
 
 /** 原圖四周留白特別多，或自己帶底色方塊的圖示：調整取景範圍，讓它看起來和其他圖示一樣大。 */
 const LOGO_VIEW = {
-  codex: "2.2 2.2 19.6 19.6",
-  claudeduet: "-1.5 -1.5 27 27",
+  codex: [2.5, 2.5, 19, 19],
+  claudeduet: [-1.5, -1.5, 27, 27],
+  gemini: [1, 1, 22, 22],
+  grokbot: [1, 1, 22, 22],
 };
+
+/** 圖案左邊離圖框有空白的圖示：看得到的左緣在 x 多少。靠左排列時從這裡開始畫，才會和下面的字切齊。 */
+const LOGO_LEFT = { codex: 3, claudeduet: 0, gemini: 1, grokbot: 1.6, metaai: 0.6, perplexity: 1.5 };
+
+/** Claude Duet 的方塊幾乎是白色，在白色區塊上看不見邊：加一圈淡框。 */
+const TILE_EDGE = `<rect x=".4" y=".4" width="23.2" height="23.2" rx="5.2" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".8"/>`;
 
 /** 封面配色：bg 底色、art 圖案、ink 文字。文字和底色的對比都在 4.5 以上。 */
 const PALETTES = {
@@ -181,12 +189,14 @@ export const CHEVRON =
 let logoCount = 0;
 
 /** 圖示旁邊一定有文字名稱，所以圖示本身對螢幕閱讀器隱藏。沒有圖示時用名稱第一個字代替。 */
-export function logoSvg(key, fallbackName = "") {
+export function logoSvg(key, fallbackName = "", { flushLeft = false } = {}) {
   if (!LOGOS[key]) {
     const letter = Array.from(String(fallbackName).trim())[0] || "";
     return `<span class="logo logo-letter" aria-hidden="true"><span>${letter.replace(/[<>&"']/g, "").toUpperCase()}</span></span>`;
   }
-  return `<svg class="logo" viewBox="${LOGO_VIEW[key] ?? "0 0 24 24"}" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}</svg>`;
+  const [x, ...rest] = LOGO_VIEW[key] ?? [0, 0, 24, 24];
+  const view = [flushLeft ? (LOGO_LEFT[key] ?? x) : x, ...rest].join(" ");
+  return `<svg class="logo" viewBox="${view}" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}${key === "claudeduet" ? TILE_EDGE : ""}</svg>`;
 }
 
 export function appLogoKey(appId, companyId) {

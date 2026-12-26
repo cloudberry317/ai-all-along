@@ -44,12 +44,6 @@
   min-width: 0;
 }
 
-.term-head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
 .term-name {
   font-family: var(--font-head);
   font-size: 19px;
@@ -57,6 +51,11 @@
   line-height: 1.35;
   overflow-wrap: anywhere;
   word-break: keep-all; /* 中文名稱整段換行，不拆開 */
+}
+
+/* 全形括號右邊本來就有空白，往左收一點 */
+.term-name .new-mark {
+  margin-left: -5px;
 }
 
 .term-what {
@@ -67,6 +66,9 @@
   margin-top: 4px;
   font-size: 15px;
   line-height: 1.6;
+  text-wrap: balance;
+  word-break: keep-all; /* 只在詞之間換行，見 i18n.js 的 phraseHtml */
+  overflow-wrap: anywhere;
   color: var(--ink-secondary);
 }
 
@@ -81,6 +83,12 @@
   color: var(--ink-secondary);
 }
 
+.term-body p {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 .term-k {
   margin-top: 10px;
   font-size: 14px;
@@ -90,6 +98,13 @@
 
 .term-body .term-k:first-child {
   margin-top: 0;
+}
+
+/* 兩欄時，定義只有一行的也留兩行高，同一排的底部才會齊 */
+@media (min-width: 761px) {
+  .term-what {
+    min-height: 3.2em;
+  }
 }
 
 @media (max-width: 760px) {

@@ -22,6 +22,7 @@
 
 .rank-row .r-num {
   font-size: 18px;
+  text-align: center;
   font-weight: 500;
   color: var(--ink-muted);
 }
@@ -51,6 +52,7 @@
 
 .r-apps {
   display: block;
+  text-wrap: balance;
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-muted);
@@ -158,7 +160,7 @@
   }
 
   .rank-row {
-    grid-template-columns: 22px 28px minmax(0, 1fr) 42px;
+    grid-template-columns: 24px 28px minmax(0, 1fr) 42px;
     gap: 9px;
     min-height: 52px;
     padding: 5px 0;
@@ -195,6 +197,10 @@
     gap: 8px;
   }
 
+  .rank-row .r-num {
+    font-size: 16px;
+  }
+
   .rank-row > .logo {
     font-size: 23px;
   }
@@ -209,5 +215,16 @@
 
   .rank-row .r-score {
     font-size: 14px;
+  }
+}
+
+/* 最窄的手機：思考程度一律放第二行，每一列才一樣高 */
+@media (max-width: 359px) {
+  .rank-row .r-model {
+    font-size: 13px;
+  }
+
+  .rank-row .r-level {
+    display: block;
   }
 }

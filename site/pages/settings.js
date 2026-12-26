@@ -91,6 +91,7 @@ export async function render(container, ctx) {
     .join("");
 
   container.innerHTML = `
+    <div class="settings-page">
     <div class="page-head">
       <h1 class="page-title">${esc(t(SHELL_I18N.nav.settings, lang))}</h1>
     </div>
@@ -130,6 +131,7 @@ export async function render(container, ctx) {
         <h2 class="block-title set-group-title">${esc(copy.aboutTitle)}</h2>
         ${sectionsHtml}
       </section>
+    </div>
     </div>
   `;
 
