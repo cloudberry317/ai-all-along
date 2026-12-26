@@ -121,6 +121,11 @@
   .term-block:not([open]) summary {
     height: 100%;
   }
+
+  /* 同一排的標題從同一個高度開始 */
+  .term-text {
+    align-self: flex-start;
+  }
 }
 
 @media (max-width: 760px) {
