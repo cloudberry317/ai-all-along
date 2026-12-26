@@ -53,6 +53,8 @@
 .r-apps {
   display: block;
   text-wrap: balance;
+  word-break: keep-all; /* 只在詞之間換行，見 i18n.js 的 phraseHtml */
+  overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-muted);

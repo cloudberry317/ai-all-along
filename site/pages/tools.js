@@ -133,7 +133,12 @@ export async function render(container, ctx) {
 
   /** 「手機 App、電腦版」這種清單只在頓號或逗號後面換行，不拆開名稱。 */
   const keepItemsHtml = (value) =>
-    esc(value).replace(/[^、,]+[、,]?/g, (part) => `<span class="keep">${part.trim()}</span>${lang === "zh" ? "<wbr>" : " "}`);
+    esc(value).replace(/[^、,]+[、,]?/g, (part) => {
+      const name = part.trim();
+      // 三個詞以上的英文名稱（Built into other apps）做記號，比較表格窄的時候可以換行
+      const long = lang === "en" && name.split(" ").length > 2 ? " keep-long" : "";
+      return `<span class="keep${long}">${name}</span>${lang === "zh" ? "<wbr>" : " "}`;
+    });
 
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");

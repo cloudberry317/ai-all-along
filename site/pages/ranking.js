@@ -109,7 +109,7 @@ export async function render(container, ctx) {
             <h2 class="r-model"><span class="sr-only">${esc(org.name)} </span>${esc(modelName)}${level ? ` <span class="r-level">${esc(level)}</span>` : ""}</h2>
             ${delta.cls === "same" ? `<span class="sr-only">${esc(copy.unchanged)}</span>` : `<span class="r-delta ${delta.cls}">${delta.html}</span>`}
           </div>
-          ${apps ? `<span class="r-apps">${esc(apps)}</span>` : ""}
+          ${apps ? `<span class="r-apps">${ctx.i18n.phraseHtml(apps, lang)}</span>` : ""}
           <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%"></span></span>
         </div>
         <span class="r-score">${esc(score)}</span>
