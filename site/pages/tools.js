@@ -131,6 +131,10 @@ export async function render(container, ctx) {
       </li>`;
   };
 
+  /** 「手機 App、電腦版」這種清單只在頓號或逗號後面換行，不拆開名稱。 */
+  const keepItemsHtml = (value) =>
+    esc(value).replace(/[^、,]+[、,]?/g, (part) => `<span class="keep">${part.trim()}</span>${lang === "zh" ? "<wbr>" : " "}`);
+
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
@@ -139,7 +143,7 @@ export async function render(container, ctx) {
     const icons = appsOf(c)
       .map(
         (a, i) => `
-              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</li>`
+              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name, { flushLeft: true })}<span>${esc(a.name)}</span>${newMark(a)}</li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
@@ -169,8 +173,6 @@ export async function render(container, ctx) {
       const row = `<time datetime="${esc(u.date)}">${updateDateHtml(u.date)}</time><span>${esc(spaced(t(u.title, lang)))}</span>`;
       return `<li>${url ? `<a class="update-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${row}</a>` : `<div class="update-row">${row}</div>`}</li>`;
     };
-    // 「手機 App、電腦版」只在頓號或逗號後面換行，不拆開名稱
-    const facetHtml = (value) => esc(value).replace(/[^、,]+[、,]?/g, (part) => `<span class="keep">${part.trim()}</span>${lang === "zh" ? "<wbr>" : " "}`);
     const facts = [
       [copy.compareRows.pricing, pricingName(a.pricing, lang)],
       [copy.compareRows.platforms, platformsText(a.platforms, lang)],
@@ -178,7 +180,7 @@ export async function render(container, ctx) {
     return `
       ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, esc(appTypeName(a.type, lang)), lang)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
-      <dl class="sheet-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${facetHtml(value)}</dd></div>`).join("")}</dl>
+      <dl class="sheet-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${keepItemsHtml(value)}</dd></div>`).join("")}</dl>
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
       ${siteLink(a, "pill-link")}`;
   };
@@ -193,7 +195,7 @@ export async function render(container, ctx) {
     const appsHtml = apps
       .map(
         (a) => `
-        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
+        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
       )
       .join("");
     return `
@@ -282,7 +284,7 @@ export async function render(container, ctx) {
               <td>${esc(t(app.compare.best_for, lang))}</td>
               <td>${esc(t(app.compare.highlight, lang))}</td>
               <td>${esc(pricingName(app.pricing, lang))}</td>
-              <td>${esc(platformsText(app.platforms, lang))}</td>
+              <td>${keepItemsHtml(platformsText(app.platforms, lang))}</td>
               <td>${siteLink(app)}</td>
             </tr>`
               )
@@ -311,11 +313,11 @@ export async function render(container, ctx) {
           </summary>
           <dl class="compare-item-body">
             ${[
-              [rows.highlight, t(app.compare.highlight, lang)],
-              [rows.platforms, platformsText(app.platforms, lang)],
-              [rows.company, company.company],
+              [rows.highlight, esc(t(app.compare.highlight, lang))],
+              [rows.platforms, keepItemsHtml(platformsText(app.platforms, lang))],
+              [rows.company, esc(company.company)],
             ]
-              .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+              .map(([k, html]) => `<div><dt>${esc(k)}</dt><dd>${html}</dd></div>`)
               .join("")}
           </dl>
           ${siteLink(app)}

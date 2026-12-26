@@ -117,11 +117,11 @@
   color: var(--ink);
 }
 
-/* 產品圖示：一家公司最多 4 個，排成一排，圖示和名稱在每一格置中；點了和點區塊一樣，打開公司頁 */
+/* 產品圖示：一家公司最多 4 個，排成一排，圖示和名稱都靠左，和公司名、模型同一條線；點了和點區塊一樣，打開公司頁 */
 .app-icons {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 104px));
-  gap: 8px;
+  gap: 12px;
   margin: 10px 0 8px;
   padding: 0;
   list-style: none;
@@ -132,12 +132,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   padding: 4px 0;
   font-size: 13px;
   line-height: 1.35;
-  text-align: center;
   color: var(--ink-secondary);
 }
 
@@ -145,11 +144,11 @@
   font-size: 38px;
 }
 
-/* 貼在圖示右上角，不佔位置，圖示才會留在正中間 */
+/* 圖示右邊、上緣切齊，不佔位置 */
 .app-icon .new-mark {
   position: absolute;
-  top: -10px;
-  left: min(50% + 18px, 100% - 20px); /* 窄手機的最後一格，不會超出區塊 */
+  top: 2px;
+  left: 42px;
 }
 
 /* 公司頁：大色塊、產品、模型 */
