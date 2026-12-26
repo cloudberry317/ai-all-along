@@ -72,7 +72,7 @@ jobs:
           python scripts/run_weekly.py --data-dir content/data
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          # 0 全部成功；1 有步驟失敗（其他步驟已寫入，照樣 commit）；2 全部失敗
+          # 0 全部成功；1 有步驟失敗（其他步驟正常，有變動照樣 commit）；2 全部失敗
       # 步驟名稱不要改：already_done.sh 靠它判斷有沒有更新成功。
       - name: Commit to the content branch
         if: steps.recheck.outputs.action == 'run'

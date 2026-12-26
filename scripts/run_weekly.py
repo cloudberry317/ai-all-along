@@ -9,7 +9,7 @@
 - `tools/latest.json`
 - `terms/latest.json`
 
-每一步都重新算一次，和現在的 latest.json 比（不看 generated_at），有變動才寫檔；沒有變動就不寫，也就不會重新部署。
+每一步都重新算一次，和現在的 latest.json 比（不看產生時間和週次），有變動才寫檔；沒有變動就不寫，也就不會重新部署。
 某一步失敗（資料異常、不符合 schema）時，那一塊一個檔案都不寫，保留上次的內容，其他步驟照常。
 - 都不呼叫 AI：產品和術語的文字讀 `main` 的 data/seed/，由 Claude 寫、擁有者同意後才放進去；
   這裡只套上最新的排行和「新」標記。
@@ -76,8 +76,9 @@ def run_weekly(
     def ranking() -> bool:
         prev = _ranking_a_week_ago(data_dir / "ranking", today)
         full = make_ranking.make_ranking(loader=ranking_loader, prev_ranking=prev, now=now, limit=None)
-        state["ranking"] = full
-        return _save_if_changed(data_dir, "ranking", make_ranking.top_models(full), [f"{today}.json", "latest.json"])
+        saved = _save_if_changed(data_dir, "ranking", make_ranking.top_models(full), [f"{today}.json", "latest.json"])
+        state["ranking"] = full  # 排行頁沒寫成時，公司與產品也不換新的，兩頁才對得上
+        return saved
 
     def tools() -> bool:
         data = make_tools.make_tools(
@@ -102,7 +103,7 @@ def run_weekly(
         if data is None:
             raise ValueError("術語清單是空的")
         _keep_new_marks(data["terms"], (this_week("terms") or {}).get("terms") or [])
-        data["terms"].sort(key=lambda t: not t["is_new"])  # 新的在最前面，其他順序不變
+        data["terms"].sort(key=lambda t: (not t["is_new"], t["name"].lower()))  # 新的在最前面，其餘照字母
         return _save_if_changed(data_dir, "terms", data, ["latest.json"])
 
     steps = [("模型排行", ranking), ("公司與產品", tools), ("名詞解釋", terms)]
@@ -173,7 +174,8 @@ def _read(path: pathlib.Path) -> dict | None:
 def _save_if_changed(data_dir: pathlib.Path, kind: str, data: dict, names: list[str]) -> bool:
     """內容和現在的 latest.json 不同才寫檔；回傳有沒有寫。"""
     before = _read(data_dir / kind / "latest.json")
-    if before and {**before, "generated_at": ""} == {**data, "generated_at": ""}:
+    ignore = {"generated_at": "", "week": ""}
+    if before and {**before, **ignore} == {**data, **ignore}:
         return False
     _save(data_dir, kind, data, names)
     return True

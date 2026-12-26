@@ -1,7 +1,7 @@
 """從 Arena (LMArena) 資料集產生模型排行（ADR 0005）。
 
 用法：
-    python scripts/make_ranking.py [--prev data/ranking/latest.json] [--now 2026-12-13T23:30:00Z] [-o ranking.json]
+    python scripts/make_ranking.py [--prev data/ranking/2026-12-07.json] [--now 2026-12-13T23:30:00Z] [-o ranking.json]
 
 做的事：
 - 從 Hugging Face `lmarena-ai/leaderboard-dataset`（split="latest"）讀取 5 個子集：

@@ -1,6 +1,6 @@
 # 自動產生的內容存在專用的 `content` 分支
 
-`main` 受 ruleset「Protect main」保護：所有改動都要走 PR，沒有人可以繞過。每天、每週由 GitHub Actions 產生的內容如果直接 commit 到 `main` 會被擋下。
+`main` 受 ruleset「Protect main」保護：所有改動都要走 PR，沒有人可以繞過。每天由 GitHub Actions 產生的內容如果直接 commit 到 `main` 會被擋下。
 所以自動產生的內容（`data/` 底下的 JSON）改存在專用分支 `content`，`main` 只放程式、網站和文件。部署時把 `main` 的 `site/` 和 `content` 的 `data/` 合在一起發布到 GitHub Pages。
 
 ## Considered Options

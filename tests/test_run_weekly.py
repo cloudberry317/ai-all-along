@@ -142,8 +142,26 @@ def files(data_dir):
 def test_nothing_is_written_when_nothing_changed(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     before = files(tmp_path)
-    assert run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=1), ranking_loader=LOADER) == run_weekly.EXIT_OK
+    # 第一次跑沒有前一份可比，滿 7 天才有，在那之前都沒有變動
+    for days in (1, 6):
+        assert run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=days), ranking_loader=LOADER) == run_weekly.EXIT_OK
+        assert files(tmp_path) == before
+    run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=7), ranking_loader=LOADER)
+    before = files(tmp_path)
+    run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=14), ranking_loader=LOADER)  # 又一個週一，只有週次不同
     assert files(tmp_path) == before
+
+
+def test_companies_keep_old_models_when_the_ranking_cannot_be_saved(monkeypatch, tmp_path):
+    save = run_weekly._save
+
+    def refuse_ranking(data_dir, kind, data, names):
+        if kind == "ranking":
+            raise ValueError("ranking 不符合 schema")
+        save(data_dir, kind, data, names)
+    monkeypatch.setattr(run_weekly, "_save", refuse_ranking)
+    assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER) == run_weekly.EXIT_PARTIAL
+    assert not any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
 
 
 def test_rerun_in_the_same_week_keeps_new_marks(tmp_path):
