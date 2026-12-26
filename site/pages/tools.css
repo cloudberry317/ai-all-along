@@ -618,12 +618,6 @@ a.update-row:hover span {
     font-size: 11.5px;
   }
 
-  /* 英文的「New」比較寬：縮小、靠近圖示一點，才不會壓到旁邊的圖示 */
-  .app-icon .new-mark:lang(en) {
-    left: 39px;
-    font-size: 11px;
-  }
-
   .app-tiles {
     gap: 8px;
   }
