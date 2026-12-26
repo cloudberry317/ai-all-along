@@ -3,7 +3,7 @@ name: Deploy site
 # 把 main 的 site/ 和「只從 content 分支取」的 data/ 一起發布到 GitHub Pages（ADR 0007）。
 # main 上的 data/sample/、data/seed/ 不發布。content 分支不見了或少了內容時停止，網站保留原本的樣子。
 # Settings → Pages 的來源已設為 GitHub Actions。
-# 每日、每週流程更新 content 後會呼叫這個流程（workflow_call）；GITHUB_TOKEN 推送不會自己觸發它。
+# 每日更新和排行更新寫好 content 後會呼叫這個流程（workflow_call）；GITHUB_TOKEN 推送不會自己觸發它。
 
 on:
   push:
@@ -19,12 +19,12 @@ permissions:
 
 jobs:
   # 打包和發布分成兩個 job（GitHub 官方範本的寫法）：等打包 job 結束，上傳的檔案才確定查得到。
-  # 兩個 job 都要寫明 if：每日、每週流程「只重新部署」時，前面的 update 是跳過的，
+  # 兩個 job 都要寫明 if：每日更新和排行更新「只重新部署」時，前面的 update 是跳過的，
   # 沒寫的話 GitHub 會把「跳過」一路傳下來，連發布也一起跳過。
   build:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    # 所有部署（這個流程、每日、每週）排同一個隊，一次只跑一個。
+    # 所有部署（這個流程、每日更新、排行更新）排同一個隊，一次只跑一個。
     # 放在 job 上（不放整個流程），被其他流程呼叫時也排同一個隊。
     concurrency:
       group: pages
@@ -42,7 +42,7 @@ jobs:
           cp -r site/. _site/
           mkdir -p _site/data
           cp -r _content/data/. _site/data/
-      # 擁有者確認過的產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等每週更新。
+      # 擁有者確認過的產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等排行更新。
       # 失敗時不擋部署：網站照常發布每日內容，產品資料先用 content 分支的（沒有「最近更新」，更正也還沒套上）。
       - uses: actions/setup-python@v5
         continue-on-error: true

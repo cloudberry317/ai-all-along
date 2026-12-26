@@ -185,7 +185,7 @@ export function phraseHtml(text, lang = "zh") {
   );
 }
 
-/** 和上週比的名次變化。回傳 { cls, html }，箭頭另附文字給螢幕閱讀器。 */
+/** 和一週前比的名次變化。回傳 { cls, html }，箭頭另附文字給螢幕閱讀器。 */
 export function rankDelta(model, lang = "zh") {
   const previous = model?.previous_rank;
   if (previous === null || previous === undefined) {

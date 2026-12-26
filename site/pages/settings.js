@@ -12,7 +12,7 @@ const SETTINGS_COPY = {
     pwaAndroidDesc: "點右上角選單，選擇「加到主畫面」或「安裝應用程式」。",
     sourceTitle: "更新頻率與資料來源",
     scheduleBody:
-      "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行每週一更新；產品介紹與名詞解釋有變動時更新。按「更新」可以取得網站上最新發布的內容。",
+      "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行每天檢查，有新資料就更新；產品介紹與名詞解釋有變動時更新。按「更新」可以取得網站上最新發布的內容。",
     logosBody: "各公司圖示與商標為各該公司所有，僅用於標示新聞、模型與產品的來源。",
   },
   en: {
@@ -28,7 +28,7 @@ const SETTINGS_COPY = {
     pwaAndroidDesc: "Open the top-right menu, then choose Add to Home screen or Install app.",
     sourceTitle: "Schedule & Attribution",
     scheduleBody:
-      "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings are updated every Monday; app introductions and definitions are updated when something changes. Select Refresh to get the latest published content.",
+      "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings are checked every day and updated when new data is out; app introductions and definitions are updated when something changes. Select Refresh to get the latest published content.",
     logosBody: "Logos and trademarks belong to their owners and only identify the company behind each story, model or app.",
   },
 };

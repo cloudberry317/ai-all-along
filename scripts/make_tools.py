@@ -1,11 +1,11 @@
-"""產生每週更新的公司與產品（data/tools/latest.json）。
+"""產生公司與產品（data/tools/latest.json）。
 
 用法：
     python scripts/make_tools.py [--tools config/tools.yaml] [--ranking data/ranking/latest.json]
         [--prev data/tools/latest.json] [-o tools.json]
 
 做的事：
-- 讀取公司與產品清單（config/tools.yaml）和這週的模型排行（make_ranking.py 的輸出）。
+- 讀取公司與產品清單（config/tools.yaml）和最新的模型排行（make_ranking.py 的輸出）。
 - **產品文字**（介紹、比較）一律讀 `data/seed/tools/latest.json`：由 Claude 寫、擁有者同意後才進 `main`，
   這裡不呼叫 AI、不改寫。清單上有但還沒有介紹文字的產品先不放。
 - 讀取上一次的公司與產品檔（--prev），用來判斷哪些產品是新的；第一次執行時沒有這個檔，都不算新。

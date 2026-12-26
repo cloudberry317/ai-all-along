@@ -1,7 +1,7 @@
-"""從 Arena (LMArena) 資料集產生每週的模型排行（ADR 0005）。
+"""從 Arena (LMArena) 資料集產生模型排行（ADR 0005）。
 
 用法：
-    python scripts/make_ranking.py [--prev data/ranking/latest.json] [--now 2026-12-13T23:30:00Z] [-o ranking.json]
+    python scripts/make_ranking.py [--prev data/ranking/2026-12-07.json] [--now 2026-12-13T23:30:00Z] [-o ranking.json]
 
 做的事：
 - 從 Hugging Face `lmarena-ai/leaderboard-dataset`（split="latest"）讀取 5 個子集：
@@ -10,13 +10,13 @@
 - 只取 `overall` 總榜類別（沒有 `category` 欄位或只有單一總榜類別時直接取該總榜），檢查必要欄位。
 - **同一個模型只留一筆**：Arena 把同一個模型的不同思考程度分開排（Max、High…），這裡只留思考程度最高的，
   一樣高時留名次最好的；沒標思考程度的當作介於 low 和 medium。先合併再取前 10 名，名次照留下的模型重新排（1、2、3…）。
-- 與上一週排行依同張排行與同一個模型比對名次，填入 `previous_rank`（新上榜為 `null`）；
-  上週的檔案也先照同樣的方法合併，換了思考程度不算新上榜。
+- 與前一份排行（每天的排程給的是一週前那份）依同張排行與同一個模型比對名次，填入 `previous_rank`（新上榜為 `null`）；
+  前一份也先照同樣的方法合併，換了思考程度不算新上榜。
   Arena 有時會改名稱的寫法（例如 `gemini-omni-flash` → `Gemini Omni Flash`），比對時不分大小寫、空格和連字號。
 - 顯示名稱 `name` 由程式整理（`display_name`），不用 AI：Arena 的名稱大多已經好讀，照原樣用；
   少數代號寫法（例如 `kling-4.0-20261103`）才改成「Kling 4.0 (20261103)」。
 - 週次用台灣時間（UTC+8）的 ISO 週（`YYYY-Www`），`generated_at` 用 UTC ISO 8601。
-- 任何子集為空、缺少必要欄位或格式異常時拋出 RankingError，讓呼叫端保留上週資料不覆寫。
+- 任何子集為空、缺少必要欄位或格式異常時拋出 RankingError，讓呼叫端保留上次的資料不覆寫。
 """
 from __future__ import annotations
 
@@ -348,9 +348,9 @@ def make_ranking(
     now: dt.datetime | None = None,
     limit: int | None = MAX_MODELS,
 ) -> dict:
-    """從 Arena 各子集產生符合 schemas/ranking.schema.json 的每週模型排行。
+    """從 Arena 各子集產生符合 schemas/ranking.schema.json 的模型排行。
 
-    RankingError 直接往外丟，讓呼叫端保留上一週的資料，不產生錯誤內容。
+    RankingError 直接往外丟，讓呼叫端保留上一次的資料，不產生錯誤內容。
     limit=None 時每張排行列出全部的模型（公司與產品用），網站的排行檔用 top_models() 再取前 10 名。
     """
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -423,8 +423,8 @@ def load_dir_loader(input_dir: pathlib.Path) -> Callable[[str], list[dict]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Generate weekly AI model rankings from Arena dataset.")
-    p.add_argument("--prev", help="上一週排行 JSON 檔路徑（用來比對 previous_rank）")
+    p = argparse.ArgumentParser(description="Generate AI model rankings from Arena dataset.")
+    p.add_argument("--prev", help="一週前的排行 JSON 檔路徑（用來比對 previous_rank）")
     p.add_argument("--input-dir", help="離線測試用：從本機目錄讀取各子集 <subset>.json")
     p.add_argument("--now", help="現在時間（ISO 8601），測試用；沒寫時區時當成 UTC；預設是目前時間")
     p.add_argument("-o", "--output", help="輸出 JSON 檔；省略時印到 stdout")
@@ -438,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
         if prev_path.exists():
             prev_ranking = json.loads(prev_path.read_text(encoding="utf-8"))
         else:
-            log.warning("找不到上週排行檔 %s，視為首次產生", prev_path)
+            log.warning("找不到一週前的排行檔 %s，視為首次產生", prev_path)
 
     loader = load_dir_loader(pathlib.Path(args.input_dir)) if args.input_dir else None
     data = make_ranking(loader=loader, prev_ranking=prev_ranking, now=now)
