@@ -164,8 +164,8 @@ updates:
       url: "https://grok.com/product/bot/changelog"
     - date: "2026-10-03"
       title:
-        zh: "可以在 grok.com 網頁版使用（SuperGrok Plus 和 SuperGrok Heavy 方案）"
-        en: "Now on the web at grok.com (SuperGrok Plus and SuperGrok Heavy plans)"
+        zh: "grok.com 網頁版擴大開放（限部分付費方案）"
+        en: "Opened to more subscribers on the web at grok.com (some paid plans)"
       url: "https://grok.com/product/grok/changelog"
   deepseek-chat:
     - date: "2026-12-14"
