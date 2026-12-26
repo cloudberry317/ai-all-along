@@ -200,7 +200,7 @@ def test_highlights_are_picked_again_every_day(env):
 
 @pytest.mark.parametrize("reply", [
     gemini.QuotaExhaustedError("quota"), gemini.GeminiError("boom"), {"ids": []}, {"wrong": 1}])
-def test_highlights_failure_keeps_old_highlights_and_publishes_the_brief(env, reply):
+def test_highlights_failure_keeps_old_highlights_and_publishes_the_brief(env, reply, capsys):
     d, state = env
     brief_file(d, "2026-12-11", "openai-old-1", "openai-old-2")
     (d / "highlights").mkdir()
@@ -210,6 +210,7 @@ def test_highlights_failure_keeps_old_highlights_and_publishes_the_brief(env, re
     assert latest(d)["date"] == "2026-12-12"
     assert (d / "highlights" / "latest.json").read_text(encoding="utf-8") == "previous"
     assert [p.name for p in (d / "highlights").iterdir()] == ["latest.json"]
+    assert "::warning::" in capsys.readouterr().out  # GitHub 的執行頁面看得到
 
 
 def test_long_titles_are_shortened_but_never_dropped(env):

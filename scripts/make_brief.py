@@ -173,6 +173,10 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
             log.info("跳過 %s：前幾天報過了（%s），沒有新進展", row["ref"], row["repeat_of"])
             used.update([row["ref"], *related])  # 報導同一件舊聞的其他文章也不要
             continue
+        missing = next((k for k in ("title", "teaser", "summary") if bilingual.clean(row.get(k)) is None), None)
+        if missing:
+            log.info("跳過一則：%s 的 %s 不是完整的中英文", row["ref"], missing)
+            continue
         category = row["category"]
         if per_category.get(category, 0) >= CATEGORY_CAP[category]:
             log.info("跳過 %s：%s 已滿 %d 則", row["ref"], category, CATEGORY_CAP[category])
@@ -201,7 +205,7 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
 
 
 def _check_row(row, by_ref: dict[str, dict], used: set[str]) -> str:
-    """回傳這則的問題；沒問題回傳空字串。"""
+    """回傳這則的問題；沒問題回傳空字串。文字完不完整等確認不是舊聞後才看。"""
     if not isinstance(row, dict):
         return "格式不對"
     ref = row.get("ref")
@@ -213,9 +217,6 @@ def _check_row(row, by_ref: dict[str, dict], used: set[str]) -> str:
         return f"{ref} 的新聞類別不對：{row.get('category')!r}"
     if not re.match(r"^[a-z0-9][a-z0-9-]*$", by_ref[ref].get("source", "")):
         return f"{ref} 的來源 id 不對"
-    for key in ("title", "teaser", "summary"):
-        if bilingual.clean(row.get(key)) is None:
-            return f"{ref} 的 {key} 不是完整的中英文"
     return ""
 
 
