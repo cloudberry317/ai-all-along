@@ -53,6 +53,9 @@ const LOGO_VIEW = {
   claudeduet: "-1.5 -1.5 27 27",
 };
 
+/** Claude Duet 的方塊幾乎是白色，在白色區塊上看不見邊：加一圈淡框。 */
+const TILE_EDGE = `<rect x=".4" y=".4" width="23.2" height="23.2" rx="5.2" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".8"/>`;
+
 /** 封面配色：bg 底色、art 圖案、ink 文字。文字和底色的對比都在 4.5 以上。 */
 const PALETTES = {
   openai: { bg: "#A8E6C9", art: "#0B5A44", ink: "#06281D" },
@@ -186,7 +189,7 @@ export function logoSvg(key, fallbackName = "") {
     const letter = Array.from(String(fallbackName).trim())[0] || "";
     return `<span class="logo logo-letter" aria-hidden="true"><span>${letter.replace(/[<>&"']/g, "").toUpperCase()}</span></span>`;
   }
-  return `<svg class="logo" viewBox="${LOGO_VIEW[key] ?? "0 0 24 24"}" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}</svg>`;
+  return `<svg class="logo" viewBox="${LOGO_VIEW[key] ?? "0 0 24 24"}" aria-hidden="true">${LOGOS[key].replaceAll(`lg-${key}-`, `lg-${key}-${logoCount++}-`)}${key === "claudeduet" ? TILE_EDGE : ""}</svg>`;
 }
 
 export function appLogoKey(appId, companyId) {

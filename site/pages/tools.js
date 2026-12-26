@@ -169,6 +169,8 @@ export async function render(container, ctx) {
       const row = `<time datetime="${esc(u.date)}">${updateDateHtml(u.date)}</time><span>${esc(spaced(t(u.title, lang)))}</span>`;
       return `<li>${url ? `<a class="update-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${row}</a>` : `<div class="update-row">${row}</div>`}</li>`;
     };
+    // 「手機 App、電腦版」只在頓號或逗號後面換行，不拆開名稱
+    const facetHtml = (value) => esc(value).replace(/[^、,]+[、,]?/g, (part) => `<span class="keep">${part.trim()}</span>${lang === "zh" ? "<wbr>" : " "}`);
     const facts = [
       [copy.compareRows.pricing, pricingName(a.pricing, lang)],
       [copy.compareRows.platforms, platformsText(a.platforms, lang)],
@@ -176,7 +178,7 @@ export async function render(container, ctx) {
     return `
       ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, esc(appTypeName(a.type, lang)), lang)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
-      <dl class="sheet-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+      <dl class="sheet-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${facetHtml(value)}</dd></div>`).join("")}</dl>
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
       ${siteLink(a, "pill-link")}`;
   };
@@ -191,7 +193,7 @@ export async function render(container, ctx) {
     const appsHtml = apps
       .map(
         (a) => `
-        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
+        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
       )
       .join("");
     return `
@@ -304,7 +306,7 @@ export async function render(container, ctx) {
               <span class="compare-item-name">${esc(app.name)}</span>
               <span class="compare-item-sub">${esc(pricingName(app.pricing, lang))}</span>
             </span>
-            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${esc(t(app.compare.best_for, lang))}</span>
+            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${phraseHtml(t(app.compare.best_for, lang), lang)}</span>
             ${CHEVRON}
           </summary>
           <dl class="compare-item-body">
