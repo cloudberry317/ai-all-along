@@ -39,6 +39,7 @@ const APP_LOGOS = {
   "meta-ai": "metaai",
   muse: "muse",
   "grok-app": "xai",
+  "grok-bot": "grokbot",
   "deepseek-chat": "deepseek",
   copilot: "copilot",
   "github-copilot": "githubcopilot",
