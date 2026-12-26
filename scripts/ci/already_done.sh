@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 每日、每週流程共用：判斷這一次排程要做什麼。
+# 每日更新和排行更新共用：判斷這一次排程要做什麼。
 #
 #   bash scripts/ci/already_done.sh <workflow 檔名> <day|week> <最早幾點>
 #

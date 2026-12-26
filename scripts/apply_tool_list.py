@@ -3,12 +3,12 @@
 用法：
     python scripts/apply_tool_list.py <要發布的 data 資料夾>/tools/latest.json
 
-公司與產品每週才產生一次；擁有者同意的更正和「最近更新」不必等到下週，merge 到 main 後重新部署就上線，
+公司與產品每天才產生一次；擁有者同意的更正和「最近更新」不必等到隔天，merge 到 main 後重新部署就上線，
 也不用再呼叫 Gemini。套用的內容：
 - config/tools.yaml：品牌、公司名，以及產品的名稱、類型、價格、支援平台、官網連結。
 - config/app-updates.yaml：每個產品的「最近更新」，新的在前面。
 - config/model-positioning.yaml：每個模型的「定位」；還沒寫定位的模型沒有這個欄位。
-- 清單上已經拿掉的公司、產品不再顯示，拿掉 compare 的產品不再放進比較。新加入的要等每週更新寫好介紹才會出現。
+- 清單上已經拿掉的公司、產品不再顯示，拿掉 compare 的產品不再放進比較。新加入的要等下一次排行更新才會出現。
 
 結果不符合 schema 時不改檔案，並以結束碼 1 結束。
 """

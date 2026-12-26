@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 每日、每週更新和部署共用：讀取和推送 content 分支（正式內容只在這個分支，見 ADR 0007）。
+# 每日更新、排行更新和部署共用：讀取和推送 content 分支（正式內容只在這個分支，見 ADR 0007）。
 #
 #   bash scripts/ci/content_branch.sh checkout          # 在 ./content 放好 content 分支，給更新流程寫入
 #   bash scripts/ci/content_branch.sh commit "<訊息>"   # 有變動才 commit 並推送；輸出 changed=true/false 給 GITHUB_OUTPUT

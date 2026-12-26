@@ -1,4 +1,4 @@
-"""產生每週更新的名詞解釋（data/terms/latest.json）。
+"""產生名詞解釋（data/terms/latest.json）。
 
 用法：
     python scripts/make_terms.py [--terms config/terms.yaml] [--prev data/terms/latest.json] [-o terms.json]

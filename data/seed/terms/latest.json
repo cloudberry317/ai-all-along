@@ -47,8 +47,8 @@
         "en": "People who want to know which AI is best right now."
       },
       "example": {
-        "zh": "本站的「模型排行」採用 Arena 的資料，多數來自真人投票，每週更新。",
-        "en": "This site's Rankings page uses Arena data, mostly from human votes, updated weekly."
+        "zh": "本站的「模型排行」採用 Arena 的資料，多數來自真人投票，每天檢查更新。",
+        "en": "This site's Rankings page uses Arena data, mostly from human votes, checked for updates daily."
       },
       "is_new": false
     },

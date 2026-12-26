@@ -39,7 +39,7 @@ def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
     company = out["companies"][0]
     assert company["company"] == "New Co"
     assert company["models"] == [{"id": "m"}]
-    one, two = company["apps"]  # three 還沒有介紹，等每週更新
+    one, two = company["apps"]  # three 還沒有介紹，等排行更新
     assert (one["name"], one["pricing"], one["platforms"]) == ("New", "free", ["web", "mobile"])
     assert one["blurb"] == {"zh": "介紹", "en": "Intro"} and one["compare"] == compare
     assert [u["date"] for u in one["updates"]] == ["2026-12-20", "2026-12-01"]

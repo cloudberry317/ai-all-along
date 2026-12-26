@@ -47,8 +47,8 @@
         "en": "People who want to know which AI is best right now."
       },
       "example": {
-        "zh": "本站的「模型排行」就是用 Arena 的投票結果，每週更新。",
-        "en": "This site's Rankings page uses Arena's votes, updated weekly."
+        "zh": "本站的「模型排行」就是用 Arena 的投票結果，每天檢查更新。",
+        "en": "This site's Rankings page uses Arena's votes, checked for updates daily."
       },
       "is_new": false
     },

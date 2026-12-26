@@ -35,7 +35,7 @@ jobs:
     needs: check
     if: needs.check.outputs.action == 'run'
     runs-on: ubuntu-latest
-    # 每日、每週都會寫 content 分支，排同一個隊，不會同時推送而衝突。
+    # 每日更新和排行更新都會寫 content 分支，排同一個隊，不會同時推送而衝突。
     concurrency:
       group: content
       cancel-in-progress: false

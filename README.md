@@ -4,4 +4,4 @@
 
 網站：https://cloudberry317.github.io/ai-all-along/
 
-新聞每天更新，模型排行每週更新，由 GitHub Actions 自動執行，全部使用免費服務。要做什麼見 [docs/spec.md](docs/spec.md)，開發規則見 [AGENTS.md](AGENTS.md)。
+新聞每天更新，模型排行每天檢查，由 GitHub Actions 自動執行，全部使用免費服務。要做什麼見 [docs/spec.md](docs/spec.md)，開發規則見 [AGENTS.md](AGENTS.md)。
