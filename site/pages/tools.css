@@ -365,10 +365,19 @@ a.update-row:hover span {
 .type-tabs {
   display: flex;
   gap: 4px;
-  margin-bottom: 14px;
+  overflow-x: auto; /* 類型多到放不下時左右捲；四周留一點內距，選取框才不會被切掉 */
+  scrollbar-width: none;
+  scroll-padding-inline: 4px;
+  padding: 4px;
+  margin: -4px -4px 10px;
+}
+
+.type-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .type-tab {
+  flex-shrink: 0;
   min-height: 40px;
   padding: 7px 14px;
   border: none;
@@ -382,6 +391,11 @@ a.update-row:hover span {
 
 .type-tab:hover {
   color: var(--ink);
+}
+
+.type-tab:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
 }
 
 .type-tab.active {
@@ -447,7 +461,7 @@ a.update-row:hover span {
 }
 
 .compare-item-name,
-.compare-item-price {
+.compare-item-sub {
   display: block;
   line-height: 1.35;
 }
@@ -458,7 +472,7 @@ a.update-row:hover span {
   overflow-wrap: break-word;
 }
 
-.compare-item-price {
+.compare-item-sub {
   font-size: 13px;
   font-weight: 400;
   color: var(--ink-muted);
@@ -473,11 +487,11 @@ a.update-row:hover span {
     display: none;
   }
 
-  /* 類型排在同一行，窄螢幕也不會藏在畫面外 */
+  /* 類型排在同一行，4 種以內窄螢幕也放得下 */
   .type-tabs {
     justify-content: space-between;
     gap: 2px;
-    margin: 0 -6px 12px;
+    margin: -4px -10px 8px;
   }
 
   .type-tab {
@@ -586,6 +600,12 @@ a.update-row:hover span {
 
   .app-icon {
     font-size: 12.5px;
+  }
+
+  /* 名稱短的格子很窄，往右上移一點才不會壓在圖示上 */
+  .app-icon .new-mark {
+    top: -12px;
+    left: min(50% + 18px, 100% - 14px);
   }
 
   .app-tiles {

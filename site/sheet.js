@@ -1,13 +1,13 @@
 /**
- * 從下方滑出的細節視窗（電腦版在中間）。新聞、產品和公司都用這一個，行為才會一樣：
+ * 從下方滑出的細節視窗（電腦版在中間）。新聞和產品都用這一個，行為才會一樣：
  * 按關閉鍵、往下滑、點視窗外面、按手機的返回鍵都能關掉。
  */
 const CLOSE = { zh: "關閉", en: "Close" };
 
-/** 視窗最上面一排：圖示、標題、小字和關閉鍵；圖示和小字可以是空字串。titleHtml、subHtml 要先處理過特殊字元。 */
+/** 視窗最上面一排：圖示、標題、小字和關閉鍵；小字可以是空字串。titleHtml、subHtml 要先處理過特殊字元。 */
 export function sheetHeadHtml(logoHtml, titleHtml, subHtml, lang) {
   return `
-      <div class="sheet-head${logoHtml ? "" : " no-logo"}">
+      <div class="sheet-head">
         ${logoHtml}
         <div>
           <h2 class="sheet-title" id="sheet-title">${titleHtml}</h2>
@@ -85,7 +85,13 @@ function closeOnSwipeDown(sheet) {
 }
 
 // 打開視窗時多記一筆瀏覽紀錄，手機的返回鍵就會先關掉視窗，不會離開這一頁
-window.addEventListener("popstate", () => document.querySelector(".sheet[open]")?.close());
+window.addEventListener("popstate", () => {
+  const sheet = document.querySelector(".sheet");
+  if (sheet?.open) sheet.close();
+  // 關掉後按瀏覽器的「下一頁」：那一筆只是打開過視窗，沒有內容可看，退回來才不會多停一次。
+  // 網址不同代表換了頁，由重畫時的 mountSheet 處理
+  else if (history.state?.sheet && sheet?.dataset.hash === window.location.hash) history.back();
+});
 
 /** 目前打開的內容和捲到的位置：資料更新而重畫時，要把同一個再打開。 */
 let openKey = "";
@@ -102,6 +108,7 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
   const sheet = document.createElement("dialog");
   sheet.className = "sheet";
   sheet.setAttribute("aria-labelledby", "sheet-title");
+  sheet.dataset.hash = window.location.hash;
   container.append(sheet);
   let lastOpener = null; // 按下去打開視窗的地方，和當時打開的 key
   let firstKey = "";
@@ -164,7 +171,9 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
     open(key, el) {
       lastOpener = el;
       firstKey = key;
-      if (show(key)) history.pushState({ ...history.state, sheet: true }, "");
+      if (!show(key)) return;
+      history.pushState({ ...history.state, sheet: true }, "");
+      sheet.dataset.hash = window.location.hash;
     },
     /** 視窗已經開著，換成另一則。 */
     replace: (key) => show(key),

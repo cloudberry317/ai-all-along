@@ -122,9 +122,9 @@ def review_items(
                 raise
             log.warning("潤飾失敗，用原本通過的版本：%s", e)
             candidates, second = [], {}
-        # 潤飾後反而更長的不採用
+        # 潤飾後合格或至少變短才採用
         candidates = [c for c in candidates
-                      if c["id"] in problems or _text_size(c) < _text_size(by_id[c["id"]])]
+                      if c["id"] in problems or not polish(c) or _text_size(c) < _text_size(by_id[c["id"]])]
         rewritten_ids = {c["id"] for c in candidates}
         for item_id in problems:
             if item_id not in rewritten_ids:

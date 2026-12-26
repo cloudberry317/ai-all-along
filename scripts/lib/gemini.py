@@ -133,11 +133,12 @@ def generate_json(
         except QuotaExhaustedError as e:
             _exhausted.add(name)
             quota_hit = True
-            errors.append(f"{name}：{e}")
+            reason = str(e)
         except _ModelUnavailable as e:
-            errors.append(f"{name}：{e}")
+            reason = str(e)
+        errors.append(f"{name}：{reason}")
         if i + 1 < len(available):
-            log.warning("Gemini 模型 %s 不能用（%s），改用備援模型 %s", name, errors[-1], available[i + 1])
+            log.warning("Gemini 模型 %s 不能用（%s），改用備援模型 %s", name, reason, available[i + 1])
     summary = "；".join(errors)
     if quota_hit and all(m in _exhausted for m in models):
         raise QuotaExhaustedError(f"Gemini 每日免費額度已用完：{summary}")

@@ -248,3 +248,19 @@ def test_polish_ignores_a_longer_version(fake):
     fake([verdicts(a=True), {"items": [item("a", zh="比原本還要更長很多很多的標題")]}, verdicts(a=True)])
     res = review.review_items([item("a", zh="很長很長的標題")], kind="每日精選", check_links=False, polish=too_long)
     assert res.items[0]["title"]["zh"] == "很長很長的標題" and res.rewritten == []
+
+
+def test_polish_accepts_a_version_that_meets_the_limits_even_if_longer_overall(fake):
+    better = item("a", zh="短標題")
+    better["teaser"] = {"zh": "把標題拿掉的細節寫在這裡，所以比原本長", "en": "Teaser"}
+    fake([verdicts(a=True), {"items": [better]}, verdicts(a=True)])
+    res = review.review_items([item("a", zh="很長很長的標題")], kind="每日精選", check_links=False, polish=too_long)
+    assert res.items[0]["title"]["zh"] == "短標題" and res.rewritten == ["a"]
+
+
+def test_quota_exhausted_while_rewriting_a_mixed_batch_propagates(fake):
+    # a 沒通過、b 只是太長：重寫時額度用完，a 還沒有結果，要往外丟
+    fake([verdicts(a=False, b=True), gemini.QuotaExhaustedError("quota")])
+    with pytest.raises(gemini.QuotaExhaustedError):
+        review.review_items([item("a"), item("b", zh="很長很長的標題")], kind="每日精選",
+                            check_links=False, polish=too_long)

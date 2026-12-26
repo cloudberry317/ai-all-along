@@ -216,7 +216,7 @@ export function splitModelName(name) {
 export function thinkingLevel(name, boardId) {
   if (!["agents", "chat", "coding"].includes(boardId)) return "";
   const { setting } = splitModelName(name);
-  return /^(x?high|max|medium|low|minimal|thinking([ -]\w+)?)$/i.test(setting) ? setting : "";
+  return /^((?:x|extra)?[ -]?high|max|medium|low|minimal|thinking([ -]\w+)?)$/i.test(setting) ? setting : "";
 }
 
 /** UTC 時間 → 台灣時間的「今天 10:46」「昨天 10:46」「12 月 23 日 10:46」；格式不對回傳空字串。 */

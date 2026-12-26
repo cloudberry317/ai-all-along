@@ -93,12 +93,18 @@ def _refresh_highlights(data_dir: pathlib.Path, now: dt.datetime) -> None:
         items = make_highlights.load_recent_items(data_dir / "brief", now)
         data = make_highlights.make_highlights(items, now=now)
         if data is None:
-            log.warning("沒有可用的本週焦點，保留上一次的")
+            _warn_highlights("沒有可用的本週焦點，保留上一次的")
             return
         _save(data_dir, "highlights", data["week"], data)
         log.info("本週焦點 %s 已寫入（%d 則）", data["week"], len(data["items"]))
     except Exception as e:
-        log.warning("本週焦點失敗，保留上一次的：%s: %s", type(e).__name__, e)
+        _warn_highlights(f"本週焦點失敗，保留上一次的：{type(e).__name__}: {e}")
+
+
+def _warn_highlights(message: str) -> None:
+    """結束碼仍是 0，所以另外在 GitHub 的執行頁面標出警告，連續失敗才容易發現。"""
+    log.warning(message)
+    print("::warning::" + " ".join(message.split()), flush=True)
 
 
 def _save(data_dir: pathlib.Path, kind: str, name: str, data: dict) -> None:

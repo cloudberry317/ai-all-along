@@ -64,6 +64,7 @@ def test_output_passes_schema_and_board_order_and_top10():
         "name": "Arena (lmarena.ai)",
         "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
         "license": "CC BY 4.0",
+        "note": make_ranking.SOURCE["note"],  # CC BY 要求標明改過：名次重新排過
     }
 
     # 5 張排行固定順序與 coding 的顯示名稱「網頁製作 / Web Apps」
@@ -146,6 +147,14 @@ def test_previous_rank_ignores_name_style_changes():
     ("GPT-6.3 Astra (Max)", "gpt-6-3-astra", 7),
     ("Gemini 4 Neon (xHigh)", "gemini-4-neon", 6),
     ("Gemini 4 Neon (X-High)", "gemini-4-neon", 6),
+    ("Gemini 4 Neon (Extra High)", "gemini-4-neon", 6),
+    ("gpt-6-x-high", "gpt-6", 6),
+    ("GPT-6 (Thinking) (Low)", "gpt-6", 2),  # 方式和等級分成兩個括號
+    ("GPT-6 (Extra High) (Reasoning)", "gpt-6", 6),
+    ("Claude Opus 5.5 (Thinking) (20261101)", "claude-opus-5-5", make_ranking.THINKING),
+    ("Command R+", "command-r-plus", make_ranking.UNLABELLED),
+    ("command-r-plus", "command-r-plus", make_ranking.UNLABELLED),
+    ("Command R", "command-r", make_ranking.UNLABELLED),
     ("GPT-6 (high effort)", "gpt-6", 5),
     ("Claude Opus 5.5 (thinking, high)", "claude-opus-5-5", 5),
     ("GPT-6 (Thinking, Low)", "gpt-6", 2),  # 有寫等級就看等級
@@ -306,6 +315,14 @@ def test_agent_board_missing_score_raises():
         make_ranking.make_ranking(subsets, now=NOW)
 
 
+def test_invalid_score_error_names_the_real_field():
+    subsets = load_fixtures()
+    for row in subsets["agent"]:
+        row["score"] = float("nan")
+    with pytest.raises(make_ranking.RankingError, match="agent 的 score 不是有效數字"):
+        make_ranking.make_ranking(subsets, now=NOW)
+
+
 @pytest.mark.parametrize("raw, name", [
     *DISPLAY_NAMES.items(),
     # Arena 已經寫得好讀的照原樣
@@ -322,6 +339,9 @@ def test_agent_board_missing_score_raises():
     ("mistral-medium", "Mistral Medium"),
     ("glm-6-thinking-low", "GLM-6 (thinking low)"),
     ("qwen-4-235b", "Qwen 4 235B"),
+    ("gpt-6-x-high", "GPT-6 (xhigh)"),
+    ("o3-mini", "o3 Mini"),
+    ("chatgpt-4o-latest", "ChatGPT-4o Latest"),
 ])
 def test_display_name(raw, name):
     assert make_ranking.display_name(raw) == name

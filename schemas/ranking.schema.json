@@ -37,6 +37,22 @@
         },
         "license": {
           "type": "string"
+        },
+        "note": {
+          "type": "object",
+          "required": [
+            "zh",
+            "en"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "zh": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
         }
       }
     },

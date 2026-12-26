@@ -42,6 +42,7 @@ def test_base_name_and_slug():
     assert make_tools.base_name("GPT-6（high）") == "GPT-6"
     assert make_tools.slug("Claude Opus 5.5") == "claude-opus-5-5"
     assert make_tools.slug("FLUX.3 Pro") == "flux-3-pro"
+    assert make_tools.slug("Command R+") != make_tools.slug("Command R")
 
 
 def test_thinking_modes_merge_and_take_best_rank_per_board():

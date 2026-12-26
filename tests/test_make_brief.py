@@ -175,6 +175,14 @@ def test_other_reports_of_old_news_are_skipped_too(fake):
     assert [i["url"] for i in res.data["items"]] == ["https://example.com/3"]
 
 
+def test_old_news_with_missing_text_still_blocks_its_other_reports(fake):
+    old = row("a1", related=["a2"], repeat_of="r1", whats_new="")
+    old["teaser"] = {"zh": "", "en": ""}
+    fake({"items": [old, row("a2"), row("a3")]})
+    res = make_brief.make_brief([art(1), art(2), art(3)], now=NOW, source_info=INFO, recent=RECENT)
+    assert [i["url"] for i in res.data["items"]] == ["https://example.com/3"]
+
+
 def test_cli_reads_recent_from_data_dir(fake, tmp_path):
     calls = fake({"items": [row("a1")]})
     (tmp_path / "brief").mkdir()

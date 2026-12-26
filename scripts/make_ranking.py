@@ -43,6 +43,10 @@ SOURCE = {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "license": "CC BY 4.0",
+    "note": {
+        "zh": "同一個模型只留一筆，名次由 AI All Along 重新排列",
+        "en": "One entry per model; ranks renumbered by AI All Along",
+    },
 }
 
 # 5 張排行的固定顯示順序與對應 Arena 子集（GLOSSARY.md、ADR 0005）
@@ -129,9 +133,9 @@ def _parse_rank(value: Any, subset: str) -> int:
     return rank
 
 
-def _parse_rating(value: Any, subset: str) -> int | float:
+def _parse_rating(value: Any, subset: str, field: str) -> int | float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
-        raise RankingError(f"子集 {subset} 的 rating 不是有效數字：{value!r}")
+        raise RankingError(f"子集 {subset} 的 {field} 不是有效數字：{value!r}")
     return value
 
 
@@ -183,7 +187,7 @@ def _parse_row(row: Mapping[str, Any], subset: str) -> dict[str, Any]:
         "rank": _parse_rank(row["rank"], subset),
         "raw_name": raw_name.strip(),
         "organization": org.strip(),
-        "rating": _round_score(_parse_rating(row[score_field], subset), digits),
+        "rating": _round_score(_parse_rating(row[score_field], subset, score_field), digits),
         "published": _parse_publish_date(row["leaderboard_publish_date"], subset),
     }
 
@@ -210,6 +214,7 @@ _LEVELS = {"minimal": 1.0, "low": 2.0, "medium": 3.0, "high": 5.0, "xhigh": 6.0,
 OFF, UNLABELLED, THINKING = 0.0, 2.5, 4.0
 _OFF_RE = re.compile(r"(?:^|-)(?:(?:non|no)-(?:thinking|reasoning)|(?:thinking|reasoning)-off|none)(?:-|$)")
 _EFFORT_WORDS = {*_LEVELS, "thinking", "reasoning", "effort", "mode", "non", "no", "none", "off"}
+_XHIGH_RE = re.compile(r"\b(?:x|extra)-high\b")
 _BUDGET_RE = re.compile(r"\d+k")  # thinking-32k 這種思考額度
 _PAREN_RE = re.compile(r"[(（]([^()（）]*)[)）]")
 _RESOLUTION_OR_DATE_RE = re.compile(r"\d{3,4}p|[248]k|\d{8}|\d{4}-\d{2}-\d{2}")
@@ -223,8 +228,9 @@ _SUFFIX_RE = re.compile(
 
 
 def _norm(text: str) -> str:
-    """大小寫、空格、底線、點、連字號的差別不算不同（5.5 和 5-5 一樣）。"""
-    return re.sub(r"[^\w]+|_+", "-", text.casefold()).strip("-").replace("x-high", "xhigh")
+    """大小寫、空格、底線、點、連字號的差別不算不同（5.5 和 5-5 一樣）；「+」是名稱的一部分，寫成 plus。"""
+    key = re.sub(r"[^\w]+|_+", "-", text.casefold().replace("+", "-plus")).strip("-")
+    return _XHIGH_RE.sub("xhigh", key)
 
 
 def _effort(label: str) -> float | None:
@@ -245,21 +251,20 @@ def split_effort(raw_name: str) -> tuple[str, float]:
 
     括號裡是思考程度、解析度或日期的，算同一個模型；其他括號內容（例如 Preview）留在名稱裡，算不同模型。
     """
-    found: list[float] = []
+    labels: list[str] = []  # 方式和等級可能分成兩個括號，例如 (Thinking) (Low)，合起來才看得準
 
     def bracket(match: re.Match) -> str:
         label = _norm(match[1])
-        effort = _effort(label)
-        if effort is not None:
-            found.append(effort)
+        if _effort(label) is not None:
+            labels.append(label)
         elif not _RESOLUTION_OR_DATE_RE.fullmatch(label):
             return f" {match[1]} "
         return " "
 
     key, suffix = _split_suffix(_norm(_PAREN_RE.sub(bracket, raw_name)))
     if suffix:
-        found.append(_effort(suffix))
-    return key, max(found, default=UNLABELLED)
+        labels.append(suffix)
+    return key, _effort("-".join(labels)) if labels else UNLABELLED
 
 
 def _split_suffix(key: str) -> tuple[str, str]:
@@ -272,7 +277,7 @@ def _split_suffix(key: str) -> tuple[str, str]:
 
 # 代號裡大小寫特別的字；其他的字只把第一個字母改成大寫
 _CASING = {w.lower(): w for w in ("GPT", "GLM", "MAI", "AI", "FLUX", "ERNIE", "OSS", "VL", "HD",
-                                  "DeepSeek", "MiniMax", "xAI")}
+                                  "DeepSeek", "MiniMax", "xAI", "ChatGPT")}
 
 
 def display_name(raw_name: str) -> str:
@@ -286,13 +291,13 @@ def display_name(raw_name: str) -> str:
         return ""
 
     key = re.sub(r"-(\d{8}|\d{4}-\d{2}-\d{2}|\d{3,4}p)(?=-|$)", label, raw_name)
-    key, effort = _split_suffix(key)
+    key, effort = _split_suffix(_XHIGH_RE.sub("xhigh", key))
     if effort:
         labels.insert(0, effort.replace("-", " "))
     key = re.sub(r"(?<=-)(\d{1,2})-(\d{1,2})(?=-|$)", r"\1.\2", key)  # 5-5 → 5.5
-    words = [_CASING.get(w) or (w.upper() if re.fullmatch(r"\d+b", w) else w[:1].upper() + w[1:])
+    words = [_CASING.get(w) or (w.upper() if re.fullmatch(r"\d+b", w) else w if re.fullmatch(r"o\d", w) else w[:1].upper() + w[1:])
              for w in key.split("-")]
-    name = re.sub(r"\b(GPT|GLM) (?=\d)", r"\1-", " ".join(words))
+    name = re.sub(r"\b(GPT|GLM|ChatGPT) (?=\d)", r"\1-", " ".join(words))
     return name + "".join(f" ({text})" for text in labels)
 
 

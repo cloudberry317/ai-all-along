@@ -229,11 +229,13 @@ def model_of(call):
     return call["url"].rsplit("/models/", 1)[1].split(":")[0]
 
 
-def test_daily_quota_switches_to_fallback(with_fallback):
+def test_daily_quota_switches_to_fallback(with_fallback, caplog):
     use, clock = with_fallback
     session = use([quota_error(DAILY), ok({"a": 1})])
     assert gemini.generate_json("x") == {"a": 1}
     assert [model_of(c) for c in session.calls] == [gemini.DEFAULT_MODEL, gemini.DEFAULT_FALLBACK_MODEL]
+    warning = next(r.getMessage() for r in caplog.records if "改用備援模型" in r.getMessage())
+    assert warning.count(gemini.DEFAULT_MODEL) == 1
 
 
 def test_exhausted_model_is_skipped_on_later_calls(with_fallback):

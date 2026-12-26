@@ -139,7 +139,7 @@ export async function render(container, ctx) {
     const icons = appsOf(c)
       .map(
         (a, i) => `
-              <li class="app-icon"${i ? "" : ` data-morph="company:${esc(c.id)}"`}>${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</li>`
+              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
@@ -153,12 +153,20 @@ export async function render(container, ctx) {
 
   const renderCompaniesHtml = () => `<div class="company-blocks">${companies.map(companyBlockHtml).join("")}</div>`;
 
+  /** 最近更新的日期；不是今年的帶年份，中文在年份後面換行才放得下。 */
+  const updateDateHtml = (date) => {
+    const year = String(date ?? "").slice(0, 4);
+    const day = esc(formatShortDate(date, lang));
+    if (year === String(new Date().getFullYear())) return day;
+    return lang === "zh" ? `${esc(year)}/<wbr>${day}` : `${day}, ${esc(year)}`;
+  };
+
   /** 產品的細節視窗：介紹、價格、支援平台、最近更新、官方網站。 */
   const appSheetHtml = (c, a) => {
     const updates = Array.isArray(a.updates) ? a.updates.filter((u) => t(u?.title, lang)) : [];
     const updateHtml = (u) => {
       const url = sanitizeHttpUrl(u.url);
-      const row = `<time datetime="${esc(u.date)}">${esc(formatShortDate(u.date, lang))}</time><span>${esc(spaced(t(u.title, lang)))}</span>`;
+      const row = `<time datetime="${esc(u.date)}">${updateDateHtml(u.date)}</time><span>${esc(spaced(t(u.title, lang)))}</span>`;
       return `<li>${url ? `<a class="update-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${row}</a>` : `<div class="update-row">${row}</div>`}</li>`;
     };
     const facts = [
@@ -206,7 +214,7 @@ export async function render(container, ctx) {
   const renderCompanyPage = (c) => {
     container.innerHTML = companyPageHtml(c);
     document.title = `${c.company} — ${SHELL_I18N.siteName}`;
-    // 從產品圖示進來的網址換成公司頁的：關掉視窗後重新載入，才不會又打開
+    // 從產品網址（#/tools/apps/<id>）進來的，換成公司頁的網址：關掉視窗後重新載入，才不會又打開
     history.replaceState(
       { ...history.state, ...(openedFromList ? { fromList: true } : {}) },
       "",
@@ -268,7 +276,7 @@ export async function render(container, ctx) {
               .map(
                 ({ company, app }) => `
             <tr>
-              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-price">${esc(company.company)}</span></span></span></th>
+              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-sub">${esc(company.company)}</span></span></span></th>
               <td>${esc(t(app.compare.best_for, lang))}</td>
               <td>${esc(t(app.compare.highlight, lang))}</td>
               <td>${esc(pricingName(app.pricing, lang))}</td>
@@ -290,11 +298,11 @@ export async function render(container, ctx) {
           .map(
             ({ company, app }) => `
         <details class="compare-item" id="compare-${esc(app.id)}">
-          <summary>
+          <summary data-compare="${esc(app.id)}">
             ${logoSvg(appLogoKey(app.id, company.id), app.name)}
             <span class="compare-item-app">
               <span class="compare-item-name">${esc(app.name)}</span>
-              <span class="compare-item-price">${esc(pricingName(app.pricing, lang))}</span>
+              <span class="compare-item-sub">${esc(pricingName(app.pricing, lang))}</span>
             </span>
             <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${esc(t(app.compare.best_for, lang))}</span>
             ${CHEVRON}
@@ -319,7 +327,7 @@ export async function render(container, ctx) {
     if (compareGroups.length === 0) return `<p class="coming-soon">${esc(t(SHELL_I18N.comingSoon, lang))}</p>`;
     const start = compareStart();
     return `
-      <div class="type-tabs" role="tablist" aria-label="${esc(copy.typeTabsAria)}">
+      <div class="type-tabs" role="tablist" data-keep-scroll="types" aria-label="${esc(copy.typeTabsAria)}">
         ${compareGroups.map(({ type }, i) => `<button type="button" role="tab" id="type-tab-${type.id}" aria-selected="${i === start}" aria-controls="type-panel-${type.id}" class="type-tab${i === start ? " active" : ""}">${esc(type[lang])}</button>`).join("")}
       </div>
       <div class="pager">
@@ -366,6 +374,8 @@ export async function render(container, ctx) {
     const next = event.target.closest(".board-tab")?.dataset.view;
     if (!next || next === view) return;
     view = next;
+    // 網址還指定著原本的分頁時拿掉，從公司頁返回才會回到現在這個分頁
+    if (seg) history.replaceState(history.state, "", "#/tools");
     tabs.querySelectorAll(".board-tab").forEach((btn) => {
       const isActive = btn.dataset.view === view;
       btn.classList.toggle("active", isActive);
