@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T17:19:43Z",
+  "generated_at": "2026-12-26T04:14:53Z",
   "companies": [
     {
       "id": "anthropic",
@@ -1113,6 +1113,23 @@
               "en": "Sees real-time posts on X"
             }
           }
+        },
+        {
+          "id": "grok-bot",
+          "name": "Grok Bot",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 Premium 以上的方案。",
+            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs a Premium plan or higher."
+          },
+          "is_new": true,
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://grok.com/product/bot"
         }
       ]
     },
