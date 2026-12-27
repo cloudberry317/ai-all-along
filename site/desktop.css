@@ -286,19 +286,3 @@
     padding: 10px 16px 10px 10px;
   }
 }
-
-/* 名詞解釋三欄。全部收合時同一排一樣高；有打開的，其他塊不跟著拉長 */
-@media (min-width: 1060px) and (not (pointer: coarse)) {
-  .terms-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .terms-list:not(:has([open])) {
-    align-items: stretch;
-  }
-
-  /* 選擇器重複寫，才蓋得過 terms.css 兩欄時「同一排一樣高」的規則 */
-  .terms-list.terms-list .term-block.term-block:not([open]) {
-    align-self: auto;
-  }
-}

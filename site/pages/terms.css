@@ -123,6 +123,22 @@
   }
 }
 
+/* 寬的電腦和平板橫放：三欄。全部收合時同一排一樣高；有打開的，其他塊不跟著拉長 */
+@media (min-width: 1060px) {
+  .terms-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .terms-list:not(:has([open])) {
+    align-items: stretch;
+  }
+
+  /* 選擇器重複寫，才蓋得過上面兩欄時「同一排一樣高」的規則 */
+  .terms-list.terms-list .term-block.term-block:not([open]) {
+    align-self: auto;
+  }
+}
+
 @media (max-width: 760px) {
   .terms-list {
     grid-template-columns: minmax(0, 1fr);
