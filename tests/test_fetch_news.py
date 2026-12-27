@@ -165,3 +165,26 @@ def test_load_recent_items_skips_today_and_broken_entries(tmp_path):
         {"date": "2026-12-05", "title": "第 7 天", "teaser": "亮點", "summary": "摘要 GPT-Live-1.2"},
     ]
     assert fetch_news.load_seen_urls(tmp_path, now) == {"https://x.example/1"}
+
+
+def test_article_text_takes_the_longest_article_without_menus(monkeypatch):
+    body = "".join(f"<p>Paragraph {n} {'word ' * 30}</p>" for n in range(9))
+    html = f"""<body><nav><p>MENU</p></nav><article><p>Related story</p></article>
+        <article><h2>Heading</h2><script>bad()</script>{body}<blockquote><p>Quote once</p></blockquote></article>
+        <footer><p>FOOTER</p></footer></body>"""
+    monkeypatch.setattr(fetch_news, "_get", lambda url: html.encode())
+    out = fetch_news.article_text("https://example.com/a")
+    assert out.startswith("Heading\nParagraph 0") and out.count("Quote once") == 1
+    assert not any(word in out for word in ("MENU", "FOOTER", "bad()", "Related"))
+    monkeypatch.setattr(fetch_news, "ARTICLE_CHARS", 500)
+    assert len(fetch_news.article_text("https://example.com/a")) == 500
+
+
+def test_article_text_is_empty_when_the_page_cannot_be_read(monkeypatch):
+    monkeypatch.setattr(fetch_news, "_get", lambda url: b"<body><p>Please log in</p></body>")
+    assert fetch_news.article_text("https://example.com/a") == ""
+
+    def boom(url):
+        raise OSError("403")
+    monkeypatch.setattr(fetch_news, "_get", boom)
+    assert fetch_news.article_text("https://example.com/a") == ""

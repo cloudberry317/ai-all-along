@@ -1,4 +1,4 @@
-"""每日排程的進入點：抓新聞 → 產生每日精選 → 內容審查 → 寫檔 → 重挑本週焦點。
+"""每日排程的進入點：抓新聞 → 產生每日精選 → 讀原文重寫 → 內容審查 → 寫檔 → 重挑本週焦點。
 
 用法：
     python scripts/run_daily.py --data-dir <資料夾> [--now 2026-12-11T23:00:00Z]
@@ -68,6 +68,7 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
         if result is None:
             log.warning("沒有可用的每日精選，保留上一次的內容")
             return EXIT_NOTHING
+        make_brief.write_from_articles(result)
         reviewed = review.review_items(
             result.data["items"], kind="每日精選", sources=result.sources, guidance=GUIDANCE,
             polish=make_brief.length_note)
