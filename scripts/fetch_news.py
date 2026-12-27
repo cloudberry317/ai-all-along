@@ -176,16 +176,16 @@ def article_text(url: str) -> str:
     """打開文章網頁，取出內文的前 ARTICLE_CHARS 個字；讀不到（擋機器人、要登入、版面認不出來）就回傳空字串。"""
     try:
         soup = BeautifulSoup(_get(url), "lxml")
+        for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "figure"]):
+            tag.decompose()
+        # 先找標成文章的區塊；一頁可能有好幾個（相關文章），取內文最長的
+        for name in ("article", "main", "body"):
+            text = max((_paragraphs(node) for node in soup.find_all(name)), key=len, default="")
+            if len(text) >= ARTICLE_MIN:
+                return text[:ARTICLE_CHARS]
     except Exception as e:
         log.warning("讀不到原文 %s：%s", url, e)
         return ""
-    for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "figure"]):
-        tag.decompose()
-    # 先找標成文章的區塊；一頁可能有好幾個（相關文章），取內文最長的
-    for name in ("article", "main", "body"):
-        text = max((_paragraphs(node) for node in soup.find_all(name)), key=len, default="")
-        if len(text) >= ARTICLE_MIN:
-            return text[:ARTICLE_CHARS]
     log.warning("讀不到原文 %s：找不到內文", url)
     return ""
 
