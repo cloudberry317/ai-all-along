@@ -1,0 +1,17 @@
+# 首頁「這週要注意」裡有期限的提醒（服務換版、停用、要在某天前做的事）。由 Claude 在產品更新檢查時找，
+# 擁有者同意後才寫進來；詐騙和資安的提醒由 AI 每天從每日精選挑，不寫在這裡。
+# from：從哪天開始顯示（台灣日期，建議期限前 14 天內）；until：期限那天，過了就自動不顯示。
+# title 不用寫日期，網站會在旁邊顯示「12/31 前」。url 只放官方網頁。source：官方網頁的名稱，顯示在「官方說明」按鈕上。
+# merge 到 main 後會自動重新部署。過期的下次檢查時刪掉。
+notices:
+  - id: copilot-old-chats
+    from: "2026-12-18"
+    until: "2026-12-31"
+    title:
+      zh: "登入新版 Copilot，舊聊天才會保留"
+      en: "Sign in to the new Copilot to keep old chats"
+    summary:
+      zh: "用個人帳號的人，請在 2026 年 12 月 31 日前登入新版 Copilot App 或網頁。過了這天，還沒搬過去的聊天和內容就不能再搬。"
+      en: "If you use a personal account, sign in to the updated Copilot by December 31, 2026. Chats and content that haven't moved by then can't be moved later."
+    url: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
+    source: Microsoft

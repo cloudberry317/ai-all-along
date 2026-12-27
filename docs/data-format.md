@@ -34,7 +34,7 @@
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型系列的例外 | `config/model-series.yaml` | `schemas/model-series.schema.json` | Claude 依官方說明寫，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
-| 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
+| 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉每日精選、本週焦點和「這週要注意」裡 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 
 ## 新聞類別 id
@@ -74,6 +74,8 @@
 
 - `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 4 則（第一則是 **封面故事**）。
 - `source` 是精選來源清單裡的 `id`。
+- `data/highlights/` 另有選用的 `alerts`（最多 2 則，格式和 `items` 一樣）：首頁「這週要注意」的詐騙和資安提醒。
+- 首頁「這週要注意」有期限的提醒在 `config/notices.yaml`，部署時由 `scripts/apply_notices.py` 寫成 `data/notices/latest.json`，不經過 `content` 分支。
 - 網站目前不顯示 `teaser`；每日精選先顯示標題，點開才看到 `summary` 和原文連結。
 
 ## 本週焦點 `data/highlights/*.json`
@@ -167,6 +169,7 @@
 - `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等隔天的排行更新，或手動觸發一次 Rankings update。
 - `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
+- `taiwan` 只會是 `false`：官方還沒開放台灣使用，網站顯示「台灣未開放」；能用的沒有這個欄位。
 - `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新加入」顯示它們；沒有就不顯示那一塊。
 - 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
 - 2026-12-26 以前的資料，模型還有不再使用的 `blurb`；下次更新就會拿掉。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。

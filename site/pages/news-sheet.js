@@ -1,8 +1,8 @@
 import { mountSheet, sheetHeadHtml } from "../sheet.js";
 
 const COPY = {
-  zh: { original: (source) => `閱讀原文（${source}）`, next: "下一則" },
-  en: { original: (source) => `Read the original (${source})`, next: "Next" },
+  zh: { original: (source) => `閱讀原文（${source}）`, next: "下一則", until: (date) => `期限 ${date}`, official: (source) => `官方說明（${source}）` },
+  en: { original: (source) => `Read the original (${source})`, next: "Next", until: (date) => `Deadline ${date}`, official: (source) => `Official page (${source})` },
 };
 
 /**
@@ -23,14 +23,16 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
     const item = stories[index];
     const url = sanitizeHttpUrl(item.url);
     const next = stories[index + 1];
-    const meta = [catName(item.category, lang), formatMonthDay(item.date, lang)].filter(Boolean);
+    const meta = item.until
+      ? [copy.until(formatMonthDay(item.until, lang))]
+      : [catName(item.category, lang), formatMonthDay(item.date, lang)].filter(Boolean);
     // 舊的本週焦點沒有摘要，改放亮點句
     const text = t(item.summary, lang) || t(item.teaser, lang);
     return `
       ${sheetHeadHtml(ctx.brand.newsIcon(item), phraseHtml(t(item.title, lang), lang), meta.map((m) => `<span>${esc(m)}</span>`).join(""), lang)}
       <p class="sheet-desc">${esc(spaced(text))}</p>
       <div class="news-sheet-actions">
-        ${url ? `<a class="pill-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.original(sourceName(item.source)))}</a>` : ""}
+        ${url ? `<a class="pill-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.until ? copy.official(item.source) : copy.original(sourceName(item.source)))}</a>` : ""}
         ${next ? `<button type="button" class="pill-quiet" data-next="${esc(next.id)}">${esc(copy.next)}</button>` : ""}
       </div>`;
   };

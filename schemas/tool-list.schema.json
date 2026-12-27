@@ -94,6 +94,9 @@
                 },
                 "compare": {
                   "type": "boolean"
+                },
+                "taiwan": {
+                  "const": false
                 }
               }
             }

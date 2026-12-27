@@ -195,8 +195,8 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "常用 Gmail 和 Google 日曆的人（台灣還不能用）",
-              "en": "People who use Gmail and Google Calendar (not yet in Taiwan)"
+              "zh": "常用 Gmail 和 Google 日曆的人",
+              "en": "People who use Gmail and Google Calendar"
             },
             "highlight": {
               "zh": "免費，一段對話同時處理好幾件事",

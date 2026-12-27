@@ -91,3 +91,11 @@ def test_updates_only_name_listed_apps():
     listed = {a["id"] for c in LIST for a in c.get("apps") or []}
     updates = yaml.safe_load((ROOT / "config" / "app-updates.yaml").read_text(encoding="utf-8"))["updates"]
     assert set(updates) <= listed
+
+
+def test_taiwan_note_follows_the_list():
+    data = {"generated_at": "2026-12-25T00:00:00Z", "companies": [
+        {"id": "co", "brand": "B", "company": "Co", "models": [], "apps": [app("one"), app("two", taiwan=False)]}]}
+    companies = [{"id": "co", "brand": "B", "company": "Co", "apps": [{**cfg("one"), "taiwan": False}, cfg("two")]}]
+    one, two = apply_tool_list.apply(data, companies, {}, {})["companies"][0]["apps"]
+    assert one["taiwan"] is False and "taiwan" not in two  # 開放後從清單拿掉，標示就消失

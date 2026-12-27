@@ -261,6 +261,12 @@ export function appTypeName(typeId, lang = "zh") {
   return found ? found[lang] : typeId;
 }
 
+/** 官方還沒開放台灣使用的產品才有字。 */
+export function taiwanNote(app, lang = "zh") {
+  if (app?.taiwan !== false) return "";
+  return lang === "zh" ? "台灣未開放" : "Not in Taiwan yet";
+}
+
 export function pricingName(pricingId, lang = "zh") {
   const found = PRICING_LABELS[pricingId];
   return found ? found[lang] : pricingId;

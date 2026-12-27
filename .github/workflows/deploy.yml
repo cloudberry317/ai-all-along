@@ -8,7 +8,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "config/model-positioning.yaml", "config/news-corrections.yaml", "scripts/apply_tool_list.py", "scripts/apply_news_corrections.py", "schemas/tools.schema.json", "schemas/news-corrections.schema.json"]
+    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "config/model-positioning.yaml", "config/news-corrections.yaml", "config/notices.yaml", "scripts/apply_tool_list.py", "scripts/apply_news_corrections.py", "scripts/apply_notices.py", "schemas/tools.schema.json", "schemas/news-corrections.schema.json", "schemas/notices.schema.json"]
   workflow_dispatch:
   workflow_call:
 
@@ -61,6 +61,12 @@ jobs:
         run: |
           pip install -q PyYAML==6.0.2 jsonschema==4.23.0
           python scripts/apply_news_corrections.py _site/data
+      - name: Add the confirmed notices with a deadline
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          pip install -q PyYAML==6.0.2 jsonschema==4.23.0
+          python scripts/apply_notices.py _site/data
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
