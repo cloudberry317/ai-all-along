@@ -1,4 +1,4 @@
-"""部署時把 config/news-corrections.yaml 的更正套到每日精選、本週焦點和這週要注意。
+"""部署時把 config/news-corrections.yaml 的更正套到每日精選、本週焦點和本週提醒。
 
 用法：
     python scripts/apply_news_corrections.py <要發布的 data 資料夾>
