@@ -913,7 +913,6 @@ details[open] > summary .chevron {
 
   /* 手指按得準：至少 44px 高 */
   .board-tab,
-  .type-tab,
   .pill-link,
   .pill-quiet,
   .welcome-tip-dismiss {
@@ -1165,6 +1164,12 @@ button.block:active,
   *, *::before, *::after, ::backdrop {
     transition: none !important;
     animation: none !important;
+  }
+
+  /* 還是等 0.3 秒才出現，只是不淡入 */
+  #page-content:empty::before,
+  #page-content:empty::after {
+    animation: placeholder-in 0.01s 0.3s both !important;
   }
 }
 

@@ -541,6 +541,7 @@
   }
 
   .type-tab {
+    min-height: 44px;
     padding: 7px clamp(6px, 2.5vw, 14px);
     font-size: clamp(13px, 3.7vw, 14.5px);
   }

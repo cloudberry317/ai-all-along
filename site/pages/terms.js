@@ -8,7 +8,7 @@ const TERMS_COPY = {
   en: {
     countUnitSingular: "term",
     countUnitPlural: "terms",
-    newCount: (n) => (n === 1 ? ", first one is new" : `, first ${n} are new`),
+    newCount: (n) => (n === 1 ? ", the first one is new" : `, the first ${n} are new`),
     termWho: "Relevant to",
     termExample: "Example",
   },
