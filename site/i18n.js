@@ -105,7 +105,7 @@ export const SOURCE_NAMES = {
 export const ARENA_SOURCE = {
   url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   attribution: {
-    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0，名次由本站重新排列",
+    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0，已重排名次",
     en: "Source: Arena (lmarena.ai), CC BY 4.0, ranks renumbered by this site",
   },
 };
