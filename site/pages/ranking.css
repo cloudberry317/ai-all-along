@@ -105,7 +105,8 @@
 }
 
 @keyframes bar-grow {
-  from { clip-path: inset(0 100% 0 0); }
+  from { clip-path: inset(0 100% 0 0 round 999px); }
+  to { clip-path: inset(0 round 999px); }
 }
 
 .rank-how {

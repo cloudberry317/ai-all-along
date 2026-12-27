@@ -221,6 +221,11 @@ export async function render(container, ctx) {
     </div>`;
   };
 
+  // 已經按了別頁、舊頁面還沒換掉的時候不寫網址，才不會把換頁取消
+  const writeTabHash = (hash) => {
+    if (/^#\/tools(\/compare(\/|$)|$)/.test(window.location.hash)) history.replaceState(history.state, "", hash);
+  };
+
   const renderCompanyPage = (c) => {
     container.innerHTML = companyPageHtml(c);
     document.title = `${c.company} — ${SHELL_I18N.siteName}`;
@@ -355,7 +360,7 @@ export async function render(container, ctx) {
       onShow: (index) => {
         compareType = compareGroups[index].type.id;
         // 網址跟著分頁走：重新整理或分享連結時，看到的是同一種產品
-        history.replaceState(history.state, "", `#/tools/compare/${encodeURIComponent(compareType)}`);
+        writeTabHash(`#/tools/compare/${encodeURIComponent(compareType)}`);
       },
     });
   };
@@ -387,7 +392,7 @@ export async function render(container, ctx) {
     if (!next || next === view) return;
     view = next;
     // 網址跟著現在的分頁，從公司頁返回才會回到這裡；比較的網址由 bindCompare 補上產品類型
-    history.replaceState(history.state, "", view === "compare" ? "#/tools/compare" : "#/tools");
+    writeTabHash(view === "compare" ? "#/tools/compare" : "#/tools");
     tabs.querySelectorAll(".board-tab").forEach((btn) => {
       const isActive = btn.dataset.view === view;
       btn.classList.toggle("active", isActive);

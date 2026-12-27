@@ -12,7 +12,7 @@ const HOME_COPY = {
     allTerms: "所有名詞",
   },
   en: {
-    allPicks: (n) => (n === 1 ? "1 pick" : `All ${n} picks`),
+    allPicks: (n) => `All ${n} picks`,
     topBoard: "Top agent models",
     allBoards: "Full rankings",
     highlights: "Highlights",
