@@ -159,7 +159,7 @@ export async function render(container, ctx) {
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
     return `
           <section class="block company-block">
-            <h2 class="company-title"><a class="company-open" href="#/tools/company/${encodeURIComponent(c.id)}">${esc(c.company)}<span class="sr-only"> ${esc(copy.seeAll)}</span></a>${CHEVRON}</h2>
+            <h2 class="company-title"><a class="company-open" href="#/tools/company/${encodeURIComponent(c.id)}">${esc(c.company)}<span class="sr-only"> ${esc(copy.seeAll)}</span></a></h2>
             ${icons ? `<ul class="app-icons">${icons}</ul>` : ""}
             ${models ? `<ul class="model-list">${models}</ul>` : ""}
           </section>`;

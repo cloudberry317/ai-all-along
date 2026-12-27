@@ -163,20 +163,12 @@
   margin-bottom: 8px;
 }
 
-/* 說明文字加箭頭；整塊都是它的點擊範圍（下面的 ::after） */
+/* 看起來是說明文字，但整塊都是它的點擊範圍（下面的 ::after） */
 .home-rank-link {
   font-size: 14px;
   color: var(--ink-muted);
   text-align: right;
   text-decoration: none;
-}
-
-.home-rank-link .chevron {
-  width: 16px;
-  height: 16px;
-  margin-left: 4px;
-  vertical-align: -3px;
-  transform: rotate(-90deg);
 }
 
 .home-rank-link::after {
@@ -415,19 +407,8 @@
     font-size: 17px;
   }
 
-  /* 加了箭頭，360px 寬的手機還是和標題排在同一行 */
   .home-rank-link {
-    font-size: 12.5px;
-  }
-
-  .home-rank-link .chevron {
-    width: 14px;
-    height: 14px;
-    margin: 0 -3px 0 1px;
-  }
-
-  .home-rank-head {
-    column-gap: 8px;
+    font-size: 13px;
   }
 
   .top-model {
