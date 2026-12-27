@@ -532,7 +532,6 @@
   display: none;
 }
 
-/* 平板寬度：長的平台名稱可以換行，才不會把「Best for」擠得很窄 */
 @media (min-width: 761px) and (pointer: coarse) {
   .type-tab {
     min-height: 44px;
@@ -543,6 +542,7 @@
   }
 }
 
+/* 平板寬度：長的平台名稱可以換行，才不會把「Best for」擠得很窄 */
 @media (max-width: 960px) {
   .compare-table .keep-long {
     white-space: normal;

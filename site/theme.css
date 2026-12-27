@@ -1047,6 +1047,12 @@ details[open] > summary .chevron {
     pointer-events: none;
   }
 
+  /* 用 Tab 走到頁首的連結時，頁面不要跟著往上捲 */
+  .site-head a,
+  .site-head button {
+    scroll-margin-top: -100px;
+  }
+
   html[data-slide] .site-head {
     view-transition-name: site-head;
   }
