@@ -119,6 +119,7 @@ export async function render(container, ctx) {
   const [seg = "", segId = ""] = (ctx.segments ?? []).map((part) => String(part).trim());
   // 網址有指定分頁時照做；沒有指定，或只是資料更新而重畫，就留在原本的分頁
   if (seg && !ctx.isRefresh) view = seg === "compare" ? "compare" : "companies";
+  if (view === "compare" && segId && !ctx.isRefresh) compareType = segId;
 
   /** 一個模型：名稱和一行定位；圖像、影片模型在右邊標種類。 */
   const modelHtml = (m) => {
@@ -218,6 +219,11 @@ export async function render(container, ctx) {
           : ""
       }
     </div>`;
+  };
+
+  // 已經按了別頁、舊頁面還沒換掉的時候不寫網址，才不會把換頁取消
+  const writeTabHash = (hash) => {
+    if (/^#\/tools(\/compare(\/|$)|$)/.test(window.location.hash)) history.replaceState(history.state, "", hash);
   };
 
   const renderCompanyPage = (c) => {
@@ -353,6 +359,8 @@ export async function render(container, ctx) {
       start: compareStart(),
       onShow: (index) => {
         compareType = compareGroups[index].type.id;
+        // 網址跟著分頁走：重新整理或分享連結時，看到的是同一種產品
+        writeTabHash(`#/tools/compare/${encodeURIComponent(compareType)}`);
       },
     });
   };
@@ -383,8 +391,8 @@ export async function render(container, ctx) {
     const next = event.target.closest(".board-tab")?.dataset.view;
     if (!next || next === view) return;
     view = next;
-    // 網址還指定著原本的分頁時拿掉，從公司頁返回才會回到現在這個分頁
-    if (seg) history.replaceState(history.state, "", "#/tools");
+    // 網址跟著現在的分頁，從公司頁返回才會回到這裡；比較的網址由 bindCompare 補上產品類型
+    writeTabHash(view === "compare" ? "#/tools/compare" : "#/tools");
     tabs.querySelectorAll(".board-tab").forEach((btn) => {
       const isActive = btn.dataset.view === view;
       btn.classList.toggle("active", isActive);

@@ -12,7 +12,7 @@ const HOME_COPY = {
     allTerms: "所有名詞",
   },
   en: {
-    allPicks: (n) => (n === 1 ? "1 pick" : `All ${n} picks`),
+    allPicks: (n) => `All ${n} picks`,
     topBoard: "Top agent models",
     allBoards: "Full rankings",
     highlights: "Highlights",
@@ -170,7 +170,7 @@ export async function render(container, ctx) {
     <div class="home-date">
       ${lead ? "" : `<h1 class="sr-only">${esc(t(SHELL_I18N.nav.home, lang))}</h1>`}
       <span>${esc(dateText)}</span>
-      ${picks.length ? `<a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>` : ""}
+      ${picks.length > 1 + MORE_PICKS ? `<a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>` : ""}
     </div>
     <div class="home-grid">
       ${coverHtml || othersHtml ? `<div class="home-news">${coverHtml}${othersHtml}</div>` : ""}
