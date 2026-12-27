@@ -156,30 +156,33 @@
 
 .home-rank-head {
   display: flex;
+  flex-wrap: wrap; /* 很窄的手機放不下時，說明換到標題下一行 */
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0 12px;
   margin-bottom: 8px;
 }
 
-.home-rank-note {
-  margin: -4px 0 8px;
+/* 看起來是說明文字，但整塊都是它的點擊範圍（下面的 ::after） */
+.home-rank-link {
   font-size: 14px;
   color: var(--ink-muted);
+  text-align: right;
+  text-decoration: none;
 }
 
-.home-rank .sec-action::after {
+.home-rank-link::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--r-lg);
 }
 
-.home-rank .sec-action:focus-visible {
+.home-rank-link:focus-visible {
   outline: none;
 }
 
-.home-rank .sec-action:focus-visible::after {
+.home-rank-link:focus-visible::after {
   outline: 3px solid var(--ink);
   outline-offset: -3px;
 }
@@ -397,17 +400,15 @@
   }
 
   .home-rank-head {
-    margin-bottom: 0;
+    margin-bottom: 4px;
   }
 
   .home-rank .block-title {
     font-size: 17px;
   }
 
-  .home-rank-note {
-    margin: 0 0 2px;
+  .home-rank-link {
     font-size: 13px;
-    line-height: 1.3;
   }
 
   .top-model {

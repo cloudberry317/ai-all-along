@@ -5,7 +5,7 @@ const HOME_COPY = {
     allPicks: (n) => `全部 ${n} 則`,
     topBoard: "AI 代理排行",
     topBoardNote: "比誰能自己完成多步驟的工作",
-    allBoards: "完整排行",
+    allBoards: "，打開模型排行",
     watch: "本週提醒",
     until: (date) => `${date} 前`,
     highlights: "本週焦點",
@@ -17,8 +17,8 @@ const HOME_COPY = {
   en: {
     allPicks: (n) => `All ${n} picks`,
     topBoard: "Top agent models",
-    topBoardNote: "Which AI best finishes multi-step work by itself",
-    allBoards: "Full rankings",
+    topBoardNote: "Best at multi-step work",
+    allBoards: ", open Rankings",
     watch: "This week's reminders",
     until: (date) => `By ${date}`,
     highlights: "Highlights",
@@ -116,9 +116,8 @@ export async function render(container, ctx) {
       <section class="block home-rank">
         <div class="home-rank-head">
           <h2 class="block-title">${esc(copy.topBoard)}</h2>
-          <a class="sec-action" href="#/ranking">${esc(copy.allBoards)}</a>
+          <a class="home-rank-link" href="#/ranking">${esc(copy.topBoardNote)}<span class="sr-only">${esc(copy.allBoards)}</span></a>
         </div>
-        <p class="home-rank-note">${esc(copy.topBoardNote)}</p>
         <ol class="top-models">
           ${topModels
             .map((m) => {
@@ -201,7 +200,7 @@ export async function render(container, ctx) {
     </div>
   `;
 
-  // 「下一則」的順序：今天的看完，接著是要注意的，再來是前幾天的本週焦點
+  // 「下一則」的順序：今天的看完，接著是本週提醒，再來是前幾天的本週焦點
   mountNewsSheet(container, ctx, [
     ...picks.map((item) => ({ ...item, date: brief.date })),
     ...[...watch, ...focus].filter((item) => !pickIds.has(item.id)),
