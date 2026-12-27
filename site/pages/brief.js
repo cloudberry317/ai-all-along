@@ -23,7 +23,7 @@ export async function render(container, ctx) {
   const wanted = (ctx.segments?.[0] ?? "").trim().replace(/^news-/, "");
   const stories = [...items];
   if (wanted && !items.some((item) => item.id === wanted)) {
-    // 本週焦點和「這週要注意」的新聞可能是前幾天的：不列在清單裡，但連結要打得開，「下一則」接今天的
+    // 本週焦點和「本週提醒」的新聞可能是前幾天的：不列在清單裡，但連結要打得開，「下一則」接今天的
     const highlights = await ctx.fetchData("highlights");
     if (ctx.isStale()) return;
     const story = [highlights?.items, highlights?.alerts].flatMap((rows) => (Array.isArray(rows) ? rows : [])).find((item) => item?.id === wanted);

@@ -7,7 +7,7 @@
 - 讀取過去 7 天（台灣日期，含今天）的每日精選 `<brief-dir>/YYYY-MM-DD.json`；不夠 7 天就有多少讀多少。
 - 一次 Gemini 呼叫（prompts/highlights.md）挑 3–5 則，照重要性排序。能挑的條目只有 1–2 則時
   不呼叫 Gemini，直接全部放進去。
-- 同一次呼叫也挑最多 2 則「這週要注意」（詐騙、假 App、個資等一般人要小心的事），放在 `alerts`；沒有就不放。
+- 同一次呼叫也挑最多 2 則「本週提醒」（詐騙、假 App、個資等一般人要小心的事），放在 `alerts`；沒有就不放。
 - 只能挑每日精選裡已有的條目：`id`、`date`、`category`、`url`、`source` 從原條目帶入，
   標題、亮點句和摘要沿用原本的文字。
 - 經內容審查（lib.review.review_items，kind="本週焦點"，原條目的摘要當對照）後才算數。
@@ -122,7 +122,7 @@ def _with_summary(item: dict, picked: list[dict]) -> dict:
 
 
 def _pick(items: list[dict], week: str) -> tuple[list[dict], list[dict]]:
-    """回傳（本週焦點, 這週要注意）；同一則只會出現在其中一邊。"""
+    """回傳（本週焦點, 本週提醒）；同一則只會出現在其中一邊。"""
     payload = [
         {k: item.get(k) for k in ("id", "date", "category", "title", "teaser", "summary")}
         for item in items

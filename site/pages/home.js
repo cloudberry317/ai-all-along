@@ -6,7 +6,7 @@ const HOME_COPY = {
     topBoard: "AI 代理排行",
     topBoardNote: "比誰能自己完成多步驟的工作",
     allBoards: "完整排行",
-    watch: "這週要注意",
+    watch: "本週提醒",
     until: (date) => `${date} 前`,
     highlights: "本週焦點",
     newApps: "本週新加入",
@@ -19,7 +19,7 @@ const HOME_COPY = {
     topBoard: "Top agent models",
     topBoardNote: "Which AI best finishes multi-step work by itself",
     allBoards: "Full rankings",
-    watch: "Watch out this week",
+    watch: "This week's reminders",
     until: (date) => `By ${date}`,
     highlights: "Highlights",
     newApps: "Just added",
@@ -61,7 +61,7 @@ export async function render(container, ctx) {
     ...list(highlights?.alerts).filter((item) => !shownIds.has(item.id)),
   ].slice(0, WATCH_ITEMS);
   const watchIds = new Set(watch.map((item) => item.id));
-  // 沒排進「這週要注意」的提醒，不要就這樣消失，放回本週焦點
+  // 沒排進「本週提醒」的提醒，不要就這樣消失，放回本週焦點
   const focus = [...list(highlights?.items), ...list(highlights?.alerts)]
     .filter((item) => !shownIds.has(item.id) && !watchIds.has(item.id))
     .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))

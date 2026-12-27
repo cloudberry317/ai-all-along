@@ -34,8 +34,8 @@
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型系列的例外 | `config/model-series.yaml` | `schemas/model-series.schema.json` | Claude 依官方說明寫，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
-| **這週要注意** 有期限的提醒 | `config/notices.yaml` | `schemas/notices.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
-| 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉每日精選、本週焦點和「這週要注意」裡 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
+| **本週提醒** 有期限的提醒 | `config/notices.yaml` | `schemas/notices.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
+| 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉每日精選、本週焦點和「本週提醒」裡 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 
 ## 新聞類別 id
@@ -75,8 +75,8 @@
 
 - `items` 1–10 則（盡量 10 則；`products` 最多 4 則，其他類別最多 3 則）。順序就是網站顯示的順序，首頁取前 4 則（第一則是 **封面故事**）。
 - `source` 是精選來源清單裡的 `id`。
-- `data/highlights/` 另有選用的 `alerts`（最多 2 則，格式和 `items` 一樣）：首頁「這週要注意」的詐騙和資安提醒。
-- 首頁「這週要注意」有期限的提醒在 `config/notices.yaml`，部署時由 `scripts/apply_notices.py` 寫成 `data/notices/latest.json`，不經過 `content` 分支。
+- `data/highlights/` 另有選用的 `alerts`（最多 2 則，格式和 `items` 一樣）：首頁「本週提醒」的詐騙和資安提醒。
+- 首頁「本週提醒」有期限的提醒在 `config/notices.yaml`，部署時由 `scripts/apply_notices.py` 寫成 `data/notices/latest.json`，不經過 `content` 分支。
 - 網站目前不顯示 `teaser`；每日精選先顯示標題，點開才看到 `summary` 和原文連結。
 
 ## 本週焦點 `data/highlights/*.json`
