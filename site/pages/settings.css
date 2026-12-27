@@ -166,6 +166,7 @@
   }
 
   .set-option span {
+    min-height: 44px;
     padding: 0 10px;
   }
 }

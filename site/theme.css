@@ -220,9 +220,14 @@ a:focus-visible,
   border-radius: var(--r-full);
 }
 
-.head-nav a:hover,
 .head-nav a.active {
   background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+@media (hover: hover) {
+  .head-nav a:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
 }
 
 .head-tools {
@@ -255,9 +260,14 @@ a:focus-visible,
   font-weight: 600;
 }
 
-.head-btn:hover,
 .head-btn.active {
   background: var(--tint);
+}
+
+@media (hover: hover) {
+  .head-btn:hover {
+    background: var(--tint);
+  }
 }
 
 .refresh-icon,
@@ -324,6 +334,27 @@ a:focus-visible,
 #first-visit-slot {
   grid-column: 2;
   min-width: 0;
+}
+
+/* 內容還沒到時先放兩塊空的區塊；等超過 0.3 秒才出現，平常不會閃一下 */
+#page-content:empty::before,
+#page-content:empty::after {
+  content: "";
+  grid-column: 2;
+  height: 115px;
+  margin-top: 44px;
+  border-radius: var(--r-lg);
+  background: var(--block);
+  animation: placeholder-in 0.2s 0.3s both;
+}
+
+#page-content:empty::after {
+  height: 240px;
+  margin-top: var(--gap);
+}
+
+@keyframes placeholder-in {
+  from { opacity: 0; }
 }
 
 .page-head {
@@ -564,9 +595,11 @@ html:has(.sheet[open]) {
   text-underline-offset: 4px;
 }
 
-.sec-action:hover {
-  color: var(--ink);
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .sec-action:hover {
+    color: var(--ink);
+    text-decoration-thickness: 2px;
+  }
 }
 
 /* ---------- 圖示 ---------- */
@@ -640,8 +673,10 @@ html:has(.sheet[open]) {
   outline-color: var(--ink);
 }
 
-.pill-link:hover {
-  opacity: 0.86;
+@media (hover: hover) {
+  .pill-link:hover {
+    opacity: 0.86;
+  }
 }
 
 /* 點開看細節的標題列 */
@@ -710,9 +745,11 @@ details[open] > summary .chevron {
   white-space: nowrap;
 }
 
-.board-tab:hover {
-  background: var(--tint);
-  color: var(--ink);
+@media (hover: hover) {
+  .board-tab:hover {
+    background: var(--tint);
+    color: var(--ink);
+  }
 }
 
 .board-tab.active {
@@ -773,7 +810,7 @@ details[open] > summary .chevron {
 
 .r-delta.up { color: var(--up); }
 .r-delta.down { color: var(--down); }
-.r-delta.new { color: var(--ink); }
+.r-delta.new { color: var(--ink-muted); font-weight: 500; }
 /* 「GPT-Live-1.2」這類名稱不在連字號處斷行 */
 .keep { white-space: nowrap; }
 
@@ -872,6 +909,19 @@ details[open] > summary .chevron {
 
   .page-title {
     font-size: 29px;
+  }
+
+  /* 手指按得準：至少 44px 高 */
+  .board-tab,
+  .pill-link,
+  .pill-quiet,
+  .welcome-tip-dismiss {
+    min-height: 44px;
+  }
+
+  .home-date .sec-action {
+    margin: -5px 0;
+    padding: 11px 0;
   }
 
   .sec-title {
@@ -1060,6 +1110,12 @@ button.block:active,
   pointer-events: none;
 }
 
+/* 關掉比打開快一點 */
+.sheet:not([open]),
+.sheet:not([open])::backdrop {
+  transition-duration: 0.2s;
+}
+
 .sheet:not([open])::backdrop {
   opacity: 0;
 }
@@ -1108,6 +1164,12 @@ button.block:active,
   *, *::before, *::after, ::backdrop {
     transition: none !important;
     animation: none !important;
+  }
+
+  /* 還是等 0.3 秒才出現，只是不淡入 */
+  #page-content:empty::before,
+  #page-content:empty::after {
+    animation: placeholder-in 0.01s 0.3s both !important;
   }
 }
 

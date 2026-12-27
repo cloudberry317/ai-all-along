@@ -53,7 +53,7 @@
 
 .home-row-title {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500; /* 一頁只有封面和區塊標題用粗體，才看得出先後 */
   line-height: 1.4;
   text-wrap: balance;
   word-break: keep-all;
@@ -69,9 +69,11 @@
   color: var(--ink-muted);
 }
 
-.home-row:hover .home-row-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .home-row:hover .home-row-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .cover {
@@ -107,10 +109,12 @@
   overflow-wrap: anywhere;
 }
 
-.cover:hover .cover-title {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
+@media (hover: hover) {
+  .cover:hover .cover-title {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
 }
 
 .cover:focus-visible {
@@ -192,7 +196,7 @@
 .top-model-name {
   overflow-wrap: anywhere;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.35;
 }
 
@@ -267,9 +271,11 @@
   gap: 0 12px;
 }
 
-.new-item:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .new-item:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 @media (max-width: 1000px) {
