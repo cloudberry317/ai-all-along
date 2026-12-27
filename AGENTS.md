@@ -75,8 +75,9 @@ AI 工具的免費額度有限，做事時照這些規則：
 | `frontend-design` | 設計網站 UI |
 | `impeccable` | 檢查和修飾現有的網站畫面（`audit`、`critique`、`distill`、`quieter`、`polish`）。只收文字說明，不安裝也不執行它的程式，見 `.claude/skills/README.md` |
 | `emil-design-eng` | 動畫、按鈕手感和小細節 |
+| `hallmark` | 只用 `audit`：挑出看起來像 AI 做的地方，不改檔案。只收部分文字說明，見 `.claude/skills/README.md` |
 
-網站的風格已經定了：這些 skill 的建議和 `mockups/DESIGN.md` 或擁有者的決定不同時，以後者為準。
+網站的風格已經定了：這些 skill 的建議和 spec、ADR、`mockups/DESIGN.md` 或擁有者的決定不同時，以後者為準（例如 ADR 0004 不用框架和打包工具，就不加它們推薦的套件）。
 
 ## 審查者守則
 
