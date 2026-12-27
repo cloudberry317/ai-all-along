@@ -28,6 +28,8 @@ Upstream also ships `scripts/` (a launcher that downloads a program from GitHub 
 Upstream is mostly for building new pages: it deals a theme, and its scripts can install a hook that runs on every edit and make images with a paid API. Only `SKILL.md`, `LICENSE` and the files directly in `references/` are copied.
 
 - Use only `audit`: read `references/redesign.md` (Before) and `references/gates.md`, and report. Do not use it to build or `redesign` a page.
+- `audit` normally runs the `sloplint` script, which is not here. Go through the gates by reading the code and the pages, and say in the report that the automatic check was not run.
+- Its own description says to use it for new pages. That does not apply in this project.
 - `scripts/`, `agents/`, `references/themes/`, `references/genres/` and `references/macrostructures/` are left out on purpose. Do not fetch or run them; check pages with the Playwright already installed.
 - Do not add its stamp comments or a `.hallmark/` folder to this repo.
 
