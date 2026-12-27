@@ -24,6 +24,10 @@ _Avoid_: 日報、newsletter、digest、Daily Brief、快報
 每天從過去 7 天的 **每日精選** 重新挑出的 3–5 則最重要的 **新聞條目**。
 _Avoid_: 本週大事、週報、weekly digest
 
+**這週要注意 (Watch out this week)**:
+**首頁** 的一小塊，最多 2 則：有期限的事，以及從過去 7 天 **每日精選** 挑出的詐騙和資安提醒；沒有就不顯示。
+_Avoid_: 警報、公告、alert（程式裡的欄位名稱除外）
+
 **模型排行 (Rankings)**:
 主要 AI **模型** 的強弱排名，分成數個 **排行類別**，每天檢查一次、有變動就更新。
 _Avoid_: leaderboard、榜單

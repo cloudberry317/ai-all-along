@@ -34,6 +34,7 @@
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型系列的例外 | `config/model-series.yaml` | `schemas/model-series.schema.json` | Claude 依官方說明寫，PR |
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
+| **這週要注意** 有期限的提醒 | `config/notices.yaml` | `schemas/notices.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉每日精選、本週焦點和「這週要注意」裡 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
 | **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 

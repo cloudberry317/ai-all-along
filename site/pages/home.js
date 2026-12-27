@@ -32,6 +32,7 @@ const HOME_COPY = {
 const MORE_PICKS = 3;
 const TOP_MODELS = 5;
 const WATCH_ITEMS = 2;
+const FOCUS_ITEMS = 5;
 const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「所有…」看
 
 export async function render(container, ctx) {
@@ -63,7 +64,8 @@ export async function render(container, ctx) {
   // 沒排進「這週要注意」的提醒，不要就這樣消失，放回本週焦點
   const focus = [...list(highlights?.items), ...list(highlights?.alerts)]
     .filter((item) => !shownIds.has(item.id) && !watchIds.has(item.id))
-    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))
+    .slice(0, FOCUS_ITEMS);
   const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
   const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);
   const newApps = list(tools?.companies).flatMap((company) =>
