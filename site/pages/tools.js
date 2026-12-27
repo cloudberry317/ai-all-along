@@ -97,7 +97,7 @@ export async function render(container, ctx) {
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const { sanitizeHttpUrl, spaced, phraseHtml, formatShortDate } = ctx.i18n;
-  const { logoSvg, appLogoKey, CHEVRON } = ctx.brand;
+  const { logoSvg, appLogoKey, CHEVRON, PLATFORM_ICONS } = ctx.brand;
   const copy = TOOLS_COPY[lang];
   // 只有資料裡有官方網址的產品才顯示；開新分頁
   const siteLink = (app, className = "site-link") => {
@@ -183,14 +183,17 @@ export async function render(container, ctx) {
       const row = `<time datetime="${esc(u.date)}">${updateDateHtml(u.date)}</time><span>${esc(spaced(t(u.title, lang)))}</span>`;
       return `<li>${url ? `<a class="update-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${row}</a>` : `<div class="update-row">${row}</div>`}</li>`;
     };
-    const facts = [
-      [copy.compareRows.pricing, pricingName(a.pricing, lang)],
-      [copy.compareRows.platforms, platformsText(a.platforms, lang)],
-    ].filter(([, value]) => value);
+    const price = pricingName(a.pricing, lang);
+    const platforms = Array.isArray(a.platforms) ? a.platforms.filter(Boolean) : [];
+    const platformHtml = (p) => `<li>${PLATFORM_ICONS[p] ?? ""}<span>${phraseHtml(platformsText([p], lang), lang)}</span></li>`;
+    const factsHtml = [
+      price && `<div class="fact-price"><dt>${esc(copy.compareRows.pricing)}</dt><dd>${esc(price)}</dd></div>`,
+      platforms.length && `<div><dt class="sr-only">${esc(copy.compareRows.platforms)}</dt><dd><ul class="fact-platforms">${platforms.map(platformHtml).join("")}</ul></dd></div>`,
+    ].filter(Boolean).join("");
     return `
       ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwan(appTypeName(a.type, lang), a), lang)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
-      <dl class="sheet-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${keepItemsHtml(value)}</dd></div>`).join("")}</dl>
+      ${factsHtml ? `<dl class="sheet-facts">${factsHtml}</dl>` : ""}
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
       ${siteLink(a, "pill-link")}`;
   };

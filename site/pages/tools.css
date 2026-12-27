@@ -309,32 +309,71 @@
   padding: 18px 20px 12px;
 }
 
-/* 產品的細節視窗：價格和支援平台收在一個寬方塊，左邊名稱、右邊內容 */
+/* 產品的細節視窗：一個寬方塊，上面一列價格，下面一排平台圖示。按不了，所以圖示不加底色 */
 .sheet-facts {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 8px 18px;
+  position: relative; /* 裡面只給報讀軟體的字留在方塊裡 */
   margin: 0 0 22px;
   padding: 14px 16px;
   border-radius: var(--r-md);
   background: var(--sheet-block);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.sheet-facts > div {
-  display: contents;
-}
-
-.sheet-facts dt {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink-muted);
 }
 
 .sheet-facts dd {
   margin: 0;
-  font-weight: 600;
+}
+
+.fact-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.fact-price dt {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.fact-price dd {
+  font-weight: 700;
+}
+
+.fact-price + div {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.fact-platforms {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-platforms li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all; /* 只在詞之間換行，見 i18n.js 的 phraseHtml */
+  overflow-wrap: anywhere;
+}
+
+.platform-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ink-secondary);
 }
 
 .sheet .block-title {
