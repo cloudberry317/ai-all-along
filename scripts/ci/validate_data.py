@@ -26,6 +26,7 @@ RULES = [
     ("config/model-positioning.yaml", "model-positioning"),
     ("config/model-series.yaml", "model-series"),
     ("config/terms.yaml", "term-list"),
+    ("config/news-corrections.yaml", "news-corrections"),
 ]
 
 

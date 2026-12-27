@@ -8,7 +8,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "config/model-positioning.yaml", "scripts/apply_tool_list.py", "schemas/tools.schema.json"]
+    paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "config/model-positioning.yaml", "config/news-corrections.yaml", "scripts/apply_tool_list.py", "scripts/apply_news_corrections.py", "schemas/tools.schema.json", "schemas/news-corrections.schema.json"]
   workflow_dispatch:
   workflow_call:
 
@@ -54,6 +54,13 @@ jobs:
         run: |
           pip install -q PyYAML==6.0.2 jsonschema==4.23.0
           python scripts/apply_tool_list.py _site/data/tools/latest.json
+      # 已經發布的新聞寫錯時的更正。失敗時不擋部署，新聞先維持原本的文字。
+      - name: Apply corrections to published news
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          pip install -q PyYAML==6.0.2 jsonschema==4.23.0
+          python scripts/apply_news_corrections.py _site/data
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

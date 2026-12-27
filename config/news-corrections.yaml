@@ -1,0 +1,56 @@
+# 已經發布的新聞寫錯時的更正。部署時由 scripts/apply_news_corrections.py 套到每日精選和本週焦點。
+# 只有 id 和 url 都相同的那一則會換掉文字；每一則都要對照原文，checked 寫核對過的網頁。
+# 新聞離開網站（超過 7 天、也不在本週焦點）後可以刪掉。
+corrections:
+  - id: techcrunch-ai-2026-12-27-1
+    url: https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/
+    reason: 「誤信危險偏方」原文沒有；補上測試方式的限制。
+    checked: https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/
+    title:
+      zh: 研究：遭使用者質疑，AI 常收回正確的醫療建議
+      en: "Study: AI chatbots often drop safe medical advice when challenged"
+    teaser:
+      zh: 測試的 13 個模型，都曾放棄原本安全的建議。
+      en: All 13 models tested abandoned safe advice they had first given.
+    summary:
+      zh: 研究測試 360 段對話，約八成最後出現不安全的回答。Google 和 OpenAI 表示，測試用的不是一般人使用的聊天機器人，不代表實際情形。
+      en: About 80% of 360 test conversations ended in an unsafe answer. Google and OpenAI said the tests did not use their consumer chatbots, so they do not reflect real use.
+  - id: openai-2026-12-22-1
+    url: https://openai.com/index/voyager
+    reason: 「解決數十年的理論難題」「兩週完成兩款遊戲」在原文找不到。
+    checked: https://openai.com/index/voyager
+    title:
+      zh: OpenAI 讓少數企業搶先試用新模型 GPT-Ada
+      en: OpenAI gives a few organizations early access to GPT-Ada
+    teaser:
+      zh: 這項計畫叫 Voyager，企業和研究單位要先申請。
+      en: Companies and research groups can apply to the program, called Voyager.
+    summary:
+      zh: 加入的單位可以用 GPT-Ada 處理自己的難題，例如設計晶片。OpenAI 表示，還在了解這個模型能做到什麼。
+      en: Partners can use GPT-Ada on their own hard problems, such as chip design. OpenAI says it is still exploring what the model can do.
+  - id: the-verge-ai-2026-12-24-1
+    url: https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now
+    reason: 「封鎖協助預先訓練新模型」寫得像兩款都有，其實只有 Opus 5.6；也沒寫到和數學有關的限制。
+    checked: https://www.anthropic.com/news/claude-opus-5-6
+    title:
+      zh: Claude 5.6 遇到部分數學研究，會改由舊版回答
+      en: Claude 5.6 hands some math research to older versions
+    teaser:
+      zh: 影響的是密碼學和高階數學研究，數學作業照常能問。
+      en: It affects cryptography and advanced math research, not math coursework.
+    summary:
+      zh: Opus 5.6 和 Sonnet 5.6 都有這項安全限制，Anthropic 估計影響不到 0.1% 的對話。兩款都比前一代更強，價格不變。
+      en: Both Opus 5.6 and Sonnet 5.6 have this safeguard, which Anthropic estimates affects under 0.1% of sessions. Both improve on the previous generation at the same price.
+  - id: ithome-2026-12-22-1
+    url: https://www.ithome.com.tw/news/181532
+    reason: 「鎖定台灣用戶」原文沒有；補上怎麼分辨真假。
+    checked: https://www.ithome.com.tw/news/181532
+    title:
+      zh: App Store 出現假的 Meta Muse，會偷臉書帳號
+      en: Fake Meta Muse apps on the App Store steal Facebook accounts
+    teaser:
+      zh: 開了兩步驟驗證也可能被盜，下載前先看開發者。
+      en: Two-factor login may not protect you, so check the developer first.
+    summary:
+      zh: 研究人員建議，下載前確認開發者是 Meta Platforms, Inc.，不要只看名稱、圖示或搜尋排名。假 App 會在你登入臉書後偷走登入狀態。
+      en: A researcher advises checking that the developer is Meta Platforms, Inc., not just the name, icon or search rank. The fake apps steal your session after you log in to Facebook.
