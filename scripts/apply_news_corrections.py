@@ -1,4 +1,4 @@
-"""部署時把 config/news-corrections.yaml 的更正套到每日精選和本週焦點。
+"""部署時把 config/news-corrections.yaml 的更正套到每日精選、本週焦點和這週要注意。
 
 用法：
     python scripts/apply_news_corrections.py <要發布的 data 資料夾>
@@ -33,7 +33,7 @@ def main(argv: list[str]) -> int:
         for path in sorted((pathlib.Path(argv[0]) / kind).glob("*.json")):
             content = json.loads(path.read_text(encoding="utf-8"))
             changed = 0
-            for item in content.get("items", []):
+            for item in [*content.get("items", []), *content.get("alerts", [])]:
                 if fix := fixes.get((item["id"], item["url"])):
                     item.update(fix)
                     changed += 1

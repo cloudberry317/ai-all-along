@@ -44,13 +44,13 @@ def validate_schema(data):
 @pytest.fixture
 def fake_gemini(monkeypatch):
     """挑選回覆用 pick（id 串列）；審查一律通過，或把 fail 裡的 id 判不通過、重寫也失敗。"""
-    state = {"calls": [], "pick": [], "fail": set()}
+    state = {"calls": [], "pick": [], "alerts": [], "fail": set()}
 
     def gen(prompt, schema=None, **kwargs):
         state["calls"].append(prompt)
         props = (schema or {}).get("properties", {})
         if "ids" in props:
-            return {"ids": state["pick"]}
+            return {"ids": state["pick"], "alert_ids": state["alerts"]}
         ids = list(dict.fromkeys(re.findall(r'"id": "([a-z0-9-]+)"', prompt)))
         if "results" in props:
             return {"results": [{"id": i, "pass": i not in state["fail"], "problems": ["誇大"]} for i in ids]}
@@ -123,3 +123,16 @@ def test_gemini_error_propagates(monkeypatch, tmp_path):
     monkeypatch.setattr(gemini, "generate_json", boom)
     with pytest.raises(gemini.QuotaExhaustedError):
         make_highlights.make_highlights(make_highlights.load_recent_items(tmp_path, NOW), now=NOW)
+
+
+def test_alerts_are_reviewed_and_kept_apart_from_the_highlights(fake_gemini, tmp_path):
+    write_brief(tmp_path, "2026-12-14", ["a-1", "a-2", "a-3", "a-4", "a-5"])
+    items = make_highlights.load_recent_items(tmp_path, NOW)
+    fake_gemini["pick"], fake_gemini["alerts"] = ["a-1", "a-2"], ["a-2", "nope", "a-3", "a-4"]
+    data = make_highlights.make_highlights(items, now=NOW)
+    validate_schema(data)
+    assert [i["id"] for i in data["items"]] == ["a-1"]
+    assert [i["id"] for i in data["alerts"]] == ["a-2", "a-3"]  # 最多 2 則
+
+    fake_gemini["fail"] = {"a-2", "a-3"}
+    assert "alerts" not in make_highlights.make_highlights(items, now=NOW)

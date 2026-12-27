@@ -209,6 +209,9 @@
                       "$ref": "#/$defs/text"
                     }
                   }
+                },
+                "taiwan": {
+                  "const": false
                 }
               }
             }

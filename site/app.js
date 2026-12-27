@@ -19,7 +19,7 @@ let renderSeq = 0;
 let firstVisitModuleCache;
 let dataBasePrefix = "./data";
 
-const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms"];
+const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms", "notices"];
 const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
 const REFRESH_NOTE_MS = 4000;
 const LOADING_DELAY_MS = 120;

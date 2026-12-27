@@ -7,6 +7,7 @@
 - 讀取過去 7 天（台灣日期，含今天）的每日精選 `<brief-dir>/YYYY-MM-DD.json`；不夠 7 天就有多少讀多少。
 - 一次 Gemini 呼叫（prompts/highlights.md）挑 3–5 則，照重要性排序。能挑的條目只有 1–2 則時
   不呼叫 Gemini，直接全部放進去。
+- 同一次呼叫也挑最多 2 則「這週要注意」（詐騙、假 App、個資等一般人要小心的事），放在 `alerts`；沒有就不放。
 - 只能挑每日精選裡已有的條目：`id`、`date`、`category`、`url`、`source` 從原條目帶入，
   標題、亮點句和摘要沿用原本的文字。
 - 經內容審查（lib.review.review_items，kind="本週焦點"，原條目的摘要當對照）後才算數。
@@ -38,12 +39,13 @@ TW = dt.timezone(dt.timedelta(hours=8))
 DAYS = 7
 MIN_ITEMS = 3
 MAX_ITEMS = 5
+MAX_ALERTS = 2
 _REVIEW_GUIDANCE = "標題和亮點句必須忠於對照的摘要，不可誇大或暗示原文沒有的事。"
 
 RESPONSE_SCHEMA = {
     "type": "object",
-    "properties": {"ids": {"type": "array", "items": {"type": "string"}}},
-    "required": ["ids"],
+    "properties": {k: {"type": "array", "items": {"type": "string"}} for k in ("ids", "alert_ids")},
+    "required": ["ids", "alert_ids"],
 }
 _FIELDS = ("id", "date", "category", "title", "teaser", "url", "source")
 
@@ -82,28 +84,34 @@ def make_highlights(items: list[dict], *, now: dt.datetime | None = None) -> dic
         return None
 
     if len(items) < MIN_ITEMS:
-        picked = items
+        picked, alerts = items, []
     else:
-        picked = _pick(items, tw_week(now))
+        picked, alerts = _pick(items, tw_week(now))
     if not picked:
         log.warning("Gemini 沒有挑出可用的條目")
         return None
 
-    candidates = [{k: item[k] for k in _FIELDS} for item in picked]
+    candidates = [{k: item[k] for k in _FIELDS} for item in [*picked, *alerts]]
     sources = {
-        item["id"]: json.dumps(item.get("summary") or {}, ensure_ascii=False) for item in picked
+        item["id"]: json.dumps(item.get("summary") or {}, ensure_ascii=False) for item in [*picked, *alerts]
     }
     result = review.review_items(
         candidates, kind="本週焦點", sources=sources, guidance=_REVIEW_GUIDANCE, check_links=False,
     )
-    if not result.items:
+    alert_ids = {item["id"] for item in alerts}
+    rows = [_with_summary(item, [*picked, *alerts]) for item in result.items]
+    kept = [r for r in rows if r["id"] not in alert_ids]
+    if not kept:
         log.warning("內容審查後沒有本週焦點留下")
         return None
-    return {
+    data = {
         "week": tw_week(now),
         "generated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "items": [_with_summary(item, picked) for item in result.items[:MAX_ITEMS]],
+        "items": kept[:MAX_ITEMS],
     }
+    if alert_rows := [r for r in rows if r["id"] in alert_ids]:
+        data["alerts"] = alert_rows
+    return data
 
 
 def _with_summary(item: dict, picked: list[dict]) -> dict:
@@ -113,7 +121,8 @@ def _with_summary(item: dict, picked: list[dict]) -> dict:
     return {**item, "summary": {l: summary[l] for l in ("zh", "en")}} if ok else item
 
 
-def _pick(items: list[dict], week: str) -> list[dict]:
+def _pick(items: list[dict], week: str) -> tuple[list[dict], list[dict]]:
+    """回傳（本週焦點, 這週要注意）；同一則只會出現在其中一邊。"""
     payload = [
         {k: item.get(k) for k in ("id", "date", "category", "title", "teaser", "summary")}
         for item in items
@@ -121,6 +130,7 @@ def _pick(items: list[dict], week: str) -> list[dict]:
     prompt = _fill(_prompt(), {
         "week": week,
         "max_items": str(MAX_ITEMS),
+        "max_alerts": str(MAX_ALERTS),
         "items": json.dumps(payload, ensure_ascii=False, indent=1),
     })
     reply = gemini.generate_json(prompt, schema=RESPONSE_SCHEMA, temperature=0.2)
@@ -128,13 +138,16 @@ def _pick(items: list[dict], week: str) -> list[dict]:
     if not isinstance(ids, list):
         raise gemini.GeminiError("本週焦點的回覆沒有 ids")
     by_id = {item["id"]: item for item in items}
-    picked: list[dict] = []
-    for item_id in ids:
-        if isinstance(item_id, str) and item_id in by_id and by_id[item_id] not in picked:
-            picked.append(by_id[item_id])
-        if len(picked) >= MAX_ITEMS:
-            break
-    return picked
+    alert_ids = reply.get("alert_ids")
+    alerts = _known(alert_ids if isinstance(alert_ids, list) else [], by_id, MAX_ALERTS)
+    rest = {k: v for k, v in by_id.items() if v not in alerts}
+    return _known(ids, rest, MAX_ITEMS), alerts
+
+
+def _known(ids: list, by_id: dict[str, dict], limit: int) -> list[dict]:
+    """照順序取出認得的條目，不重複。"""
+    known = dict.fromkeys(i for i in ids if isinstance(i, str) and i in by_id)
+    return [by_id[i] for i in known][:limit]
 
 
 def _complete(item) -> bool:
@@ -159,7 +172,7 @@ def _prompt() -> str:
     return match.group(1).strip()
 
 
-_PLACEHOLDER = re.compile(r"\{(week|max_items|items)\}")
+_PLACEHOLDER = re.compile(r"\{(week|max_items|max_alerts|items)\}")
 
 
 def _fill(template: str, values: dict[str, str]) -> str:

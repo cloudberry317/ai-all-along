@@ -23,55 +23,14 @@
       "minItems": 1,
       "maxItems": 5,
       "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "date",
-          "category",
-          "title",
-          "teaser",
-          "url",
-          "source"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]*$"
-          },
-          "date": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-          },
-          "category": {
-            "enum": [
-              "products",
-              "models",
-              "safety-policy",
-              "use-cases",
-              "companies",
-              "chips-compute",
-              "funding"
-            ]
-          },
-          "title": {
-            "$ref": "#/$defs/text"
-          },
-          "teaser": {
-            "$ref": "#/$defs/text"
-          },
-          "summary": {
-            "$ref": "#/$defs/text"
-          },
-          "url": {
-            "type": "string",
-            "pattern": "^https://"
-          },
-          "source": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]*$"
-          }
-        }
+        "$ref": "#/$defs/item"
+      }
+    },
+    "alerts": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/item"
       }
     }
   },
@@ -91,6 +50,57 @@
         "en": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "date",
+        "category",
+        "title",
+        "teaser",
+        "url",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "category": {
+          "enum": [
+            "products",
+            "models",
+            "safety-policy",
+            "use-cases",
+            "companies",
+            "chips-compute",
+            "funding"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "teaser": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
         }
       }
     }

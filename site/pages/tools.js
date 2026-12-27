@@ -93,6 +93,7 @@ export async function render(container, ctx) {
     appTypeName,
     pricingName,
     platformsText,
+    taiwanNote,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const { sanitizeHttpUrl, spaced, phraseHtml, formatShortDate } = ctx.i18n;
@@ -144,12 +145,15 @@ export async function render(container, ctx) {
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
+  /** 名稱下面的小灰字後面接「・台灣未開放」；能用的產品不寫。 */
+  const withTaiwan = (text, a) => esc([text, taiwanNote(a, lang)].filter(Boolean).join(lang === "zh" ? "・" : " · "));
+
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
     const icons = appsOf(c)
       .map(
         (a, i) => `
-              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}</li>`
+              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}</li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
@@ -184,7 +188,7 @@ export async function render(container, ctx) {
       [copy.compareRows.platforms, platformsText(a.platforms, lang)],
     ].filter(([, value]) => value);
     return `
-      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, esc(appTypeName(a.type, lang)), lang)}
+      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwan(appTypeName(a.type, lang), a), lang)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
       <dl class="sheet-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${keepItemsHtml(value)}</dd></div>`).join("")}</dl>
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
@@ -201,7 +205,7 @@ export async function render(container, ctx) {
     const appsHtml = apps
       .map(
         (a) => `
-        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
+        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}${taiwanNote(a, lang) ? `<br>${esc(taiwanNote(a, lang))}` : ""}</span></span>${newMark(a)}</button></li>`
       )
       .join("");
     return `
@@ -291,7 +295,7 @@ export async function render(container, ctx) {
               .map(
                 ({ company, app }) => `
             <tr>
-              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-sub">${esc(company.company)}</span></span></span></th>
+              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-sub">${withTaiwan(company.company, app)}</span></span></span></th>
               <td>${esc(t(app.compare.best_for, lang))}</td>
               <td>${esc(t(app.compare.highlight, lang))}</td>
               <td>${esc(pricingName(app.pricing, lang))}</td>
@@ -317,7 +321,7 @@ export async function render(container, ctx) {
             ${logoSvg(appLogoKey(app.id, company.id), app.name)}
             <span class="compare-item-app">
               <span class="compare-item-name">${esc(app.name)}</span>
-              <span class="compare-item-sub">${esc(pricingName(app.pricing, lang))}</span>
+              <span class="compare-item-sub">${esc(pricingName(app.pricing, lang))}${taiwanNote(app, lang) ? `<br>${esc(taiwanNote(app, lang))}` : ""}</span>
             </span>
             <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${phraseHtml(t(app.compare.best_for, lang), lang)}</span>
             ${CHEVRON}

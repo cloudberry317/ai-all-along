@@ -5,7 +5,7 @@
 
 公司與產品每天才產生一次；擁有者同意的更正和「最近更新」不必等到隔天，merge 到 main 後重新部署就上線，
 也不用再呼叫 Gemini。套用的內容：
-- config/tools.yaml：品牌、公司名，以及產品的名稱、類型、價格、支援平台、官網連結。
+- config/tools.yaml：品牌、公司名，以及產品的名稱、類型、價格、支援平台、官網連結、是否還沒開放台灣使用。
 - config/app-updates.yaml：每個產品的「最近更新」，新的在前面。
 - config/model-positioning.yaml：每個模型的「定位」；還沒寫定位的模型沒有這個欄位。
 - 清單上已經拿掉的公司、產品不再顯示，拿掉 compare 的產品不再放進比較。新加入的要等下一次排行更新才會出現。
@@ -27,7 +27,7 @@ UPDATES = ROOT / "config" / "app-updates.yaml"
 POSITIONING = ROOT / "config" / "model-positioning.yaml"
 SCHEMA = ROOT / "schemas" / "tools.schema.json"
 
-APP_FIELDS = ("name", "type", "pricing", "platforms", "url")
+APP_FIELDS = ("name", "type", "pricing", "platforms", "url", "taiwan")
 
 
 def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]],
@@ -44,7 +44,7 @@ def apply(data: dict, companies: list[dict], updates: dict[str, list[dict]],
             facts = cfg_apps.get(app["id"])
             if facts is None:
                 continue
-            app = {k: v for k, v in app.items() if k not in ("updates", "url")}
+            app = {k: v for k, v in app.items() if k not in ("updates", "url", "taiwan")}
             app.update({k: facts[k] for k in APP_FIELDS if k in facts})
             recent = sorted(updates.get(app["id"]) or [], key=lambda u: u["date"], reverse=True)
             if recent:

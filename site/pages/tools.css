@@ -171,6 +171,12 @@
   max-width: calc(var(--step) - 10px);
 }
 
+.tw-note {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
 /* 圖示右邊、上緣切齊，不佔位置 */
 .app-icon .new-mark {
   position: absolute;

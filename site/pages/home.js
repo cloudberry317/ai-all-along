@@ -6,6 +6,8 @@ const HOME_COPY = {
     topBoard: "AI 代理排行",
     topBoardNote: "比誰能自己完成多步驟的工作",
     allBoards: "完整排行",
+    watch: "這週要注意",
+    until: (date) => `${date} 前`,
     highlights: "本週焦點",
     newApps: "本週新加入",
     allApps: "所有產品",
@@ -17,6 +19,8 @@ const HOME_COPY = {
     topBoard: "Top agent models",
     topBoardNote: "Which AI best finishes multi-step work by itself",
     allBoards: "Full rankings",
+    watch: "Watch out this week",
+    until: (date) => `By ${date}`,
     highlights: "Highlights",
     newApps: "Just added",
     allApps: "All apps",
@@ -27,19 +31,21 @@ const HOME_COPY = {
 
 const MORE_PICKS = 3;
 const TOP_MODELS = 5;
+const WATCH_ITEMS = 2;
+const FOCUS_ITEMS = 5;
 const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「所有…」看
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel } =
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel, taiwanNote } =
     ctx.i18n;
   const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
   const title = (value) => phraseHtml(t(value, lang), lang);
   const copy = HOME_COPY[lang];
 
-  const [brief, highlights, ranking, tools, terms] = await Promise.all(
-    ["brief", "highlights", "ranking", "tools", "terms"].map((kind) => ctx.fetchData(kind))
+  const [brief, highlights, ranking, tools, terms, notices] = await Promise.all(
+    ["brief", "highlights", "ranking", "tools", "terms", "notices"].map((kind) => ctx.fetchData(kind))
   );
   if (ctx.isStale()) return;
 
@@ -48,9 +54,18 @@ export async function render(container, ctx) {
   const pickIds = new Set(picks.map((item) => item.id));
   // 上面已經放了頭條和接著的幾則，本週焦點不重複放；右邊有日期，所以新的排前面
   const shownIds = new Set(picks.slice(0, 1 + MORE_PICKS).map((item) => item.id));
-  const focus = list(highlights?.items)
-    .filter((item) => !shownIds.has(item.id))
-    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+  // 有期限的先放，剩下的位置放詐騙、資安提醒；上面已經有的新聞不重複放
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // 台灣日期
+  const watch = [
+    ...list(notices?.notices).filter((n) => n.from <= today && today <= n.until),
+    ...list(highlights?.alerts).filter((item) => !shownIds.has(item.id)),
+  ].slice(0, WATCH_ITEMS);
+  const watchIds = new Set(watch.map((item) => item.id));
+  // 沒排進「這週要注意」的提醒，不要就這樣消失，放回本週焦點
+  const focus = [...list(highlights?.items), ...list(highlights?.alerts)]
+    .filter((item) => !shownIds.has(item.id) && !watchIds.has(item.id))
+    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))
+    .slice(0, FOCUS_ITEMS);
   const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
   const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);
   const newApps = list(tools?.companies).flatMap((company) =>
@@ -58,7 +73,7 @@ export async function render(container, ctx) {
   );
   const newTerms = list(terms?.terms).filter((term) => term.is_new === true);
 
-  if (picks.length + focus.length + topModels.length + newApps.length + newTerms.length === 0) {
+  if (picks.length + watch.length + focus.length + topModels.length + newApps.length + newTerms.length === 0) {
     ctx.renderComingSoon(container, t(SHELL_I18N.nav.home, lang));
     return;
   }
@@ -78,16 +93,16 @@ export async function render(container, ctx) {
       : "";
 
   /** 一塊新聞清單，一列一則：圖示、標題，本週焦點右邊多一個日期。 */
-  const newsRowsHtml = (items, { heading = "", withDate = false } = {}) => `
-      <section class="block home-list">
+  const newsRowsHtml = (items, { heading = "", withDate = false, className = "" } = {}) => `
+      <section class="block home-list ${className}">
         ${heading ? `<h2 class="block-title">${esc(heading)}</h2>` : ""}
         ${items
           .map(
             (item) => `
-              <a class="home-row" href="#/brief/${encodeURIComponent(item.id || "")}" data-story="${esc(item.id)}" aria-haspopup="dialog">
+              <a class="home-row" href="${item.until ? esc(ctx.i18n.sanitizeHttpUrl(item.url) || "#/") : `#/brief/${encodeURIComponent(item.id || "")}`}" data-story="${esc(item.id)}" aria-haspopup="dialog">
                 ${ctx.brand.newsIcon(item)}
                 <span class="home-row-title">${title(item.title)}</span>
-                ${withDate ? `<time class="home-row-date" datetime="${esc(item.date)}">${esc(formatShortDate(item.date, lang))}</time>` : ""}
+                ${withDate ? `<time class="home-row-date" datetime="${esc(item.until || item.date)}">${esc(item.until ? copy.until(formatShortDate(item.until, lang)) : formatShortDate(item.date, lang))}</time>` : ""}
               </a>`
           )
           .join("")}
@@ -122,6 +137,8 @@ export async function render(container, ctx) {
       </section>`
     : "";
 
+  const watchHtml = watch.length ? newsRowsHtml(watch, { heading: copy.watch, withDate: true, className: "home-watch" }) : "";
+
   const focusHtml = focus.length ? newsRowsHtml(focus, { heading: copy.highlights, withDate: true }) : "";
 
   const newBlockHtml = (heading, linkText, linkHref, items) =>
@@ -154,7 +171,7 @@ export async function render(container, ctx) {
       href: `#/tools/apps/${encodeURIComponent(app.id || "")}`,
       icon: logoSvg(appLogoKey(app.id, company.id), app.name),
       name: app.name,
-      sub: company.company,
+      sub: taiwanNote(app, lang) || company.company, // 還不能用時這件事比公司名重要
     }))
   );
   const newTermsHtml = newBlockHtml(
@@ -178,14 +195,15 @@ export async function render(container, ctx) {
     <div class="home-grid">
       ${coverHtml || othersHtml ? `<div class="home-news">${coverHtml}${othersHtml}</div>` : ""}
       ${rankingHtml}
+      ${watchHtml}
       ${focusHtml}
       ${newAppsHtml || newTermsHtml ? `<section class="home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
     </div>
   `;
 
-  // 「下一則」的順序：今天的看完，接著是前幾天的本週焦點
+  // 「下一則」的順序：今天的看完，接著是要注意的，再來是前幾天的本週焦點
   mountNewsSheet(container, ctx, [
     ...picks.map((item) => ({ ...item, date: brief.date })),
-    ...focus.filter((item) => !pickIds.has(item.id)),
+    ...[...watch, ...focus].filter((item) => !pickIds.has(item.id)),
   ]);
 }
