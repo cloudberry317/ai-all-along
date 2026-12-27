@@ -11,6 +11,11 @@
     scroll-padding-top: 64px;
   }
 
+  /* 頁面底部不留大片空白，內容看得完時就不用捲 */
+  .main-canvas {
+    padding-bottom: 16px;
+  }
+
   /* 頁首 */
   .site-head {
     padding-top: 8px;
@@ -132,7 +137,7 @@
   }
 
   .rank-row {
-    min-height: 42px;
+    min-height: 41px;
     padding: 2px 0;
   }
 
@@ -273,6 +278,10 @@
   }
 
   /* 每日精選 */
+  .news-headline {
+    font-size: 16px;
+  }
+
   .news-item {
     padding: 10px 16px 10px 10px;
   }
@@ -288,7 +297,8 @@
     align-items: stretch;
   }
 
-  .terms-list .term-block.term-block:not([open]) {
+  /* 選擇器重複寫，才蓋得過 terms.css 兩欄時「同一排一樣高」的規則 */
+  .terms-list.terms-list .term-block.term-block:not([open]) {
     align-self: auto;
   }
 }
