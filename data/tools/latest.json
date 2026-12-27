@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:31:48Z",
+  "generated_at": "2026-12-27T05:37:45Z",
   "companies": [
     {
       "id": "anthropic",
@@ -144,8 +144,8 @@
           "id": "claude",
           "name": "Claude",
           "blurb": {
-            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。",
-            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis."
+            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。能畫圖表，但不能產生照片或插畫。",
+            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis. It draws charts and diagrams, but doesn't generate photos or illustrations."
           },
           "is_new": false,
           "type": "chat",
@@ -162,8 +162,8 @@
               "en": "People who read or write long documents"
             },
             "highlight": {
-              "zh": "長文寫作與文件分析",
-              "en": "Long-form writing and document analysis"
+              "zh": "長文寫作與文件分析；不能產生照片或插畫",
+              "en": "Long-form writing and document analysis; no photo or illustration generation"
             }
           }
         },
@@ -199,8 +199,8 @@
           "id": "claude-duet",
           "name": "Claude Duet",
           "blurb": {
-            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。電腦版只有 Mac。",
-            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over. The desktop app is Mac only."
+            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
+            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
           },
           "is_new": true,
           "type": "assistant",
@@ -208,7 +208,7 @@
           "platforms": [
             "web",
             "mobile",
-            "desktop"
+            "mac"
           ],
           "url": "https://claude.com/product/claude-duet",
           "compare": {
@@ -427,8 +427,8 @@
           "id": "gemini",
           "name": "Gemini",
           "blurb": {
-            "zh": "Google 的 AI 聊天助理，可搭配 Google 的其他服務使用。",
-            "en": "Google's AI chat assistant that works with other Google services."
+            "zh": "Google 的 AI 聊天助理，能回答問題、寫作和產生圖片，也能搭配 Google 的其他服務使用。",
+            "en": "Google's AI chat assistant that answers questions, writes and creates images, and works with other Google services."
           },
           "is_new": false,
           "type": "chat",
@@ -445,8 +445,8 @@
               "en": "People who use Google services often"
             },
             "highlight": {
-              "zh": "可搭配 Google 的其他服務",
-              "en": "Works with other Google services"
+              "zh": "能產生圖片，也能連結 Gmail、雲端硬碟等 Google 服務",
+              "en": "Creates images and connects to Gmail, Drive and other Google services"
             }
           }
         },
@@ -1128,8 +1128,8 @@
           "id": "grok-bot",
           "name": "Grok Bot",
           "blurb": {
-            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 Premium 以上的方案。",
-            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs a Premium plan or higher."
+            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
+            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
           },
           "is_new": true,
           "type": "assistant",
