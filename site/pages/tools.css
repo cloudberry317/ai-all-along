@@ -384,6 +384,18 @@
   color: var(--ink-muted);
 }
 
+/* ↗ 放在最右邊，對齊第一行 */
+a.update-row {
+  grid-template-columns: 46px minmax(0, 1fr) 13px;
+}
+
+a.update-row::after {
+  width: 13px;
+  height: 13px;
+  margin: 5px 0 0;
+  color: var(--ink-muted);
+}
+
 .update-row span {
   display: -webkit-box;
   overflow: hidden;
@@ -415,7 +427,7 @@
   }
 }
 
-/* 比較：一次看一種產品類型 */
+/* 比較：一次看一種產品類型。上面已經有一條「公司／比較」，這一層用文字加底線，才分得出上下 */
 .type-tabs {
   display: flex;
   gap: 4px;
@@ -455,8 +467,11 @@
 }
 
 .type-tab.active {
-  background: var(--band);
+  font-weight: 800;
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 
 .compare-table-wrap {

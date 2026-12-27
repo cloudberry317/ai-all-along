@@ -141,6 +141,20 @@ a {
   text-decoration: none;
 }
 
+/* 會離開本站的連結：右邊加 ↗ */
+a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.4em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 button {
   font-family: inherit;
   color: inherit;
@@ -723,15 +737,18 @@ details[open] > summary .chevron {
   overflow-wrap: anywhere;
 }
 
-/* ---------- 篩選與分頁 ---------- */
+/* ---------- 分頁 ---------- */
+/* 幾個連成一整條，和單獨的藥丸形按鈕分得出來；設定頁的選項也是這個樣子 */
 .board-tabs {
   display: flex;
-  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding: 4px;
-  margin: 0 -4px 22px;
+  padding: 3px;
+  margin: 0 0 20px;
+  border-radius: var(--r-full);
+  background: var(--band);
 }
 
 .board-tabs::-webkit-scrollbar {
@@ -744,7 +761,7 @@ details[open] > summary .chevron {
   padding: 7px 16px;
   border: none;
   border-radius: var(--r-full);
-  background: var(--block);
+  background: none;
   color: var(--ink-secondary);
   font-size: 14.5px;
   font-weight: 600;
@@ -752,7 +769,7 @@ details[open] > summary .chevron {
 }
 
 @media (hover: hover) {
-  .board-tab:hover {
+  .board-tab:not(.active):hover {
     background: var(--tint);
     color: var(--ink);
   }
@@ -763,9 +780,10 @@ details[open] > summary .chevron {
   color: var(--canvas);
 }
 
+/* 外框畫在裡面，才不會被長條切掉 */
 .board-tab:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 1px;
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
 }
 
 /* ---------- 左右滑的內容（pager.js） ---------- */
@@ -919,10 +937,8 @@ details[open] > summary .chevron {
     font-size: 17px;
   }
 
-  /* 篩選列延伸到螢幕邊緣，看得出可以往右滑 */
   .board-tabs {
-    margin: 0 calc(var(--pad) * -1) 18px;
-    padding: 4px var(--pad);
+    margin-bottom: 14px;
   }
 }
 
