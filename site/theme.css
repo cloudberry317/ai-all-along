@@ -271,12 +271,12 @@ a:focus-visible,
 }
 
 .head-btn.active {
-  background: var(--tint);
+  background: var(--band);
 }
 
 @media (hover: hover) {
   .head-btn:hover {
-    background: var(--tint);
+    background: var(--band);
   }
 }
 
