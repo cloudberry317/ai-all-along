@@ -15,7 +15,7 @@ companies:
     apps:
       - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://claude.ai/", compare: true}
       - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [web, mobile, desktop, terminal], url: "https://claude.com/product/claude-code", compare: true}
-      - {id: claude-duet, name: Claude Duet, type: assistant, pricing: paid, platforms: [web, mobile, desktop], url: "https://claude.com/product/claude-duet", compare: true}
+      - {id: claude-duet, name: Claude Duet, type: assistant, pricing: paid, platforms: [web, mobile, mac], url: "https://claude.com/product/claude-duet", compare: true}
   - id: google
     brand: Gemini
     company: Google

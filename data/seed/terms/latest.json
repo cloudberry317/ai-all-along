@@ -323,6 +323,74 @@
         "en": "Before giving AI work files, check that your company allows it, and turn off any setting that trains on your data."
       },
       "is_new": false
+    },
+    {
+      "id": "model",
+      "name": "Model（模型）",
+      "what": {
+        "zh": "AI 的「大腦」。它看過大量文字、圖片等資料，學會怎麼回答和產生內容；ChatGPT、Claude 這些 App 都要靠模型運作。",
+        "en": "The \"brain\" of an AI. It learns from huge amounts of text, images and other data how to answer and create; apps like ChatGPT and Claude run on models."
+      },
+      "who": {
+        "zh": "看到新聞說「推出新模型」，想知道那是什麼的人。",
+        "en": "Anyone who reads \"a new model is out\" and wonders what that means."
+      },
+      "example": {
+        "zh": "ChatGPT 是 App，GPT-6.3 Astra 是它可以用的模型。App 換上新模型，外觀可能沒變，回答的能力卻會不同。",
+        "en": "ChatGPT is the app; GPT-6.3 Astra is a model it can use. When an app switches models it may look the same but answer differently."
+      },
+      "is_new": false
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity（資安）",
+      "what": {
+        "zh": "「資訊安全」的簡稱：保護帳號、資料和電腦系統，不被偷走、破壞或冒用。",
+        "en": "Protecting accounts, data and computer systems from being stolen, damaged or misused."
+      },
+      "who": {
+        "zh": "有網路帳號的每一個人。",
+        "en": "Everyone with an online account."
+      },
+      "example": {
+        "zh": "開啟兩步驟驗證後，別人就算知道你的密碼，沒有第二道驗證也很難登入。",
+        "en": "With two-step verification on, someone who has your password still can't easily sign in without the second step."
+      },
+      "is_new": false
+    },
+    {
+      "id": "social-engineering",
+      "name": "Social Engineering（社交工程）",
+      "what": {
+        "zh": "不破解電腦，而是騙人自己交出密碼、驗證碼或金錢的手法。",
+        "en": "Tricking people into handing over passwords, codes or money, instead of breaking into a computer."
+      },
+      "who": {
+        "zh": "會收到陌生訊息、電話或連結的人。",
+        "en": "Anyone who gets messages, calls or links from strangers."
+      },
+      "example": {
+        "zh": "有人假裝是銀行客服，要你唸出手機收到的驗證碼。先掛斷，再自己打銀行的官方電話確認。",
+        "en": "Someone posing as your bank asks you to read out a code sent to your phone. Hang up and call the bank's official number yourself."
+      },
+      "is_new": false
+    },
+    {
+      "id": "deepfake",
+      "name": "Deepfake（深偽）",
+      "what": {
+        "zh": "用 AI 做出來的假影像、假影片或假聲音，看起來、聽起來很像真人。",
+        "en": "Fake images, video or audio made with AI that look or sound like a real person."
+      },
+      "who": {
+        "zh": "會在網路上看影片、接視訊或語音電話的人。",
+        "en": "Anyone who watches videos online or takes voice and video calls."
+      },
+      "example": {
+        "zh": "接到「家人」急著借錢的電話，聲音很像也可能是假的。先掛斷，再打原本的號碼確認。",
+        "en": "A call from a \"relative\" who urgently needs money may be fake even if the voice sounds right. Hang up and call their usual number."
+      },
+      "is_new": false
     }
   ]
 }

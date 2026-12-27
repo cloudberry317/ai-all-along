@@ -156,6 +156,7 @@
                       "web",
                       "mobile",
                       "desktop",
+                      "mac",
                       "terminal",
                       "in-app"
                     ]

@@ -1,4 +1,4 @@
-# 術語清單（Term List）。擁有者 2026-12-11 勾選 10 個，2026-12-25 再選 9 個。
+# 術語清單（Term List）。擁有者 2026-12-11 勾選 10 個，2026-12-25 再選 9 個，2026-12-27 再加 4 個。
 # 名詞解釋頁會為每個名詞寫中英文白話解釋（#23）。
 # 名稱格式一律「英文（中文）」，中英切換都顯示同一個名稱。
 terms:
@@ -21,3 +21,7 @@ terms:
   - {id: red-teaming, name: "Red Teaming（紅隊演練）"}
   - {id: c2pa, name: "C2PA（內容憑證）"}
   - {id: full-duplex, name: "Full-Duplex（全雙工）"}
+  - {id: model, name: "Model（模型）"}
+  - {id: cybersecurity, name: "Cybersecurity（資安）"}
+  - {id: social-engineering, name: "Social Engineering（社交工程）"}
+  - {id: deepfake, name: "Deepfake（深偽）"}

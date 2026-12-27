@@ -166,7 +166,7 @@
 - `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等隔天的排行更新，或手動觸發一次 Rankings update。
 - `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
 - 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
-- `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新產品」顯示它們；沒有就不顯示那一塊。
+- `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新加入」顯示它們；沒有就不顯示那一塊。
 - 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
 - 2026-12-26 以前的資料，模型還有不再使用的 `blurb`；下次更新就會拿掉。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
 
@@ -176,7 +176,7 @@
 | --- | --- |
 | `type` | `chat` 聊天助理 Chat、`assistant` 個人助理 Assistant、`coding` 程式開發 Coding、`work` 辦公助手 Work、`research` 搜尋研究 Research、`creative` 影像創作 Creative |
 | `pricing` | `free` 提供免費版 Free plan（有免費版就算，即使也有付費方案）、`paid` 付費 Paid |
-| `platforms` | `web` 網頁版 Web、`mobile` 手機 App Mobile、`desktop` 電腦版 Desktop、`terminal` 終端機 Terminal、`in-app` 內建於其他 App Built into other apps |
+| `platforms` | `web` 網頁版 Web、`mobile` 手機 App Mobile、`desktop` 電腦版 Desktop、`mac` 電腦版（限 Mac）Desktop (Mac only)、`terminal` 終端機 Terminal、`in-app` 內建於其他 App Built into other apps |
 
 ## 名詞解釋 `data/terms/latest.json`
 
