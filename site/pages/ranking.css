@@ -105,7 +105,7 @@
 }
 
 @keyframes bar-grow {
-  from { width: 0; }
+  from { clip-path: inset(0 100% 0 0); }
 }
 
 .rank-how {
@@ -159,6 +159,14 @@
 
   .rank-list {
     padding: 6px 16px;
+  }
+
+  .rank-how summary {
+    padding: 14px 18px;
+  }
+
+  .rank-how-body {
+    padding: 0 18px 16px;
   }
 
   .rank-row {

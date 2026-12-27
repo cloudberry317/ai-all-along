@@ -170,7 +170,7 @@ export async function render(container, ctx) {
     <div class="home-date">
       ${lead ? "" : `<h1 class="sr-only">${esc(t(SHELL_I18N.nav.home, lang))}</h1>`}
       <span>${esc(dateText)}</span>
-      ${picks.length ? `<a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>` : ""}
+      ${picks.length > 1 + MORE_PICKS ? `<a class="sec-action" href="#/brief">${esc(copy.allPicks(picks.length))}</a>` : ""}
     </div>
     <div class="home-grid">
       ${coverHtml || othersHtml ? `<div class="home-news">${coverHtml}${othersHtml}</div>` : ""}

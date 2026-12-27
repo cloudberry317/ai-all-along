@@ -170,6 +170,8 @@ export async function render(container, ctx) {
     start: boards.indexOf(initialBoard),
     onShow: (index) => {
       lastSelectedBoardId = boards[index].id;
+      // 網址跟著分頁走：重新整理或分享連結時，看到的是同一張排行
+      history.replaceState(history.state, "", index ? `#/ranking/${encodeURIComponent(lastSelectedBoardId)}` : "#/ranking");
     },
   });
 }
