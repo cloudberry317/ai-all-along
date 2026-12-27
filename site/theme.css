@@ -842,13 +842,13 @@ details[open] > summary .chevron {
   background-image: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1));
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .head-stamp {
     display: none;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   :root {
     --pad: 24px;
   }
@@ -872,10 +872,6 @@ details[open] > summary .chevron {
     --pad: 18px;
   }
 
-  .head-nav {
-    display: none;
-  }
-
   .site-head {
     flex-wrap: wrap; /* 系統字體放很大時換行，按鈕不會跑到畫面外 */
     gap: 0 8px;
@@ -893,8 +889,6 @@ details[open] > summary .chevron {
   }
 
   .head-tools .head-btn {
-    min-width: 44px;
-    min-height: 44px;
     padding: 6px;
   }
 
@@ -917,19 +911,6 @@ details[open] > summary .chevron {
     font-size: 29px;
   }
 
-  /* 手指按得準：至少 44px 高 */
-  .board-tab,
-  .pill-link,
-  .pill-quiet,
-  .welcome-tip-dismiss {
-    min-height: 44px;
-  }
-
-  .home-date .sec-action {
-    margin: -5px 0;
-    padding: 11px 0;
-  }
-
   .sec-title {
     font-size: 21px;
   }
@@ -942,6 +923,31 @@ details[open] > summary .chevron {
   .board-tabs {
     margin: 0 calc(var(--pad) * -1) 18px;
     padding: 4px var(--pad);
+  }
+}
+
+/* 手機和平板（用手指操作的螢幕，不論多寬）：導覽在底部，拇指按得到 */
+@media (max-width: 760px), (pointer: coarse) {
+  .head-nav {
+    display: none;
+  }
+
+  .head-tools .head-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* 手指按得準：至少 44px 高 */
+  .board-tab,
+  .pill-link,
+  .pill-quiet,
+  .welcome-tip-dismiss {
+    min-height: 44px;
+  }
+
+  .home-date .sec-action {
+    margin: -5px 0;
+    padding: 11px 0;
   }
 
   /* 最後一塊不被底部導覽蓋住 */
@@ -996,6 +1002,63 @@ details[open] > summary .chevron {
   .mob-tab-btn.active svg {
     background: var(--tint);
     stroke-width: 2.3;
+  }
+}
+
+/* 平板：五格集中在中間，不散到整個畫面寬 */
+@media (min-width: 761px) and (pointer: coarse) {
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(5, minmax(0, 132px));
+    justify-content: center;
+  }
+
+  .brand {
+    padding: 7px 0;
+  }
+}
+
+/* 電腦（用滑鼠）：頁首往下捲也留在上面。底色和整頁的漸層底對齊，下緣淡出，看不出接縫 */
+@media (min-width: 761px) and (not (pointer: coarse)) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    max-width: none; /* 底色要蓋滿整排，內容仍和下面對齊 */
+    padding-inline: max(var(--pad), calc((100% - var(--content)) / 2));
+  }
+
+  .site-head::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -10px;
+    z-index: -1;
+    background: var(--backdrop);
+    background-attachment: fixed;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+    pointer-events: none;
+  }
+
+  /* 用 Tab 走到頁首的連結時，頁面不要跟著往上捲 */
+  .site-head a,
+  .site-head button {
+    scroll-margin-top: -100px;
+  }
+
+  html[data-slide] .site-head {
+    view-transition-name: site-head;
+  }
+}
+
+/* 電腦的窄視窗：更新和設定只留圖示，英文的五個導覽才放得下 */
+@media (min-width: 761px) and (max-width: 860px) and (not (pointer: coarse)) {
+  .refresh-label,
+  .settings-label {
+    display: none;
   }
 }
 

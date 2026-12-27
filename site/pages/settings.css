@@ -145,6 +145,17 @@
   text-underline-offset: 4px;
 }
 
+@media (min-width: 761px) and (pointer: coarse) {
+  .set-option span {
+    min-height: 44px;
+  }
+
+  .set-link {
+    display: inline-block;
+    padding: 9px 0;
+  }
+}
+
 @media (max-width: 760px) {
   .settings-body {
     gap: 12px;

@@ -146,6 +146,17 @@
   text-underline-offset: 4px;
 }
 
+@media (min-width: 761px) and (pointer: coarse) {
+  .rank-source a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+
+  .rank-source {
+    margin-top: 3px;
+  }
+}
+
 @media (max-width: 760px) {
   .rank-tabs {
     justify-content: space-between;
