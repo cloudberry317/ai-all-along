@@ -170,6 +170,11 @@ export async function render(container, ctx) {
     start: boards.indexOf(initialBoard),
     onShow: (index) => {
       lastSelectedBoardId = boards[index].id;
+      // 網址跟著分頁走：重新整理或分享連結時，看到的是同一張排行。
+      // 已經按了別頁、舊頁面還在滑的時候不寫，才不會把換頁取消
+      if (/^#\/ranking(\/|$)/.test(window.location.hash)) {
+        history.replaceState(history.state, "", `#/ranking/${encodeURIComponent(lastSelectedBoardId)}`);
+      }
     },
   });
 }

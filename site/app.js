@@ -708,7 +708,9 @@ function bindEvents() {
   document.querySelectorAll("#brand, [data-page-btn]").forEach((el) => {
     el.addEventListener("click", (e) => {
       const route = parseRoute();
-      if (route.page === (el.dataset.pageBtn || "home") && !route.subPath) {
+      // 排行和比較的網址帶著目前的分頁，仍然算同一頁
+      const isTabOnly = route.page === "ranking" || (route.page === "tools" && route.segments[0] === "compare");
+      if (route.page === (el.dataset.pageBtn || "home") && (!route.subPath || isTabOnly)) {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
