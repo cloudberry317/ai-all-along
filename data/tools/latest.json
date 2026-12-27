@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T05:50:41Z",
+  "generated_at": "2026-12-27T21:43:12Z",
   "companies": [
     {
       "id": "anthropic",
@@ -202,7 +202,7 @@
             "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
             "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
           },
-          "is_new": true,
+          "is_new": false,
           "type": "assistant",
           "pricing": "paid",
           "platforms": [
@@ -510,7 +510,7 @@
             "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
             "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
           },
-          "is_new": true,
+          "is_new": false,
           "type": "assistant",
           "pricing": "free",
           "platforms": [
@@ -795,7 +795,7 @@
             "zh": "ChatGPT 裡的個人 AI 助理，連接信箱、行事曆等 App 後，會追蹤待辦事項、整理每天的重點，也能留意商品降價、草擬訊息。需要 Plus 以上的方案，手機上只能用 App。",
             "en": "The personal AI assistant inside ChatGPT. Once connected to your email, calendar and other apps, it tracks follow-ups, briefs you each day, watches for price drops and drafts messages. Needs a Plus plan or higher; on phones it works only in the app."
           },
-          "is_new": true,
+          "is_new": false,
           "type": "assistant",
           "pricing": "paid",
           "platforms": [
@@ -1131,7 +1131,7 @@
             "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
             "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
           },
-          "is_new": true,
+          "is_new": false,
           "type": "assistant",
           "pricing": "paid",
           "platforms": [
