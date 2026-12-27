@@ -109,30 +109,46 @@
   to { clip-path: inset(0 round 999px); }
 }
 
-.rank-how {
-  margin-top: var(--gap);
-}
-
-.rank-how summary {
-  display: flex;
+/* 「分數說明」按鈕和標題對齊同一條中線 */
+.page-head:has(.rank-how-btn) {
   align-items: center;
-  justify-content: space-between;
-  padding: 16px 22px;
 }
 
-.rank-how .block-title {
-  font-size: 16px;
+.how-sheet .sheet-head {
+  grid-template-columns: minmax(0, 1fr) 44px;
 }
 
-.rank-how-body {
-  max-width: 46em;
-  padding: 0 22px 18px;
-  font-size: 14.5px;
+.how-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-list li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 11px 0;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
-.rank-how-body p + p {
-  margin-top: 6px;
+.how-sample {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.how-sample .r-bar {
+  margin: 0;
+}
+
+.how-date {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
 }
 
 .rank-source {
@@ -171,14 +187,6 @@
 
   .rank-list {
     padding: 6px 16px;
-  }
-
-  .rank-how summary {
-    padding: 14px 18px;
-  }
-
-  .rank-how-body {
-    padding: 0 18px 16px;
   }
 
   .rank-row {

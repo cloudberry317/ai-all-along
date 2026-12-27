@@ -1,5 +1,6 @@
 import { modelApps } from "../model-apps.js";
 import { mountPager } from "../pager.js";
+import { mountSheet, sheetHeadHtml } from "../sheet.js";
 
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const RANK_SOURCE_LIMIT = 10;
@@ -13,38 +14,38 @@ const barBase = (boardId) => (boardId === "agents" ? 0 : 1000);
 const RANKING_COPY = {
   zh: {
     boardTabsAria: "排行類別",
-    barAgents: "長條從 0 分（模型平均）起算。",
-    barVotes: "長條從 1000 分起算。",
-    appsNote: "模型名稱下方是可使用的產品。",
-    voteNote: "分數來自大量真人投票，越高代表越多人認為成果較佳。",
-    boardNotes: {
-      agents:
-        "分數是 Arena 依實際使用紀錄計算的「淨提升」，涵蓋任務完成度、使用者評價、是否依指示調整等指標，不是投票；越高代表越能完成多步驟工作。計分方式不同，不能和其他排行的分數比較。",
-      coding: "評比內容為依一句需求製作網頁或小型 App 的成果。AI 自行撰寫程式、完成多步驟工作的能力請見「AI 代理」。",
+    how: {
+      agentScore: "越高，越能自己完成多步驟的工作。計分方式不同，不能和其他排行比較。",
+      voteScore: "越高，越多人投票認為成果較好。",
+      codingScore: "越高，越多人投票認為成果較好。比的是用一句話請 AI 做網頁或小 App。",
+      agentBar: "分數的長短，從 0 分（模型平均）算起。",
+      voteBar: "分數的長短，從 1000 分算起。",
+      level: "測試時的思考程度，每個模型只列最高的一筆。程度不同，不能直接比較。",
+      delta: "和一週前相比的名次變化，沒有標示代表持平。",
+      apps: "名稱下方的小字，是可以使用這個模型的產品。",
+      appsSample: "產品",
     },
-    levelNote: "名稱旁的 Max、High 等是測試時的思考程度；程度不同的模型不能直接比較。",
-    oncePerModel: "同一個模型只列一次，取思考程度最高的一筆，名次由本站重新排列。",
+    howButton: "說明",
     howTitle: "分數說明",
-    legend: "▲▼ 是和一週前相比的名次變化，沒有標示代表持平。",
     publishedPrefix: "排行發布日期：",
     unchanged: "持平",
     noModels: "這張排行目前沒有資料。",
   },
   en: {
     boardTabsAria: "Ranking categories",
-    barAgents: "Bars start at 0 (average).",
-    barVotes: "Bars start at 1000.",
-    appsNote: "Apps that offer each model are listed under its name.",
-    voteNote: "Scores come from large-scale human votes; higher means more people preferred the result.",
-    boardNotes: {
-      agents:
-        "Scores are Arena's “net improvement”, measured from real sessions: tasks completed, user feedback, following corrections and more. They are not votes and can't be compared with scores on other boards.",
-      coding: "Compares web pages or small apps built from a single request. For writing code and multi-step work, see Agents.",
+    how: {
+      agentScore: "Higher means better at finishing multi-step work alone. Not comparable with other boards.",
+      voteScore: "Higher means more people voted for the result.",
+      codingScore: "Higher means more people voted for the result. Compares web pages or small apps built from one request.",
+      agentBar: "The score as a bar, starting at 0 (the average model).",
+      voteBar: "The score as a bar, starting at 1000.",
+      level: "Thinking level in the test; each model is listed once, at its highest. Different levels can't be compared directly.",
+      delta: "Change in rank from a week ago. No mark means no change.",
+      apps: "Small text under a name lists the apps that offer the model.",
+      appsSample: "Apps",
     },
-    levelNote: "Max, High and so on are the thinking level used in the test. Models tested at different levels can't be compared directly.",
-    oncePerModel: "Each model is listed once, at its highest thinking level, and ranks are renumbered.",
+    howButton: "About",
     howTitle: "About the scores",
-    legend: "▲▼ show the change in rank from a week ago; no mark means no change.",
     publishedPrefix: "Published: ",
     unchanged: "No change",
     noModels: "No ranking data for this board yet.",
@@ -90,6 +91,8 @@ export async function render(container, ctx) {
   const sourceUrl = sanitizeHttpUrl(ranking?.source?.url) || ARENA_SOURCE.url;
   const boardLabel = (board) => t(BOARD_NAMES[board.id] || board.name, lang);
 
+  const scoreText = (m, board) => (board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "");
+
   /** 每個模型同一種排法；長條是分數，最長的是這張排行的最高分。 */
   const rowHtml = (m, i, board, top) => {
     const org = organizationInfo(m.organization);
@@ -97,7 +100,6 @@ export async function render(container, ctx) {
     const level = thinkingLevel(m.name, board.id);
     const base = barBase(board.id);
     const width = top > base && Number.isFinite(m.rating) ? Math.max(0, Math.min(100, ((m.rating - base) / (top - base)) * 100)) : 0;
-    const score = board.id === "agents" && Number.isFinite(m.rating) ? m.rating.toFixed(2) : m.rating ?? "";
     const modelName = splitModelName(m.name).base;
     const apps = modelApps(modelName, lang);
     return `
@@ -112,29 +114,43 @@ export async function render(container, ctx) {
           ${apps ? `<span class="r-apps">${ctx.i18n.phraseHtml(apps, lang)}</span>` : ""}
           <span class="r-bar" aria-hidden="true"><span style="width:${width.toFixed(1)}%"></span></span>
         </div>
-        <span class="r-score">${esc(score)}</span>
+        <span class="r-score">${esc(scoreText(m, board))}</span>
       </li>`;
   };
 
-  const renderPanelHtml = (board) => {
-    const models = Array.isArray(board.models) ? board.models.filter(Boolean).slice(0, RANK_SOURCE_LIMIT) : [];
-    const top = Math.max(...models.map((m) => m.rating).filter(Number.isFinite));
-    const notes = board.id === "agents" ? [copy.boardNotes.agents] : [copy.voteNote, copy.boardNotes[board.id]];
-    const published = board.published ? `${copy.publishedPrefix}${formatDate(board.published, lang)}` : "";
+  const boardModels = (board) => (Array.isArray(board.models) ? board.models.filter(Boolean).slice(0, RANK_SOURCE_LIMIT) : []);
 
+  /** 「分數說明」視窗：左邊是畫面上看到的樣子，右邊是意思。 */
+  const howSheetHtml = (board) => {
+    const models = boardModels(board);
+    const agents = board.id === "agents";
+    const org = organizationInfo(models[0]?.organization);
+    const level = models.map((m) => thinkingLevel(m.name, board.id)).find(Boolean);
+    const hasApps = models.some((m) => modelApps(splitModelName(m.name).base, lang));
+    const rows = [
+      models.length && [esc(scoreText(models[0], board)), agents ? copy.how.agentScore : board.id === "coding" ? copy.how.codingScore : copy.how.voteScore],
+      [`<span class="r-bar org-${esc(org.logo || "none")}"><span style="width:65%"></span></span>`, agents ? copy.how.agentBar : copy.how.voteBar],
+      level && [`<span class="r-level">${esc(level)}</span>`, copy.how.level],
+      hasApps && [`<span class="r-level">${esc(copy.how.appsSample)}</span>`, copy.how.apps],
+      ['<span class="r-delta up">▲</span><span class="r-delta down">▼</span>', copy.how.delta],
+    ].filter(Boolean);
+    return `
+      ${sheetHeadHtml("", esc(copy.howTitle), esc(boardLabel(board)), lang)}
+      <ul class="how-list">
+        ${rows.map(([sample, text]) => `<li><span class="how-sample" aria-hidden="true">${sample}</span><span>${esc(text)}</span></li>`).join("")}
+      </ul>
+      ${board.published ? `<p class="how-date">${esc(copy.publishedPrefix)}${esc(formatDate(board.published, lang))}</p>` : ""}`;
+  };
+
+  const renderPanelHtml = (board) => {
+    const models = boardModels(board);
+    const top = Math.max(...models.map((m) => m.rating).filter(Number.isFinite));
     return `
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
           : `<ol class="block rank-list">${models.map((m, i) => rowHtml(m, i, board, top)).join("")}</ol>`
       }
-      <details class="block rank-how" id="rank-how-${esc(board.id)}">
-        <summary><span class="block-title">${esc(copy.howTitle)}</span>${ctx.brand.CHEVRON}</summary>
-        <div class="rank-how-body">
-          ${[...notes, board.id === "agents" ? copy.barAgents : copy.barVotes, models.some((m) => modelApps(splitModelName(m.name).base, lang)) && copy.appsNote, models.some((m) => thinkingLevel(m.name, board.id)) && copy.levelNote, copy.legend, copy.oncePerModel].filter(Boolean).map((note) => `<p>${esc(note)}</p>`).join("")}
-          ${published ? `<p>${esc(published)}</p>` : ""}
-        </div>
-      </details>
       <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
     `;
   };
@@ -149,6 +165,7 @@ export async function render(container, ctx) {
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
+      <button type="button" class="pill-quiet rank-how-btn" aria-haspopup="dialog" aria-label="${esc(copy.howTitle)}">${esc(copy.howButton)}</button>
     </div>
     <div class="board-tabs rank-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}
@@ -177,4 +194,16 @@ export async function render(container, ctx) {
       }
     },
   });
+
+  const howButton = container.querySelector(".rank-how-btn");
+  const howSheet = mountSheet(container, {
+    html: (id) => {
+      const board = boards.find((b) => b.id === id);
+      return board ? howSheetHtml(board) : "";
+    },
+    opener: () => howButton,
+    isRefresh: ctx.isRefresh,
+  });
+  howSheet.element.classList.add("how-sheet");
+  howButton.addEventListener("click", () => howSheet.open(lastSelectedBoardId ?? initialBoard.id, howButton));
 }
