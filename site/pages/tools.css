@@ -137,6 +137,17 @@
   }
 }
 
+/* 電腦和平板橫放：三欄，圖示間距收回來才放得下 4 個 */
+@media (min-width: 1060px) {
+  .company-blocks {
+    columns: 3;
+  }
+
+  .app-icons {
+    --step: 76px;
+  }
+}
+
 .app-icon {
   position: relative;
   flex: 0 0 var(--step);
@@ -522,6 +533,16 @@
 }
 
 /* 平板寬度：長的平台名稱可以換行，才不會把「Best for」擠得很窄 */
+@media (min-width: 761px) and (pointer: coarse) {
+  .type-tab {
+    min-height: 44px;
+  }
+
+  .site-link {
+    padding: 11px 0;
+  }
+}
+
 @media (max-width: 960px) {
   .compare-table .keep-long {
     white-space: normal;

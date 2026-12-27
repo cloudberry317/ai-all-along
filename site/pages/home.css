@@ -23,6 +23,18 @@
   gap: var(--gap);
 }
 
+/* 左右並排時，左邊的新聞清單補到和排行一樣高，底部才會齊 */
+@media (min-width: 1001px) {
+  .home-news:has(.home-list) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .home-news > .home-list {
+    display: grid;
+    align-content: space-evenly;
+  }
+}
+
 /* 某一塊沒有內容時，最後一排只剩一塊就補滿 */
 .home-grid > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
@@ -275,6 +287,13 @@
   .new-item:hover strong {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+}
+
+@media (min-width: 761px) and (pointer: coarse) {
+  .home-new-block > .sec-action {
+    padding: 14px 0 8px;
+    margin-bottom: -8px;
   }
 }
 
