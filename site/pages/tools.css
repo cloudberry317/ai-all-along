@@ -14,9 +14,6 @@
 
 .company-title {
   overflow-wrap: anywhere;
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin-bottom: 8px;
   font-family: var(--font-head);
   font-size: 19px;
@@ -77,17 +74,6 @@
   position: relative;
 }
 
-.company-open {
-  flex: 1;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  letter-spacing: inherit;
-}
-
 .company-open::after {
   content: "";
   position: absolute;
@@ -105,17 +91,10 @@
   outline-offset: -3px;
 }
 
-.company-title .chevron {
-  width: 20px;
-  height: 20px;
-  color: var(--ink-muted);
-  transform: rotate(-90deg);
-  pointer-events: none; /* 點箭頭也算點到整塊的連結 */
-}
-
 @media (hover: hover) {
-  .company-block:hover .chevron {
-    color: var(--ink);
+  .company-block:hover .company-open {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
