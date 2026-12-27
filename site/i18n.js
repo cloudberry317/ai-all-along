@@ -77,6 +77,7 @@ export const PLATFORM_LABELS = {
   web: { zh: "網頁版", en: "Web" },
   mobile: { zh: "手機 App", en: "Mobile" },
   desktop: { zh: "電腦版", en: "Desktop" },
+  mac: { zh: "電腦版（限 Mac）", en: "Desktop (Mac only)" },
   terminal: { zh: "終端機", en: "Terminal" },
   "in-app": { zh: "內建於其他 App", en: "Built into other apps" },
 };

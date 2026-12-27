@@ -4,9 +4,10 @@ const HOME_COPY = {
   zh: {
     allPicks: (n) => `全部 ${n} 則`,
     topBoard: "AI 代理排行",
+    topBoardNote: "比誰能自己完成多步驟的工作",
     allBoards: "完整排行",
     highlights: "本週焦點",
-    newApps: "本週新產品",
+    newApps: "本週新加入",
     allApps: "所有產品",
     newTerms: "本週新名詞",
     allTerms: "所有名詞",
@@ -14,9 +15,10 @@ const HOME_COPY = {
   en: {
     allPicks: (n) => `All ${n} picks`,
     topBoard: "Top agent models",
+    topBoardNote: "Which AI best finishes multi-step work by itself",
     allBoards: "Full rankings",
     highlights: "Highlights",
-    newApps: "New apps",
+    newApps: "Just added",
     allApps: "All apps",
     newTerms: "New terms",
     allTerms: "All terms",
@@ -101,6 +103,7 @@ export async function render(container, ctx) {
           <h2 class="block-title">${esc(copy.topBoard)}</h2>
           <a class="sec-action" href="#/ranking">${esc(copy.allBoards)}</a>
         </div>
+        <p class="home-rank-note">${esc(copy.topBoardNote)}</p>
         <ol class="top-models">
           ${topModels
             .map((m) => {
