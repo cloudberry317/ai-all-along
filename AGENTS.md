@@ -73,6 +73,10 @@ AI 工具的免費額度有限，做事時照這些規則：
 | `grill-with-docs` | 和擁有者逐題釐清需求，並更新 spec / GLOSSARY / ADR |
 | `grilling`、`domain-modeling` | `grill-with-docs` 需要的子 skill |
 | `frontend-design` | 設計網站 UI |
+| `impeccable` | 檢查和修飾現有的網站畫面（`audit`、`critique`、`distill`、`quieter`、`polish`）。只收文字說明，不安裝也不執行它的程式，見 `.claude/skills/README.md` |
+| `emil-design-eng` | 動畫、按鈕手感和小細節 |
+
+網站的風格已經定了：這些 skill 的建議和 `mockups/DESIGN.md` 或擁有者的決定不同時，以後者為準。
 
 ## 審查者守則
 
