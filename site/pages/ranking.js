@@ -15,12 +15,12 @@ const RANKING_COPY = {
   zh: {
     boardTabsAria: "排行類別",
     how: {
-      agentScore: "越高，越能自己完成多步驟的工作。計分方式不同，不能和其他排行比較。",
-      voteScore: "越高，越多人投票認為成果較好。",
-      codingScore: "越高，越多人投票認為成果較好。比的是用一句話請 AI 做網頁或小 App。",
+      agentScore: "比所有模型的平均好多少，依實際使用紀錄計算，不是投票。分數越高，越能自己完成多步驟的工作；不能和其他排行比較。",
+      voteScore: "分數越高，越多人投票認為成果較好。",
+      codingScore: "分數越高，越多人投票認為成果較好。比的是用一句話請 AI 做網頁或小 App。",
       agentBar: "分數的長短，從 0 分（模型平均）算起。",
       voteBar: "分數的長短，從 1000 分算起。",
-      level: "測試時的思考程度，每個模型只列最高的一筆。程度不同，不能直接比較。",
+      level: "測試時的思考程度，每個模型只列程度最高的一筆。程度不同，不能直接比較。",
       delta: "和一週前相比的名次變化，沒有標示代表持平。",
       apps: "名稱下方的小字，是可以使用這個模型的產品。",
       appsSample: "產品",
@@ -34,9 +34,9 @@ const RANKING_COPY = {
   en: {
     boardTabsAria: "Ranking categories",
     how: {
-      agentScore: "Higher means better at finishing multi-step work alone. Not comparable with other boards.",
-      voteScore: "Higher means more people voted for the result.",
-      codingScore: "Higher means more people voted for the result. Compares web pages or small apps built from one request.",
+      agentScore: "How far above the average model, measured from real use, not votes. A higher score means better at multi-step work. Not comparable with other boards.",
+      voteScore: "A higher score means more people voted for the result.",
+      codingScore: "A higher score means more people voted for the result. Compares web pages or small apps built from one request.",
       agentBar: "The score as a bar, starting at 0 (the average model).",
       voteBar: "The score as a bar, starting at 1000.",
       level: "Thinking level in the test; each model is listed once, at its highest. Different levels can't be compared directly.",
