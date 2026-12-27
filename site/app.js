@@ -11,7 +11,7 @@ const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "sett
 const PAGE_ALIASES = { about: "settings" }; // 舊網址 #/about 併入設定
 const THEME_MODES = ["auto", "light", "dark"];
 const SCROLL_SAVE_MS = 200;
-const THEME_COLORS = { light: "#FADDD1", dark: "#1B4429" };
+const THEME_COLORS = { light: "#FBD5D8", dark: "#1B4429" };
 
 let lang = readStoredValue(STORAGE_LANG_KEY, ["zh", "en"], "zh");
 let themeMode = readStoredValue(STORAGE_THEME_KEY, THEME_MODES, "auto");

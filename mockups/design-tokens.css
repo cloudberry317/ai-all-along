@@ -1,21 +1,17 @@
 /* 區塊版的共用色票，和 site/theme.css 開頭同步。用法見 DESIGN.md。 */
 :root {
   color-scheme: light;
-  /* 右上角和左側各一團粉色柔光，疊在米色到淡綠的漸層上 */
-  --backdrop:
-    radial-gradient(90% 46% at 100% 8%, #FBCBD3 0%, rgb(251 203 211 / 0) 100%),
-    radial-gradient(85% 42% at 0% 74%, #FADADC 0%, rgb(250 218 220 / 0) 100%),
-    linear-gradient(168deg, #FBEBD0 0%, #F3EFDB 45%, #D3EBDD 100%);
-  --canvas: #F1ECD8;
+  --backdrop: linear-gradient(168deg, #FBD5D8 0%, #F8ECDC 46%, #D3EBDD 100%);
+  --canvas: #F6EADD;
   --block: rgb(255 255 255 / 0.76);
   --sheet: #FFFDF6;
   --sheet-block: rgb(30 45 50 / 0.05);
   --band: rgb(30 45 50 / 0.08);
-  --tint: #EFD5CB;
+  --tint: #F0D3CE;
   --ink: #16372C;
   --ink-secondary: #3A5448;
   --ink-muted: #4E6052;
-  --hairline: #E8DDCB;
+  --hairline: #EADDD0;
   --accent: #8C5200;
   --up: #14713F;
   --down: #B3341F;
