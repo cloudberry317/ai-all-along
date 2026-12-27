@@ -42,6 +42,7 @@ def env(monkeypatch, tmp_path):
     """假的抓新聞和 Gemini；回覆照順序給。回傳 (資料夾, 設定函式)。"""
     state = {"articles": articles(), "replies": []}
     monkeypatch.setattr(fetch_news, "fetch_recent", lambda *a, **k: state["articles"])
+    monkeypatch.setattr(fetch_news, "article_text", lambda url: "")  # 預設讀不到原文
 
     def gen(prompt, **kwargs):
         r = state["replies"].pop(0)
@@ -225,3 +226,37 @@ def test_long_titles_are_shortened_but_never_dropped(env):
     state["replies"] = [long, verdict(item_id), {"items": []}]
     assert run_daily.run_daily(d, NOW) == 0
     assert latest(d)["items"][0]["title"]["zh"] == "很長的標題" * 8
+
+
+def rewritten(item_id, s):
+    return {"id": item_id, "title": text(s), "teaser": text(s), "summary": text(s)}
+
+
+def test_picked_stories_are_rewritten_from_the_article(env, monkeypatch):
+    """讀得到原文的照原文重寫，審查也對照原文；讀不到的維持原本的版本。"""
+    d, state = env
+    monkeypatch.setattr(fetch_news, "article_text", lambda url: "FULL ARTICLE" if url.endswith("/1") else "")
+    prompts, replies = [], [
+        pick("a1", "a2"),
+        {"items": [rewritten("openai-2026-12-12-1", "照原文"), rewritten("openai-2026-12-12-2", "沒讀到原文")]},
+        verdict("openai-2026-12-12-1", "openai-2026-12-12-2")]
+
+    def gen(prompt, **kwargs):
+        prompts.append(prompt)
+        return replies.pop(0) if replies else {}
+    monkeypatch.setattr(gemini, "generate_json", gen)
+    assert run_daily.run_daily(d, NOW) == run_daily.EXIT_OK
+    assert [i["title"]["zh"] for i in latest(d)["items"]] == ["照原文 中文", "標題 中文"]
+    assert "FULL ARTICLE" not in prompts[0]
+    assert "FULL ARTICLE" in prompts[1] and "openai-2026-12-12-2" not in prompts[1]
+    assert "FULL ARTICLE" in prompts[2]
+
+
+@pytest.mark.parametrize("reply", [gemini.GeminiError("壞了"), {"items": "?"},
+                                   {"items": [{"id": "openai-2026-12-12-1", "title": text("少欄位")}]}])
+def test_rewrite_failure_keeps_the_first_version(env, monkeypatch, reply):
+    d, state = env
+    monkeypatch.setattr(fetch_news, "article_text", lambda url: "FULL ARTICLE")
+    state["replies"] = [pick("a1"), reply, verdict("openai-2026-12-12-1")]
+    assert run_daily.run_daily(d, NOW) == run_daily.EXIT_OK
+    assert latest(d)["items"][0]["title"]["zh"] == "標題 中文"

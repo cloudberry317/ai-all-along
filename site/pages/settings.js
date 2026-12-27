@@ -4,7 +4,7 @@ const SETTINGS_COPY = {
     aboutTitle: "關於本站",
     aiTitle: "內容如何產生",
     aiBody:
-      "新聞由 AI 依來源提供的標題與簡介撰寫，再由 AI 對照同一份資料審查，沒有讀完整篇原文，也沒有人工逐則確認，仍可能有誤。產品介紹、模型定位與名詞解釋由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
+      "新聞由 AI 讀過原文後撰寫，再由 AI 對照同一份原文審查；原文很長時只讀前面一段，有些網站讀不到原文，就只依來源提供的標題與簡介。沒有人工逐則確認，仍可能有誤。產品介紹、模型定位與名詞解釋由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
     pwaTitle: "安裝至手機主畫面",
     pwaIosLabel: "iPhone（Safari）",
     pwaIosDesc: "點「分享」（可能收在網址列旁的「⋯」裡），選擇「加入主畫面」。",
@@ -20,7 +20,7 @@ const SETTINGS_COPY = {
     aboutTitle: "About",
     aiTitle: "How the content is made",
     aiBody:
-      "AI writes the news from the headline and short description each source provides, and a second AI pass checks it against the same text. Neither reads the full article and no person reviews each story, so mistakes are possible. App introductions, model descriptions and definitions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
+      "AI reads the original article and writes the news, and a second AI pass checks it against the same text. Long articles are read only in part, and when a site cannot be read, only its headline and short description are used. No person reviews each story, so mistakes are possible. App introductions, model descriptions and definitions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
     pwaTitle: "Add to Home Screen",
     pwaIosLabel: "iPhone (Safari)",
     pwaIosDesc: "Tap Share (it may be under the ⋯ button), then choose Add to Home Screen.",

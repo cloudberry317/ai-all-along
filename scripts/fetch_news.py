@@ -37,6 +37,8 @@ WINDOW = dt.timedelta(days=1)
 MAX_WINDOW = dt.timedelta(days=2)
 HISTORY_DAYS = 7
 TIMEOUT = 30
+ARTICLE_CHARS = 5000  # 每篇原文最多讀幾個字，省 token
+ARTICLE_MIN = 400  # 比這短的多半是擋機器人或要登入的頁面，不算讀到原文
 USER_AGENT = "ai-all-along-bot/1.0 (+https://github.com/cloudberry317/ai-all-along)"
 TW = dt.timezone(dt.timedelta(hours=8))
 
@@ -168,6 +170,30 @@ def page_description(content: bytes | str) -> str:
         if text:
             return text
     return ""
+
+
+def article_text(url: str) -> str:
+    """打開文章網頁，取出內文的前 ARTICLE_CHARS 個字；讀不到（擋機器人、要登入、版面認不出來）就回傳空字串。"""
+    try:
+        soup = BeautifulSoup(_get(url), "lxml")
+    except Exception as e:
+        log.warning("讀不到原文 %s：%s", url, e)
+        return ""
+    for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "figure"]):
+        tag.decompose()
+    # 先找標成文章的區塊；一頁可能有好幾個（相關文章），取內文最長的
+    for name in ("article", "main", "body"):
+        text = max((_paragraphs(node) for node in soup.find_all(name)), key=len, default="")
+        if len(text) >= ARTICLE_MIN:
+            return text[:ARTICLE_CHARS]
+    log.warning("讀不到原文 %s：找不到內文", url)
+    return ""
+
+
+def _paragraphs(node) -> str:
+    rows = (_clean_text(str(p)) for p in node.find_all(["p", "li", "h2", "h3", "blockquote"])
+            if not p.find(["p", "li", "blockquote"]))  # 外層的引言、清單不重複算
+    return "\n".join(r for r in rows if r)
 
 
 def _add_missing_summaries(articles: list[dict], sources: list[dict]) -> None:

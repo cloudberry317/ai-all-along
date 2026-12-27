@@ -5,7 +5,8 @@
     python scripts/make_brief.py --articles articles.json [--data-dir data] [--now 2026-12-11T23:00:00Z] [-o brief.json]
 
 做的事：
-- 一次 Gemini 呼叫（prompts/brief.md）挑出最多 10 則，照話題度排序，寫中英標題、亮點句、摘要和新聞類別。
+- 一次 Gemini 呼叫（prompts/brief.md「挑選」）挑出最多 10 則，照話題度排序，寫中英標題、亮點句、摘要和新聞類別。
+- 再打開挑中的文章，一次 Gemini 呼叫（「撰寫」）照原文重寫文字；讀不到原文的維持照簡介寫的版本。
 - 程式再檢查一次 AI 的回覆：文章代號要存在、同一篇不重複、類別要對、雙語文字不可空白、
   網址要是 https；`products` 最多 4 則、其他類別最多 3 則、總共最多 10 則。不合格的那則跳過。
 - 前幾天報過的事不再選，換一家媒體報導也一樣；有新進展才可以，AI 要寫出新在哪裡（whats_new），沒寫就跳過。
@@ -17,6 +18,8 @@
     result = make_brief.make_brief(articles, now=now, recent=fetch_news.load_recent_items(data_dir, now))
     result.data      # 符合 schemas/brief.schema.json 的 dict；沒有可用的新聞時 result 是 None
     result.sources   # {條目 id: 原文標題和摘要}，給內容審查（lib/review.py）對照用
+
+    make_brief.write_from_articles(result)   # 讀挑中文章的原文再寫一次，讀不到的維持原樣
 
 寫檔（每日精選的檔案和 latest.json）由 run_daily.py 在內容審查之後做。
 """
@@ -84,6 +87,22 @@ RESPONSE_SCHEMA = {
 }
 
 
+WRITE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"id": {"type": "string"}, "title": _TEXT, "teaser": _TEXT, "summary": _TEXT},
+                "required": ["id", "title", "teaser", "summary"],
+            },
+        }
+    },
+    "required": ["items"],
+}
+
+
 @dataclass
 class BriefResult:
     data: dict
@@ -128,7 +147,8 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
 
     date = tw_date(now)
     recent_rows = [{"id": f"r{n}", **r} for n, r in enumerate(recent or [], 1)]
-    prompt = _fill(_prompt(), {
+    prompt = _fill(_prompt("挑選"), {
+        "rules": _writing_rules(),
         "date": date,
         "max_items": str(MAX_ITEMS),
         "recent": json.dumps(recent_rows, ensure_ascii=False, indent=1),
@@ -150,6 +170,37 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
     }
     log.info("每日精選 %s：%d 則（%d 篇文章中挑選）", date, len(items), len(by_ref))
     return BriefResult(data=data, sources=sources)
+
+
+def write_from_articles(result: BriefResult) -> None:
+    """打開挑中的文章，照原文重寫標題、亮點句和摘要（一次 Gemini 呼叫），並把原文交給內容審查對照。
+
+    精選來源只給標題和一兩句簡介，只看簡介寫容易補出原文沒有的事。讀不到原文的那幾則維持照簡介寫的版本；
+    這一步的 Gemini 呼叫失敗時也一樣，不影響發布。直接改 result。
+    """
+    items = {i["id"]: i for i in result.data["items"]}
+    texts = {item_id: text for item_id, i in items.items() if (text := fetch_news.article_text(i["url"]))}
+    log.info("讀到 %d／%d 則的原文", len(texts), len(items))
+    if not texts:
+        return
+    for item_id, text in texts.items():
+        result.sources[item_id] = f"{result.sources.get(item_id, '')}\n\n（原文內容，太長時只有前面一段）\n{text}".strip()
+    rows = [{"id": item_id, "draft": {k: items[item_id][k] for k in ("title", "teaser", "summary")},
+             "source": result.sources[item_id]} for item_id in texts]
+    prompt = _fill(_prompt("撰寫"), {"rules": _writing_rules(), "drafts": json.dumps(rows, ensure_ascii=False, indent=1)})
+    try:
+        reply = gemini.generate_json(prompt, schema=WRITE_SCHEMA, temperature=0.3)
+    except gemini.GeminiError as e:
+        log.warning("照原文重寫失敗，用照簡介寫的版本：%s", e)
+        return
+    written = reply.get("items") if isinstance(reply, dict) else None
+    for row in written if isinstance(written, list) else []:
+        item_id = row.get("id") if isinstance(row, dict) else None
+        if not isinstance(item_id, str) or item_id not in texts:
+            continue
+        new = {k: bilingual.clean(row.get(k)) for k in ("title", "teaser", "summary")}
+        if None not in new.values():
+            items[item_id].update(new)
 
 
 def _build_items(rows: list, by_ref: dict[str, dict], date: str,
@@ -270,16 +321,21 @@ def _articles_payload(by_ref: dict[str, dict], source_info: dict[str, dict]) -> 
     return json.dumps(rows, ensure_ascii=False, indent=1)
 
 
-def _prompt() -> str:
-    """prompts/brief.md 的「## 挑選」段落。"""
+def _prompt(section: str) -> str:
+    """prompts/brief.md 的一個「## 」段落。"""
     text = PROMPT_PATH.read_text(encoding="utf-8")
-    match = re.search(r"^## 挑選\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    match = re.search(rf"^## {section}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if not match:
-        raise RuntimeError(f"{PROMPT_PATH} 沒有「## 挑選」段落")
+        raise RuntimeError(f"{PROMPT_PATH} 沒有「## {section}」段落")
     return match.group(1).strip()
 
 
-_PLACEHOLDER = re.compile(r"\{(date|max_items|recent|articles)\}")
+def _writing_rules() -> str:
+    """挑選和撰寫共用的文字規則。"""
+    return _prompt("文字規則")
+
+
+_PLACEHOLDER = re.compile(r"\{(date|max_items|recent|articles|rules|drafts)\}")
 
 
 def _fill(template: str, values: dict[str, str]) -> str:

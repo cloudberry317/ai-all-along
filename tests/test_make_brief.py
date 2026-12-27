@@ -134,7 +134,9 @@ def test_cli_writes_output(fake, tmp_path):
 
 
 def test_prompt_section_exists():
-    assert "{articles}" in make_brief._prompt()
+    assert "{articles}" in make_brief._prompt("挑選") and "{rules}" in make_brief._prompt("挑選")
+    assert "{drafts}" in make_brief._prompt("撰寫") and "{rules}" in make_brief._prompt("撰寫")
+    assert make_brief._writing_rules().startswith("- 文字要短")
 
 
 RECENT = [{"date": "2026-12-11", "title": "前一天的 {articles} 新聞", "teaser": "前一天的亮點",
