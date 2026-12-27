@@ -181,6 +181,21 @@ export function companyCover(id) {
   return { style: paletteStyle(key), art: paletteArt(key) };
 }
 
+const platformIcon = (paths) =>
+  `<svg class="platform-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
+const DESKTOP_ICON = platformIcon('<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>');
+
+/** 支援平台的圖示（自己畫的線條，不是商標）；鍵和 i18n.js 的 PLATFORM_LABELS 相同。 */
+export const PLATFORM_ICONS = {
+  web: platformIcon('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/>'),
+  mobile: platformIcon('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/>'),
+  desktop: DESKTOP_ICON,
+  mac: DESKTOP_ICON,
+  terminal: platformIcon('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H16"/>'),
+  "in-app": platformIcon('<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><path d="M16.5 13.5v6M13.5 16.5h6"/>'),
+};
+
 /** 可展開區塊右側的箭頭。 */
 export const CHEVRON =
   '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
