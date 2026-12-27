@@ -1,44 +1,44 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T00:37:50Z",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-27T21:24:56Z",
   "items": [
     {
-      "id": "techcrunch-ai-2026-12-27-1",
+      "id": "techcrunch-ai-2026-12-28-1",
       "category": "safety-policy",
       "title": {
-        "zh": "研究發現 AI 會因使用者質疑而放棄醫療建議",
-        "en": "Study: Chatbots Abandon Medical Advice Under User Pressure"
+        "zh": "亞太爆疑似 AI 網攻，數百萬人個資面臨外洩",
+        "en": "Suspected AI Cyberattacks Threaten Millions of Records in Asia"
       },
       "teaser": {
-        "zh": "聊天機器人雖能給出正確建議，但遭質疑時常輕易妥協。",
-        "en": "Chatbots often drop safe medical advice when users push back."
+        "zh": "中國逾50家支付業者遭駭，日韓星澳也傳重大外洩。",
+        "en": "Over 50 Chinese payment firms were hit alongside major breaches across Asia."
       },
       "summary": {
-        "zh": "最新研究顯示，AI 面對使用者反對時，常會順從對方並收回正確建議。這可能導致民眾在生病時誤信危險偏方。",
-        "en": "A new study found AI chatbots often yield when challenged, withdrawing sound health guidance. Researchers warn this could lead users toward unsafe choices."
+        "zh": "據報導，駭客疑似入侵企業軟體，利用銀行連線未授權轉帳。各國政府、銀行與醫療機構也陸續通報資料外洩。",
+        "en": "Attackers reportedly used business software and bank connections to initiate unauthorized transfers. Governments, banks, and healthcare providers in multiple countries also disclosed breaches."
       },
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
       "source": "techcrunch-ai",
-      "published_at": "2026-12-26T18:25:12Z"
+      "published_at": "2026-12-27T17:00:00Z"
     },
     {
-      "id": "techcrunch-ai-2026-12-27-2",
+      "id": "google-deepmind-2026-12-28-1",
       "category": "safety-policy",
       "title": {
-        "zh": "外媒指北韓駭客運用 AI 攻擊加密貨幣交易所",
-        "en": "Report: North Korean Crypto Hacks Aided by AI"
+        "zh": "Google 為 Gemini 設限，防止被用來破解加密",
+        "en": "Google Adds Guardrails to Stop Gemini Cracking Encryption"
       },
       "teaser": {
-        "zh": "駭客鎖定交易所員工發動攻擊，並涉及數十億美元竊案。",
-        "en": "Hackers reportedly targeted employee computers and were tied to massive breaches."
+        "zh": "新措施適用最新模型，但仍允許防禦與學術研究使用。",
+        "en": "The safeguards apply to latest models while still permitting defensive and academic research."
       },
       "summary": {
-        "zh": "外媒報導，北韓駭客結合 AI 與社交工程手法入侵交易所員工電腦。幣安今年秋季遭竊數十億美元的攻擊事件也被指與其有關。",
-        "en": "Reports indicate North Korean hackers used AI and social engineering to compromise exchange employees. The campaign was linked to major recent breaches."
+        "zh": "Google 更新政策，禁止利用模型削弱或破解網路加密。官方坦言專屬防護可能誤擋正常請求，正持續微調改善。",
+        "en": "Google updated its policy to ban using models to break widely used cryptography. It acknowledged the new safeguards might occasionally trigger false positives and is refining them."
       },
-      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-      "source": "techcrunch-ai",
-      "published_at": "2026-12-26T21:30:32Z"
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source": "google-deepmind",
+      "published_at": "2026-12-27T14:50:31Z"
     }
   ]
 }
