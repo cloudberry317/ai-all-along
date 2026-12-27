@@ -39,7 +39,7 @@ export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel, taiwanNote } =
     ctx.i18n;
-  const { CHEVRON, coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
+  const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
   const title = (value) => phraseHtml(t(value, lang), lang);
   const copy = HOME_COPY[lang];
@@ -116,7 +116,7 @@ export async function render(container, ctx) {
       <section class="block home-rank">
         <div class="home-rank-head">
           <h2 class="block-title">${esc(copy.topBoard)}</h2>
-          <a class="home-rank-link" href="#/ranking">${esc(copy.topBoardNote)}<span class="sr-only">${esc(copy.allBoards)}</span>${CHEVRON}</a>
+          <a class="home-rank-link" href="#/ranking">${esc(copy.topBoardNote)}<span class="sr-only">${esc(copy.allBoards)}</span></a>
         </div>
         <ol class="top-models">
           ${topModels
