@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   "./pager.js",
   "./fonts/figtree-latin.woff2",
   "./theme.css",
+  "./desktop.css",
   "./first-visit.js",
   "./sheet.js",
   "./pages/news-sheet.js",

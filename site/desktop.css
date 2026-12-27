@@ -1,0 +1,304 @@
+/* 電腦版（用滑鼠的螢幕）縮小：字、留白和區塊都小一號，常見的筆電一個畫面看得到更多（2026-12-27 擁有者選定）。
+ * 手機和平板不受影響。這個檔案最後載入，只放尺寸；其他樣式在 theme.css 和各頁的檔案。
+ */
+
+@media (min-width: 761px) and (not (pointer: coarse)) {
+  :root {
+    --gap: 10px;
+  }
+
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  /* 頁面底部不留大片空白，內容看得完時就不用捲 */
+  .main-canvas {
+    padding-bottom: 16px;
+  }
+
+  /* 頁首 */
+  .site-head {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .head-nav {
+    font-size: 14px;
+  }
+
+  /* 頁面標題和分頁 */
+  .page-head {
+    padding: 14px 4px 10px;
+  }
+
+  .page-title {
+    font-size: 27px;
+  }
+
+  .board-tab,
+  .type-tab {
+    min-height: 34px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 14px;
+  }
+
+  .board-tabs {
+    margin-bottom: 12px;
+  }
+
+  .block-title {
+    font-size: 17px;
+  }
+
+  /* 首頁 */
+  .home-date {
+    padding: 10px 4px 8px;
+  }
+
+  .cover {
+    min-height: 140px;
+    padding: 16px 30px 16px 26px;
+  }
+
+  .cover-title {
+    font-size: 25px;
+  }
+
+  .cover > .cover-art {
+    width: 84px;
+  }
+
+  .home-list {
+    padding: 8px 20px;
+  }
+
+  .home-row {
+    min-height: 40px;
+    padding: 5px 0;
+  }
+
+  .home-row-title {
+    font-size: 15px;
+  }
+
+  .home-row > .logo {
+    font-size: 22px;
+  }
+
+  .home-rank {
+    padding: 14px 20px 8px;
+  }
+
+  .top-model {
+    padding: 5px 0;
+  }
+
+  .top-model > .logo {
+    font-size: 23px;
+  }
+
+  .top-model-name {
+    font-size: 15px;
+  }
+
+  .top-model .r-num {
+    font-size: 17px;
+  }
+
+  .home-new-block {
+    padding: 12px 18px;
+  }
+
+  .new-item {
+    min-height: 42px;
+    padding: 4px 0;
+  }
+
+  .new-item > .logo {
+    font-size: 24px;
+  }
+
+  .new-item strong {
+    font-size: 15px;
+  }
+
+  .new-item-sub {
+    font-size: 13px;
+  }
+
+  /* 模型排行 */
+  .rank-list {
+    padding: 6px 20px;
+  }
+
+  .rank-row {
+    min-height: 41px;
+    padding: 2px 0;
+  }
+
+  .rank-row .r-model,
+  .rank-row .r-score {
+    font-size: 15px;
+  }
+
+  .rank-row > .logo {
+    font-size: 24px;
+  }
+
+  .r-bar {
+    height: 5px;
+    margin-top: 4px;
+  }
+
+  .rank-row .r-num {
+    font-size: 16.5px;
+  }
+
+  /* 公司與產品 */
+  .company-block {
+    padding: 13px 18px 6px;
+  }
+
+  .company-title {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .model-row {
+    padding: 4px 0;
+  }
+
+  .model-name {
+    font-size: 15px;
+  }
+
+  .model-position {
+    font-size: 13px;
+  }
+
+  .app-icon .logo {
+    font-size: 30px;
+  }
+
+  .app-icon {
+    gap: 5px;
+    padding: 3px 0;
+  }
+
+  .app-icons {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  /* 名詞解釋 */
+  .term-block summary {
+    padding: 11px 16px;
+  }
+
+  .term-name {
+    font-size: 16.5px;
+  }
+
+  .term-what {
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 3em;
+    margin-top: 2px;
+  }
+
+  /* 公司頁：產品排一排，模型排兩欄 */
+  .company-page {
+    padding-top: 6px;
+  }
+
+  .back-link {
+    min-height: 36px;
+  }
+
+  .company-cover {
+    padding: 16px 24px;
+  }
+
+  .company-cover h1 {
+    font-size: 27px;
+  }
+
+  .company-cover .cover-art {
+    width: 52px;
+  }
+
+  .app-tiles {
+    margin: var(--gap) 0;
+    gap: var(--gap);
+  }
+
+  .app-tiles[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .app-tile {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .app-tile .logo {
+    font-size: 32px;
+  }
+
+  .company-models {
+    padding: 14px 20px 10px;
+  }
+
+  .company-models .model-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+
+  /* 設定 */
+  .set-row {
+    min-height: 46px;
+    padding: 6px 0;
+    font-size: 15px;
+  }
+
+  .set-app {
+    padding: 14px 20px;
+  }
+
+  .set-app img {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+
+  /* 每日精選 */
+  .news-headline {
+    font-size: 16px;
+  }
+
+  .news-item {
+    padding: 10px 16px 10px 10px;
+  }
+}
+
+/* 名詞解釋三欄。全部收合時同一排一樣高；有打開的，其他塊不跟著拉長 */
+@media (min-width: 1060px) and (not (pointer: coarse)) {
+  .terms-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .terms-list:not(:has([open])) {
+    align-items: stretch;
+  }
+
+  /* 選擇器重複寫，才蓋得過 terms.css 兩欄時「同一排一樣高」的規則 */
+  .terms-list.terms-list .term-block.term-block:not([open]) {
+    align-self: auto;
+  }
+}
