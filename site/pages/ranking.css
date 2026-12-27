@@ -1,10 +1,5 @@
 /* 模型排行 */
 
-/* 五個類別永遠排在同一行，窄螢幕也不會藏在畫面外 */
-.rank-tabs {
-  gap: 6px;
-}
-
 .rank-list {
   margin: 0;
   padding: 10px 24px;
@@ -174,15 +169,20 @@
 }
 
 @media (max-width: 760px) {
+  /* 五個類別永遠排在同一行，窄螢幕也不會藏在畫面外 */
   .rank-tabs {
-    justify-content: space-between;
-    gap: 4px;
-    margin-bottom: 14px;
+    width: 100%;
   }
 
   .rank-tabs .board-tab {
-    padding: 7px clamp(5px, 2.4vw, 14px);
+    flex: 1 1 auto;
+    padding: 7px clamp(3px, 1.6vw, 14px);
     font-size: clamp(13px, 3.6vw, 14.5px);
+  }
+
+  /* 加了 ↗，一般寬度的手機中文還是排在同一行 */
+  .rank-source {
+    font-size: 12px;
   }
 
   .rank-list {
@@ -209,12 +209,7 @@
 }
 
 @media (max-width: 370px) {
-  .rank-tabs {
-    gap: 2px;
-  }
-
   .rank-tabs .board-tab {
-    padding: 7px 6px;
     font-size: 12.5px;
   }
 
