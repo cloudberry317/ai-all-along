@@ -25,9 +25,11 @@
   font-size: 34px;
 }
 
-.news-item:hover .news-headline {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .news-item:hover .news-headline {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .news-cat {

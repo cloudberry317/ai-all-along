@@ -59,11 +59,6 @@
   white-space: normal;
 }
 
-/* 全形括號右邊本來就有空白，往左收一點 */
-.term-name .new-mark {
-  margin-left: -5px;
-}
-
 .term-what {
   display: -webkit-box;
   overflow: hidden;

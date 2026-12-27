@@ -113,8 +113,10 @@
   pointer-events: none; /* 點箭頭也算點到整塊的連結 */
 }
 
-.company-block:hover .chevron {
-  color: var(--ink);
+@media (hover: hover) {
+  .company-block:hover .chevron {
+    color: var(--ink);
+  }
 }
 
 /* 產品圖示：一家公司最多 4 個，排成一排。圖示中心的距離都是 --step，第一個的中心離公司名左緣 --first，
@@ -189,8 +191,10 @@
   color: var(--ink-secondary);
 }
 
-.back-link:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .back-link:hover {
+    color: var(--ink);
+  }
 }
 
 .back-link .chevron {
@@ -292,9 +296,11 @@
   color: var(--ink-muted);
 }
 
-.app-tile:hover .app-tile-name {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .app-tile:hover .app-tile-name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .app-tile .new-mark {
@@ -368,10 +374,12 @@
   -webkit-line-clamp: 2;
 }
 
-a.update-row:hover span {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  a.update-row:hover span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .site-link {
@@ -384,8 +392,10 @@ a.update-row:hover span {
   text-underline-offset: 4px;
 }
 
-.site-link:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .site-link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 /* 比較：一次看一種產品類型 */
@@ -416,8 +426,10 @@ a.update-row:hover span {
   color: var(--ink-secondary);
 }
 
-.type-tab:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .type-tab:hover {
+    color: var(--ink);
+  }
 }
 
 .type-tab:focus-visible {
@@ -591,7 +603,8 @@ a.update-row:hover span {
   }
 
   .compare-item .site-link {
-    margin: 0 0 8px 38px;
+    margin: 0 0 4px 38px;
+    padding: 10px 0;
   }
 
   .company-block {

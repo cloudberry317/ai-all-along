@@ -1,14 +1,14 @@
 const TERMS_COPY = {
   zh: {
     countUnit: "個名詞",
-    newMark: "新",
+    newCount: (n) => `，前 ${n} 個是新的`,
     termWho: "適用對象",
     termExample: "應用實例",
   },
   en: {
     countUnitSingular: "term",
     countUnitPlural: "terms",
-    newMark: "New",
+    newCount: (n) => (n === 1 ? ", first one is new" : `, first ${n} are new`),
     termWho: "Relevant to",
     termExample: "Example",
   },
@@ -24,12 +24,10 @@ function resolveTargetId(segments, terms) {
   return matched ? matched.id : null;
 }
 
-function formatTermCount(count, lang, copy) {
-  if (lang === "zh") {
-    return `${count} ${copy.countUnit}`;
-  }
-  const unit = count === 1 ? copy.countUnitSingular : copy.countUnitPlural;
-  return `${count} ${unit}`;
+/** 新名詞排在最前面，所以在總數後面講一次就好，不用每個都標。 */
+function formatTermCount(count, newCount, lang, copy) {
+  const unit = lang === "zh" ? copy.countUnit : count === 1 ? copy.countUnitSingular : copy.countUnitPlural;
+  return `${count} ${unit}${newCount ? copy.newCount(newCount) : ""}`;
 }
 
 export async function render(container, ctx) {
@@ -57,17 +55,16 @@ export async function render(container, ctx) {
   });
 
   const highlightTargetId = ctx.isRefresh ? null : resolveTargetId(ctx.segments, sortedTerms);
-  const countText = formatTermCount(sortedTerms.length, lang, copy);
+  const countText = formatTermCount(sortedTerms.length, sortedTerms.filter((term) => term?.is_new === true).length, lang, copy);
 
   const termsHtml = sortedTerms
     .map((term) => {
       const termId = term?.id ?? "";
       const isTarget = highlightTargetId !== null && termId === highlightTargetId;
       const idAttr = termId ? ` id="term-${esc(termId)}"` : "";
-      const mark = term?.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "";
-      // 括號裡的中文名稱和「新」不拆開，「新」才不會自己掉到下一行
+      // 括號裡的中文名稱不拆開
       const [, head, tail] = /^(.*?)(（[^（]*|[^\s（]*)$/.exec(term?.name ?? "") ?? ["", "", ""];
-      const nameHtml = `${esc(head)}<span class="keep">${esc(tail)}${mark && !tail.startsWith("（") ? "&ensp;" : ""}${mark}</span>`;
+      const nameHtml = `${esc(head)}<span class="keep">${esc(tail)}</span>`;
 
       return `
         <details class="block term-block${isTarget ? " is-target" : ""}"${idAttr}${isTarget ? " open" : ""}>
