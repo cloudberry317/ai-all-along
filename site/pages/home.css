@@ -415,8 +415,19 @@
     font-size: 17px;
   }
 
+  /* 加了箭頭，360px 寬的手機還是和標題排在同一行 */
   .home-rank-link {
-    font-size: 13px;
+    font-size: 12.5px;
+  }
+
+  .home-rank-link .chevron {
+    width: 14px;
+    height: 14px;
+    margin: 0 -3px 0 1px;
+  }
+
+  .home-rank-head {
+    column-gap: 8px;
   }
 
   .top-model {

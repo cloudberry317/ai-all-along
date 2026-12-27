@@ -180,7 +180,7 @@
     font-size: clamp(13px, 3.6vw, 14.5px);
   }
 
-  /* 加了 ↗ 還是排在同一行 */
+  /* 加了 ↗，一般寬度的手機中文還是排在同一行 */
   .rank-source {
     font-size: 12px;
   }
