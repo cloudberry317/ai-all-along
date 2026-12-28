@@ -95,12 +95,13 @@ export function mountPager(pager, { tabs, start, onShow }) {
   };
   let settled = -1;
   const settle = () => {
-    if (settled === current || !pager.isConnected) return;
+    if (!pager.isConnected) return;
+    fitHeight(); // 滑過去又滑回來時，也要把撐開的高度縮回來
+    if (settled === current) return;
     settled = current;
     pages.forEach((page, i) => {
       page.inert = i !== current;
     });
-    fitHeight();
     onShow(current);
   };
   const show = (index) => {
