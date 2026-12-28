@@ -99,3 +99,13 @@ def test_taiwan_note_follows_the_list():
     companies = [{"id": "co", "brand": "B", "company": "Co", "apps": [{**cfg("one"), "taiwan": False}, cfg("two")]}]
     one, two = apply_tool_list.apply(data, companies, {}, {})["companies"][0]["apps"]
     assert one["taiwan"] is False and "taiwan" not in two  # 開放後從清單拿掉，標示就消失
+
+
+def test_grouped_follows_the_list():
+    data = {"generated_at": "2026-12-25T00:00:00Z", "companies": [
+        {"id": "big", "brand": "B", "company": "Big", "grouped": True, "models": [], "apps": []},
+        {"id": "small", "brand": "S", "company": "Small", "models": [], "apps": []}]}
+    companies = [{"id": "big", "brand": "B", "company": "Big"},
+                 {"id": "small", "brand": "S", "company": "Small", "grouped": True}]
+    big, small = apply_tool_list.apply(data, companies, {}, {})["companies"]
+    assert "grouped" not in big and small["grouped"] is True  # 從清單拿掉後，就恢復自己一塊

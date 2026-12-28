@@ -48,7 +48,6 @@ const APP_LOGOS = {
   copilot: "copilot",
   "github-copilot": "githubcopilot",
   perplexity: "perplexity",
-  devin: "devin",
   flow: "googleflow",
   "ai-mode": "google",
   comet: "comet",
