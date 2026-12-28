@@ -24,6 +24,7 @@ const ORGANIZATIONS = {
   amazon: { name: "Amazon", logo: "amazon" },
   nvidia: { name: "NVIDIA", logo: "nvidia" },
   perplexity: { name: "Perplexity", logo: "perplexity" },
+  cognition: { name: "Cognition", logo: "devin" },
 };
 
 /** 公司與產品清單的產品 id → 圖示。沒列到的用公司圖示。 */
@@ -45,6 +46,7 @@ const APP_LOGOS = {
   copilot: "copilot",
   "github-copilot": "githubcopilot",
   perplexity: "perplexity",
+  devin: "devin",
 };
 
 /** 原圖四周留白特別多，或自己帶底色方塊的圖示：調整取景範圍，讓它看起來和其他圖示一樣大。 */
@@ -77,6 +79,7 @@ const PALETTES = {
   nvidia: { bg: "#8CCB1F", art: "#173300", ink: "#122600" },
   apple: { bg: "#E3E4E8", art: "#17181C", ink: "#17181C" },
   mistral: { bg: "#FF7A2E", art: "#FFF1C9", ink: "#2B0C00" },
+  devin: { bg: "#123B7A", art: "#4FD9B8", ink: "#FFFFFF" },
   products: { bg: "#E7A8F2", art: "#5A1277", ink: "#2C0740" },
   models: { bg: "#4B2BC4", art: "#FFD84A", ink: "#FFFFFF" },
   "safety-policy": { bg: "#C6DE5C", art: "#1F4A12", ink: "#142B0A" },
@@ -115,6 +118,7 @@ const TITLE_PATTERNS = [
   ["deepseek", /DeepSeek/i],
   ["perplexity", /Perplexity/i],
   ["mistral", /\bMistral\b/i],
+  ["devin", /\bDevin\b/],
 ];
 
 /** 這則新聞標題最先提到哪家公司；沒有認得的就回傳 null。 */

@@ -6,6 +6,11 @@ updates:
   claude:
     - date: "2026-12-21"
       title:
+        zh: "免費版改用新模型 Sonnet 5.6；付費方案可以用 Opus 5.6 和 Sonnet 5.6"
+        en: "The Free plan now uses the new Sonnet 5.6; paid plans get Opus 5.6 and Sonnet 5.6"
+      url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+    - date: "2026-12-21"
+      title:
         zh: "3D 設計（測試版，付費方案）：描述想要的物品，Claude 會做出可以修改的 3D 模型"
         en: "3D Builds (beta, paid plans): describe an object and Claude designs a 3D model you can refine"
       url: "https://claude.com/changelog/design-3d-parts-in-claude"
@@ -14,11 +19,6 @@ updates:
         zh: "面對面口譯（測試版，付費方案）：兩個人共用一支手機，Claude 會把對話翻譯唸出來"
         en: "Face-to-face translation (beta, paid plans): two people share a phone and Claude translates aloud"
       url: "https://claude.com/changelog/claude-translates-face-to-face-conversations"
-    - date: "2026-12-14"
-      title:
-        zh: "手機桌面小工具（測試版，付費方案）：用一句話請 Claude 做出自己的小工具，iPhone 和 Android 都能用"
-        en: "Home Screen widgets (beta, paid plans): ask Claude to make your own widget on iPhone or Android"
-      url: "https://claude.com/changelog/home-screen-widgets-from-claude"
   claude-code:
     - date: "2026-12-21"
       title:
@@ -42,6 +42,11 @@ updates:
         en: "Out of research preview, with no waitlist (paid plans)"
       url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
   gemini:
+    - date: "2026-12-18"
+      title:
+        zh: "加入新模型 Gemini Helium；免費帳號由 Gemini 依問題自動選用"
+        en: "The new Gemini Helium model arrives; on free accounts Gemini picks it automatically when it fits"
+      url: "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html"
     - date: "2026-12-15"
       title:
         zh: "Windows 版加入迷你聊天視窗（按 Alt+G 打開），也能分享視窗畫面給 Gemini 看"
@@ -135,6 +140,11 @@ updates:
         en: "Better image creation and editing, also inside WhatsApp, Messenger and Instagram chats"
       url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
   muse:
+    - date: "2026-12-21"
+      title:
+        zh: "推出 Muse Network：和親友的 Muse 一起安排計畫，也能共用清單"
+        en: "Muse Network: plan together with the Muses of family and friends, and share lists"
+      url: "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
     - date: "2026-12-16"
       title:
         zh: "可以產生最長 30 秒、有聲音的影片，也能接續原本的影片往下做"
@@ -152,6 +162,11 @@ updates:
         en: "Expert mode now uses Grok 4.7"
       url: "https://grok.com/product/grok/changelog"
   grok-bot:
+    - date: "2026-12-15"
+      title:
+        zh: "推出 Apple Watch 版，可以從手錶打電話給 Grok Bot"
+        en: "Apple Watch app: call your Grok Bot from your wrist"
+      url: "https://grok.com/product/bot/changelog"
     - date: "2026-12-14"
       title:
         zh: "可以在對話裡製作網頁 App，並直接發布"
@@ -162,11 +177,6 @@ updates:
         zh: "推薦的商品可以加入購物車，再請 Grok Bot 結帳"
         en: "Add suggested products to a cart, then ask Grok Bot to check out"
       url: "https://grok.com/product/bot/changelog"
-    - date: "2026-10-03"
-      title:
-        zh: "grok.com 網頁版擴大開放（限部分付費方案）"
-        en: "Opened to more subscribers on the web at grok.com (some paid plans)"
-      url: "https://grok.com/product/grok/changelog"
   deepseek-chat:
     - date: "2026-12-14"
       title:
@@ -196,6 +206,11 @@ updates:
         en: "Try web apps Copilot builds in the cloud from your own phone or computer (rolling out)"
       url: "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
   perplexity:
+    - date: "2026-12-22"
+      title:
+        zh: "網頁版的 Computer（付費方案）可以直接修改 Google 文件和 Office 檔案"
+        en: "On the web, Computer (paid plans) can edit your Google Docs and Office files directly"
+      url: "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office"
     - date: "2026-11-25"
       title:
         zh: "Pro 方案每週都有 Computer 的使用量，可以請它一步步完成工作"
