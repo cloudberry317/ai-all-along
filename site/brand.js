@@ -50,6 +50,8 @@ const APP_LOGOS = {
   perplexity: "perplexity",
   devin: "devin",
   flow: "googleflow",
+  "ai-mode": "google",
+  comet: "comet",
   "grok-build": "grokbuild",
   firefly: "firefly",
   midjourney: "midjourney",

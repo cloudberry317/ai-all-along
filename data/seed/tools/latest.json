@@ -125,6 +125,32 @@
           }
         },
         {
+          "id": "ai-mode",
+          "name": "Google AI Mode",
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://google.com/ai",
+          "blurb": {
+            "zh": "Google 搜尋裡的 AI 問答，中文介面叫「AI 模式」。可以用文字、語音或圖片提問，AI 會查網頁後整理成一篇回答並附上來源，還能接著追問。",
+            "en": "AI answers inside Google Search. Ask with text, voice or images; it searches the web, writes up an answer with sources, and takes follow-up questions."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "平常用 Google 找資料的人",
+              "en": "People who already search with Google"
+            },
+            "highlight": {
+              "zh": "不用另外裝 App，在 Google 搜尋裡就能問",
+              "en": "No extra app needed: ask right inside Google Search"
+            }
+          }
+        },
+        {
           "id": "antigravity",
           "name": "Antigravity",
           "type": "coding",
@@ -580,6 +606,32 @@
             "highlight": {
               "zh": "每個回答都附上來源連結",
               "en": "Every answer links its sources"
+            }
+          }
+        },
+        {
+          "id": "comet",
+          "name": "Comet",
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://www.perplexity.ai/comet",
+          "blurb": {
+            "zh": "Perplexity 的 AI 瀏覽器。看網頁時可以請 AI 整理重點、比較資料，也能請它幫忙處理信件、購物、安排行程。",
+            "en": "Perplexity's AI browser. While you browse, ask AI to summarize pages and compare information, or have it help with email, shopping and planning."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想在瀏覽網頁時請 AI 代辦的人",
+              "en": "People who want AI to handle tasks as they browse"
+            },
+            "highlight": {
+              "zh": "本身就是瀏覽器，AI 能直接操作網頁",
+              "en": "A full browser whose AI can act on web pages"
             }
           }
         }

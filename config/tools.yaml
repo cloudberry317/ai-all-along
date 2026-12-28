@@ -23,6 +23,7 @@ companies:
     arena_org: [Google]
     apps:
       - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://gemini.google.com/", compare: true}
+      - {id: ai-mode, name: Google AI Mode, type: research, pricing: free, platforms: [web, mobile], url: "https://google.com/ai", compare: true}
       - {id: antigravity, name: Antigravity, type: coding, pricing: free, platforms: [mobile, desktop, terminal], url: "https://antigravity.google/", compare: true}
       - {id: notebooklm, name: Gemini Notebook, type: research, pricing: free, platforms: [web, mobile], url: "https://notebooklm.google.com/", compare: true}
       - {id: flow, name: Google Flow, type: creative, pricing: free, platforms: [web, mobile], url: "https://labs.google/fx/tools/flow", compare: true}
@@ -69,6 +70,7 @@ companies:
     arena_org: [Perplexity]
     apps:
       - {id: perplexity, name: Perplexity, type: research, pricing: free, platforms: [web, mobile, desktop], url: "https://www.perplexity.ai/", compare: true}
+      - {id: comet, name: Comet, type: assistant, pricing: free, platforms: [mobile, desktop], url: "https://www.perplexity.ai/comet", compare: true}
   - id: cognition
     brand: Devin
     company: Cognition

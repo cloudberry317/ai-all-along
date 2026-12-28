@@ -255,3 +255,9 @@ updates:
         zh: "預設改用新版 V9：更照著描述做，圖片裡的文字也更準確"
         en: "V9 is now the default: follows prompts more closely and renders text better"
       url: "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+  ai-mode:
+    - date: "2026-11-17"
+      title:
+        zh: "推出臨時對話：不留紀錄，關掉就刪除（手機和電腦的瀏覽器）"
+        en: "Temporary threads: not saved, and deleted once you close them (in browsers)"
+      url: "https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/"

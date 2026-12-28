@@ -223,7 +223,7 @@
   width: 72px;
 }
 
-/* 產品一個一塊：3 個以下排一排，4 個排成 2 + 2，5 個排成 3 + 2 */
+/* 產品一個一塊：3 個以下排一排，4 個排成 2 + 2，5 個以上一排 3 個 */
 .app-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
