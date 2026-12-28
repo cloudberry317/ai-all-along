@@ -747,15 +747,31 @@ details[open] > summary .chevron {
   display: none;
 }
 
-/* 選到的分頁反白：一樣的字再蓋一層，pager.js 只露出選到的那一格，跟著內容移動 */
+/* 選到的分頁反白：一樣的字再蓋一層，pager.js 只露出選到的那一格，跟著內容移動。
+   由外到內：整條的範圍、左邊的圓角、右邊的圓角和底色、字 */
 .tabs-lit {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 3px;
+  bottom: 3px;
   left: 0;
-  background: var(--ink);
+  overflow: hidden;
   color: var(--canvas);
   pointer-events: none;
+}
+
+.tabs-lit div {
+  height: 100%;
+  will-change: transform;
+}
+
+.tabs-lit > div,
+.tabs-lit > div > div {
+  overflow: hidden;
+  border-radius: var(--r-full);
+}
+
+.tabs-lit > div > div {
+  background: var(--ink);
 }
 
 .tabs-lit span {
