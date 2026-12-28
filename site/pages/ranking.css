@@ -197,6 +197,10 @@
   margin-bottom: 8px;
   font-size: 15px;
   font-weight: 700;
+}
+
+/* 打開小框時焦點放在標題，讓螢幕閱讀器從這裡唸；它不能按，所以不畫外框 */
+.how-body .how-title:focus-visible {
   outline: none;
 }
 

@@ -37,6 +37,14 @@ let refreshNoteTimer = 0;
 let scrollSaveTimer = 0;
 let navigating = false; // 換頁還沒畫好時不記捲動位置，免得記到別頁的
 
+// 用手指或滑鼠時不畫焦點外框，按了鍵盤才畫（theme.css 的 data-pointer）。
+// 一開始當作手指：從連結直接打開視窗時，焦點也是程式移過去的
+const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta"]);
+const setPointerInput = (on) => document.documentElement.toggleAttribute("data-pointer", on);
+setPointerInput(true);
+window.addEventListener("pointerdown", () => setPointerInput(true), true);
+window.addEventListener("keydown", (event) => !MODIFIER_KEYS.has(event.key) && setPointerInput(false), true);
+
 let shownPage = ""; // 畫面上目前是哪一頁的內容
 
 const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
