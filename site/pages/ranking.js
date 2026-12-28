@@ -225,7 +225,7 @@ export async function render(container, ctx) {
   // 轉手機或改變視窗寬度時，那一行會跑到別的地方，小框可能整個在畫面外：直接關掉
   let shownWidth = window.innerWidth;
   const onResize = () => {
-    if (!pager.isConnected) return window.removeEventListener("resize", onResize);
+    if (!pager.isConnected) return; // 離開這一頁了，下一次捲動時拿掉（onScroll）
     if (window.innerWidth === shownWidth) return; // 手機網址列收合只改高度
     shownWidth = window.innerWidth;
     if (howSheet.element.open) howSheet.element.close();
@@ -233,7 +233,11 @@ export async function render(container, ctx) {
   window.addEventListener("resize", onResize);
   // 資料更新而重畫，或頁面還在捲動時打開，都要重新對齊
   new ResizeObserver(placeHow).observe(pager);
-  const onScroll = () => (pager.isConnected ? placeHow() : window.removeEventListener("scroll", onScroll));
+  const onScroll = () => {
+    if (pager.isConnected) return placeHow();
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onResize);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   pager.addEventListener("click", (event) => {
     const button = event.target.closest("[data-how]");

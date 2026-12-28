@@ -52,7 +52,7 @@ window.addEventListener(
   true
 );
 // 從網址列按 Tab 進來時，網頁只收得到放開的那一下
-window.addEventListener("keyup", (event) => event.key === "Tab" && !event.metaKey && !event.ctrlKey && setPointerInput(false), true);
+window.addEventListener("keyup", (event) => event.key === "Tab" && !event.metaKey && !event.ctrlKey && !event.altKey && setPointerInput(false), true);
 
 let shownPage = ""; // 畫面上目前是哪一頁的內容
 

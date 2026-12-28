@@ -8,6 +8,9 @@ import { motionAllowed } from "./motion.js";
 /** 反白滑到兩個分頁中間時拉長多少：0 不拉長，1 最長。 */
 const STRETCH = 0.7;
 
+/** 一次只有一個 pager：放新的時，拿掉上一頁留下的監聽，舊頁面才不會一直留在記憶體。 */
+let forgetLastPager = () => {};
+
 /**
  * - tabs、pages：分頁按鈕和內容，順序相同
  * - start：先顯示第幾頁
@@ -78,13 +81,14 @@ export function mountPager(pager, { tabs, start, onPick, onShow }) {
 
   // 看到一半才打開或關掉「減少動畫」
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  forgetLastPager();
   const onMotionChange = () => {
-    if (!pager.isConnected) return reducedMotion.removeEventListener("change", onMotionChange);
     stretch = motionAllowed() ? STRETCH : 0;
     boxes = [];
     measureTabs();
   };
   reducedMotion.addEventListener("change", onMotionChange);
+  forgetLastPager = () => reducedMotion.removeEventListener("change", onMotionChange);
 
   // 內容短時也撐滿畫面：在下面空白的地方一樣可以左右滑
   const fitHeight = () => {
