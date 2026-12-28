@@ -161,11 +161,14 @@
   container-type: inline-size;
   position: relative;
   margin: 10px calc(var(--block-x) * -1) 8px;
+  pointer-events: none; /* 圖示右邊有空位時，點了算點到整塊的連結 */
 }
 
 .app-row .app-icons {
   --item: clamp(68px, 21.4cqw, 92px);
   display: flex;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
   padding: 0 10px 0 calc(var(--block-x) + var(--first) - var(--item) / 2);
   overflow-x: auto;
@@ -221,6 +224,7 @@
     top: 4px;
     display: grid;
     place-items: center;
+    pointer-events: auto;
     width: 30px;
     height: 30px;
     border: none;
