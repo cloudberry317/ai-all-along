@@ -4,7 +4,8 @@ name: Rankings update
 # 檔名沿用舊名：2026-12-26 以前每週一跑一次，之後改成每天（擁有者決定），Arena 一有新排行，隔天就會跟上。
 # 不呼叫 AI：產品和術語的文字在 main 的 data/seed/，擁有者同意後才改；想馬上上線就手動觸發一次，不然隔天早上會更新。
 # 和每日更新一樣，因為 GitHub 的排程會遲到或漏掉，所以排很多次；真正會跑的是「05:00 以後、今天還沒更新成功」的
-# 第一次，其他的自動跳過（scripts/ci/already_done.sh）。讀不到 Arena 而失敗時，後面的排程會再試。
+# 第一次，其他的自動跳過（scripts/ci/already_done.sh）。讀不到 Arena 而失敗時，後面的排程會再試，
+# 失敗通知一天最多一次，和每日更新合起來算（scripts/ci/report_failure.sh）。
 # 內容沒有變動時不 commit 也不部署。分鐘和每日更新錯開，兩個流程輪流寫 content 分支。
 
 on:
@@ -19,6 +20,9 @@ jobs:
   # 先快速判斷要不要跑，不用跑的就不進下面的隊伍（手動觸發一律執行）。
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # 失敗不直接算整次執行失敗：由最後的 report 決定要不要通知（一天最多一次）。
+    continue-on-error: true
     permissions:
       contents: read
       actions: read  # 查這個 workflow 之前的執行紀錄
@@ -36,6 +40,9 @@ jobs:
     needs: check
     if: needs.check.outputs.action == 'run'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # 失敗不直接算整次執行失敗：由最後的 report 決定要不要通知（一天最多一次）。
+    continue-on-error: true
     concurrency:
       group: content
       cancel-in-progress: false
@@ -44,6 +51,7 @@ jobs:
       contents: write  # 寫 content 分支
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      done: ${{ steps.done.outputs.done }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +75,7 @@ jobs:
       - name: Update rankings, Companies and Glossary
         if: steps.recheck.outputs.action == 'run'
         id: run
+        timeout-minutes: 25  # 平常 1 分鐘內
         run: |
           set +e
           python scripts/run_weekly.py --data-dir content/data
@@ -83,6 +92,10 @@ jobs:
         run: |
           echo "::error::排行更新有步驟失敗（結束碼 ${{ steps.run.outputs.code }}）；成功的部分已發布，失敗的部分網站照舊顯示上一次的內容"
           exit 1
+      # 前面都沒有失敗才會走到這裡，report 靠它判斷。
+      - name: Mark this job as done
+        id: done
+        run: echo "done=true" >> "$GITHUB_OUTPUT"
 
   # 內容有變動，或之前更新好了但部署失敗（redeploy）時部署。
   deploy:
@@ -93,3 +106,30 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
+    with:
+      quiet: true  # 失敗由 report 通知
+
+  # 有任何一步沒做完才會跑：今天第一次失敗才讓這次執行失敗（GitHub 會通知），之後的只留警告。
+  # 不看 needs.<job>.result：設了 continue-on-error 的 job 失敗時，那裡可能是 success。
+  # 取消的不算失敗：排隊時被後來的執行擠掉就是取消，後來的那次會做完。
+  report:
+    needs: [check, update, deploy]
+    if: >-
+      ${{ !cancelled() && (
+        needs.check.outputs.action == '' ||
+        (needs.check.outputs.action == 'run' && needs.update.result != 'cancelled' && needs.update.outputs.done != 'true') ||
+        ((needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') && needs.deploy.result != 'cancelled' && needs.deploy.outputs.done != 'true')
+      ) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read  # 查今天有沒有失敗過
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Notify at most once a day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/report_failure.sh

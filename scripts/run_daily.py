@@ -13,7 +13,8 @@
 失敗或沒有可發布的內容時一個檔案都不寫（latest.json 維持上一次的內容和日期，網站照舊顯示）：
 - 沒有新聞、AI 沒挑出條目、或審查後一則都沒留下
 - Gemini 失敗（含每日額度用完）、抓新聞或寫檔出錯
-結束碼：0 每日精選已寫檔；1 沒有可發布的內容（沒寫檔）；2 出錯（沒寫檔）。
+結束碼：0 每日精選已寫檔；3 沒有可發布的內容（沒寫檔）；2 出錯（沒寫檔）。
+不用 1：Python 自己中斷時（例如套件讀不到）結束碼就是 1，不能和「今天沒有新聞」混在一起。
 """
 from __future__ import annotations
 
@@ -46,7 +47,7 @@ GUIDANCE = (
     "文字要短：標題約 20 個中文字，亮點句約 25 個字，摘要 2 句短句。太長不是不通過的理由，但重寫時要縮短，不可以變長。"
 )
 
-EXIT_OK, EXIT_NOTHING, EXIT_ERROR = 0, 1, 2
+EXIT_OK, EXIT_ERROR, EXIT_NOTHING = 0, 2, 3
 
 
 def run_daily(data_dir, now: dt.datetime | None = None, *,

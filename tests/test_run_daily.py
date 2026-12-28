@@ -103,7 +103,7 @@ def test_review_drops_failed_items(env):
 def test_no_news_keeps_latest(env):
     d, state = env
     state["articles"] = []
-    assert run_daily.run_daily(d, NOW) == 1
+    assert run_daily.run_daily(d, NOW) == run_daily.EXIT_NOTHING
     assert latest(d) == OLD
     assert not (d / "brief" / "2026-12-12.json").exists()
 
@@ -111,14 +111,14 @@ def test_no_news_keeps_latest(env):
 def test_nothing_picked_keeps_latest(env):
     d, state = env
     state["replies"] = [{"items": []}]
-    assert run_daily.run_daily(d, NOW) == 1
+    assert run_daily.run_daily(d, NOW) == run_daily.EXIT_NOTHING
     assert latest(d) == OLD
 
 
 def test_all_items_dropped_keeps_latest(env):
     d, state = env
     state["replies"] = [pick("a1"), verdict("openai-2026-12-12-1", ok=False), {"items": []}]
-    assert run_daily.run_daily(d, NOW) == 1
+    assert run_daily.run_daily(d, NOW) == run_daily.EXIT_NOTHING
     assert latest(d) == OLD
     assert not (d / "brief" / "2026-12-12.json").exists()
 

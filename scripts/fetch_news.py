@@ -21,6 +21,8 @@ import logging
 import pathlib
 import re
 import sys
+import threading
+import time
 import unicodedata
 from urllib.parse import urljoin, urldefrag
 
@@ -36,7 +38,9 @@ DEFAULT_SOURCES = ROOT / "config" / "sources.yaml"
 WINDOW = dt.timedelta(days=1)
 MAX_WINDOW = dt.timedelta(days=2)
 HISTORY_DAYS = 7
-TIMEOUT = 30
+TIMEOUT = 30  # 秒；讀一個來源清單的總時間
+ARTICLE_SECONDS = 20  # 打開一篇文章的總時間；超過就跳過，只用來源給的簡介
+MAX_BYTES = 10_000_000  # 一頁最多下載多少，正常的文章和清單遠小於這個
 ARTICLE_CHARS = 5000  # 每篇原文最多讀幾個字，省 token
 ARTICLE_MIN = 400  # 比這短的多半是擋機器人或要登入的頁面，不算讀到原文
 USER_AGENT = "ai-all-along-bot/1.0 (+https://github.com/cloudberry317/ai-all-along)"
@@ -46,10 +50,42 @@ TW = dt.timezone(dt.timedelta(hours=8))
 _session = requests.Session()
 
 
-def _get(url: str) -> bytes:
-    resp = _session.get(url, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
-    resp.raise_for_status()
-    return resp.content
+def _get(url: str, seconds: float = TIMEOUT) -> bytes:
+    """下載整頁，最多花 seconds 秒、MAX_BYTES 個位元組，超過就丟出例外。
+
+    requests 的 timeout 只管「多久沒有動靜」，一直很慢地傳資料的網站不會觸發，
+    所以在另一個執行緒下載，時間到就不等了（daemon：不會擋住程式結束）。
+    """
+    done: dict = {}
+
+    def download() -> None:
+        try:
+            done["body"] = _download(url, seconds)
+        except Exception as e:  # 交給外面丟，和沒有執行緒時一樣
+            done["error"] = e
+
+    worker = threading.Thread(target=download, daemon=True)
+    worker.start()
+    worker.join(seconds)
+    if "error" in done:
+        raise done["error"]
+    if "body" not in done:
+        raise TimeoutError(f"超過 {seconds:g} 秒還沒下載完")
+    return done["body"]
+
+
+def _download(url: str, seconds: float) -> bytes:
+    stop = time.monotonic() + seconds
+    with _session.get(url, timeout=seconds, headers={"User-Agent": USER_AGENT}, stream=True) as resp:
+        resp.raise_for_status()
+        body = bytearray()
+        for chunk in resp.iter_content(64 * 1024):
+            body += chunk
+            if len(body) > MAX_BYTES:
+                raise ValueError(f"超過 {MAX_BYTES // 1_000_000} MB")
+            if time.monotonic() > stop:  # 外面已經不等了，湊滿一塊就停
+                raise TimeoutError(f"超過 {seconds:g} 秒還沒下載完")
+        return bytes(body)
 
 
 def normalize_title(title: str) -> str:
@@ -174,8 +210,11 @@ def page_description(content: bytes | str) -> str:
 
 def article_text(url: str) -> str:
     """打開文章網頁，取出內文的前 ARTICLE_CHARS 個字；讀不到（擋機器人、要登入、版面認不出來）就回傳空字串。"""
+    start = time.monotonic()
     try:
-        soup = BeautifulSoup(_get(url), "lxml")
+        page = _get(url, ARTICLE_SECONDS)
+        log.info("打開 %s 花了 %.1f 秒", url, time.monotonic() - start)
+        soup = BeautifulSoup(page, "lxml")
         for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "figure"]):
             tag.decompose()
         # 先找標成文章的區塊；一頁可能有好幾個（相關文章），取內文最長的
@@ -184,7 +223,7 @@ def article_text(url: str) -> str:
             if len(text) >= ARTICLE_MIN:
                 return text[:ARTICLE_CHARS]
     except Exception as e:
-        log.warning("讀不到原文 %s：%s", url, e)
+        log.warning("讀不到原文 %s（%.1f 秒）：%s", url, time.monotonic() - start, e)
         return ""
     log.warning("讀不到原文 %s：找不到內文", url)
     return ""
@@ -210,7 +249,7 @@ def _add_missing_summaries(articles: list[dict], sources: list[dict]) -> None:
         try:
             if src not in site_text:
                 site_text[src] = page_description(_get(list_urls[src]))
-            text = page_description(_get(a["url"]))
+            text = page_description(_get(a["url"], ARTICLE_SECONDS))
             a["summary"] = "" if text == site_text[src] else text
         except Exception as e:
             log.warning("no summary for %s: %s", a["url"], e)
