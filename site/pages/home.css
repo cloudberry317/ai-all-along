@@ -10,7 +10,7 @@
   font-weight: 700;
 }
 
-/* 電腦版：左邊新聞、右邊排行，下面是本週焦點和本週新增 */
+/* 電腦版：左邊新聞、右邊排行，下面是本週提醒和本週焦點 */
 .home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
@@ -232,86 +232,6 @@
   color: var(--ink-muted);
 }
 
-/* 本週新加入（產品）、新名詞 */
-.home-new {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-}
-
-.home-new-block {
-  display: flex;
-  flex-direction: column;
-  padding: 20px 24px;
-}
-
-.home-new-block > .block-title {
-  margin-bottom: 6px;
-}
-
-/* 兩塊的連結都貼在底部，項目數不同也對得齊 */
-.home-new-block > .sec-action {
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 12px;
-}
-
-.new-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 6px 0;
-}
-
-.new-item-text {
-  min-width: 0;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.new-item > .logo {
-  font-size: 30px;
-}
-
-.new-item strong {
-  display: block;
-  font-size: 16px;
-}
-
-.new-item-sub {
-  font-size: 13.5px;
-  color: var(--ink-muted);
-}
-
-/* 只有一塊時佔滿整排：名稱在左、說明在右 */
-.home-new-block:only-child {
-  grid-column: 1 / -1;
-}
-
-.home-new-block:only-child .new-item-text {
-  display: flex;
-  flex: 1;
-  align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 12px;
-}
-
-@media (hover: hover) {
-  .new-item:hover strong {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-}
-
-@media (min-width: 761px) and (pointer: coarse) {
-  .home-new-block > .sec-action {
-    padding: 14px 0 8px;
-    margin-bottom: -8px;
-  }
-}
-
 @media (max-width: 1000px) {
   .home-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -367,31 +287,6 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     font-size: 15px;
-  }
-
-  .home-new-block {
-    padding: 16px 14px 10px;
-  }
-
-  .home-new-block > .block-title {
-    font-size: 17px;
-  }
-
-  .new-item {
-    gap: 8px;
-    min-height: 54px;
-  }
-
-  .new-item > .logo {
-    font-size: 22px;
-  }
-
-  .new-item strong {
-    font-size: 15px;
-  }
-
-  .new-item-sub {
-    font-size: 13px;
   }
 
   /* 排緊一點，一打開就看得到前五名 */

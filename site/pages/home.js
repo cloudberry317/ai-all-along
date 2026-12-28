@@ -4,28 +4,18 @@ const HOME_COPY = {
   zh: {
     allPicks: (n) => `全部 ${n} 則`,
     topBoard: "AI 代理排行",
-    topBoardNote: "比誰能自己完成多步驟的工作",
     allBoards: "，打開模型排行",
     watch: "本週提醒",
     until: (date) => `${date} 前`,
     highlights: "本週焦點",
-    newApps: "本週新加入",
-    allApps: "所有產品",
-    newTerms: "本週新名詞",
-    allTerms: "所有名詞",
   },
   en: {
     allPicks: (n) => `All ${n} picks`,
     topBoard: "Top agent models",
-    topBoardNote: "Best at multi-step work",
     allBoards: ", open Rankings",
     watch: "This week's reminders",
     until: (date) => `By ${date}`,
     highlights: "Highlights",
-    newApps: "Just added",
-    allApps: "All apps",
-    newTerms: "New terms",
-    allTerms: "All terms",
   },
 };
 
@@ -33,19 +23,18 @@ const MORE_PICKS = 3;
 const TOP_MODELS = 5;
 const WATCH_ITEMS = 2;
 const FOCUS_ITEMS = 5;
-const NEW_ITEMS = 3; // 新產品、新名詞各最多幾個，其他的點「所有…」看
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel, taiwanNote } =
+  const { SHELL_I18N, BOARD_NOTES, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel } =
     ctx.i18n;
-  const { coverArt, coverStyle, logoSvg, organizationInfo, appLogoKey } = ctx.brand;
+  const { coverArt, coverStyle, logoSvg, organizationInfo } = ctx.brand;
   const esc = ctx.escapeHtml;
   const title = (value) => phraseHtml(t(value, lang), lang);
   const copy = HOME_COPY[lang];
 
-  const [brief, highlights, ranking, tools, terms, notices] = await Promise.all(
-    ["brief", "highlights", "ranking", "tools", "terms", "notices"].map((kind) => ctx.fetchData(kind))
+  const [brief, highlights, ranking, notices] = await Promise.all(
+    ["brief", "highlights", "ranking", "notices"].map((kind) => ctx.fetchData(kind))
   );
   if (ctx.isStale()) return;
 
@@ -68,12 +57,8 @@ export async function render(container, ctx) {
     .slice(0, FOCUS_ITEMS);
   const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
   const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);
-  const newApps = list(tools?.companies).flatMap((company) =>
-    list(company.apps).filter((app) => app.is_new === true).map((app) => ({ app, company }))
-  );
-  const newTerms = list(terms?.terms).filter((term) => term.is_new === true);
 
-  if (picks.length + watch.length + focus.length + topModels.length + newApps.length + newTerms.length === 0) {
+  if (picks.length + watch.length + focus.length + topModels.length === 0) {
     ctx.renderComingSoon(container, t(SHELL_I18N.nav.home, lang));
     return;
   }
@@ -116,7 +101,7 @@ export async function render(container, ctx) {
       <section class="block home-rank">
         <div class="home-rank-head">
           <h2 class="block-title">${esc(copy.topBoard)}</h2>
-          <a class="home-rank-link" href="#/ranking">${esc(copy.topBoardNote)}<span class="sr-only">${esc(copy.allBoards)}</span></a>
+          <a class="home-rank-link" href="#/ranking">${esc(t(BOARD_NOTES.agents, lang))}<span class="sr-only">${esc(copy.allBoards)}</span></a>
         </div>
         <ol class="top-models">
           ${topModels
@@ -140,50 +125,6 @@ export async function render(container, ctx) {
 
   const focusHtml = focus.length ? newsRowsHtml(focus, { heading: copy.highlights, withDate: true }) : "";
 
-  const newBlockHtml = (heading, linkText, linkHref, items) =>
-    items.length
-      ? `
-      <div class="block home-new-block">
-        <h2 class="block-title">${esc(heading)}</h2>
-        ${items
-          .slice(0, NEW_ITEMS)
-          .map(
-            ({ href, icon, name, sub }) => `
-              <a class="new-item" href="${esc(href)}">
-                ${icon}
-                <span class="new-item-text">
-                  <strong>${esc(name)}</strong>
-                  ${sub ? `<span class="new-item-sub">${esc(sub)}</span>` : ""}
-                </span>
-              </a>`
-          )
-          .join("")}
-        <a class="sec-action" href="${linkHref}">${esc(linkText)}</a>
-      </div>`
-      : "";
-
-  const newAppsHtml = newBlockHtml(
-    copy.newApps,
-    copy.allApps,
-    "#/tools/apps",
-    newApps.map(({ app, company }) => ({
-      href: `#/tools/apps/${encodeURIComponent(app.id || "")}`,
-      icon: logoSvg(appLogoKey(app.id, company.id), app.name),
-      name: app.name,
-      sub: taiwanNote(app, lang) || company.company, // 還不能用時這件事比公司名重要
-    }))
-  );
-  const newTermsHtml = newBlockHtml(
-    copy.newTerms,
-    copy.allTerms,
-    "#/terms",
-    newTerms.map((term) => {
-      // 「MCP（模型上下文協定）」拆成兩行：上面英文、下面中文
-      const [, name, sub] = String(term.name ?? "").match(/^(.+?)（(.+)）$/) ?? [null, term.name, ""];
-      return { href: `#/terms/${encodeURIComponent(term.id || "")}`, icon: "", name, sub };
-    })
-  );
-
   const dateText = formatCoverDate(brief?.date, lang);
   container.innerHTML = `
     <div class="home-date">
@@ -196,7 +137,6 @@ export async function render(container, ctx) {
       ${rankingHtml}
       ${watchHtml}
       ${focusHtml}
-      ${newAppsHtml || newTermsHtml ? `<section class="home-new">${newAppsHtml}${newTermsHtml}</section>` : ""}
     </div>
   `;
 

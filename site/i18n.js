@@ -9,8 +9,8 @@ export const SHELL_I18N = {
     home: { zh: "首頁", en: "Home" },
     brief: { zh: "每日精選", en: "Daily Picks" },
     ranking: { zh: "模型排行", en: "Rankings" },
-    tools: { zh: "公司與產品", en: "Companies" },
-    terms: { zh: "名詞解釋", en: "Glossary" },
+    tools: { zh: "公司", en: "Companies" },
+    compare: { zh: "產品比較", en: "Compare" },
     settings: { zh: "設定", en: "Settings" },
   },
   navAria: {
@@ -104,10 +104,8 @@ export const SOURCE_NAMES = {
 
 export const ARENA_SOURCE = {
   url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-  attribution: {
-    zh: "資料來源：Arena（lmarena.ai），CC BY 4.0，已重排名次",
-    en: "Source: Arena (lmarena.ai), CC BY 4.0, ranks renumbered by this site",
-  },
+  label: { zh: "資料來源：Arena", en: "Source: Arena" },
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
 };
 
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -290,4 +288,23 @@ export function escapeHtml(str) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+/** 每張排行在比什麼。 */
+export const BOARD_NOTES = {
+  agents: { zh: "比誰能自己完成多步驟的工作", en: "Best at multi-step work" },
+  chat: { zh: "大眾投票，比誰的回答較好", en: "Public votes: best answers" },
+  coding: { zh: "大眾投票，比誰做的網頁較好", en: "Public votes: best web pages" },
+  images: { zh: "大眾投票，比誰畫的圖較好", en: "Public votes: best images" },
+  video: { zh: "大眾投票，比誰做的影片較好", en: "Public votes: best videos" },
+};
+
+/** 排行資料的出處。授權（CC BY 4.0）要求寫出來源、授權連結和改過什麼。 */
+export function arenaCreditHtml(lang, sourceUrl = ARENA_SOURCE.url) {
+  const link = (href, text) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  const arena = link(sourceUrl, "Arena");
+  const license = link(ARENA_SOURCE.licenseUrl, lang === "zh" ? "CC BY 4.0 授權" : "CC BY 4.0");
+  return lang === "zh"
+    ? `排行資料來自 ${arena}（lmarena.ai），採用 ${license}；名次由本站重排。`
+    : `Ranking data from ${arena} (lmarena.ai), licensed under ${license}. Ranks renumbered by this site.`;
 }

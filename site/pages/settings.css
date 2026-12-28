@@ -140,7 +140,8 @@
   color: var(--ink);
 }
 
-.set-link {
+.set-link,
+.set-credit a {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

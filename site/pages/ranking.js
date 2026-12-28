@@ -45,7 +45,7 @@ const RANKING_COPY = {
       appsSample: "Apps",
     },
     howButton: "About",
-    howTitle: "About the scores",
+    howTitle: "How scores work",
     publishedPrefix: "Published: ",
     unchanged: "No change",
     noModels: "No ranking data for this board yet.",
@@ -64,7 +64,7 @@ function sortBoards(boards) {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, BOARD_NAMES, ARENA_SOURCE, t, formatDate, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
+  const { SHELL_I18N, BOARD_NAMES, BOARD_NOTES, ARENA_SOURCE, arenaCreditHtml, t, formatDate, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
     ctx.i18n;
   const { logoSvg, organizationInfo } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -139,35 +139,36 @@ export async function render(container, ctx) {
       <ul class="how-list">
         ${rows.map(([sample, text]) => `<li><span class="how-sample" aria-hidden="true">${sample}</span><span>${esc(text)}</span></li>`).join("")}
       </ul>
-      ${board.published ? `<p class="how-date">${esc(copy.publishedPrefix)}${esc(formatDate(board.published, lang))}</p>` : ""}`;
+      ${board.published ? `<p class="how-date">${esc(copy.publishedPrefix)}${esc(formatDate(board.published, lang))}</p>` : ""}
+      <p class="how-credit">${arenaCreditHtml(lang, sourceUrl)}</p>`;
   };
 
   const renderPanelHtml = (board) => {
     const models = boardModels(board);
     const top = Math.max(...models.map((m) => m.rating).filter(Number.isFinite));
     return `
+      <button type="button" class="rank-note" data-how="${esc(board.id)}" aria-haspopup="dialog"><span>${esc(t(BOARD_NOTES[board.id], lang))}</span> <span class="rank-note-more">${esc(copy.howButton)}</span></button>
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
           : `<ol class="block rank-list">${models.map((m, i) => rowHtml(m, i, board, top)).join("")}</ol>`
       }
-      <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
+      <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.label, lang))}</a></p>
     `;
   };
 
   const tabsHtml = boards
     .map((b) => {
       const isActive = b === initialBoard;
-      return `<button type="button" role="tab" id="board-tab-${esc(b.id)}" aria-selected="${isActive ? "true" : "false"}" aria-controls="ranking-panel-${esc(b.id)}" class="board-tab${isActive ? " active" : ""}" data-board="${esc(b.id)}">${esc(boardLabel(b))}</button>`;
+      return `<button type="button" role="tab" id="board-tab-${esc(b.id)}" aria-selected="${isActive ? "true" : "false"}" aria-controls="ranking-panel-${esc(b.id)}" class="board-tab" data-board="${esc(b.id)}">${esc(boardLabel(b))}</button>`;
     })
     .join("");
 
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
-      <button type="button" class="pill-quiet rank-how-btn" aria-haspopup="dialog" aria-label="${esc(copy.howTitle)}">${esc(copy.howButton)}</button>
     </div>
-    <div class="board-tabs rank-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
+    <div class="board-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}
     </div>
     <div class="pager rank-pager${ctx.isRefresh ? " is-still" : ""}">
@@ -195,15 +196,17 @@ export async function render(container, ctx) {
     },
   });
 
-  const howButton = container.querySelector(".rank-how-btn");
   const howSheet = mountSheet(container, {
     html: (id) => {
       const board = boards.find((b) => b.id === id);
       return board ? howSheetHtml(board) : "";
     },
-    opener: () => howButton,
+    opener: (id) => container.querySelector(`[data-how="${CSS.escape(id)}"]`),
     isRefresh: ctx.isRefresh,
   });
   howSheet.element.classList.add("how-sheet");
-  howButton.addEventListener("click", () => howSheet.open(lastSelectedBoardId ?? initialBoard.id, howButton));
+  container.querySelector(".rank-pager").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-how]");
+    if (button) howSheet.open(button.dataset.how, button);
+  });
 }

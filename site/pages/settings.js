@@ -4,7 +4,7 @@ const SETTINGS_COPY = {
     aboutTitle: "關於本站",
     aiTitle: "內容如何產生",
     aiBody:
-      "新聞由 AI 讀過原文後撰寫，再由 AI 對照同一份原文審查；原文很長時只讀前面一段，讀不到原文或處理失敗時，只依來源提供的標題與簡介。沒有人工逐則確認，仍可能有誤。產品介紹、模型定位與名詞解釋由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
+      "新聞由 AI 讀過原文後撰寫，再由 AI 對照同一份原文審查；原文很長時只讀前面一段，讀不到原文或處理失敗時，只依來源提供的標題與簡介。沒有人工逐則確認，仍可能有誤。產品介紹與模型定位由 AI 依官方資料撰寫，經網站負責人同意後才上線。重要資訊請以原文為準。",
     pwaTitle: "安裝至手機主畫面",
     pwaIosLabel: "iPhone（Safari）",
     pwaIosDesc: "點「分享」（可能收在網址列旁的「⋯」裡），選擇「加入主畫面」。",
@@ -12,7 +12,7 @@ const SETTINGS_COPY = {
     pwaAndroidDesc: "點右上角選單，選擇「加到主畫面」或「安裝應用程式」。",
     sourceTitle: "更新頻率與資料來源",
     scheduleBody:
-      "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行每天檢查，有新資料就更新；產品介紹與名詞解釋有變動時更新。按「更新」可以取得網站上最新發布的內容。",
+      "每日精選每天早上更新；若當天更新失敗，會保留前一天的內容並標示日期。模型排行每天檢查，有新資料就更新；產品介紹有變動時更新。按「更新」可以取得網站上最新發布的內容。",
     logosBody: "各公司圖示與商標為各該公司所有，僅用於標示新聞、模型與產品的來源。",
   },
   en: {
@@ -20,7 +20,7 @@ const SETTINGS_COPY = {
     aboutTitle: "About",
     aiTitle: "How the content is made",
     aiBody:
-      "AI reads the original article and writes the news, and a second AI pass checks it against the same text. Long articles are read only in part, and when an article cannot be read or processed, only its headline and short description are used. No person reviews each story, so mistakes are possible. App introductions, model descriptions and definitions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
+      "AI reads the original article and writes the news, and a second AI pass checks it against the same text. Long articles are read only in part, and when an article cannot be read or processed, only its headline and short description are used. No person reviews each story, so mistakes are possible. App introductions and model descriptions are written by AI from official sources and go live after the site owner approves them. For anything important, rely on the original source.",
     pwaTitle: "Add to Home Screen",
     pwaIosLabel: "iPhone (Safari)",
     pwaIosDesc: "Tap Share (it may be under the ⋯ button), then choose Add to Home Screen.",
@@ -28,7 +28,7 @@ const SETTINGS_COPY = {
     pwaAndroidDesc: "Open the top-right menu, then choose Add to Home screen or Install app.",
     sourceTitle: "Schedule & Attribution",
     scheduleBody:
-      "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings are checked every day and updated when new data is out; app introductions and definitions are updated when something changes. Select Refresh to get the latest published content.",
+      "Daily Picks are updated every morning (Taipei time). If an update fails, the previous day's edition stays up with its date. Rankings are checked every day and updated when new data is out; app introductions are updated when something changes. Select Refresh to get the latest published content.",
     logosBody: "Logos and trademarks belong to their owners and only identify the company behind each story, model or app.",
   },
 };
@@ -53,7 +53,7 @@ function choiceHtml(esc, name, label, options, current) {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, ARENA_SOURCE, t } = ctx.i18n;
+  const { SHELL_I18N, arenaCreditHtml, t } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const copy = SETTINGS_COPY[lang];
   const controls = SHELL_I18N.controls;
@@ -73,7 +73,7 @@ export async function render(container, ctx) {
       title: copy.sourceTitle,
       body: `
         <p>${esc(copy.scheduleBody)}</p>
-        <p><a class="set-link" href="${esc(ARENA_SOURCE.url)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.attribution, lang))}</a></p>
+        <p class="set-credit">${arenaCreditHtml(lang)}</p>
         <p>${esc(copy.logosBody)}</p>`,
     },
   ];

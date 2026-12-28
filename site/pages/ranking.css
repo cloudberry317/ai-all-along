@@ -104,11 +104,6 @@
   to { clip-path: inset(0 round 999px); }
 }
 
-/* 「分數說明」按鈕和標題對齊同一條中線 */
-.page-head:has(.rank-how-btn) {
-  align-items: center;
-}
-
 .how-sheet .sheet-head {
   grid-template-columns: minmax(0, 1fr) 44px;
 }
@@ -146,45 +141,68 @@
   color: var(--ink-muted);
 }
 
+.how-credit {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.how-credit a {
+  white-space: nowrap; /* ↗ 不會自己掉到下一行 */
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 分頁和清單中間一行：這張排行在比什麼，右邊「說明」打開分數說明；整行都可以按 */
+.board-tabs:has(+ .rank-pager) {
+  margin-bottom: 4px;
+}
+
+.rank-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.rank-note-more {
+  flex-shrink: 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rank-note:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .rank-note:hover .rank-note-more {
+    text-decoration-thickness: 2px;
+  }
+}
+
 .rank-source {
-  margin: 14px 4px 0;
+  margin: 0 4px;
   font-size: 13px;
   color: var(--ink-muted);
 }
 
 .rank-source a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-@media (min-width: 761px) and (pointer: coarse) {
-  .rank-source a {
-    display: inline-block;
-    padding: 11px 0;
-  }
-
-  .rank-source {
-    margin-top: 3px;
-  }
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
 }
 
 @media (max-width: 760px) {
-  /* 五個類別永遠排在同一行，窄螢幕也不會藏在畫面外 */
-  .rank-tabs {
-    width: 100%;
-  }
-
-  .rank-tabs .board-tab {
-    flex: 1 1 auto;
-    padding: 7px clamp(3px, 1.6vw, 14px);
-    font-size: clamp(13px, 3.6vw, 14.5px);
-  }
-
-  /* 加了 ↗，一般寬度的手機中文還是排在同一行 */
-  .rank-source {
-    font-size: 12px;
-  }
-
   .rank-list {
     padding: 6px 16px;
   }
@@ -209,10 +227,6 @@
 }
 
 @media (max-width: 370px) {
-  .rank-tabs .board-tab {
-    font-size: 12.5px;
-  }
-
   .rank-list {
     padding: 6px 12px;
   }
