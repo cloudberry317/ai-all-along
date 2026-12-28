@@ -104,7 +104,6 @@ export const SOURCE_NAMES = {
 
 export const ARENA_SOURCE = {
   url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-  label: { zh: "資料來源：Arena", en: "Source: Arena" },
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
 };
 
@@ -303,8 +302,7 @@ export const BOARD_NOTES = {
 export function arenaCreditHtml(lang, sourceUrl = ARENA_SOURCE.url) {
   const link = (href, text) => `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const arena = link(sourceUrl, "Arena");
-  const license = link(ARENA_SOURCE.licenseUrl, lang === "zh" ? "CC BY 4.0 授權" : "CC BY 4.0");
   return lang === "zh"
-    ? `排行資料來自 ${arena}（lmarena.ai），採用 ${license}；名次由本站重排。`
-    : `Ranking data from ${arena} (lmarena.ai), licensed under ${license}. Ranks renumbered by this site.`;
+    ? `資料來源：${arena}，${link(ARENA_SOURCE.licenseUrl, "CC BY 4.0 授權")}，已重排名次`
+    : `Source: ${arena}, ${link(ARENA_SOURCE.licenseUrl, "CC BY 4.0")}, ranks renumbered`;
 }

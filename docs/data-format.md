@@ -10,7 +10,7 @@
 - **產品和術語的文字**：在 `main` 的 `data/seed/tools/latest.json`（產品介紹、比較；模型是空的，由排行產生）和 `data/seed/terms/latest.json`（名詞解釋），由 Claude 寫、擁有者同意後才改（ADR 0008）。排行更新時照抄到 `content` 分支。清單加了新項目，這裡也要在同一個 PR 補上文字，否則測試不會過。
 - 網站讀 `data/<種類>/latest.json`，找不到就顯示「準備中」。**不可以**在讀不到正式內容時改讀範例資料。
 - 讀檔只用網站骨架（`site/app.js`）提供的共用函式。網址加上 `?sample=1` 時，這個函式才改讀 `data/sample/<種類>/latest.json`，給開發和審查畫面用；正式網站不放這個參數的連結。
-- 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、公司與產品）。排行的顯示名稱以網站語言檔 `site/i18n.js` 為準，資料裡的 `name` 只供參考。
+- 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、公司、產品比較）。排行的顯示名稱以網站語言檔 `site/i18n.js` 為準，資料裡的 `name` 只供參考。
 
 ## 共通規則
 
@@ -169,9 +169,9 @@
 - `updates` 是產品的 **最近更新**（1–3 則，新的在前）：`[{"date": "2026-12-21", "title": {"zh": "…", "en": "…"}, "url": "https://…"}]`，`url` 是官方網頁。沒有更新的產品沒有這個欄位。
 - `content` 分支裡的這個檔案沒有 `updates`；部署時 `scripts/apply_tool_list.py` 才從 `config/app-updates.yaml` 加上去，並把品牌、公司名、`name`、`type`、`pricing`、`platforms`、`url` 換成 **公司與產品清單** 最新的內容，清單上拿掉的產品也不再顯示。模型的 **定位** 也在這時候加上去。所以改 `config/` 的這三個設定檔，merge 後重新部署就上線；新加入的產品和改過的介紹文字要等隔天的排行更新，或手動觸發一次 Rankings update。
 - `type`、`pricing`、`platforms` 從 **公司與產品清單** 照抄，id 見下表；網站的中英文名稱由語言檔提供。
-- 清單標 `compare: true` 的產品才有 `compare` 欄位（**同類比較** 用），其他產品沒有這個欄位。比較分頁依 `type` 分表，同一類型有 2 個以上才顯示。
+- 清單標 `compare: true` 的產品才有 `compare` 欄位（**產品比較** 用），其他產品沒有這個欄位。產品比較依 `type` 分頁，同一類型有 2 個以上才顯示。
 - `taiwan` 只會是 `false`：官方還沒開放台灣使用，網站顯示「台灣未開放」；能用的沒有這個欄位。
-- `is_new` 為 `true` 的產品是這週剛加入的，首頁「本週新加入」顯示它們；沒有就不顯示那一塊。
+- `is_new` 為 `true` 的產品是這週剛加入的，**公司列表** 和 **公司頁** 在它旁邊標「新」。
 - 模型的 `positioning` 是 **定位**（`{"zh": "…", "en": "…"}`），部署時依模型 `id` 從 `config/model-positioning.yaml` 加上去；還沒寫定位的模型沒有這個欄位，網站就不顯示那一行。
 - 2026-12-26 以前的資料，模型還有不再使用的 `blurb`；下次更新就會拿掉。產品的介紹和比較文字照抄 `data/seed/tools/latest.json`。
 
@@ -184,6 +184,8 @@
 | `platforms` | `web` 網頁版 Web、`mobile` 手機 App Mobile、`desktop` 電腦版 Desktop、`mac` 電腦版（限 Mac）Desktop (Mac only)、`terminal` 終端機 Terminal、`in-app` 內建於其他 App Built into other apps |
 
 ## 名詞解釋 `data/terms/latest.json`
+
+網站從 2026-12-28 起不顯示這份資料；檔案照常產生，之後想放回來可以再用。
 
 ```json
 {
@@ -202,7 +204,7 @@
 ```
 
 - `name` 只有一個字串，格式「英文（中文）」，中英文版都顯示它；`what`、`who`、`example` 才有中英文。
-- `is_new` 為 `true` 的術語是這週剛加入的，首頁「本週新名詞」顯示它；沒有就不顯示那一塊。
+- `is_new` 為 `true` 的術語是這週剛加入的。
 
 ## 清單（`config/*.yaml`）
 
@@ -230,7 +232,7 @@ companies:
         pricing: paid                      # free / paid
         platforms: [terminal, desktop]     # 支援平台
         url: https://claude.com/product/claude-code   # 官網連結，必填，只填官方網址
-        compare: true                      # 放進同類比較（每種類型至少 2 個主流產品）
+        compare: true                      # 放進產品比較（每種類型至少 2 個主流產品）
 
 # config/terms.yaml
 terms:

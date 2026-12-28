@@ -137,11 +137,12 @@
     font-size: 16.5px;
   }
 
-  .rank-note {
-    min-height: 36px;
+  .how-open {
+    min-height: 34px;
+    margin-bottom: -4px;
   }
 
-  /* 公司與產品 */
+  /* 公司 */
   .company-block {
     padding: 13px 18px 6px;
   }

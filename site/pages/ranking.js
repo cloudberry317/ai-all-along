@@ -1,56 +1,50 @@
 import { modelApps } from "../model-apps.js";
 import { mountPager } from "../pager.js";
-import { mountSheet, sheetHeadHtml } from "../sheet.js";
+import { mountSheet } from "../sheet.js";
 
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 const RANK_SOURCE_LIMIT = 10;
 
-/**
- * 長條的起點：AI 代理的 0 分是所有參評模型的平均；其他排行是 Elo 分數，從 1000 分起算。
- * 起點寫在「分數說明」，長條長度才不會讓人誤會差距。
- */
+/** 長條的起點：AI 代理的 0 分是所有參評模型的平均；其他排行是 Elo 分數，從 1000 分起算。 */
 const barBase = (boardId) => (boardId === "agents" ? 0 : 1000);
 
 const RANKING_COPY = {
   zh: {
     boardTabsAria: "排行類別",
     how: {
-      agentScore: "比所有模型的平均好多少，依實際使用紀錄計算，不是投票。分數越高，越能自己完成多步驟的工作；不能和其他排行比較。",
-      voteScore: "分數越高，越多人投票認為成果較好。",
-      codingScore: "分數越高，越多人投票認為成果較好。比的是用一句話請 AI 做網頁或小 App。",
-      agentBar: "分數的長短，從 0 分（模型平均）算起。",
-      voteBar: "分數的長短，從 1000 分算起。",
-      level: "測試時的思考程度，每個模型只列程度最高的一筆。程度不同，不能直接比較。",
-      delta: "和一週前相比的名次變化，沒有標示代表持平。",
-      apps: "名稱下方的小字，是可以使用這個模型的產品。",
-      appsSample: "產品",
+      agentScore: "分數，比模型平均好多少，越高越好",
+      voteScore: "分數，越高代表越多人投票覺得好",
+      level: "思考程度，每個模型只列最高的",
+      apps: "可以使用這個模型的產品",
+      appsSample: "名稱下的小字",
+      delta: "和一週前相比的名次變化",
+      isNew: "一週前還不在榜上",
     },
-    howButton: "說明",
     howTitle: "分數說明",
-    publishedPrefix: "排行發布日期：",
+    close: "關閉",
     unchanged: "持平",
     noModels: "這張排行目前沒有資料。",
   },
   en: {
     boardTabsAria: "Ranking categories",
     how: {
-      agentScore: "How far above the average model, measured from real use, not votes. A higher score means better at multi-step work. Not comparable with other boards.",
-      voteScore: "A higher score means more people voted for the result.",
-      codingScore: "A higher score means more people voted for the result. Compares web pages or small apps built from one request.",
-      agentBar: "The score as a bar, starting at 0 (the average model).",
-      voteBar: "The score as a bar, starting at 1000.",
-      level: "Thinking level in the test; each model is listed once, at its highest. Different levels can't be compared directly.",
-      delta: "Change in rank from a week ago. No mark means no change.",
-      apps: "Small text under a name lists the apps that offer the model.",
-      appsSample: "Apps",
+      agentScore: "Score: how far above the average model",
+      voteScore: "Score: higher means more votes",
+      level: "Thinking level; only the highest is listed",
+      apps: "Apps that offer the model",
+      appsSample: "Small text",
+      delta: "Change in rank from a week ago",
+      isNew: "Not on the list a week ago",
     },
-    howButton: "About",
     howTitle: "How scores work",
-    publishedPrefix: "Published: ",
+    close: "Close",
     unchanged: "No change",
     noModels: "No ranking data for this board yet.",
   },
 };
+
+const INFO_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.7v.1"/></svg>';
 
 let lastSelectedBoardId = null;
 
@@ -64,7 +58,7 @@ function sortBoards(boards) {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, BOARD_NAMES, BOARD_NOTES, ARENA_SOURCE, arenaCreditHtml, t, formatDate, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
+  const { SHELL_I18N, BOARD_NAMES, BOARD_NOTES, ARENA_SOURCE, arenaCreditHtml, t, sanitizeHttpUrl, splitModelName, thinkingLevel, rankDelta } =
     ctx.i18n;
   const { logoSvg, organizationInfo } = ctx.brand;
   const esc = ctx.escapeHtml;
@@ -120,40 +114,41 @@ export async function render(container, ctx) {
 
   const boardModels = (board) => (Array.isArray(board.models) ? board.models.filter(Boolean).slice(0, RANK_SOURCE_LIMIT) : []);
 
-  /** 「分數說明」視窗：左邊是畫面上看到的樣子，右邊是意思。 */
-  const howSheetHtml = (board) => {
+  /** 「分數說明」小框：第一行說這張排行在比什麼，下面左邊是畫面上看到的樣子，右邊是意思。 */
+  const howHtml = (board) => {
     const models = boardModels(board);
-    const agents = board.id === "agents";
-    const org = organizationInfo(models[0]?.organization);
     const level = models.map((m) => thinkingLevel(m.name, board.id)).find(Boolean);
-    const hasApps = models.some((m) => modelApps(splitModelName(m.name).base, lang));
+    const newLabel = models.map((m) => rankDelta(m, lang)).find((delta) => delta.cls === "new")?.html;
     const rows = [
-      models.length && [esc(scoreText(models[0], board)), agents ? copy.how.agentScore : board.id === "coding" ? copy.how.codingScore : copy.how.voteScore],
-      [`<span class="r-bar org-${esc(org.logo || "none")}"><span style="width:65%"></span></span>`, agents ? copy.how.agentBar : copy.how.voteBar],
-      level && [`<span class="r-level">${esc(level)}</span>`, copy.how.level],
-      hasApps && [`<span class="r-level">${esc(copy.how.appsSample)}</span>`, copy.how.apps],
-      ['<span class="r-delta up">▲</span><span class="r-delta down">▼</span>', copy.how.delta],
+      [esc(scoreText(models[0], board)), board.id === "agents" ? copy.how.agentScore : copy.how.voteScore],
+      level && [esc(level), copy.how.level],
+      models.some((m) => modelApps(splitModelName(m.name).base, lang)) && [esc(copy.how.appsSample), copy.how.apps],
+      ['<span class="r-delta up">▲</span> <span class="r-delta down">▼</span>', copy.how.delta],
+      newLabel && [newLabel, copy.how.isNew],
     ].filter(Boolean);
     return `
-      ${sheetHeadHtml("", esc(copy.howTitle), esc(boardLabel(board)), lang)}
-      <ul class="how-list">
-        ${rows.map(([sample, text]) => `<li><span class="how-sample" aria-hidden="true">${sample}</span><span>${esc(text)}</span></li>`).join("")}
-      </ul>
-      ${board.published ? `<p class="how-date">${esc(copy.publishedPrefix)}${esc(formatDate(board.published, lang))}</p>` : ""}
-      <p class="how-credit">${arenaCreditHtml(lang, sourceUrl)}</p>`;
+      <div class="how-body">
+        <h2 class="how-title" id="sheet-title" tabindex="-1" autofocus>${esc(t(BOARD_NOTES[board.id] || board.name, lang))}</h2>
+        <dl class="how-list">
+          ${rows.map(([sample, text]) => `<dt>${sample}</dt><dd>${esc(text)}</dd>`).join("")}
+        </dl>
+        <p class="how-credit">${arenaCreditHtml(lang, sourceUrl)}</p>
+        <button type="button" class="how-close" data-close-sheet>${esc(copy.close)}</button>
+      </div>`;
   };
 
   const renderPanelHtml = (board) => {
     const models = boardModels(board);
     const top = Math.max(...models.map((m) => m.rating).filter(Number.isFinite));
     return `
-      <button type="button" class="rank-note" data-how="${esc(board.id)}" aria-haspopup="dialog"><span>${esc(t(BOARD_NOTES[board.id], lang))}</span> <span class="rank-note-more">${esc(copy.howButton)}</span></button>
       ${
         models.length === 0
           ? `<p class="sec-meta">${esc(copy.noModels)}</p>`
-          : `<ol class="block rank-list">${models.map((m, i) => rowHtml(m, i, board, top)).join("")}</ol>`
+          : `<div class="block rank-list">
+        <ol>${models.map((m, i) => rowHtml(m, i, board, top)).join("")}</ol>
+        <button type="button" class="how-open" data-how="${esc(board.id)}" aria-haspopup="dialog">${INFO_ICON}${esc(copy.howTitle)}</button>
+      </div>`
       }
-      <p class="rank-source"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(ARENA_SOURCE.label, lang))}</a></p>
     `;
   };
 
@@ -196,16 +191,35 @@ export async function render(container, ctx) {
     },
   });
 
+  const pager = container.querySelector(".rank-pager");
+  const howButton = (id) => pager.querySelector(`[data-how="${CSS.escape(id)}"]`);
+
+  /** 小框放在「分數說明」正上方；上面放不下時（手機橫放）縮短，裡面可以捲。 */
+  const placeHow = () => {
+    const box = container.querySelector(".how-sheet[open]");
+    if (!box) return;
+    const row = howButton(lastSelectedBoardId).getBoundingClientRect();
+    box.style.left = `${row.left + row.width / 2 - box.offsetWidth / 2}px`;
+    box.style.bottom = `${document.documentElement.clientHeight - row.top + 4}px`;
+    box.style.setProperty("--room", `${row.top - 16}px`);
+  };
+
   const howSheet = mountSheet(container, {
     html: (id) => {
       const board = boards.find((b) => b.id === id);
-      return board ? howSheetHtml(board) : "";
+      return board && howButton(id) ? howHtml(board) : "";
     },
-    opener: (id) => container.querySelector(`[data-how="${CSS.escape(id)}"]`),
+    opener: howButton,
+    onShow: placeHow,
+    swipe: false,
     isRefresh: ctx.isRefresh,
   });
   howSheet.element.classList.add("how-sheet");
-  container.querySelector(".rank-pager").addEventListener("click", (event) => {
+  // 轉手機、拉視窗、資料更新而重畫，或頁面還在捲動時打開，都要重新對齊
+  new ResizeObserver(placeHow).observe(pager);
+  const onScroll = () => (pager.isConnected ? placeHow() : window.removeEventListener("scroll", onScroll));
+  window.addEventListener("scroll", onScroll, { passive: true });
+  pager.addEventListener("click", (event) => {
     const button = event.target.closest("[data-how]");
     if (button) howSheet.open(button.dataset.how, button);
   });

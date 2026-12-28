@@ -3,6 +3,11 @@
 .rank-list {
   margin: 0;
   padding: 10px 24px;
+}
+
+.rank-list > ol {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -104,102 +109,135 @@
   to { clip-path: inset(0 round 999px); }
 }
 
-.how-sheet .sheet-head {
-  grid-template-columns: minmax(0, 1fr) 44px;
-}
-
-.how-list {
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.how-list li {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+/* 「分數說明」：清單最下面置中一行，刻意低調；整行都可以按 */
+.how-open {
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 11px 0;
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.how-sample {
-  font-weight: 500;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.how-sample .r-bar {
-  margin: 0;
-}
-
-.how-date {
-  margin-top: 12px;
-  font-size: 13px;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  margin: -2px 0 -8px;
+  border: none;
+  border-radius: var(--r-md);
+  background: none;
+  font-size: 12.5px;
   color: var(--ink-muted);
 }
 
+.how-open svg {
+  width: 14px;
+  height: 14px;
+}
+
+.how-open:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .how-open:hover {
+    color: var(--ink);
+  }
+}
+
+/* 小框：和細節視窗共用開關方式（sheet.js），但只有一小塊，位置由 ranking.js 對齊那一行 */
+.sheet.how-sheet {
+  inset: auto;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 40px));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.2), 0 10px 34px rgb(0 0 0 / 0.24);
+  transform-origin: 50% 100%;
+  transition-duration: 0.18s;
+}
+
+.sheet.how-sheet:not([open]) {
+  transform: scale(0.96);
+  opacity: 0;
+}
+
+@starting-style {
+  .sheet.how-sheet[open] {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+.how-sheet::backdrop {
+  background: none;
+}
+
+/* 指著那一行的尖角 */
+.how-sheet::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: solid rgb(128 128 128 / 0.2);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.how-body {
+  max-height: var(--room, 80vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 14px 16px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.how-title {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+}
+
+.how-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.how-list dt {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.how-list dd {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
 .how-credit {
-  margin-top: 4px;
-  font-size: 13px;
+  margin-top: 10px;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 
 .how-credit a {
   white-space: nowrap; /* ↗ 不會自己掉到下一行 */
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
 }
 
-/* 分頁和清單中間一行：這張排行在比什麼，右邊「說明」打開分數說明；整行都可以按 */
-.board-tabs:has(+ .rank-pager) {
-  margin-bottom: 4px;
-}
-
-.rank-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 4px;
-  border: none;
-  background: none;
-  font-size: 14px;
-  text-align: left;
-  color: var(--ink);
-}
-
-.rank-note-more {
-  flex-shrink: 0;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.rank-note:focus-visible {
-  outline-offset: -3px;
-}
-
-@media (hover: hover) {
-  .rank-note:hover .rank-note-more {
-    text-decoration-thickness: 2px;
-  }
-}
-
-.rank-source {
-  margin: 0 4px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.rank-source a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
+/* 點旁邊就能關；這個鍵給鍵盤和螢幕閱讀器用，平常看不到 */
+.how-close:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 @media (max-width: 760px) {
