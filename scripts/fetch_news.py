@@ -83,7 +83,7 @@ def _download(url: str, seconds: float) -> bytes:
             body += chunk
             if len(body) > MAX_BYTES:
                 raise ValueError(f"超過 {MAX_BYTES // 1_000_000} MB")
-            if time.monotonic() > stop:  # 外面已經不等了，不要繼續下載
+            if time.monotonic() > stop:  # 外面已經不等了，湊滿一塊就停
                 raise TimeoutError(f"超過 {seconds:g} 秒還沒下載完")
         return bytes(body)
 

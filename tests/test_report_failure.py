@@ -66,6 +66,8 @@ def test_no_job_fails_the_run_except_the_report(name):
     assert jobs["deploy"]["with"] == {"quiet": True}
     assert set(jobs["report"]["needs"]) == {"check", "update", "deploy"}
     assert "continue-on-error" not in jobs["report"]
+    # 排隊時被後來的執行擠掉（取消）不可以用掉今天的通知
+    assert all(f"needs.{j}.result != 'cancelled'" in jobs["report"]["if"] for j in ("update", "deploy"))
     # 時間上限要由步驟先到：整個 job 到時間會變成「取消」，不算失敗
     pipeline = next(s for s in jobs["update"]["steps"] if s.get("id") == "run")
     assert pipeline["timeout-minutes"] < jobs["update"]["timeout-minutes"]

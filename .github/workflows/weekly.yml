@@ -111,13 +111,14 @@ jobs:
 
   # 有任何一步沒做完才會跑：今天第一次失敗才讓這次執行失敗（GitHub 會通知），之後的只留警告。
   # 不看 needs.<job>.result：設了 continue-on-error 的 job 失敗時，那裡可能是 success。
+  # 取消的不算失敗：排隊時被後來的執行擠掉就是取消，後來的那次會做完。
   report:
     needs: [check, update, deploy]
     if: >-
       ${{ !cancelled() && (
         needs.check.outputs.action == '' ||
-        (needs.check.outputs.action == 'run' && needs.update.outputs.done != 'true') ||
-        ((needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') && needs.deploy.outputs.done != 'true')
+        (needs.check.outputs.action == 'run' && needs.update.result != 'cancelled' && needs.update.outputs.done != 'true') ||
+        ((needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') && needs.deploy.result != 'cancelled' && needs.deploy.outputs.done != 'true')
       ) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
