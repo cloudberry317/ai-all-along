@@ -43,7 +43,16 @@ const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta"]);
 const setPointerInput = (on) => document.documentElement.toggleAttribute("data-pointer", on);
 setPointerInput(true);
 window.addEventListener("pointerdown", () => setPointerInput(true), true);
-window.addEventListener("keydown", (event) => !MODIFIER_KEYS.has(event.key) && setPointerInput(false), true);
+window.addEventListener(
+  "keydown",
+  (event) => {
+    // 複製、重新整理這類快捷鍵不算改用鍵盤操作
+    if (!MODIFIER_KEYS.has(event.key) && !event.metaKey && !event.ctrlKey) setPointerInput(false);
+  },
+  true
+);
+// 從網址列按 Tab 進來時，網頁只收得到放開的那一下
+window.addEventListener("keyup", (event) => event.key === "Tab" && !event.metaKey && !event.ctrlKey && !event.altKey && setPointerInput(false), true);
 
 let shownPage = ""; // 畫面上目前是哪一頁的內容
 
@@ -592,21 +601,12 @@ async function renderCurrentRoute({ preserveScroll = false, isRefresh = false, s
   if (sameEl) {
     sameEl.focus({ preventScroll: true });
   } else if (focusWasInContent) {
-    const targetEl = pageContainer.querySelector(".is-target");
-    if (targetEl) {
-      if (!targetEl.hasAttribute("tabindex")) {
-        targetEl.setAttribute("tabindex", "-1");
-      }
-      targetEl.focus({ preventScroll: true });
-    } else {
-      // 返回上一層時，焦點回到剛才點的那個連結（例如公司列表裡的那一家）
-      const back = !isRefresh && cameFrom?.subPath ? pageContainer.querySelector(`a[href="${CSS.escape(routeHash(cameFrom))}"]`) : null;
-      (back ?? document.getElementById("main-canvas"))?.focus({ preventScroll: true });
-    }
+    // 返回上一層時，焦點回到剛才點的那個連結（例如公司列表裡的那一家）
+    const back = !isRefresh && cameFrom?.subPath ? pageContainer.querySelector(`a[href="${CSS.escape(routeHash(cameFrom))}"]`) : null;
+    (back ?? document.getElementById("main-canvas"))?.focus({ preventScroll: true });
   }
 
-  // 有指定條目的頁面會自己捲到那一則
-  if (!preserveScroll && !pageContainer.querySelector(".is-target")) {
+  if (!preserveScroll) {
     window.scrollTo({ top: scrollTop, behavior: "instant" });
   }
   navigating = false;

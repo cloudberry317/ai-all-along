@@ -582,11 +582,17 @@ html:has(.sheet[open]) {
 }
 
 .welcome-tip a {
-  display: inline-block;
-  padding: 11px 0; /* 手指按得到的高度 */
-  margin: -11px 0;
+  position: relative;
   text-decoration: underline;
   text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* 手指按得到的高度；不用 padding，鍵盤的焦點外框才不會蓋到上一行 */
+.welcome-tip a::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
 }
 
 .welcome-tip-dismiss {
@@ -598,15 +604,6 @@ html:has(.sheet[open]) {
   background: var(--band);
   font-size: 14px;
   font-weight: 700;
-}
-
-/* ---------- 區塊標題 ---------- */
-.sec-title {
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 24px;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
 }
 
 .sec-action {
@@ -827,6 +824,18 @@ details[open] > summary .chevron {
   outline-offset: 1px;
 }
 
+/* Windows 高對比模式會拿掉底色：選到的分頁改用系統的反白色 */
+@media (forced-colors: active) {
+  .tabs-lit {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .tabs-lit > div > div {
+    background: Highlight;
+  }
+}
+
 /* ---------- 左右滑的內容（pager.js） ---------- */
 /* 幾頁並排，左右各多出頁面邊距，滑動時內容才會從螢幕邊緣進出；一次只滑一頁 */
 .pager {
@@ -968,10 +977,6 @@ details[open] > summary .chevron {
 
   .page-title {
     font-size: 24px;
-  }
-
-  .sec-title {
-    font-size: 21px;
   }
 
   .news-headline {
