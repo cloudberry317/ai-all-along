@@ -3,7 +3,8 @@ name: Daily update
 # 每日更新：抓新聞 → 每日精選 → 內容審查 → 重挑本週焦點，結果 commit 到 content 分支，再部署（ADR 0007）。
 # 目標是台灣時間早上 7 點前更新好。GitHub 的排程常常晚 3–5 小時才開始，偶爾更久或整個漏掉，
 # 所以從台灣時間 01:11 起排很多次；真正會跑的是「05:00 以後、今天還沒更新成功」的第一次，
-# 其他的幾秒內就自動跳過（scripts/ci/already_done.sh）。Gemini 忙線而失敗時，後面的排程會再試。
+# 其他的幾秒內就自動跳過（scripts/ci/already_done.sh）。Gemini 忙線而失敗時，後面的排程會再試，
+# 失敗通知一天最多一次（scripts/ci/report_failure.sh）。
 # 分鐘避開整點，GitHub 整點最容易延遲。也可以手動觸發。
 
 on:
@@ -18,6 +19,9 @@ jobs:
   # 先快速判斷要不要跑，不用跑的就不進下面的隊伍（手動觸發一律執行）。
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # 失敗不直接算整次執行失敗：由最後的 report 決定要不要通知（一天最多一次）。
+    continue-on-error: true
     permissions:
       contents: read
       actions: read  # 查這個 workflow 之前的執行紀錄
@@ -35,6 +39,9 @@ jobs:
     needs: check
     if: needs.check.outputs.action == 'run'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # 失敗不直接算整次執行失敗：由最後的 report 決定要不要通知（一天最多一次）。
+    continue-on-error: true
     # 每日更新和排行更新都會寫 content 分支，排同一個隊，不會同時推送而衝突。
     concurrency:
       group: content
@@ -44,6 +51,7 @@ jobs:
       contents: write  # 寫 content 分支
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      done: ${{ steps.done.outputs.done }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +75,7 @@ jobs:
       - name: Run the daily pipeline
         if: steps.recheck.outputs.action == 'run'
         id: run
+        timeout-minutes: 55  # 平常 10 到 25 分鐘，大多在等 Gemini。比整個 job 的上限早停，才會算失敗而不是取消
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -74,18 +83,22 @@ jobs:
           python scripts/run_daily.py --data-dir content/data
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          # 0 已寫檔；1 沒有可發布的內容（網站照舊顯示上一次的，後面的排程會再試）；2 出錯
-          if [ "$code" -eq 1 ]; then echo "::warning::今天沒有可發布的每日精選，網站照舊顯示上一次的內容"; fi
+          # 0 已寫檔；3 沒有可發布的內容（網站照舊顯示上一次的，後面的排程會再試）；其他都是出錯
+          if [ "$code" -eq 3 ]; then echo "::warning::今天沒有可發布的每日精選，網站照舊顯示上一次的內容"; fi
       # 步驟名稱不要改：already_done.sh 靠它判斷有沒有更新成功。
       - name: Commit to the content branch
         if: steps.recheck.outputs.action == 'run' && steps.run.outputs.code == '0'
         id: commit
         run: bash scripts/ci/content_branch.sh commit "Daily update $(TZ=Asia/Taipei date +%F)"
       - name: Fail if the pipeline errored
-        if: steps.run.outputs.code == '2'
+        if: steps.recheck.outputs.action == 'run' && steps.run.outputs.code != '0' && steps.run.outputs.code != '3'
         run: |
           echo "::error::每日更新出錯（見上面 Run the daily pipeline 的紀錄），網站照舊顯示上一次的內容"
           exit 1
+      # 前面都沒有失敗才會走到這裡，report 靠它判斷。
+      - name: Mark this job as done
+        id: done
+        run: echo "done=true" >> "$GITHUB_OUTPUT"
 
   # 內容有變動，或之前更新好了但部署失敗（redeploy）時部署。
   deploy:
@@ -96,3 +109,29 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
+    with:
+      quiet: true  # 失敗由 report 通知
+
+  # 有任何一步沒做完才會跑：今天第一次失敗才讓這次執行失敗（GitHub 會通知），之後的只留警告。
+  # 不看 needs.<job>.result：設了 continue-on-error 的 job 失敗時，那裡可能是 success。
+  report:
+    needs: [check, update, deploy]
+    if: >-
+      ${{ !cancelled() && (
+        needs.check.outputs.action == '' ||
+        (needs.check.outputs.action == 'run' && needs.update.outputs.done != 'true') ||
+        ((needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') && needs.deploy.outputs.done != 'true')
+      ) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read  # 查今天有沒有失敗過
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Notify at most once a day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/report_failure.sh

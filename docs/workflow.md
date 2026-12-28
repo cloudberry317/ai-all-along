@@ -74,7 +74,8 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 - GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日更新和排行更新都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
 - 產品的事實資料、**最近更新** 和模型的 **定位** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`、`config/model-positioning.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這些檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新** 和 **定位**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
 - 已經發布的新聞寫錯時，在 `config/news-corrections.yaml` 對照原文寫更正，merge 後自動部署；`content` 分支不動。
-- 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。
+- 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。打開一篇新聞原文最多 20 秒，超過就只用來源的簡介；每日更新整次最多 60 分鐘，超過算失敗。
+- 每日更新和排行更新（含它們的部署）失敗時，擁有者一天最多收到一次 GitHub 通知（2026-12-28 擁有者決定）：今天第一次失敗的執行顯示失敗，之後的只在執行頁面留警告、執行顯示成功（`scripts/ci/report_failure.sh`）。所以要看那次更新有沒有成功，看 `update` 這個 job，不要只看整次執行的顏色。
 - **公司列表** 和 **產品比較** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。排行更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/model-series.yaml`、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Rankings update（Actions → Rankings update → Run workflow，檔名仍是 `weekly.yml`），不用等到隔天。
 - 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
