@@ -20,12 +20,12 @@ jobs:
         run: echo done=true >> "$GITHUB_OUTPUT"
   slow:
     runs-on: ubuntu-latest
-    timeout-minutes: 1
     continue-on-error: true
     outputs:
       done: ${{ steps.done.outputs.done }}
     steps:
       - run: sleep 300
+        timeout-minutes: 1
       - id: done
         run: echo done=true >> "$GITHUB_OUTPUT"
   deploy:
