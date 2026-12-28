@@ -8,6 +8,7 @@ const TOOLS_COPY = {
     newMark: "新",
     recentUpdates: "最近更新",
     seeAll: "的產品與全部模型",
+    seeProducts: "的產品介紹",
     others: "其他產品",
     models: "模型",
     modelKinds: { language: "語言", image: "圖像", video: "影片" },
@@ -20,6 +21,7 @@ const TOOLS_COPY = {
     newMark: "New",
     recentUpdates: "Recent updates",
     seeAll: "apps and all models",
+    seeProducts: "details",
     others: "More products",
     models: "Models",
     modelKinds: { language: "Language", image: "Image", video: "Video" },
@@ -42,6 +44,12 @@ const MAIN_BOARD = BOARD_ORDER[0];
 /** 產品圖示一行放得下的數量，超過就左右滑。 */
 const ICONS_IN_ROW = 4;
 
+/** 產品少的公司合成的「其他產品」用的 id，真的公司不能用這個名稱。 */
+const OTHERS_ID = "products";
+
+/** 每一行產品圖示滑到哪裡（公司 id → 位置）：更新資料或返回列表時留在原處。 */
+const rowPositions = new Map();
+
 /** 用來排順序的那一張排行：上了主要排行（AI 代理）就用它，否則用名次最好的；同名次時照 BOARD_ORDER。 */
 function keyRank(ranks) {
   const order = (r) => (BOARD_ORDER.includes(r.board) ? BOARD_ORDER.indexOf(r.board) : BOARD_ORDER.length);
@@ -61,10 +69,13 @@ function currentModels(models, kind) {
   return models.filter((m) => m.previous !== true && modelKind(m) === kind);
 }
 
-/** 可以左右滑的產品圖示：兩端淡出、箭頭捲動；點圖示和點整塊一樣，打開公司頁。 */
+/** 可以左右滑的產品圖示：兩端淡出、箭頭捲動、記住滑到哪裡。 */
 function mountAppRow(row) {
   const list = row.querySelector(".app-icons");
+  const { company } = row.dataset;
+  list.scrollLeft = rowPositions.get(company) ?? 0;
   const update = () => {
+    if (list.isConnected) rowPositions.set(company, list.scrollLeft);
     row.classList.toggle("more-left", list.scrollLeft > 4);
     row.classList.toggle("more-right", list.scrollLeft < list.scrollWidth - list.clientWidth - 4);
   };
@@ -72,15 +83,9 @@ function mountAppRow(row) {
   new ResizeObserver(update).observe(list);
   row.addEventListener("click", (event) => {
     const arrow = event.target.closest(".row-arrow");
-    if (arrow) {
-      list.scrollBy({ left: Number(arrow.dataset.dir) * list.clientWidth * 0.7, behavior: "smooth" });
-      return;
-    }
-    const { ctrlKey, metaKey, shiftKey } = event;
-    row
-      .closest(".company-block")
-      .querySelector(".company-open")
-      .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey, metaKey, shiftKey }));
+    if (!arrow) return;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    list.scrollBy({ left: Number(arrow.dataset.dir) * list.clientWidth * 0.7, behavior });
   });
 }
 
@@ -138,26 +143,34 @@ export async function render(container, ctx) {
   const appIconHtml = (c, a) =>
     `${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}`;
 
-  /** 產品圖示排一行；超過 4 個時可以左右滑，用滑鼠的裝置多兩個箭頭按鈕。 */
-  const appRowHtml = (icons, count) => {
-    if (count <= ICONS_IN_ROW) return `<ul class="app-icons">${icons}</ul>`;
+  const companyHref = (c) => `#/tools/company/${encodeURIComponent(c.id)}`;
+
+  /**
+   * 產品圖示排一行，點了和點整塊一樣，打開公司頁。超過 4 個時可以左右滑，用滑鼠的裝置多兩個箭頭按鈕；
+   * 這時圖示要接得到手勢，整塊的連結蓋不到，所以每個圖示各放一個同樣的連結。
+   */
+  const appRowHtml = (c) => {
+    const apps = appsOf(c);
+    const scrolls = apps.length > ICONS_IN_ROW;
+    const link = scrolls ? `<a class="icon-link" href="${companyHref(c)}" tabindex="-1" aria-hidden="true"></a>` : "";
+    const icons = apps
+      .map(
+        (a, i) => `
+              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${appIconHtml(c, a)}${link}</li>`
+      )
+      .join("");
+    if (!scrolls) return icons ? `<ul class="app-icons">${icons}</ul>` : "";
     const arrow = (dir) => `<button type="button" class="row-arrow" data-dir="${dir}" aria-hidden="true" tabindex="-1">${CHEVRON}</button>`;
-    return `<div class="app-row"><ul class="app-icons" tabindex="-1">${icons}</ul>${arrow(-1)}${arrow(1)}</div>`;
+    return `<div class="app-row" data-company="${esc(c.id)}"><ul class="app-icons" tabindex="-1">${icons}</ul>${arrow(-1)}${arrow(1)}</div>`;
   };
 
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
-    const icons = appsOf(c)
-      .map(
-        (a, i) => `
-              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${appIconHtml(c, a)}</li>`
-      )
-      .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
     return `
           <section class="block company-block">
-            <h2 class="company-title"><a class="company-open" href="#/tools/company/${encodeURIComponent(c.id)}">${esc(c.company)}<span class="sr-only"> ${esc(copy.seeAll)}</span></a></h2>
-            ${icons ? appRowHtml(icons, appsOf(c).length) : ""}
+            <h2 class="company-title"><a class="company-open" href="${companyHref(c)}">${esc(c.company)}<span class="sr-only"> ${esc(c.id === OTHERS_ID ? copy.seeProducts : copy.seeAll)}</span></a></h2>
+            ${appRowHtml(c)}
             ${models ? `<ul class="model-list">${models}</ul>` : ""}
           </section>`;
   };
@@ -223,19 +236,19 @@ export async function render(container, ctx) {
     </div>`;
   };
 
-  /** 產品的細節視窗；list 是這一頁能打開的公司，buttons 是放產品按鈕的地方。 */
-  const mountAppSheet = (list, buttons, linked = "") => {
+  /** 公司頁的產品視窗，點產品方塊打開。 */
+  const mountAppSheet = (c, linked) => {
     const sheet = mountSheet(container, {
       html: (id) => {
-        const owner = list.find((c) => appsOf(c).some((a) => a.id === id));
-        return owner ? appSheetHtml(owner, appsOf(owner).find((a) => a.id === id)) : "";
+        const app = appsOf(c).find((a) => a.id === id);
+        return app ? appSheetHtml(c, app) : "";
       },
       opener: (id) => container.querySelector(`[data-app="${CSS.escape(id)}"]`),
       isRefresh: ctx.isRefresh,
       linked,
       settled: ctx.settled,
     });
-    buttons?.addEventListener("click", (event) => {
+    container.querySelector(".app-tiles")?.addEventListener("click", (event) => {
       const button = event.target.closest("[data-app]");
       if (button) sheet.open(button.dataset.app, button);
     });
@@ -257,17 +270,19 @@ export async function render(container, ctx) {
       event.preventDefault();
       history.back();
     });
-    mountAppSheet([c], container.querySelector(".app-tiles"), seg === "apps" ? segId : "");
+    mountAppSheet(c, seg === "apps" ? segId : "");
   };
 
   // 產品少的公司合成一塊「其他產品」，點進去的頁面和公司頁一樣（大色塊用新聞類別「產品」的配色）
   const grouped = companies.filter((c) => c.grouped === true);
   const others = grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id })));
   const blocks = companies.filter((c) => c.grouped !== true);
-  if (others.length) blocks.push({ id: "products", company: copy.others, apps: others });
+  if (others.length) blocks.push({ id: OTHERS_ID, company: copy.others, apps: others });
 
+  // 合進「其他產品」的公司，以前的網址也打開這一頁
+  const companyId = grouped.some((c) => c.id === segId) ? OTHERS_ID : segId;
   const company = blocks.find((c) =>
-    seg === "company" ? c.id === segId : seg === "apps" && appsOf(c).some((a) => a.id === segId)
+    seg === "company" ? c.id === companyId : seg === "apps" && appsOf(c).some((a) => a.id === segId)
   );
   if (company) {
     renderCompanyPage(company);
@@ -282,7 +297,7 @@ export async function render(container, ctx) {
   `;
 
   container.querySelector(".company-blocks").addEventListener("click", (event) => {
-    const link = event.target.closest(".company-open");
+    const link = event.target.closest(".company-open, .icon-link");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) openedFromList = true;
   });
   container.querySelectorAll(".app-row").forEach(mountAppRow);
