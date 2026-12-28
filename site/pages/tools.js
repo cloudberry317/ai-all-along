@@ -140,10 +140,9 @@ export async function render(container, ctx) {
 
   /** 產品圖示排一行；超過 4 個時可以左右滑，用滑鼠的裝置多兩個箭頭按鈕。 */
   const appRowHtml = (icons, count) => {
-    const list = `<ul class="app-icons">${icons}</ul>`;
-    if (count <= ICONS_IN_ROW) return list;
+    if (count <= ICONS_IN_ROW) return `<ul class="app-icons">${icons}</ul>`;
     const arrow = (dir) => `<button type="button" class="row-arrow" data-dir="${dir}" aria-hidden="true" tabindex="-1">${CHEVRON}</button>`;
-    return `<div class="app-row">${list}${arrow(-1)}${arrow(1)}</div>`;
+    return `<div class="app-row"><ul class="app-icons" tabindex="-1">${icons}</ul>${arrow(-1)}${arrow(1)}</div>`;
   };
 
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
@@ -261,11 +260,11 @@ export async function render(container, ctx) {
     mountAppSheet([c], container.querySelector(".app-tiles"), seg === "apps" ? segId : "");
   };
 
-  // 產品少的公司合成一塊「其他產品」，點進去的頁面和公司頁一樣
+  // 產品少的公司合成一塊「其他產品」，點進去的頁面和公司頁一樣（大色塊用新聞類別「產品」的配色）
   const grouped = companies.filter((c) => c.grouped === true);
   const others = grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id })));
   const blocks = companies.filter((c) => c.grouped !== true);
-  if (others.length) blocks.push({ id: "more", company: copy.others, apps: others });
+  if (others.length) blocks.push({ id: "products", company: copy.others, apps: others });
 
   const company = blocks.find((c) =>
     seg === "company" ? c.id === segId : seg === "apps" && appsOf(c).some((a) => a.id === segId)
