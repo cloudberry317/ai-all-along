@@ -27,6 +27,7 @@ const ORGANIZATIONS = {
   cognition: { name: "Cognition", logo: "devin" },
   adobe: { name: "Adobe", logo: "adobe" },
   midjourney: { name: "Midjourney", logo: "midjourney" },
+  canva: { name: "Canva", logo: "canva" },
 };
 
 /** 公司與產品清單的產品 id → 圖示。沒列到的用公司圖示。 */
@@ -51,6 +52,7 @@ const APP_LOGOS = {
   flow: "googleflow",
   "ai-mode": "google",
   comet: "comet",
+  canva: "canva",
   "grok-build": "grokbuild",
   firefly: "firefly",
   midjourney: "midjourney",

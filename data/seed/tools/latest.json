@@ -672,6 +672,41 @@
       ]
     },
     {
+      "id": "canva",
+      "brand": "Canva",
+      "company": "Canva",
+      "models": [],
+      "apps": [
+        {
+          "id": "canva",
+          "name": "Canva",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://www.canva.com/canva-cora/",
+          "blurb": {
+            "zh": "線上設計工具，內建 AI 助理 Cora。說出想要的內容，就能做出簡報、海報、社群貼文、圖片和影片，再自己修改。支援繁體中文，免費方案的 AI 用量有限。",
+            "en": "An online design tool with a built-in AI assistant, Cora. Describe what you want to get presentations, posters, social posts, images and videos, then edit them yourself. The Free plan has a limited AI allowance."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "要做簡報、海報和社群貼文的人",
+              "en": "People making presentations, posters and social posts"
+            },
+            "highlight": {
+              "zh": "範本很多，AI 做好的設計還能自己改",
+              "en": "Plenty of templates, and AI designs stay editable"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "midjourney",
       "brand": "Midjourney",
       "company": "Midjourney",

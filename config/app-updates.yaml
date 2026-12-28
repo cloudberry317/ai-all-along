@@ -261,3 +261,9 @@ updates:
         zh: "推出臨時對話：不留紀錄，關掉就刪除（手機和電腦的瀏覽器）"
         en: "Temporary threads: not saved, and deleted once you close them (in browsers)"
       url: "https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/"
+  canva:
+    - date: "2026-12-08"
+      title:
+        zh: "推出新的 AI 助理 Cora，取代 Canva AI，免費方案也能用"
+        en: "New AI assistant Cora replaces Canva AI, on the Free plan too"
+      url: "https://www.canva.com/newsroom/news/cora-ai-creative-partner/"

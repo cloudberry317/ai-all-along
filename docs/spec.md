@@ -122,7 +122,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 程式開發 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot、Grok Build (Cursor) |
 | 辦公助手 | Work | Microsoft Copilot |
 | 搜尋研究 | Research | Perplexity、Gemini Notebook、Google AI Mode |
-| 影像創作 | Creative | Google Flow、Adobe Firefly、Midjourney |
+| 影像創作 | Creative | Google Flow、Adobe Firefly、Canva、Midjourney |
 
 - **價格**：只分兩種，提供免費版 (Free plan) 和付費 (Paid)。有免費版就算「提供免費版」，即使也有付費方案。不顯示金額。
 - **支援平台**（可以多個）：網頁版 (Web)、手機 App (Mobile)、電腦版 (Desktop)、電腦版（限 Mac）(Desktop (Mac only))、終端機 (Terminal)、內建於其他 App (Built into other apps，例如 Messenger)。
