@@ -173,9 +173,18 @@
     padding: 3px 0;
   }
 
-  .app-icons {
+  .app-icons,
+  .app-row {
     margin-top: 4px;
     margin-bottom: 4px;
+  }
+
+  .app-row {
+    --block-x: 18px;
+  }
+
+  .app-row .app-icons {
+    margin: 0;
   }
 
   /* 公司頁：產品排一排，模型排兩欄 */

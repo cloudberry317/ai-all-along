@@ -155,23 +155,89 @@
   max-width: calc(var(--step) - 10px);
 }
 
-/* 其他產品：一塊放好幾家公司的產品，每個產品圖示各自打開細節視窗 */
-.company-others .app-icons {
+/* 超過 4 個產品：一行左右滑，撐到區塊兩邊，最後一個露出一半，看得出後面還有 */
+.app-row {
+  --block-x: 22px;
+  --edge: calc(var(--block-x) + var(--first) - var(--step) / 2);
+  --first: 28px;
+  --step: 76px;
+  position: relative;
+  margin: 10px calc(var(--block-x) * -1) 8px;
+}
+
+.app-row .app-icons {
+  display: flex;
+  margin: 0;
+  padding-left: var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   pointer-events: auto;
+  cursor: pointer;
 }
 
-button.app-icon {
-  width: 100%;
-  min-height: 44px;
-  border: none;
-  background: none;
-  font-family: inherit;
+.app-row .app-icon {
+  flex: 0 0 clamp(68px, 22.2%, 92px);
 }
 
-@media (hover: hover) {
-  button.app-icon:hover > span:not(.new-mark) {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+@media (min-width: 900px) and (max-width: 1059px) {
+  .app-row .app-icon {
+    flex-basis: 84px;
+  }
+}
+
+.app-row.more-right .app-icons {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 44px);
+  mask-image: linear-gradient(to left, transparent, #000 44px);
+}
+
+.app-row.more-left .app-icons {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px);
+  mask-image: linear-gradient(to right, transparent, #000 44px);
+}
+
+.app-row.more-left.more-right .app-icons {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
+}
+
+.row-arrow {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-arrow {
+    position: absolute;
+    top: 4px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink);
+    visibility: hidden;
+  }
+
+  .row-arrow[data-dir="1"] {
+    right: 8px;
+    rotate: -90deg;
+  }
+
+  .row-arrow[data-dir="-1"] {
+    left: 8px;
+    rotate: 90deg;
+  }
+
+  .more-right .row-arrow[data-dir="1"],
+  .more-left .row-arrow[data-dir="-1"] {
+    visibility: visible;
+  }
+
+  .row-arrow .chevron {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -673,6 +739,10 @@ a.update-row::after {
 
   .app-icon {
     font-size: 11.5px;
+  }
+
+  .app-row .app-icon {
+    flex-basis: 28%;
   }
 
   .app-icon > span:not(.new-mark) {

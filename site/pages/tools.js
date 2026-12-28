@@ -39,6 +39,9 @@ const MODEL_KINDS = ["language", "image", "video"];
 
 const MAIN_BOARD = BOARD_ORDER[0];
 
+/** 產品圖示一行放得下的數量，超過就左右滑。 */
+const ICONS_IN_ROW = 4;
+
 /** 用來排順序的那一張排行：上了主要排行（AI 代理）就用它，否則用名次最好的；同名次時照 BOARD_ORDER。 */
 function keyRank(ranks) {
   const order = (r) => (BOARD_ORDER.includes(r.board) ? BOARD_ORDER.indexOf(r.board) : BOARD_ORDER.length);
@@ -56,6 +59,29 @@ function modelKind(m) {
 /** 一家公司的現行模型，依種類分組。 */
 function currentModels(models, kind) {
   return models.filter((m) => m.previous !== true && modelKind(m) === kind);
+}
+
+/** 可以左右滑的產品圖示：兩端淡出、箭頭捲動；點圖示和點整塊一樣，打開公司頁。 */
+function mountAppRow(row) {
+  const list = row.querySelector(".app-icons");
+  const update = () => {
+    row.classList.toggle("more-left", list.scrollLeft > 4);
+    row.classList.toggle("more-right", list.scrollLeft < list.scrollWidth - list.clientWidth - 4);
+  };
+  list.addEventListener("scroll", update, { passive: true });
+  new ResizeObserver(update).observe(list);
+  row.addEventListener("click", (event) => {
+    const arrow = event.target.closest(".row-arrow");
+    if (arrow) {
+      list.scrollBy({ left: Number(arrow.dataset.dir) * list.clientWidth * 0.7, behavior: "smooth" });
+      return;
+    }
+    const { ctrlKey, metaKey, shiftKey } = event;
+    row
+      .closest(".company-block")
+      .querySelector(".company-open")
+      .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey, metaKey, shiftKey }));
+  });
 }
 
 export async function render(container, ctx) {
@@ -110,7 +136,15 @@ export async function render(container, ctx) {
 
   /** 產品圖示：圖示、名稱、台灣未開放和「新」。 */
   const appIconHtml = (c, a) =>
-    `${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}`;
+    `${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}`;
+
+  /** 產品圖示排一行；超過 4 個時可以左右滑，用滑鼠的裝置多兩個箭頭按鈕。 */
+  const appRowHtml = (icons, count) => {
+    const list = `<ul class="app-icons">${icons}</ul>`;
+    if (count <= ICONS_IN_ROW) return list;
+    const arrow = (dir) => `<button type="button" class="row-arrow" data-dir="${dir}" aria-hidden="true" tabindex="-1">${CHEVRON}</button>`;
+    return `<div class="app-row">${list}${arrow(-1)}${arrow(1)}</div>`;
+  };
 
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
@@ -124,24 +158,9 @@ export async function render(container, ctx) {
     return `
           <section class="block company-block">
             <h2 class="company-title"><a class="company-open" href="#/tools/company/${encodeURIComponent(c.id)}">${esc(c.company)}<span class="sr-only"> ${esc(copy.seeAll)}</span></a></h2>
-            ${icons ? `<ul class="app-icons">${icons}</ul>` : ""}
+            ${icons ? appRowHtml(icons, appsOf(c).length) : ""}
             ${models ? `<ul class="model-list">${models}</ul>` : ""}
           </section>`;
-  };
-
-  /** 其他產品：產品少的公司合成一塊，每個產品圖示是一個按鈕，直接打開細節視窗。 */
-  const othersBlockHtml = (list) => {
-    const icons = list
-      .flatMap((c) => appsOf(c).map((a) => `
-              <li><button type="button" class="app-icon" data-app="${esc(a.id)}" aria-haspopup="dialog">${appIconHtml(c, a)}</button></li>`))
-      .join("");
-    return icons
-      ? `
-          <section class="block company-block company-others">
-            <h2 class="company-title">${esc(copy.others)}</h2>
-            <ul class="app-icons">${icons}</ul>
-          </section>`
-      : "";
   };
 
   /** 最近更新的日期；不是今年的帶年份，中文在年份後面換行才放得下。 */
@@ -168,7 +187,7 @@ export async function render(container, ctx) {
       platforms.length && `<div><dt class="sr-only">${esc(copy.platforms)}</dt><dd><ul class="fact-platforms">${platforms.map(platformHtml).join("")}</ul></dd></div>`,
     ].filter(Boolean).join("");
     return `
-      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwanHtml(appTypeName(a.type, lang), a, lang), lang)}
+      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwanHtml(appTypeName(a.type, lang), a, lang), lang)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
       ${factsHtml ? `<dl class="sheet-facts">${factsHtml}</dl>` : ""}
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
@@ -185,7 +204,7 @@ export async function render(container, ctx) {
     const appsHtml = apps
       .map(
         (a) => `
-        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}${taiwanNote(a, lang) ? `<br>${esc(taiwanNote(a, lang))}` : ""}</span></span>${newMark(a)}</button></li>`
+        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}${taiwanNote(a, lang) ? `<br>${esc(taiwanNote(a, lang))}` : ""}</span></span>${newMark(a)}</button></li>`
       )
       .join("");
     return `
@@ -242,7 +261,13 @@ export async function render(container, ctx) {
     mountAppSheet([c], container.querySelector(".app-tiles"), seg === "apps" ? segId : "");
   };
 
-  const company = companies.find((c) =>
+  // 產品少的公司合成一塊「其他產品」，點進去的頁面和公司頁一樣
+  const grouped = companies.filter((c) => c.grouped === true);
+  const others = grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id })));
+  const blocks = companies.filter((c) => c.grouped !== true);
+  if (others.length) blocks.push({ id: "more", company: copy.others, apps: others });
+
+  const company = blocks.find((c) =>
     seg === "company" ? c.id === segId : seg === "apps" && appsOf(c).some((a) => a.id === segId)
   );
   if (company) {
@@ -250,18 +275,16 @@ export async function render(container, ctx) {
     return;
   }
   openedFromList = false;
-  const others = companies.filter((c) => c.grouped === true);
-
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
     </div>
-    <div class="company-blocks">${companies.filter((c) => c.grouped !== true).map(companyBlockHtml).join("")}${othersBlockHtml(others)}</div>
+    <div class="company-blocks">${blocks.map(companyBlockHtml).join("")}</div>
   `;
 
   container.querySelector(".company-blocks").addEventListener("click", (event) => {
     const link = event.target.closest(".company-open");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) openedFromList = true;
   });
-  mountAppSheet(others, container.querySelector(".company-others"));
+  container.querySelectorAll(".app-row").forEach(mountAppRow);
 }
