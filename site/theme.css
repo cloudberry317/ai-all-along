@@ -983,7 +983,6 @@ details[open] > summary .chevron {
   }
 }
 
-/* 手機和平板（用手指操作的螢幕，不論多寬）：導覽在底部，拇指按得到 */
 /* 最窄的手機也要放得下 5 個四個字的分頁 */
 @media (max-width: 359px) {
   .board-tabs {
@@ -995,6 +994,7 @@ details[open] > summary .chevron {
   }
 }
 
+/* 手機和平板（用手指操作的螢幕，不論多寬）：導覽在底部，拇指按得到 */
 @media (max-width: 760px), (pointer: coarse) {
   .head-nav {
     display: none;
