@@ -64,6 +64,7 @@
   display: block;
   height: 6px;
   margin-top: 6px;
+  overflow: hidden;
   border-radius: var(--r-full);
   background: var(--band);
 }
@@ -105,11 +106,10 @@
 }
 
 @keyframes bar-grow {
-  from { clip-path: inset(0 100% 0 0 round 999px); }
-  to { clip-path: inset(0 round 999px); }
+  from { transform: translateX(-100%); }
 }
 
-/* 「分數說明」：清單最下面置中一行，刻意低調；整行都可以按 */
+/* 「分數說明」：清單最下面置中一行，用淡線和排行隔開，刻意低調；整行都可以按 */
 .how-open {
   display: flex;
   align-items: center;
@@ -117,9 +117,10 @@
   gap: 5px;
   width: 100%;
   min-height: 44px;
-  margin: -2px 0 -8px;
+  margin: 6px 0 -8px;
   border: none;
-  border-radius: var(--r-md);
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
   background: none;
   font-size: 12.5px;
   color: var(--ink-muted);

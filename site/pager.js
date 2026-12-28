@@ -5,6 +5,9 @@
  */
 import { motionAllowed } from "./motion.js";
 
+/** 反白滑到兩個分頁中間時拉長多少：0 不拉長，1 最長。 */
+const STRETCH = 0.7;
+
 /**
  * - tabs、pages：分頁按鈕和內容，順序相同
  * - start：先顯示第幾頁
@@ -15,37 +18,61 @@ export function mountPager(pager, { tabs, start, onShow }) {
   let current = start;
   let headingTo = -1; // 按了按鈕、正要滑到的那一頁；滑到之前不理會中間經過的
   let width = pager.clientWidth;
-  // 反白的一層蓋在分頁上，只露出選到的那一格；滑到一半時，底和字都在兩個分頁中間
+  // 反白的一層蓋在分頁上，字一樣，只露出選到的那一格；滑到一半時，底和字都在兩個分頁中間。
+  // 外框決定左邊、內框決定右邊，只用 transform，瀏覽器才能不等程式、直接跟著手指畫
   const lit = document.createElement("div");
   lit.className = "tabs-lit";
   lit.setAttribute("aria-hidden", "true");
+  lit.innerHTML = "<div><div><div></div></div></div>";
+  const leftEdge = lit.firstChild;
+  const rightEdge = leftEdge.firstChild;
+  const litRow = rightEdge.firstChild;
   const litTexts = tabs.map((tab) => {
     const text = document.createElement("span");
     text.textContent = tab.textContent;
     return text;
   });
-  lit.append(...litTexts);
+  litRow.append(...litTexts);
   tabs[0].parentElement.append(lit);
 
-  let boxes = []; // 每個分頁的左邊和寬度
-  const moveLit = () => {
-    const at = Math.min(tabs.length - 1, Math.max(0, pager.scrollLeft / (pager.clientWidth || 1)));
+  let boxes = []; // 每個分頁的左邊和右邊
+  let barWidth = 0;
+  /** 內容滑到第 at 頁（可以有小數）時，三層各自的位置。 */
+  const stretch = motionAllowed() ? STRETCH : 0;
+  const litAt = (at) => {
     const from = boxes[Math.floor(at)];
     const to = boxes[Math.ceil(at)];
-    const left = from.left + (to.left - from.left) * (at % 1);
-    const width = from.width + (to.width - from.width) * (at % 1);
-    const last = boxes[boxes.length - 1];
-    lit.style.clipPath = `inset(3px ${last.left + last.width - left - width}px 3px ${left}px round 999px)`;
+    const t = at % 1;
+    const left = from.left + (to.left - from.left) * (t + stretch * t * (t - 1));
+    const right = from.right + (to.right - from.right) * (t - stretch * t * (t - 1));
+    return [left, right - barWidth - left, barWidth - right].map((x) => `translateX(${x}px)`);
+  };
+  const layers = [leftEdge, rightEdge, litRow];
+  const timeline = "ScrollTimeline" in window ? new ScrollTimeline({ source: pager, axis: "x" }) : null;
+  let followers = [];
+  const moveLit = () => {
+    const at = Math.min(tabs.length - 1, Math.max(0, pager.scrollLeft / (pager.clientWidth || 1)));
+    litAt(at).forEach((transform, i) => {
+      layers[i].style.transform = transform;
+    });
   };
   const measureTabs = () => {
-    boxes = tabs.map((tab) => ({ left: tab.offsetLeft, width: tab.offsetWidth }));
-    const last = boxes[boxes.length - 1];
-    lit.style.width = `${last.left + last.width}px`;
+    const measured = tabs.map((tab) => ({ left: tab.offsetLeft, right: tab.offsetLeft + tab.offsetWidth }));
+    if (JSON.stringify(measured) === JSON.stringify(boxes)) return;
+    boxes = measured;
+    barWidth = boxes[boxes.length - 1].right;
+    lit.style.width = `${barWidth}px`;
     litTexts.forEach((text, i) => {
       text.style.left = `${boxes[i].left}px`;
-      text.style.width = `${boxes[i].width}px`;
+      text.style.width = `${boxes[i].right - boxes[i].left}px`;
     });
     moveLit();
+    if (!timeline || tabs.length < 2) return;
+    followers.forEach((follower) => follower.cancel());
+    const steps = Array.from({ length: (tabs.length - 1) * 10 + 1 }, (_, i) => litAt(i / 10));
+    followers = layers.map((layer, i) =>
+      layer.animate({ transform: steps.map((step) => step[i]) }, { timeline, fill: "both" })
+    );
   };
 
   // 內容短時也撐滿畫面：在下面空白的地方一樣可以左右滑
@@ -55,19 +82,32 @@ export function mountPager(pager, { tabs, start, onShow }) {
     pager.style.height = `${Math.max(pages[current].offsetHeight, window.innerHeight - top - below)}px`;
   };
   const slideTo = (index, behavior) => pager.scrollTo({ left: index * pager.clientWidth, behavior });
-  const show = (index) => {
+  /** 標出選到的分頁。手指還在滑時只做這些，比較花時間的等停下來（settle）再做。 */
+  const mark = (index) => {
     current = index;
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === index));
       tab.setAttribute("tabindex", i === index ? "0" : "-1");
     });
-    pages.forEach((page, i) => {
-      page.inert = i !== index;
-    });
     pages[index].classList.add("is-shown");
-    fitHeight();
-    onShow(index);
+    // 下一頁比較長時先撐開，滑到一半才不會被切掉；要縮短則等停下來
+    if (pages[index].offsetHeight > pager.offsetHeight) pager.style.height = `${pages[index].offsetHeight}px`;
   };
+  let settled = -1;
+  const settle = () => {
+    if (settled === current || !pager.isConnected) return;
+    settled = current;
+    pages.forEach((page, i) => {
+      page.inert = i !== current;
+    });
+    fitHeight();
+    onShow(current);
+  };
+  const show = (index) => {
+    mark(index);
+    settle();
+  };
+  let settleTimer = 0;
 
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => {
@@ -80,12 +120,14 @@ export function mountPager(pager, { tabs, start, onShow }) {
   pager.addEventListener(
     "scroll",
     () => {
-      moveLit();
+      if (!timeline) moveLit();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 120);
       const index = Math.round(pager.scrollLeft / pager.clientWidth);
       if (headingTo >= 0) {
         if (index === headingTo) headingTo = -1;
       } else if (pages[index] && index !== current) {
-        show(index);
+        mark(index);
         tabs[index].scrollIntoView({ block: "nearest", inline: "nearest" });
       }
     },
