@@ -41,7 +41,7 @@ const MODEL_KINDS = ["language", "image", "video"];
 
 const MAIN_BOARD = BOARD_ORDER[0];
 
-/** 產品圖示一行放得下的數量，超過就左右滑。 */
+/** 產品圖示一排放得下的數量，手機和平板超過就左右滑。 */
 const ICONS_IN_ROW = 4;
 
 /** 產品少的公司合成的「其他產品」用的 id，真的公司不能用這個名稱。 */
@@ -69,7 +69,7 @@ function currentModels(models, kind) {
   return models.filter((m) => m.previous !== true && modelKind(m) === kind);
 }
 
-/** 可以左右滑的產品圖示：兩端淡出、箭頭捲動、記住滑到哪裡。 */
+/** 可以左右滑的產品圖示：兩端淡出、記住滑到哪裡。 */
 function mountAppRow(row) {
   const list = row.querySelector(".app-icons");
   const { company } = row.dataset;
@@ -81,12 +81,6 @@ function mountAppRow(row) {
   };
   list.addEventListener("scroll", update, { passive: true });
   new ResizeObserver(update).observe(list);
-  row.addEventListener("click", (event) => {
-    const arrow = event.target.closest(".row-arrow");
-    if (!arrow) return;
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    list.scrollBy({ left: Number(arrow.dataset.dir) * list.clientWidth * 0.7, behavior });
-  });
 }
 
 export async function render(container, ctx) {
@@ -146,8 +140,8 @@ export async function render(container, ctx) {
   const companyHref = (c) => `#/tools/company/${encodeURIComponent(c.id)}`;
 
   /**
-   * 產品圖示排一行，點了和點整塊一樣，打開公司頁。超過 4 個時可以左右滑，用滑鼠的裝置多兩個箭頭按鈕；
-   * 這時圖示要接得到手勢，整塊的連結蓋不到，所以每個圖示各放一個同樣的連結。
+   * 產品圖示，點了和點整塊一樣，打開公司頁。超過 4 個時，電腦排到下一排，手機和平板排一行左右滑；
+   * 左右滑的圖示要接得到手勢，整塊的連結蓋不到，所以每個圖示各放一個同樣的連結。
    */
   const appRowHtml = (c) => {
     const apps = appsOf(c);
@@ -160,8 +154,7 @@ export async function render(container, ctx) {
       )
       .join("");
     if (!scrolls) return icons ? `<ul class="app-icons">${icons}</ul>` : "";
-    const arrow = (dir) => `<button type="button" class="row-arrow" data-dir="${dir}" aria-hidden="true" tabindex="-1">${CHEVRON}</button>`;
-    return `<div class="app-row" data-company="${esc(c.id)}"><ul class="app-icons" tabindex="-1">${icons}</ul>${arrow(-1)}${arrow(1)}</div>`;
+    return `<div class="app-row" data-company="${esc(c.id)}"><ul class="app-icons" tabindex="-1">${icons}</ul></div>`;
   };
 
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
