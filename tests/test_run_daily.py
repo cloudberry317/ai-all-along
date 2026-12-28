@@ -188,7 +188,7 @@ def test_highlights_are_picked_again_every_day(env):
     d, state = env
     brief_file(d, "2026-12-11", "openai-old-1", "openai-old-2")
     new, old = "openai-2026-12-12-1", "openai-old-2"
-    state["replies"] = [pick("a1"), verdict(new), {"ids": [new, old]}, verdict(new, old)]
+    state["replies"] = [pick("a1"), verdict(new), {"ids": [new, old]}]
     assert run_daily.run_daily(d, NOW) == 0
     assert state["replies"] == []
     data = json.loads((d / "highlights" / "latest.json").read_text(encoding="utf-8"))

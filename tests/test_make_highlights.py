@@ -43,18 +43,13 @@ def validate_schema(data):
 
 @pytest.fixture
 def fake_gemini(monkeypatch):
-    """挑選回覆用 pick（id 串列）；審查一律通過，或把 fail 裡的 id 判不通過、重寫也失敗。"""
-    state = {"calls": [], "pick": [], "alerts": [], "fail": set()}
+    """挑選回覆用 pick、alerts（id 串列）。本週焦點只有這一種呼叫，其他的都算錯。"""
+    state = {"calls": [], "pick": [], "alerts": []}
 
     def gen(prompt, schema=None, **kwargs):
         state["calls"].append(prompt)
-        props = (schema or {}).get("properties", {})
-        if "ids" in props:
-            return {"ids": state["pick"], "alert_ids": state["alerts"]}
-        ids = list(dict.fromkeys(re.findall(r'"id": "([a-z0-9-]+)"', prompt)))
-        if "results" in props:
-            return {"results": [{"id": i, "pass": i not in state["fail"], "problems": ["誇大"]} for i in ids]}
-        return {"items": []}  # 重寫：不給結果
+        assert "ids" in (schema or {}).get("properties", {}), "本週焦點不可以再審查或重寫"
+        return {"ids": state["pick"], "alert_ids": state["alerts"]}
 
     monkeypatch.setattr(gemini, "generate_json", gen)
     return state
@@ -78,7 +73,8 @@ def test_week_uses_taiwan_time_and_reads_only_last_seven_days(fake_gemini, tmp_p
     first = data["items"][0]
     assert first["date"] == "2026-12-08" and first["url"] == "https://example.com/b-2"
     assert first["summary"] == text("b-2 summary") and "published_at" not in first
-    assert len(fake_gemini["calls"]) == 2  # 一次挑選 + 一次審查
+    assert first["title"] == text("b-2 title") and first["teaser"] == text("b-2 teaser")  # 一字不改
+    assert len(fake_gemini["calls"]) == 1  # 只有挑選，不再審查或重寫
 
 
 def test_caps_at_five(fake_gemini, tmp_path):
@@ -94,7 +90,7 @@ def test_fewer_than_three_items_skips_gemini_pick(fake_gemini, tmp_path):
     data = make_highlights.make_highlights(make_highlights.load_recent_items(tmp_path, NOW), now=NOW)
     validate_schema(data)
     assert [i["id"] for i in data["items"]] == ["only-1", "only-2"]
-    assert len(fake_gemini["calls"]) == 1  # 只有審查
+    assert fake_gemini["calls"] == []
 
 
 def test_no_daily_picks_returns_none(fake_gemini, tmp_path):
@@ -102,16 +98,16 @@ def test_no_daily_picks_returns_none(fake_gemini, tmp_path):
     assert fake_gemini["calls"] == []
 
 
-def test_review_drops_items_and_all_dropped_returns_none(fake_gemini, tmp_path):
+def test_nothing_picked_returns_none(fake_gemini, tmp_path):
     write_brief(tmp_path, "2026-12-13", ["x-1", "x-2", "x-3"])
-    items = make_highlights.load_recent_items(tmp_path, NOW)
-    fake_gemini["pick"] = ["x-1", "x-2", "x-3"]
-    fake_gemini["fail"] = {"x-2"}
-    data = make_highlights.make_highlights(items, now=NOW)
-    assert [i["id"] for i in data["items"]] == ["x-1", "x-3"]
+    assert make_highlights.make_highlights(make_highlights.load_recent_items(tmp_path, NOW), now=NOW) is None
 
-    fake_gemini["fail"] = {"x-1", "x-2", "x-3"}
-    assert make_highlights.make_highlights(items, now=NOW) is None
+
+def test_items_without_a_full_summary_are_kept_without_it(fake_gemini):
+    items = [{**news("x-1"), "date": "2026-12-13", "summary": {"zh": "只有中文"}}]
+    data = make_highlights.make_highlights(items, now=NOW)
+    validate_schema(data)
+    assert "summary" not in data["items"][0]
 
 
 def test_gemini_error_propagates(monkeypatch, tmp_path):
@@ -125,7 +121,7 @@ def test_gemini_error_propagates(monkeypatch, tmp_path):
         make_highlights.make_highlights(make_highlights.load_recent_items(tmp_path, NOW), now=NOW)
 
 
-def test_alerts_are_reviewed_and_kept_apart_from_the_highlights(fake_gemini, tmp_path):
+def test_alerts_are_kept_apart_from_the_highlights(fake_gemini, tmp_path):
     write_brief(tmp_path, "2026-12-14", ["a-1", "a-2", "a-3", "a-4", "a-5"])
     items = make_highlights.load_recent_items(tmp_path, NOW)
     fake_gemini["pick"], fake_gemini["alerts"] = ["a-1", "a-2"], ["a-2", "nope", "a-3", "a-4"]
@@ -134,5 +130,5 @@ def test_alerts_are_reviewed_and_kept_apart_from_the_highlights(fake_gemini, tmp
     assert [i["id"] for i in data["items"]] == ["a-1"]
     assert [i["id"] for i in data["alerts"]] == ["a-2", "a-3"]  # 最多 2 則
 
-    fake_gemini["fail"] = {"a-2", "a-3"}
+    fake_gemini["alerts"] = []
     assert "alerts" not in make_highlights.make_highlights(items, now=NOW)

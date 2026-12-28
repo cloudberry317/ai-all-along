@@ -9,8 +9,9 @@
   不呼叫 Gemini，直接全部放進去。
 - 同一次呼叫也挑最多 2 則「本週提醒」（詐騙、假 App、個資等一般人要小心的事），放在 `alerts`；沒有就不放。
 - 只能挑每日精選裡已有的條目：`id`、`date`、`category`、`url`、`source` 從原條目帶入，
-  標題、亮點句和摘要沿用原本的文字。
-- 經內容審查（lib.review.review_items，kind="本週焦點"，原條目的摘要當對照）後才算數。
+  標題、亮點句和摘要一字不改。
+- 不再審查一次：這些文字在每日精選那時已經對照原文審過。這裡只剩摘要可以對照，再審、再重寫，
+  會把已經審過的條件（例如「預計」「疑似」）改掉。
 - 一則都沒有時回傳 None（呼叫端不覆寫上一次的本週焦點）。
 - 週次用台灣時間的 ISO 週（和模型排行同一個算法），generated_at 用 UTC。
 
@@ -27,7 +28,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from lib import gemini, review  # noqa: E402
+from lib import gemini  # noqa: E402
 from make_ranking import tw_week  # noqa: E402  和模型排行同一個週次算法
 
 log = logging.getLogger("make_highlights")
@@ -40,7 +41,6 @@ DAYS = 7
 MIN_ITEMS = 3
 MAX_ITEMS = 5
 MAX_ALERTS = 2
-_REVIEW_GUIDANCE = "標題和亮點句必須忠於對照的摘要，不可誇大或暗示原文沒有的事。"
 
 RESPONSE_SCHEMA = {
     "type": "object",
@@ -91,34 +91,22 @@ def make_highlights(items: list[dict], *, now: dt.datetime | None = None) -> dic
         log.warning("Gemini 沒有挑出可用的條目")
         return None
 
-    candidates = [{k: item[k] for k in _FIELDS} for item in [*picked, *alerts]]
-    sources = {
-        item["id"]: json.dumps(item.get("summary") or {}, ensure_ascii=False) for item in [*picked, *alerts]
-    }
-    result = review.review_items(
-        candidates, kind="本週焦點", sources=sources, guidance=_REVIEW_GUIDANCE, check_links=False,
-    )
-    alert_ids = {item["id"] for item in alerts}
-    rows = [_with_summary(item, [*picked, *alerts]) for item in result.items]
-    kept = [r for r in rows if r["id"] not in alert_ids]
-    if not kept:
-        log.warning("內容審查後沒有本週焦點留下")
-        return None
     data = {
         "week": tw_week(now),
         "generated_at": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "items": kept[:MAX_ITEMS],
+        "items": [_row(i) for i in picked[:MAX_ITEMS]],
     }
-    if alert_rows := [r for r in rows if r["id"] in alert_ids]:
-        data["alerts"] = alert_rows
+    if alerts:
+        data["alerts"] = [_row(i) for i in alerts]
     return data
 
 
-def _with_summary(item: dict, picked: list[dict]) -> dict:
-    """帶上原條目的摘要，網站點開時顯示。每日精選那時已經審過，不用再審；舊條目沒有就不放。"""
-    summary = next(i.get("summary") for i in picked if i["id"] == item["id"])
-    ok = isinstance(summary, dict) and all(isinstance(summary.get(l), str) and summary[l].strip() for l in ("zh", "en"))
-    return {**item, "summary": {l: summary[l] for l in ("zh", "en")}} if ok else item
+def _row(item: dict) -> dict:
+    """照抄原條目，帶上摘要（網站點開時顯示）；舊條目沒有完整的摘要就不放。"""
+    row = {k: item[k] for k in _FIELDS}
+    if _bilingual(summary := item.get("summary")):
+        row["summary"] = {l: summary[l] for l in ("zh", "en")}
+    return row
 
 
 def _pick(items: list[dict], week: str) -> tuple[list[dict], list[dict]]:
@@ -157,11 +145,13 @@ def _complete(item) -> bool:
         if not isinstance(item.get(key), str) or not item[key]:
             return False
     for key in ("title", "teaser"):
-        value = item.get(key)
-        if not (isinstance(value, dict) and all(isinstance(value.get(l), str) and value[l].strip()
-                                                for l in ("zh", "en"))):
+        if not _bilingual(item.get(key)):
             return False
     return True
+
+
+def _bilingual(value) -> bool:
+    return isinstance(value, dict) and all(isinstance(value.get(l), str) and value[l].strip() for l in ("zh", "en"))
 
 
 def _prompt() -> str:
