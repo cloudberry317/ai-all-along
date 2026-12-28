@@ -11,6 +11,15 @@ on:
     paths: ["site/**", "config/tools.yaml", "config/app-updates.yaml", "config/model-positioning.yaml", "config/news-corrections.yaml", "config/notices.yaml", "scripts/apply_tool_list.py", "scripts/apply_news_corrections.py", "scripts/apply_notices.py", "schemas/tools.schema.json", "schemas/news-corrections.schema.json", "schemas/notices.schema.json"]
   workflow_dispatch:
   workflow_call:
+    inputs:
+      quiet:
+        description: 失敗時不讓整次執行失敗，由呼叫的流程看 done 決定要不要通知
+        type: boolean
+        default: false
+    outputs:
+      done:
+        description: 部署成功是 true
+        value: ${{ jobs.deploy.outputs.done }}
 
 permissions:
   contents: read
@@ -24,6 +33,10 @@ jobs:
   build:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: ${{ inputs.quiet == true }}
+    outputs:
+      done: ${{ steps.done.outputs.done }}
     # 所有部署（這個流程、每日更新、排行更新）排同一個隊，一次只跑一個。
     # 放在 job 上（不放整個流程），被其他流程呼叫時也排同一個隊。
     concurrency:
@@ -71,11 +84,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Mark this job as done
+        id: done
+        run: echo "done=true" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    if: ${{ !cancelled() && needs.build.outputs.done == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ inputs.quiet == true }}
+    outputs:
+      done: ${{ steps.done.outputs.done }}
     concurrency:
       group: pages-deploy
       cancel-in-progress: false
@@ -93,3 +113,7 @@ jobs:
       - id: retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # 前兩次都失敗時不會走到這裡。
+      - name: Mark this job as done
+        id: done
+        run: echo "done=true" >> "$GITHUB_OUTPUT"

@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import time
 
 import pytest
 
@@ -15,7 +16,7 @@ NOW = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)
 
 @pytest.fixture
 def fake_net(monkeypatch):
-    def fake_get(url):
+    def fake_get(url, *_):
         if url == "https://example.com/feed":
             return (FIX / "sample.rss").read_bytes()
         if url == "https://www.anthropic.com/news":
@@ -113,7 +114,7 @@ def test_html_source_without_summary_reads_it_from_the_article(monkeypatch, tmp_
     list_page = (FIX / "anthropic.html").read_bytes()
     pages = {"https://www.anthropic.com/news": list_page,
              "https://www.anthropic.com/news/new-thing": b'<meta property="og:description" content="What it does.">'}
-    monkeypatch.setattr(fetch_news, "_get", lambda url: pages[url])
+    monkeypatch.setattr(fetch_news, "_get", lambda url, *_: pages[url])
     sources = [{"id": "anthropic", "rss": "https://www.anthropic.com/news", "format": "html"}]
     assert [a["summary"] for a in fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)] == ["What it does."]
     pages["https://www.anthropic.com/news"] = b'<meta name="description" content="What it does.">' + list_page
@@ -172,7 +173,7 @@ def test_article_text_takes_the_longest_article_without_menus(monkeypatch):
     html = f"""<body><nav><p>MENU</p></nav><article><p>Related story</p></article>
         <article><h2>Heading</h2><script>bad()</script>{body}<blockquote><p>Quote once</p></blockquote></article>
         <footer><p>FOOTER</p></footer></body>"""
-    monkeypatch.setattr(fetch_news, "_get", lambda url: html.encode())
+    monkeypatch.setattr(fetch_news, "_get", lambda url, *_: html.encode())
     out = fetch_news.article_text("https://example.com/a")
     assert out.startswith("Heading\nParagraph 0") and out.count("Quote once") == 1
     assert not any(word in out for word in ("MENU", "FOOTER", "bad()", "Related"))
@@ -181,10 +182,51 @@ def test_article_text_takes_the_longest_article_without_menus(monkeypatch):
 
 
 def test_article_text_is_empty_when_the_page_cannot_be_read(monkeypatch):
-    monkeypatch.setattr(fetch_news, "_get", lambda url: b"<body><p>Please log in</p></body>")
+    monkeypatch.setattr(fetch_news, "_get", lambda url, *_: b"<body><p>Please log in</p></body>")
     assert fetch_news.article_text("https://example.com/a") == ""
 
-    def boom(url):
+    def boom(url, *_):
         raise OSError("403")
     monkeypatch.setattr(fetch_news, "_get", boom)
     assert fetch_news.article_text("https://example.com/a") == ""
+
+
+class FakeResponse:
+    """假的網站回應：每次給一塊內容，中間停 pause 秒。"""
+
+    def __init__(self, chunks, pause=0.0):
+        self.chunks, self.pause = chunks, pause
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def raise_for_status(self):
+        pass
+
+    def iter_content(self, _size):
+        for chunk in self.chunks:
+            time.sleep(self.pause)
+            yield chunk
+
+
+def test_a_page_that_keeps_trickling_is_given_up(monkeypatch):
+    monkeypatch.setattr(fetch_news._session, "get", lambda *a, **k: FakeResponse([b"x"] * 100, pause=0.05))
+    start = time.monotonic()
+    with pytest.raises(TimeoutError):
+        fetch_news._get("https://example.com/slow", 0.2)
+    assert time.monotonic() - start < 1
+
+    monkeypatch.setattr(fetch_news, "ARTICLE_SECONDS", 0.2)
+    assert fetch_news.article_text("https://example.com/slow") == ""  # 改用簡介，不影響其他新聞
+
+
+def test_a_huge_page_is_given_up_and_a_normal_one_is_read(monkeypatch):
+    monkeypatch.setattr(fetch_news, "MAX_BYTES", 10)
+    monkeypatch.setattr(fetch_news._session, "get", lambda *a, **k: FakeResponse([b"12345"] * 3))
+    with pytest.raises(ValueError):
+        fetch_news._get("https://example.com/huge")
+    monkeypatch.setattr(fetch_news._session, "get", lambda *a, **k: FakeResponse([b"12345"] * 2))
+    assert fetch_news._get("https://example.com/ok") == b"1234512345"

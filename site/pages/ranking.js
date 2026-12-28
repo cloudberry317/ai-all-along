@@ -16,7 +16,6 @@ const RANKING_COPY = {
       voteScore: "分數，越高代表越多人投票覺得好",
       level: "思考程度，每個模型只列最高的",
       apps: "可以使用這個模型的產品",
-      appsSample: "名稱下的小字",
       delta: "和一週前相比的名次變化",
       isNew: "一週前還不在榜上",
     },
@@ -29,10 +28,9 @@ const RANKING_COPY = {
     boardTabsAria: "Ranking categories",
     how: {
       agentScore: "Score: how far above the average model",
-      voteScore: "Score: higher means more votes",
+      voteScore: "Score: higher means voters like it more",
       level: "Thinking level; only the highest is listed",
       apps: "Apps that offer the model",
-      appsSample: "Small text",
       delta: "Change in rank from a week ago",
       isNew: "Not on the list a week ago",
     },
@@ -118,11 +116,16 @@ export async function render(container, ctx) {
   const howHtml = (board) => {
     const models = boardModels(board);
     const level = models.map((m) => thinkingLevel(m.name, board.id)).find(Boolean);
+    // 用這張排行上真的有的產品當例子，挑最短的才不會擠到右邊的說明
+    const appsSample = models
+      .map((m) => modelApps(splitModelName(m.name).base, lang))
+      .filter(Boolean)
+      .sort((a, b) => a.length - b.length)[0];
     const newLabel = models.map((m) => rankDelta(m, lang)).find((delta) => delta.cls === "new")?.html;
     const rows = [
       [esc(scoreText(models[0], board)), board.id === "agents" ? copy.how.agentScore : copy.how.voteScore],
       level && [esc(level), copy.how.level],
-      models.some((m) => modelApps(splitModelName(m.name).base, lang)) && [esc(copy.how.appsSample), copy.how.apps],
+      appsSample && [`<span class="r-apps">${esc(appsSample)}</span>`, copy.how.apps],
       ['<span class="r-delta up">▲</span> <span class="r-delta down">▼</span>', copy.how.delta],
       newLabel && [newLabel, copy.how.isNew],
     ].filter(Boolean);
@@ -215,7 +218,16 @@ export async function render(container, ctx) {
     isRefresh: ctx.isRefresh,
   });
   howSheet.element.classList.add("how-sheet");
-  // 轉手機、拉視窗、資料更新而重畫，或頁面還在捲動時打開，都要重新對齊
+  // 轉手機或改變視窗寬度時，那一行會跑到別的地方，小框可能整個在畫面外：直接關掉
+  let shownWidth = window.innerWidth;
+  const onResize = () => {
+    if (!pager.isConnected) return window.removeEventListener("resize", onResize);
+    if (window.innerWidth === shownWidth) return; // 手機網址列收合只改高度
+    shownWidth = window.innerWidth;
+    if (howSheet.element.open) howSheet.element.close();
+  };
+  window.addEventListener("resize", onResize);
+  // 資料更新而重畫，或頁面還在捲動時打開，都要重新對齊
   new ResizeObserver(placeHow).observe(pager);
   const onScroll = () => (pager.isConnected ? placeHow() : window.removeEventListener("scroll", onScroll));
   window.addEventListener("scroll", onScroll, { passive: true });
