@@ -109,7 +109,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
     - 點進公司：列出全部的現行模型，依語言、圖像、影片的順序，附 **定位**；被取代的上一版只在最下面用小字列名稱（前一代模型），更舊的不列。系列的最新版或上一版要在至少一張排行排得夠前面才列（AI 代理全部、網頁製作 60、聊天 20、圖像生成 20、影片生成 15 名內），太冷門的不列。
     - 新聞和產品的細節視窗：按關閉鍵、往下滑、點視窗外面、按手機的返回鍵都能關掉。
     - 新舊由程式看名稱裡的版本號判斷，只和同系列的比；整個系列落後同公司兩個大版本以上就不列。正式版和預覽版同一版時只留正式版；更新一版的預覽版算最新版。看不出來的例外寫在 `config/model-series.yaml`，**產品更新檢查** 時核對。沒有模型的公司只顯示產品。
-  - **產品**（Apps）：例如 Claude、Claude Code、Gemini App。公司區塊只放圖示和名稱，一家最多 4 個；公司頁一個產品一塊，寫 **產品類型**，點開後的細節視窗顯示：官網按鈕（開新分頁到產品的官方網站，2026-12-25 決定）、價格、支援平台、一句介紹、**最近更新**；這週剛加入的標「新」。
+  - **產品**（Apps）：例如 Claude、Claude Code、Gemini App。公司區塊只放圖示和名稱，一排 4 個，多的排到下一排（2026-12-28 Google 有 5 個產品後改的）；公司頁一個產品一塊，寫 **產品類型**，點開後的細節視窗顯示：官網按鈕（開新分頁到產品的官方網站，2026-12-25 決定）、價格、支援平台、一句介紹、**最近更新**；這週剛加入的標「新」。
 - 產品的介紹用白話寫：它是什麼、適合拿來做什麼。
 - 模型只寫一行 **定位**：它在自家產品線的位置、適合做什麼，例如「速度與能力最平衡」，不寫排行名次（2026-12-25 擁有者決定）。由 Claude 依官方說明寫並記下來源，不照名字猜；新上榜的模型還沒寫好時不顯示這一行。內容在 `config/model-positioning.yaml`。
 - **產品類型**（一個產品只標最主要的一種，依顯示順序）：
@@ -118,10 +118,10 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | --- | --- | --- |
 | 聊天助理 | Chat | ChatGPT、Claude、Gemini App |
 | 個人助理 | Assistant | 幫你代辦事情的 AI 代理，常放在社群或通訊軟體裡，例如 Meta 的 Muse、Grok bot |
-| 程式開發 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot |
+| 程式開發 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot、Grok Build (Cursor) |
 | 辦公助手 | Work | Microsoft Copilot |
 | 搜尋研究 | Research | Perplexity、Gemini Notebook |
-| 影像創作 | Creative | 目前清單沒有這一類的產品（Sora 已停止服務，2026-12-25 移除） |
+| 影像創作 | Creative | Google Flow、Adobe Firefly、Midjourney |
 
 - **價格**：只分兩種，提供免費版 (Free plan) 和付費 (Paid)。有免費版就算「提供免費版」，即使也有付費方案。不顯示金額。
 - **支援平台**（可以多個）：網頁版 (Web)、手機 App (Mobile)、電腦版 (Desktop)、電腦版（限 Mac）(Desktop (Mac only))、終端機 (Terminal)、內建於其他 App (Built into other apps，例如 Messenger)。

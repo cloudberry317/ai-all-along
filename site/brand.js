@@ -25,6 +25,8 @@ const ORGANIZATIONS = {
   nvidia: { name: "NVIDIA", logo: "nvidia" },
   perplexity: { name: "Perplexity", logo: "perplexity" },
   cognition: { name: "Cognition", logo: "devin" },
+  adobe: { name: "Adobe", logo: "adobe" },
+  midjourney: { name: "Midjourney", logo: "midjourney" },
 };
 
 /** 公司與產品清單的產品 id → 圖示。沒列到的用公司圖示。 */
@@ -47,6 +49,10 @@ const APP_LOGOS = {
   "github-copilot": "githubcopilot",
   perplexity: "perplexity",
   devin: "devin",
+  flow: "googleflow",
+  "grok-build": "grokbuild",
+  firefly: "firefly",
+  midjourney: "midjourney",
 };
 
 /** 原圖四周留白特別多，或自己帶底色方塊的圖示：調整取景範圍，讓它看起來和其他圖示一樣大。 */
@@ -80,6 +86,7 @@ const PALETTES = {
   apple: { bg: "#E3E4E8", art: "#17181C", ink: "#17181C" },
   mistral: { bg: "#FF7A2E", art: "#FFF1C9", ink: "#2B0C00" },
   devin: { bg: "#123B7A", art: "#4FD9B8", ink: "#FFFFFF" },
+  midjourney: { bg: "#24344F", art: "#F4E9D2", ink: "#FFFFFF" },
   products: { bg: "#E7A8F2", art: "#5A1277", ink: "#2C0740" },
   models: { bg: "#4B2BC4", art: "#FFD84A", ink: "#FFFFFF" },
   "safety-policy": { bg: "#C6DE5C", art: "#1F4A12", ink: "#142B0A" },
@@ -110,7 +117,7 @@ const TITLE_PATTERNS = [
   ["google", /Google|DeepMind/i],
   ["meta", /\bMeta\b|\bMuse\b/],
   ["microsoft", /Microsoft|Copilot|微軟/i],
-  ["xai", /\bGrok\b|\bxAI\b|\bSpaceXSI\b/],
+  ["xai", /\bGrok\b|\bxAI\b|\bSpaceXSI\b|\bCursor\b/],
   ["amazon", /Amazon|\bAWS\b|亞馬遜/i],
   ["nvidia", /NVIDIA|輝達/i],
   ["apple", /\bApple\b|蘋果/],
@@ -119,6 +126,7 @@ const TITLE_PATTERNS = [
   ["perplexity", /Perplexity/i],
   ["mistral", /\bMistral\b/i],
   ["devin", /\bDevin\b/],
+  ["midjourney", /\bMidjourney\b/i],
 ];
 
 /** 這則新聞標題最先提到哪家公司；沒有認得的就回傳 null。 */
