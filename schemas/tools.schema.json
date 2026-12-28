@@ -37,6 +37,9 @@
           "company": {
             "type": "string"
           },
+          "grouped": {
+            "const": true
+          },
           "models": {
             "type": "array",
             "maxItems": 30,

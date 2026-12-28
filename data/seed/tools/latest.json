@@ -638,32 +638,6 @@
       ]
     },
     {
-      "id": "cognition",
-      "brand": "Devin",
-      "company": "Cognition",
-      "models": [],
-      "apps": [
-        {
-          "id": "devin",
-          "name": "Devin",
-          "type": "coding",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://devin.ai/",
-          "blurb": {
-            "zh": "Cognition 的 AI 軟體工程師。把寫程式、修正錯誤等工作交給它，它會自己動手寫、執行和測試，做好後再交給開發者檢查。免費方案的用量較少，在雲端執行需要付費方案。",
-            "en": "Cognition's AI software engineer. Hand it coding work or bugs to fix, and it writes, runs and tests the code, then passes it to developers for review. The Free plan has a light quota; running in the cloud needs a paid plan."
-          },
-          "is_new": false
-        }
-      ]
-    },
-    {
       "id": "adobe",
       "brand": "Firefly",
       "company": "Adobe",
@@ -692,6 +666,41 @@
             "highlight": {
               "zh": "能改圖片裡的文字、調整打光，也能做音訊",
               "en": "Edits text and lighting in images, and makes audio too"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "canva",
+      "brand": "Canva",
+      "company": "Canva",
+      "models": [],
+      "apps": [
+        {
+          "id": "canva",
+          "name": "Canva",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://www.canva.com/canva-cora/",
+          "blurb": {
+            "zh": "線上設計工具，內建 AI 助理 Cora。說出想要的內容，就能做出簡報、海報、社群貼文、圖片和影片，再自己修改。支援繁體中文，免費方案的 AI 用量有限。",
+            "en": "An online design tool with a built-in AI assistant, Cora. Describe what you want to get presentations, posters, social posts, images and videos, then edit them yourself. The Free plan has a limited AI allowance."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "要做簡報、海報和社群貼文的人",
+              "en": "People making presentations, posters and social posts"
+            },
+            "highlight": {
+              "zh": "範本很多，AI 做好的設計還能自己改",
+              "en": "Plenty of templates, and AI designs stay editable"
             }
           }
         }

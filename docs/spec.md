@@ -102,6 +102,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 ### 公司
 - 模型每天跟著排行更新；產品有變動時更新。
 - **版面**：一家公司一塊，有公司名、產品圖示和主要的語言模型；點區塊的任何地方（包括產品圖示）都是打開這家公司自己的一頁（公司頁），再點產品才看產品介紹（2026-12-25 擁有者決定模型和產品不再分成兩個分頁；2026-12-26 決定公司的細節改成獨立一頁）。
+  - **其他公司**：AI 產品少的公司（不論公司大小）合成一塊，放在最下面，只排產品圖示，點圖示直接看產品介紹。新公司先放這裡；有模型上榜或有 2 個以上產品時，再問擁有者要不要獨立一塊（2026-12-28 擁有者決定）。
   - 公司區塊在寬 1060px 以上（電腦、大多數平板橫放）排三欄，較窄的視窗和平板直放兩欄，手機版一欄（2026-12-27 擁有者決定）。
 - 內容：
   - **模型**（Models）：每天自動從 5 張 **排行類別** 的完整名單挑這家公司的模型，不只前 10 名。每個系列（例如 Claude Opus、GPT Sol）只把最新版當現行模型；同一個模型的不同思考模式只算一個（2026-12-25 擁有者決定）。
@@ -121,7 +122,7 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 程式開發 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot、Grok Build (Cursor) |
 | 辦公助手 | Work | Microsoft Copilot |
 | 搜尋研究 | Research | Perplexity、Gemini Notebook、Google AI Mode |
-| 影像創作 | Creative | Google Flow、Adobe Firefly、Midjourney |
+| 影像創作 | Creative | Google Flow、Adobe Firefly、Canva、Midjourney |
 
 - **價格**：只分兩種，提供免費版 (Free plan) 和付費 (Paid)。有免費版就算「提供免費版」，即使也有付費方案。不顯示金額。
 - **支援平台**（可以多個）：網頁版 (Web)、手機 App (Mobile)、電腦版 (Desktop)、電腦版（限 Mac）(Desktop (Mac only))、終端機 (Terminal)、內建於其他 App (Built into other apps，例如 Messenger)。

@@ -8,6 +8,7 @@ const TOOLS_COPY = {
     newMark: "新",
     recentUpdates: "最近更新",
     seeAll: "的產品與全部模型",
+    others: "其他公司",
     models: "模型",
     modelKinds: { image: "圖像", video: "影片" },
     previousModels: "前一代模型：",
@@ -19,6 +20,7 @@ const TOOLS_COPY = {
     newMark: "New",
     recentUpdates: "Recent updates",
     seeAll: "apps and all models",
+    others: "More companies",
     models: "Models",
     modelKinds: { image: "Image", video: "Video" },
     previousModels: "Previous models: ",
@@ -97,12 +99,16 @@ export async function render(container, ctx) {
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
+  /** 產品圖示：圖示、名稱、台灣未開放和「新」。 */
+  const appIconHtml = (c, a) =>
+    `${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}`;
+
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
     const icons = appsOf(c)
       .map(
         (a, i) => `
-              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${logoSvg(appLogoKey(a.id, c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}</li>`
+              <li class="app-icon" data-morph="apps:${esc(a.id)}${i ? "" : ` company:${esc(c.id)}`}">${appIconHtml(c, a)}</li>`
       )
       .join("");
     const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
@@ -112,6 +118,21 @@ export async function render(container, ctx) {
             ${icons ? `<ul class="app-icons">${icons}</ul>` : ""}
             ${models ? `<ul class="model-list">${models}</ul>` : ""}
           </section>`;
+  };
+
+  /** 其他公司合成一塊：每個產品圖示是一個按鈕，直接打開細節視窗。 */
+  const othersBlockHtml = (list) => {
+    const icons = list
+      .flatMap((c) => appsOf(c).map((a) => `
+              <li><button type="button" class="app-icon" data-app="${esc(a.id)}" aria-haspopup="dialog">${appIconHtml(c, a)}</button></li>`))
+      .join("");
+    return icons
+      ? `
+          <section class="block company-block company-others">
+            <h2 class="company-title">${esc(copy.others)}</h2>
+            <ul class="app-icons">${icons}</ul>
+          </section>`
+      : "";
   };
 
   /** 最近更新的日期；不是今年的帶年份，中文在年份後面換行才放得下。 */
@@ -175,6 +196,24 @@ export async function render(container, ctx) {
     </div>`;
   };
 
+  /** 產品的細節視窗；list 是這一頁能打開的公司，buttons 是放產品按鈕的地方。 */
+  const mountAppSheet = (list, buttons, linked = "") => {
+    const sheet = mountSheet(container, {
+      html: (id) => {
+        const owner = list.find((c) => appsOf(c).some((a) => a.id === id));
+        return owner ? appSheetHtml(owner, appsOf(owner).find((a) => a.id === id)) : "";
+      },
+      opener: (id) => container.querySelector(`[data-app="${CSS.escape(id)}"]`),
+      isRefresh: ctx.isRefresh,
+      linked,
+      settled: ctx.settled,
+    });
+    buttons?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-app]");
+      if (button) sheet.open(button.dataset.app, button);
+    });
+  };
+
   const renderCompanyPage = (c) => {
     container.innerHTML = companyPageHtml(c);
     document.title = `${c.company} — ${SHELL_I18N.siteName}`;
@@ -191,20 +230,7 @@ export async function render(container, ctx) {
       event.preventDefault();
       history.back();
     });
-    const sheet = mountSheet(container, {
-      html: (id) => {
-        const app = appsOf(c).find((a) => a.id === id);
-        return app ? appSheetHtml(c, app) : "";
-      },
-      opener: (id) => container.querySelector(`[data-app="${CSS.escape(id)}"]`),
-      isRefresh: ctx.isRefresh,
-      linked: seg === "apps" ? segId : "",
-      settled: ctx.settled,
-    });
-    container.querySelector(".app-tiles")?.addEventListener("click", (event) => {
-      const tile = event.target.closest("[data-app]");
-      if (tile) sheet.open(tile.dataset.app, tile);
-    });
+    mountAppSheet([c], container.querySelector(".app-tiles"), seg === "apps" ? segId : "");
   };
 
   const company = companies.find((c) =>
@@ -215,16 +241,18 @@ export async function render(container, ctx) {
     return;
   }
   openedFromList = false;
+  const others = companies.filter((c) => c.grouped === true);
 
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
     </div>
-    <div class="company-blocks">${companies.map(companyBlockHtml).join("")}</div>
+    <div class="company-blocks">${companies.filter((c) => c.grouped !== true).map(companyBlockHtml).join("")}${othersBlockHtml(others)}</div>
   `;
 
   container.querySelector(".company-blocks").addEventListener("click", (event) => {
     const link = event.target.closest(".company-open");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) openedFromList = true;
   });
+  mountAppSheet(others, container.querySelector(".company-others"));
 }

@@ -29,6 +29,9 @@
           "company": {
             "type": "string"
           },
+          "grouped": {
+            "const": true
+          },
           "arena_org": {
             "type": "array",
             "items": {

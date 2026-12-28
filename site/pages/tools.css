@@ -151,6 +151,26 @@
   max-width: calc(var(--step) - 10px);
 }
 
+/* 其他公司：一塊放好幾家，每個產品圖示各自打開細節視窗 */
+.company-others .app-icons {
+  pointer-events: auto;
+}
+
+button.app-icon {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+@media (hover: hover) {
+  button.app-icon:hover > span:not(.new-mark) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
 .tw-note {
   display: block;
   font-size: 11px;

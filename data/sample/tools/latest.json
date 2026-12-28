@@ -1012,6 +1012,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "adobe",
+      "brand": "Firefly",
+      "company": "Adobe",
+      "grouped": true,
+      "models": [],
+      "apps": [
+        {
+          "id": "firefly",
+          "name": "Adobe Firefly",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://www.adobe.com/products/firefly.html",
+          "blurb": {
+            "zh": "Adobe 的 AI 創作工具，可以做圖片、影片和音訊，再用內建的編輯功能修改。免費方案每天能做的數量有限。",
+            "en": "Adobe's AI creative tool. Make images, videos and audio, then refine them with built-in editing. The Free plan has limited daily generations."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "做完圖片或影片後，還想仔細修改的人",
+              "en": "People who want to refine images or videos after making them"
+            },
+            "highlight": {
+              "zh": "能改圖片裡的文字、調整打光，也能做音訊",
+              "en": "Edits text and lighting in images, and makes audio too"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "midjourney",
+      "brand": "Midjourney",
+      "company": "Midjourney",
+      "grouped": true,
+      "models": [],
+      "apps": [
+        {
+          "id": "midjourney",
+          "name": "Midjourney",
+          "type": "creative",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "in-app"
+          ],
+          "url": "https://www.midjourney.com/",
+          "blurb": {
+            "zh": "用文字產生圖片的 AI 工具，也能把圖片變成短片，還能依你的喜好調整風格。可以在網頁或 Discord 使用，需要付費訂閱。",
+            "en": "An AI tool that turns text into images. It can also turn images into short videos and adapt to the style you like. Works on the web or in Discord and needs a paid subscription."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "重視畫面風格的人",
+              "en": "People who care about visual style"
+            },
+            "highlight": {
+              "zh": "會學習你的喜好，做出你偏好的風格",
+              "en": "Learns your taste to match the style you like"
+            }
+          }
+        }
+      ]
     }
   ]
 }
