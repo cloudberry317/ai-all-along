@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:43:12Z",
+  "generated_at": "2026-12-28T03:23:08Z",
   "companies": [
     {
       "id": "anthropic",
@@ -1344,6 +1344,32 @@
               "en": "Every answer links its sources"
             }
           }
+        }
+      ]
+    },
+    {
+      "id": "cognition",
+      "brand": "Devin",
+      "company": "Cognition",
+      "models": [],
+      "apps": [
+        {
+          "id": "devin",
+          "name": "Devin",
+          "blurb": {
+            "zh": "Cognition 的 AI 軟體工程師。把寫程式、修正錯誤等工作交給它，它會自己動手寫、執行和測試，做好後再交給開發者檢查。免費方案的用量較少，在雲端執行需要付費方案。",
+            "en": "Cognition's AI software engineer. Hand it coding work or bugs to fix, and it writes, runs and tests the code, then passes it to developers for review. The Free plan has a light quota; running in the cloud needs a paid plan."
+          },
+          "is_new": true,
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://devin.ai/"
         }
       ]
     }
