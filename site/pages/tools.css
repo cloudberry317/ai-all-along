@@ -98,14 +98,13 @@
   }
 }
 
-/* 產品圖示：一排最多 4 個，多的排到下一排。圖示中心的距離都是 --step，第一個的中心離公司名左緣 --first，
+/* 產品圖示：一排最多 4 個，多的排到下一排。圖示中心的距離都是 --step（放不下時稍微縮小），第一個的中心離公司名左緣 --first，
    所以每家公司的圖示上下也對齊；圖示在名稱正中間。點了和點區塊一樣，打開公司頁 */
 .app-icons {
   --step: 76px;
   --first: 28px;
-  display: flex;
-  flex-wrap: wrap;
-  max-width: calc(var(--step) * 4);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--step)));
   row-gap: 4px;
   margin: 10px 0 8px calc(var(--first) - var(--step) / 2);
   padding: 0;
@@ -225,7 +224,7 @@
   width: 72px;
 }
 
-/* 產品一個一塊：3 個以下排一排，4 個排兩排 */
+/* 產品一個一塊：3 個以下排一排，4 個排成 2 + 2，5 個排成 3 + 2 */
 .app-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

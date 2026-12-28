@@ -229,8 +229,8 @@ updates:
       url: "https://grok.com/product/build/changelog"
     - date: "2026-11-30"
       title:
-        zh: "Cursor 改名為 Grok Build，並和原本的終端機工具合在一起"
-        en: "Cursor becomes Grok Build and joins up with the terminal tool"
+        zh: "Cursor 改名為 Grok Build 電腦版，原本的 Grok Build 終端機工具繼續提供"
+        en: "Cursor becomes the Grok Build desktop app; the Grok Build terminal tool stays"
       url: "https://grok.com/news/cursor-is-now-grok-build"
   flow:
     - date: "2026-12-08"

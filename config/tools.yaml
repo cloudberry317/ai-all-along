@@ -86,4 +86,4 @@ companies:
     company: Midjourney
     arena_org: [Midjourney]
     apps:
-      - {id: midjourney, name: Midjourney, type: creative, pricing: paid, platforms: [web], url: "https://www.midjourney.com/", compare: true}
+      - {id: midjourney, name: Midjourney, type: creative, pricing: paid, platforms: [web, in-app], url: "https://www.midjourney.com/", compare: true}

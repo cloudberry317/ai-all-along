@@ -657,7 +657,8 @@
           "type": "creative",
           "pricing": "paid",
           "platforms": [
-            "web"
+            "web",
+            "in-app"
           ],
           "url": "https://www.midjourney.com/",
           "blurb": {
