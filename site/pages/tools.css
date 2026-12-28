@@ -27,12 +27,16 @@
   list-style: none;
 }
 
+/* 公司頁的模型依種類分組，每組一個小標題 */
+.model-group + .model-group {
+  margin-top: 18px;
+}
+
 .model-kind {
-  float: right;
-  margin-left: 10px;
+  margin: 8px 0 0;
   font-size: 13px;
-  font-weight: 400;
-  line-height: 22px;
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
@@ -151,7 +155,7 @@
   max-width: calc(var(--step) - 10px);
 }
 
-/* 其他公司：一塊放好幾家，每個產品圖示各自打開細節視窗 */
+/* 其他產品：一塊放好幾家公司的產品，每個產品圖示各自打開細節視窗 */
 .company-others .app-icons {
   pointer-events: auto;
 }

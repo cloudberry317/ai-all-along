@@ -221,10 +221,22 @@
     padding: 14px 20px 10px;
   }
 
-  .company-models .model-list {
+  .company-models > .model-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 32px;
+  }
+
+  /* 一種模型一欄 */
+  .model-groups {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 28px;
+  }
+
+  .model-group + .model-group {
+    margin-top: 0;
   }
 
   /* 設定 */

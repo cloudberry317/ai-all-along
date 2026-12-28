@@ -8,9 +8,9 @@ const TOOLS_COPY = {
     newMark: "新",
     recentUpdates: "最近更新",
     seeAll: "的產品與全部模型",
-    others: "其他公司",
+    others: "其他產品",
     models: "模型",
-    modelKinds: { image: "圖像", video: "影片" },
+    modelKinds: { language: "語言", image: "圖像", video: "影片" },
     previousModels: "前一代模型：",
     listSeparator: "、",
     pricing: "價格",
@@ -20,9 +20,9 @@ const TOOLS_COPY = {
     newMark: "New",
     recentUpdates: "Recent updates",
     seeAll: "apps and all models",
-    others: "More companies",
+    others: "More products",
     models: "Models",
-    modelKinds: { image: "Image", video: "Video" },
+    modelKinds: { language: "Language", image: "Image", video: "Video" },
     previousModels: "Previous models: ",
     listSeparator: ", ",
     pricing: "Pricing",
@@ -85,15 +85,24 @@ export async function render(container, ctx) {
 
   const [seg = "", segId = ""] = (ctx.segments ?? []).map((part) => String(part).trim());
 
-  /** 一個模型：名稱和一行定位；圖像、影片模型在右邊標種類。 */
+  /** 一個模型：名稱和一行定位。 */
   const modelHtml = (m) => {
     const position = t(m?.positioning, lang);
-    const kind = copy.modelKinds[modelKind(m)];
     return `
       <li class="model-row">
-        <span class="model-name">${esc(m?.name)}${kind ? ` <span class="model-kind">${esc(kind)}</span>` : ""}</span>
+        <span class="model-name">${esc(m?.name)}</span>
         ${position ? `<span class="model-position">${phraseHtml(position, lang)}</span>` : ""}
       </li>`;
+  };
+
+  /** 公司頁的全部現行模型，依種類分組；只有語言模型的公司不加小標題。 */
+  const modelGroupsHtml = (models) => {
+    const groups = MODEL_KINDS.map((kind) => [kind, currentModels(models, kind)]).filter(([, list]) => list.length);
+    const listHtml = (list) => `<ul class="model-list">${list.map(modelHtml).join("")}</ul>`;
+    if (groups.every(([kind]) => kind === "language")) return groups.map(([, list]) => listHtml(list)).join("");
+    return `<div class="model-groups">${groups
+      .map(([kind, list]) => `<div class="model-group"><h3 class="model-kind">${esc(copy.modelKinds[kind])}</h3>${listHtml(list)}</div>`)
+      .join("")}</div>`;
   };
 
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
@@ -120,7 +129,7 @@ export async function render(container, ctx) {
           </section>`;
   };
 
-  /** 其他公司合成一塊：每個產品圖示是一個按鈕，直接打開細節視窗。 */
+  /** 其他產品：產品少的公司合成一塊，每個產品圖示是一個按鈕，直接打開細節視窗。 */
   const othersBlockHtml = (list) => {
     const icons = list
       .flatMap((c) => appsOf(c).map((a) => `
@@ -170,7 +179,7 @@ export async function render(container, ctx) {
   const companyPageHtml = (c) => {
     const apps = appsOf(c);
     const models = c.models ?? [];
-    const current = MODEL_KINDS.flatMap((kind) => currentModels(models, kind));
+    const currentHtml = modelGroupsHtml(models);
     const previous = models.filter((m) => m.previous === true).map((m) => m.name);
     const cover = ctx.brand.companyCover(c.id);
     const appsHtml = apps
@@ -185,10 +194,10 @@ export async function render(container, ctx) {
       <div class="company-cover" data-morph="company:${esc(c.id)}" style="${cover.style}"><h1>${esc(c.company)}</h1>${cover.art}</div>
       ${apps.length ? `<ul class="app-tiles" data-count="${apps.length}">${appsHtml}</ul>` : ""}
       ${
-        current.length || previous.length
+        currentHtml || previous.length
           ? `<section class="block company-models">
         <h2 class="block-title">${esc(copy.models)}</h2>
-        ${current.length ? `<ul class="model-list">${current.map(modelHtml).join("")}</ul>` : ""}
+        ${currentHtml}
         ${previous.length ? `<p class="model-previous">${esc(copy.previousModels)}${previous.map((name) => `<span>${esc(name)}</span>`).join(copy.listSeparator)}</p>` : ""}
       </section>`
           : ""
