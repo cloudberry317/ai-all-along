@@ -117,10 +117,10 @@ AI 發展太快，一般人跟不上。AI All Along 是一個會自動更新 AI 
 | 中文 | English | 例子 |
 | --- | --- | --- |
 | 聊天助理 | Chat | ChatGPT、Claude、Gemini App |
-| 個人助理 | Assistant | 幫你代辦事情的 AI 代理，常放在社群或通訊軟體裡，例如 Meta 的 Muse、Grok bot |
+| 個人助理 | Assistant | 幫你代辦事情的 AI 代理，常放在社群或通訊軟體裡，例如 Meta 的 Muse、Grok bot；會代辦事情的 AI 瀏覽器也算，例如 Comet |
 | 程式開發 | Coding | Claude Code、Codex、Antigravity、GitHub Copilot、Grok Build (Cursor) |
 | 辦公助手 | Work | Microsoft Copilot |
-| 搜尋研究 | Research | Perplexity、Gemini Notebook |
+| 搜尋研究 | Research | Perplexity、Gemini Notebook、Google AI Mode |
 | 影像創作 | Creative | Google Flow、Adobe Firefly、Midjourney |
 
 - **價格**：只分兩種，提供免費版 (Free plan) 和付費 (Paid)。有免費版就算「提供免費版」，即使也有付費方案。不顯示金額。
