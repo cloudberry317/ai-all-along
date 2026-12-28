@@ -70,7 +70,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 依 spec 與 ADR 0001、0002、0008：
 
 - **每日精選** 與 **本週焦點**（每天台灣時間 05:00 以後）、**模型排行** 與 **公司列表**（每天，有變動才更新）由 GitHub Actions 產生，
-  其中每日精選和本週焦點經 **內容審查** 通過後，和其他內容一起 commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
+  其中每日精選經 **內容審查** 通過後（本週焦點照抄審過的文字），和其他內容一起 commit 到 `content` 分支並自動部署上線，不開 PR、不需要人工確認（見 ADR 0007）。
 - GitHub 的排程常常晚好幾個小時才開始，偶爾整個漏掉，所以每日更新和排行更新都排很多次；時間到了而且還沒更新成功的第一次才會真的跑，其他的自動跳過；內容好了但部署失敗時，後面的排程只重新部署（`scripts/ci/already_done.sh`）。
 - 產品的事實資料、**最近更新** 和模型的 **定位** 在 `main` 的 `config/tools.yaml`、`config/app-updates.yaml`、`config/model-positioning.yaml`，部署時由 `scripts/apply_tool_list.py` 套上去；改了這些檔案，merge 後會自動部署。這一步失敗時不擋部署，網站先用 `content` 分支的產品資料（沒有 **最近更新** 和 **定位**，更正也還沒套上），所以 merge 後要看一下部署紀錄。
 - 已經發布的新聞寫錯時，在 `config/news-corrections.yaml` 對照原文寫更正，merge 後自動部署；`content` 分支不動。
