@@ -32,23 +32,22 @@
 
   /* 頁面標題和分頁 */
   .page-head {
-    padding: 14px 4px 10px;
+    padding: 12px 4px 8px;
   }
 
   .page-title {
-    font-size: 27px;
+    font-size: 23px;
   }
 
-  .board-tab,
-  .type-tab {
+  .board-tab {
     min-height: 34px;
     padding-top: 5px;
     padding-bottom: 5px;
-    font-size: 14px;
   }
 
   .board-tabs {
     margin-bottom: 12px;
+    font-size: 14px;
   }
 
   .block-title {
@@ -110,27 +109,6 @@
     font-size: 17px;
   }
 
-  .home-new-block {
-    padding: 12px 18px;
-  }
-
-  .new-item {
-    min-height: 42px;
-    padding: 4px 0;
-  }
-
-  .new-item > .logo {
-    font-size: 24px;
-  }
-
-  .new-item strong {
-    font-size: 15px;
-  }
-
-  .new-item-sub {
-    font-size: 13px;
-  }
-
   /* 模型排行 */
   .rank-list {
     padding: 6px 20px;
@@ -159,7 +137,12 @@
     font-size: 16.5px;
   }
 
-  /* 公司與產品 */
+  .how-open {
+    min-height: 34px;
+    margin-bottom: -4px;
+  }
+
+  /* 公司 */
   .company-block {
     padding: 13px 18px 6px;
   }
@@ -193,22 +176,6 @@
   .app-icons {
     margin-top: 4px;
     margin-bottom: 4px;
-  }
-
-  /* 名詞解釋 */
-  .term-block summary {
-    padding: 11px 16px;
-  }
-
-  .term-name {
-    font-size: 16.5px;
-  }
-
-  .term-what {
-    font-size: 14px;
-    line-height: 1.5;
-    min-height: 3em;
-    margin-top: 2px;
   }
 
   /* 公司頁：產品排一排，模型排兩欄 */

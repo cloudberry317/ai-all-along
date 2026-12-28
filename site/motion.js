@@ -3,13 +3,13 @@
  * 進出公司頁時，點到的圖示會順順地移到新位置。樣式在 theme.css「動畫」。
  * 瀏覽器不支援、手機開了「減少動畫」時，直接換頁。
  */
-const PAGE_ORDER = ["home", "brief", "ranking", "tools", "terms", "settings"];
+const PAGE_ORDER = ["home", "brief", "ranking", "tools", "compare", "settings"];
 
 export function motionAllowed() {
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** 公司與產品的下一層：公司頁，和會打開公司頁的產品連結。 */
+/** 公司的下一層：公司頁，和會打開公司頁的產品連結。 */
 function subKey({ page, segments }) {
   const [kind, id] = segments;
   return page === "tools" && ["company", "apps"].includes(kind) && id ? `${kind}:${id}` : "";

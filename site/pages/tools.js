@@ -1,63 +1,35 @@
-import { mountPager } from "../pager.js";
+import { siteLinkHtml, withTaiwanHtml } from "../app-info.js";
 import { mountSheet, sheetHeadHtml } from "../sheet.js";
 
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 
 const TOOLS_COPY = {
   zh: {
-    viewTabsAria: "檢視方式",
-    typeTabsAria: "產品類型",
-    app: "產品",
-    companies: "公司",
-    compare: "比較",
     newMark: "新",
-    officialSite: "官方網站",
     recentUpdates: "最近更新",
     seeAll: "的產品與全部模型",
     models: "模型",
     modelKinds: { image: "圖像", video: "影片" },
     previousModels: "前一代模型：",
     listSeparator: "、",
-    compareRows: {
-      company: "公司",
-      pricing: "價格",
-      platforms: "支援平台",
-      bestFor: "適合對象",
-      highlight: "主要特色",
-    },
+    pricing: "價格",
+    platforms: "支援平台",
   },
   en: {
-    viewTabsAria: "Views",
-    typeTabsAria: "App types",
-    app: "App",
-    companies: "Companies",
-    compare: "Compare",
     newMark: "New",
-    officialSite: "Official site",
     recentUpdates: "Recent updates",
     seeAll: "apps and all models",
     models: "Models",
     modelKinds: { image: "Image", video: "Video" },
     previousModels: "Previous models: ",
     listSeparator: ", ",
-    compareRows: {
-      company: "Company",
-      pricing: "Pricing",
-      platforms: "Platforms",
-      bestFor: "Best for",
-      highlight: "Highlight",
-    },
+    pricing: "Pricing",
+    platforms: "Platforms",
   },
 };
 
-/** 目前的分頁：companies 或 compare。離開這一頁再回來時保留。 */
-let view = "companies";
-
 /** 剛才是不是從公司列表點進公司頁：是的話，「返回」就回到列表原本看到的地方。 */
 let openedFromList = false;
-
-/** 同類比較目前看的產品類型。 */
-let compareType = "";
 
 /** 公司區塊放幾個語言模型；其他的和圖像、影片模型點開看（2026-12-25 擁有者決定）。 */
 const MODELS_SHOWN = 3;
@@ -88,7 +60,6 @@ export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const {
     SHELL_I18N,
-    APP_TYPES,
     t,
     appTypeName,
     pricingName,
@@ -99,13 +70,6 @@ export async function render(container, ctx) {
   const { sanitizeHttpUrl, spaced, phraseHtml, formatShortDate } = ctx.i18n;
   const { logoSvg, appLogoKey, CHEVRON, PLATFORM_ICONS } = ctx.brand;
   const copy = TOOLS_COPY[lang];
-  // 只有資料裡有官方網址的產品才顯示；開新分頁
-  const siteLink = (app, className = "site-link") => {
-    const url = sanitizeHttpUrl(app?.url);
-    return url && url.startsWith("https://")
-      ? `<a class="${className}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(copy.officialSite)}<span class="sr-only"> ${esc(app.name)}</span></a>`
-      : "";
-  };
   const pageTitle = t(SHELL_I18N.nav.tools, lang);
 
   const tools = await ctx.fetchData("tools");
@@ -118,9 +82,6 @@ export async function render(container, ctx) {
   }
 
   const [seg = "", segId = ""] = (ctx.segments ?? []).map((part) => String(part).trim());
-  // 網址有指定分頁時照做；沒有指定，或只是資料更新而重畫，就留在原本的分頁
-  if (seg && !ctx.isRefresh) view = seg === "compare" ? "compare" : "companies";
-  if (view === "compare" && segId && !ctx.isRefresh) compareType = segId;
 
   /** 一個模型：名稱和一行定位；圖像、影片模型在右邊標種類。 */
   const modelHtml = (m) => {
@@ -133,20 +94,8 @@ export async function render(container, ctx) {
       </li>`;
   };
 
-  /** 「手機 App、電腦版」這種清單只在頓號或逗號後面換行，不拆開名稱。 */
-  const keepItemsHtml = (value) =>
-    esc(value).replace(/[^、,]+[、,]?/g, (part) => {
-      const name = part.trim();
-      // 三個詞以上的英文名稱（Built into other apps）做記號，比較表格窄的時候可以換行
-      const long = lang === "en" && name.split(" ").length > 2 ? " keep-long" : "";
-      return `<span class="keep${long}">${name}</span>${lang === "zh" ? "<wbr>" : " "}`;
-    });
-
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
-
-  /** 名稱下面的小灰字後面接「・台灣未開放」；能用的產品不寫。 */
-  const withTaiwan = (text, a) => esc([text, taiwanNote(a, lang)].filter(Boolean).join(lang === "zh" ? "・" : " · "));
 
   /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
@@ -164,8 +113,6 @@ export async function render(container, ctx) {
             ${models ? `<ul class="model-list">${models}</ul>` : ""}
           </section>`;
   };
-
-  const renderCompaniesHtml = () => `<div class="company-blocks">${companies.map(companyBlockHtml).join("")}</div>`;
 
   /** 最近更新的日期；不是今年的帶年份，中文在年份後面換行才放得下。 */
   const updateDateHtml = (date) => {
@@ -187,15 +134,15 @@ export async function render(container, ctx) {
     const platforms = Array.isArray(a.platforms) ? a.platforms.filter(Boolean) : [];
     const platformHtml = (p) => `<li>${PLATFORM_ICONS[p] ?? ""}<span>${phraseHtml(platformsText([p], lang), lang)}</span></li>`;
     const factsHtml = [
-      price && `<div class="fact-price"><dt>${esc(copy.compareRows.pricing)}</dt><dd>${esc(price)}</dd></div>`,
-      platforms.length && `<div><dt class="sr-only">${esc(copy.compareRows.platforms)}</dt><dd><ul class="fact-platforms">${platforms.map(platformHtml).join("")}</ul></dd></div>`,
+      price && `<div class="fact-price"><dt>${esc(copy.pricing)}</dt><dd>${esc(price)}</dd></div>`,
+      platforms.length && `<div><dt class="sr-only">${esc(copy.platforms)}</dt><dd><ul class="fact-platforms">${platforms.map(platformHtml).join("")}</ul></dd></div>`,
     ].filter(Boolean).join("");
     return `
-      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwan(appTypeName(a.type, lang), a), lang)}
+      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwanHtml(appTypeName(a.type, lang), a, lang), lang)}
       <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
       ${factsHtml ? `<dl class="sheet-facts">${factsHtml}</dl>` : ""}
       ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
-      ${siteLink(a, "pill-link")}`;
+      ${siteLinkHtml(a, lang, "pill-link")}`;
   };
 
   /** 公司頁：代表色的大色塊、產品一個一塊（點開是細節視窗）、全部的現行模型；前一代只用小灰字列名稱。 */
@@ -226,11 +173,6 @@ export async function render(container, ctx) {
           : ""
       }
     </div>`;
-  };
-
-  // 已經按了別頁、舊頁面還沒換掉的時候不寫網址，才不會把換頁取消
-  const writeTabHash = (hash) => {
-    if (/^#\/tools(\/compare(\/|$)|$)/.test(window.location.hash)) history.replaceState(history.state, "", hash);
   };
 
   const renderCompanyPage = (c) => {
@@ -274,139 +216,15 @@ export async function render(container, ctx) {
   }
   openedFromList = false;
 
-  /** 同類比較：一次看一種產品類型，產品由上往下排，數量不限；左右滑或按類型切換。 */
-  const compareGroups = APP_TYPES.map((type) => ({
-    type,
-    items: companies.flatMap((company) =>
-      appsOf(company)
-        .filter((a) => a.type === type.id && a.compare?.best_for && a.compare?.highlight)
-        .map((app) => ({ company, app }))
-    ),
-  })).filter((group) => group.items.length >= 2);
-  const compareStart = () => Math.max(0, compareGroups.findIndex(({ type }) => type.id === compareType));
-
-  const compareTableHtml = ({ type, items }) => {
-    const rows = copy.compareRows;
-    return `
-      <div class="block compare-table-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>${[copy.app, rows.bestFor, rows.highlight, rows.pricing, rows.platforms].map((label) => `<th scope="col">${esc(label)}</th>`).join("")}<th scope="col"><span class="sr-only">${esc(copy.officialSite)}</span></th></tr>
-          </thead>
-          <tbody>
-            ${items
-              .map(
-                ({ company, app }) => `
-            <tr>
-              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-sub">${withTaiwan(company.company, app)}</span></span></span></th>
-              <td>${esc(t(app.compare.best_for, lang))}</td>
-              <td>${esc(t(app.compare.highlight, lang))}</td>
-              <td>${esc(pricingName(app.pricing, lang))}</td>
-              <td>${keepItemsHtml(platformsText(app.platforms, lang))}</td>
-              <td>${siteLink(app)}</td>
-            </tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>`;
-  };
-
-  const compareListHtml = ({ items }) => {
-    const rows = copy.compareRows;
-    return `
-      <div class="block compare-list">
-        ${items
-          .map(
-            ({ company, app }) => `
-        <details class="compare-item" id="compare-${esc(app.id)}">
-          <summary data-compare="${esc(app.id)}">
-            ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-            <span class="compare-item-app">
-              <span class="compare-item-name">${esc(app.name)}</span>
-              <span class="compare-item-sub">${esc(pricingName(app.pricing, lang))}${taiwanNote(app, lang) ? `<br>${esc(taiwanNote(app, lang))}` : ""}</span>
-            </span>
-            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${phraseHtml(t(app.compare.best_for, lang), lang)}</span>
-            ${CHEVRON}
-          </summary>
-          <dl class="compare-item-body">
-            ${[
-              [rows.highlight, esc(t(app.compare.highlight, lang))],
-              [rows.platforms, keepItemsHtml(platformsText(app.platforms, lang))],
-              [rows.company, esc(company.company)],
-            ]
-              .map(([k, html]) => `<div><dt>${esc(k)}</dt><dd>${html}</dd></div>`)
-              .join("")}
-          </dl>
-          ${siteLink(app)}
-        </details>`
-          )
-          .join("")}
-      </div>`;
-  };
-
-  const renderCompareHtml = () => {
-    if (compareGroups.length === 0) return `<p class="coming-soon">${esc(t(SHELL_I18N.comingSoon, lang))}</p>`;
-    const start = compareStart();
-    return `
-      <div class="type-tabs" role="tablist" data-keep-scroll="types" aria-label="${esc(copy.typeTabsAria)}">
-        ${compareGroups.map(({ type }, i) => `<button type="button" role="tab" id="type-tab-${type.id}" aria-selected="${i === start}" aria-controls="type-panel-${type.id}" class="type-tab${i === start ? " active" : ""}">${esc(type[lang])}</button>`).join("")}
-      </div>
-      <div class="pager">
-        ${compareGroups.map((group) => `<div class="pager-page" id="type-panel-${group.type.id}" role="tabpanel" aria-labelledby="type-tab-${group.type.id}">${compareTableHtml(group)}${compareListHtml(group)}</div>`).join("")}
-      </div>`;
-  };
-
-  const bindCompare = () => {
-    const pager = panel.querySelector(".pager");
-    if (!pager) return;
-    ctx.bindTablist(panel.querySelector(".type-tabs"), ".type-tab");
-    mountPager(pager, {
-      tabs: [...panel.querySelectorAll(".type-tab")],
-      start: compareStart(),
-      onShow: (index) => {
-        compareType = compareGroups[index].type.id;
-        // 網址跟著分頁走：重新整理或分享連結時，看到的是同一種產品
-        writeTabHash(`#/tools/compare/${encodeURIComponent(compareType)}`);
-      },
-    });
-  };
-
-  const renderBodyHtml = () => (view === "compare" ? renderCompareHtml() : renderCompaniesHtml());
-  const tabHtml = (id) =>
-    `<button type="button" role="tab" id="makers-tab-${id}" aria-selected="${view === id}" aria-controls="makers-panel" class="board-tab${view === id ? " active" : ""}" data-view="${id}">${esc(copy[id])}</button>`;
-
   container.innerHTML = `
     <div class="page-head">
       <h1 class="page-title">${esc(pageTitle)}</h1>
     </div>
-    <div class="board-tabs" role="tablist" aria-label="${esc(copy.viewTabsAria)}">${tabHtml("companies")}${tabHtml("compare")}</div>
-    <div id="makers-panel" role="tabpanel" aria-labelledby="makers-tab-${view}">${renderBodyHtml()}</div>
+    <div class="company-blocks">${companies.map(companyBlockHtml).join("")}</div>
   `;
 
-  const tabs = container.querySelector(".board-tabs");
-  const panel = container.querySelector("#makers-panel");
-
-  panel.addEventListener("click", (event) => {
+  container.querySelector(".company-blocks").addEventListener("click", (event) => {
     const link = event.target.closest(".company-open");
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) openedFromList = true;
-  });
-
-  bindCompare();
-  ctx.bindTablist(tabs, ".board-tab");
-  tabs.addEventListener("click", (event) => {
-    const next = event.target.closest(".board-tab")?.dataset.view;
-    if (!next || next === view) return;
-    view = next;
-    // 網址跟著現在的分頁，從公司頁返回才會回到這裡；比較的網址由 bindCompare 補上產品類型
-    writeTabHash(view === "compare" ? "#/tools/compare" : "#/tools");
-    tabs.querySelectorAll(".board-tab").forEach((btn) => {
-      const isActive = btn.dataset.view === view;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", String(isActive));
-    });
-    panel.setAttribute("aria-labelledby", `makers-tab-${view}`);
-    panel.innerHTML = renderBodyHtml();
-    bindCompare();
   });
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-all-along-v2";
+const CACHE_NAME = "ai-all-along-v3";
 const SW_PATH = new URL("./sw.js", self.location.href).pathname;
 
 const CORE_ASSETS = [
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./index.html",
   "./app.js",
   "./i18n.js",
+  "./app-info.js",
   "./brand.js",
   "./logos.js",
   "./model-apps.js",
@@ -17,10 +18,11 @@ const CORE_ASSETS = [
   "./first-visit.js",
   "./sheet.js",
   "./pages/news-sheet.js",
-  ...["home", "brief", "ranking", "tools", "terms", "settings"].flatMap((page) => [
+  ...["home", "brief", "ranking", "tools", "settings"].flatMap((page) => [
     `./pages/${page}.js`,
     `./pages/${page}.css`,
   ]),
+  "./pages/compare.js", // 樣式在 tools.css
   "./manifest.webmanifest",
   "./icons/favicon.svg",
   "./icons/icon-192.png",

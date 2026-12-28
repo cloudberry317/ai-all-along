@@ -102,9 +102,11 @@ let scroll = 0;
  * - html(key)：這個 key 的內容；找不到時回傳空字串，就不打開
  * - opener(key)：打開它的按鈕，關掉後焦點還給它
  * - linked：從連結直接打開的 key；關掉後網址改回 listHash，重新載入才不會又打開
+ * - onShow()：打開或換了內容時
+ * - swipe：可不可以往下拉關掉
  * - settled：換頁動畫結束時完成；從連結打開的視窗等頁面滑好再出現
  */
-export function mountSheet(container, { html, opener, isRefresh = false, linked = "", listHash = "", settled }) {
+export function mountSheet(container, { html, opener, isRefresh = false, linked = "", listHash = "", onShow, swipe = true, settled }) {
   const sheet = document.createElement("dialog");
   sheet.className = "sheet";
   sheet.setAttribute("aria-labelledby", "sheet-title");
@@ -123,6 +125,7 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = scrollTop;
     scroll = scrollTop;
+    onShow?.();
     return true;
   };
 
@@ -146,7 +149,7 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
       (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
     if (outside || event.target.closest("[data-close-sheet]")) sheet.close();
   });
-  closeOnSwipeDown(sheet);
+  if (swipe) closeOnSwipeDown(sheet);
 
   // 看到一半時資料更新而重畫：把同一個再打開
   if (isRefresh) {

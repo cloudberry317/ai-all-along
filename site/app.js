@@ -7,7 +7,7 @@ const { SHELL_I18N, t, escapeHtml } = i18n;
 const STORAGE_LANG_KEY = "ai-all-along:lang";
 const STORAGE_THEME_KEY = "ai-all-along:theme";
 const VALID_SLUG_RE = /^[a-z][a-z0-9-]*$/;
-const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "terms", "settings"]);
+const KNOWN_PAGES = new Set(["home", "brief", "ranking", "tools", "compare", "settings"]);
 const PAGE_ALIASES = { about: "settings" }; // 舊網址 #/about 併入設定
 const THEME_MODES = ["auto", "light", "dark"];
 const SCROLL_SAVE_MS = 200;
@@ -19,7 +19,7 @@ let renderSeq = 0;
 let firstVisitModuleCache;
 let dataBasePrefix = "./data";
 
-const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "terms", "notices"];
+const DATA_KINDS = ["brief", "highlights", "ranking", "tools", "notices"];
 const AUTO_REFRESH_MS = 10 * 60 * 1000; // 切回網站時，距離上次檢查超過這個時間才重抓
 const REFRESH_NOTE_MS = 4000;
 const LOADING_DELAY_MS = 120;
@@ -234,6 +234,7 @@ export function parseRoute(hash = window.location.hash) {
   }
 
   const parts = raw.split("/").filter((seg, idx) => idx === 0 || seg !== "");
+  if (parts[0] === "tools" && parts[1] === "compare") parts.shift(); // 舊網址 #/tools/compare
   const pageCandidate = Object.hasOwn(PAGE_ALIASES, parts[0]) ? PAGE_ALIASES[parts[0]] : parts[0] || "";
   if (!VALID_SLUG_RE.test(pageCandidate) || !KNOWN_PAGES.has(pageCandidate)) {
     // 不認得的網址（例如 #/foo）回到首頁
@@ -696,7 +697,7 @@ function bindEvents() {
   window.addEventListener("pageshow", refreshIfStale);
   window.addEventListener("online", refreshIfStale);
 
-  // 點到的名詞和目前網址相同時，瀏覽器不會換頁：重畫一次，照樣捲到那一個
+  // 點到的連結和目前網址相同時，瀏覽器不會換頁：重畫一次
   document.addEventListener("click", (e) => {
     const link = e.target.closest?.('a[href^="#/"]');
     if (!link || link.getAttribute("href") !== window.location.hash || !parseRoute().subPath) return;
@@ -709,7 +710,7 @@ function bindEvents() {
     el.addEventListener("click", (e) => {
       const route = parseRoute();
       // 排行和比較的網址帶著目前的分頁，仍然算同一頁
-      const isTabOnly = route.page === "ranking" || (route.page === "tools" && route.segments[0] === "compare");
+      const isTabOnly = ["ranking", "compare"].includes(route.page);
       if (route.page === (el.dataset.pageBtn || "home") && (!route.subPath || isTabOnly)) {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });

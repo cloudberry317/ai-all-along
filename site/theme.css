@@ -27,10 +27,6 @@
   --up: #14713F;
   --down: #B3341F;
   --bar-lift: 0%;
-  --tone-1: #CDEBDA;
-  --tone-2: #FAE3A6;
-  --tone-3: #E7D9F6;
-  --tone-4: #CCE2F6;
 
   --r-md: 16px;
   --r-lg: 22px;
@@ -60,10 +56,6 @@
     --up: #7FDDA0;
     --down: #FFA795;
     --bar-lift: 24%;
-    --tone-1: #1E574A;
-    --tone-2: #59463A;
-    --tone-3: #463F5E;
-    --tone-4: #254A68;
   }
 }
 
@@ -84,10 +76,6 @@
   --up: #7FDDA0;
   --down: #FFA795;
   --bar-lift: 24%;
-  --tone-1: #1E574A;
-  --tone-2: #59463A;
-  --tone-3: #463F5E;
-  --tone-4: #254A68;
 }
 
 *, *::before, *::after {
@@ -383,13 +371,13 @@ a:focus-visible,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 20px;
-  padding: 30px 4px 16px;
+  padding: 22px 4px 14px;
 }
 
 .page-title {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 38px;
+  font-size: 30px;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -740,6 +728,7 @@ details[open] > summary .chevron {
 /* ---------- 分頁 ---------- */
 /* 幾個連成一整條，和單獨的藥丸形按鈕分得出來；設定頁的選項也是這個樣子 */
 .board-tabs {
+  position: relative;
   display: flex;
   width: fit-content;
   max-width: 100%;
@@ -749,10 +738,32 @@ details[open] > summary .chevron {
   margin: 0 0 20px;
   border-radius: var(--r-full);
   background: var(--band);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .board-tabs::-webkit-scrollbar {
   display: none;
+}
+
+/* 選到的分頁反白：一樣的字再蓋一層，pager.js 只露出選到的那一格，跟著內容移動 */
+.tabs-lit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--ink);
+  color: var(--canvas);
+  pointer-events: none;
+}
+
+.tabs-lit span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
 }
 
 .board-tab {
@@ -762,28 +773,26 @@ details[open] > summary .chevron {
   border: none;
   border-radius: var(--r-full);
   background: none;
+  font: inherit;
   color: var(--ink-secondary);
-  font-size: 14.5px;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 @media (hover: hover) {
-  .board-tab:not(.active):hover {
+  .board-tab:hover {
     background: var(--tint);
     color: var(--ink);
   }
 }
 
-.board-tab.active {
-  background: var(--ink);
-  color: var(--canvas);
-}
-
-/* 外框畫在裡面，才不會被長條切掉 */
+/* 外框畫在裡面，才不會被長條切掉；選到的那一格被反白蓋住，改畫在整條外面 */
 .board-tab:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: -3px;
+}
+
+.board-tabs:has([aria-selected="true"]:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
 }
 
 /* ---------- 左右滑的內容（pager.js） ---------- */
@@ -922,11 +931,11 @@ details[open] > summary .chevron {
   }
 
   .page-head {
-    padding: 12px 4px 10px;
+    padding: 10px 4px 8px;
   }
 
   .page-title {
-    font-size: 29px;
+    font-size: 24px;
   }
 
   .sec-title {
@@ -937,8 +946,16 @@ details[open] > summary .chevron {
     font-size: 17px;
   }
 
+  /* 佔滿一排：五個排行類別在最窄的手機也不會藏在畫面外 */
   .board-tabs {
+    width: 100%;
     margin-bottom: 14px;
+    font-size: clamp(12.5px, 3.6vw, 14.5px);
+  }
+
+  .board-tab {
+    flex: 1 0 auto;
+    padding: 7px clamp(3px, 1.6vw, 14px);
   }
 }
 
@@ -1142,9 +1159,7 @@ button.block,
 .company-block,
 .home-rank,
 .home-row,
-.new-item,
-.board-tab,
-.type-tab,
+.how-open,
 .pill-link,
 .pill-quiet,
 .head-btn,
@@ -1161,9 +1176,7 @@ button.block:active,
 }
 
 .home-row:active,
-.new-item:active,
-.board-tab:active,
-.type-tab:active,
+.how-open:active,
 .pill-link:active,
 .pill-quiet:active,
 .head-btn:active,

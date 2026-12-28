@@ -1,4 +1,4 @@
-/* 公司與產品 */
+/* 公司、產品比較 */
 
 /* 一家公司一塊：公司名、產品圖示、主要模型 */
 .company-blocks {
@@ -446,53 +446,6 @@ a.update-row::after {
   }
 }
 
-/* 比較：一次看一種產品類型。上面已經有一條「公司／比較」，這一層用文字加底線，才分得出上下 */
-.type-tabs {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto; /* 類型多到放不下時左右捲；四周留一點內距，選取框才不會被切掉 */
-  scrollbar-width: none;
-  scroll-padding-inline: 4px;
-  padding: 4px;
-  margin: -4px -4px 10px;
-}
-
-.type-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.type-tab {
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 7px 14px;
-  border: none;
-  border-radius: var(--r-full);
-  background: none;
-  font-size: 14.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--ink-secondary);
-}
-
-@media (hover: hover) {
-  .type-tab:hover {
-    color: var(--ink);
-  }
-}
-
-.type-tab:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 1px;
-}
-
-.type-tab.active {
-  font-weight: 800;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-}
-
 .compare-table-wrap {
   padding: 6px 24px;
 }
@@ -573,10 +526,6 @@ a.update-row::after {
 }
 
 @media (min-width: 761px) and (pointer: coarse) {
-  .type-tab {
-    min-height: 44px;
-  }
-
   .site-link {
     padding: 11px 0;
   }
@@ -592,19 +541,6 @@ a.update-row::after {
 @media (max-width: 760px) {
   .compare-table-wrap {
     display: none;
-  }
-
-  /* 類型排在同一行，4 種以內窄螢幕也放得下 */
-  .type-tabs {
-    justify-content: space-between;
-    gap: 2px;
-    margin-bottom: 8px;
-  }
-
-  .type-tab {
-    min-height: 44px;
-    padding: 7px clamp(6px, 2.5vw, 14px);
-    font-size: clamp(13px, 3.7vw, 14.5px);
   }
 
   .compare-list {
