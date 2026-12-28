@@ -118,6 +118,7 @@ const TITLE_PATTERNS = [
   ["deepseek", /DeepSeek/i],
   ["perplexity", /Perplexity/i],
   ["mistral", /\bMistral\b/i],
+  ["devin", /\bDevin\b/],
 ];
 
 /** 這則新聞標題最先提到哪家公司；沒有認得的就回傳 null。 */

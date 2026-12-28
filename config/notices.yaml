@@ -22,7 +22,7 @@ notices:
       zh: "ChatGPT 電腦版將不再支援 Intel 處理器的 Mac"
       en: "ChatGPT's desktop app is ending support for Intel Macs"
     summary:
-      zh: "2027 年 1 月 15 日起，ChatGPT 電腦版和 Codex 不再支援 Intel 處理器的 Mac。已安裝的不會被停用，但要改用 Apple 晶片的 Mac 才能繼續使用受支援的版本。可以從蘋果選單的「關於這台 Mac」查看處理器。"
-      en: "From January 15, 2027, the ChatGPT desktop app and Codex are no longer supported on Macs with an Intel processor. Installed apps won't be disabled, but you need a Mac with Apple silicon to stay on a supported version. Check yours in Apple menu > About This Mac."
+      zh: "2027 年 1 月 15 日起，ChatGPT 電腦版，以及 Codex 的終端機版和編輯器擴充功能，不再支援 Intel 處理器的 Mac。已安裝的不會被停用，但要改用 Apple 晶片的 Mac 才能繼續使用受支援的版本。可以從蘋果選單的「關於這台 Mac」查看處理器。"
+      en: "From January 15, 2027, the ChatGPT desktop app, Codex CLI and the Codex IDE extension are no longer supported on Macs with an Intel processor. Installed apps won't be disabled, but you need a Mac with Apple silicon to stay on a supported version. Check yours in Apple menu > About This Mac."
     url: "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
     source: OpenAI

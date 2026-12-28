@@ -208,8 +208,8 @@ updates:
   perplexity:
     - date: "2026-12-22"
       title:
-        zh: "網頁版的 Computer 可以直接修改 Google 文件和 Office 檔案"
-        en: "On the web, Computer can edit your Google Docs and Office files directly"
+        zh: "網頁版的 Computer（付費方案）可以直接修改 Google 文件和 Office 檔案"
+        en: "On the web, Computer (paid plans) can edit your Google Docs and Office files directly"
       url: "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office"
     - date: "2026-11-25"
       title:
