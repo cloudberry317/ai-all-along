@@ -11,9 +11,10 @@ const STRETCH = 0.7;
 /**
  * - tabs、pages：分頁按鈕和內容，順序相同
  * - start：先顯示第幾頁
- * - onShow(index)：換到另一頁時
+ * - onPick(index)：一選到另一頁就呼叫，手指可能還在滑；用來記住選到哪一頁
+ * - onShow(index)：換到另一頁、停下來時
  */
-export function mountPager(pager, { tabs, start, onShow }) {
+export function mountPager(pager, { tabs, start, onPick, onShow }) {
   const pages = [...pager.children];
   let current = start;
   let headingTo = -1; // 按了按鈕、正要滑到的那一頁；滑到之前不理會中間經過的
@@ -38,7 +39,7 @@ export function mountPager(pager, { tabs, start, onShow }) {
   let boxes = []; // 每個分頁的左邊和右邊
   let barWidth = 0;
   /** 內容滑到第 at 頁（可以有小數）時，三層各自的位置。 */
-  const stretch = motionAllowed() ? STRETCH : 0;
+  let stretch = motionAllowed() ? STRETCH : 0;
   const litAt = (at) => {
     const from = boxes[Math.floor(at)];
     const to = boxes[Math.ceil(at)];
@@ -75,6 +76,16 @@ export function mountPager(pager, { tabs, start, onShow }) {
     );
   };
 
+  // 看到一半才打開或關掉「減少動畫」
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onMotionChange = () => {
+    if (!pager.isConnected) return reducedMotion.removeEventListener("change", onMotionChange);
+    stretch = motionAllowed() ? STRETCH : 0;
+    boxes = [];
+    measureTabs();
+  };
+  reducedMotion.addEventListener("change", onMotionChange);
+
   // 內容短時也撐滿畫面：在下面空白的地方一樣可以左右滑
   const fitHeight = () => {
     const top = pager.getBoundingClientRect().top + window.scrollY;
@@ -85,6 +96,7 @@ export function mountPager(pager, { tabs, start, onShow }) {
   /** 標出選到的分頁。手指還在滑時只做這些，比較花時間的等停下來（settle）再做。 */
   const mark = (index) => {
     current = index;
+    onPick?.(index);
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === index));
       tab.setAttribute("tabindex", i === index ? "0" : "-1");

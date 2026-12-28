@@ -184,8 +184,10 @@ export async function render(container, ctx) {
   mountPager(container.querySelector(".pager"), {
     tabs: [...tabBar.querySelectorAll(".board-tab[data-board]")],
     start: boards.indexOf(initialBoard),
-    onShow: (index) => {
+    onPick: (index) => {
       lastSelectedBoardId = boards[index].id;
+    },
+    onShow: () => {
       // 網址跟著分頁走：重新整理或分享連結時，看到的是同一張排行。
       // 已經按了別頁、舊頁面還在滑的時候不寫，才不會把換頁取消
       if (/^#\/ranking(\/|$)/.test(window.location.hash)) {
@@ -218,6 +220,8 @@ export async function render(container, ctx) {
     isRefresh: ctx.isRefresh,
   });
   howSheet.element.classList.add("how-sheet");
+  howSheet.element.setAttribute("aria-label", copy.howTitle);
+  howSheet.element.removeAttribute("aria-labelledby"); // 名稱是「分數說明」，標題打開時會自己唸
   // 轉手機或改變視窗寬度時，那一行會跑到別的地方，小框可能整個在畫面外：直接關掉
   let shownWidth = window.innerWidth;
   const onResize = () => {

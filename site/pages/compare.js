@@ -146,8 +146,10 @@ export async function render(container, ctx) {
   mountPager(container.querySelector(".pager"), {
     tabs: [...tabBar.querySelectorAll(".board-tab")],
     start,
-    onShow: (index) => {
+    onPick: (index) => {
       currentType = groups[index].type.id;
+    },
+    onShow: () => {
       // 網址跟著分頁走：重新整理或分享連結時，看到的是同一種產品。
       // 已經按了別頁、舊頁面還沒換掉的時候不寫，才不會把換頁取消（#/tools/compare 是舊網址）
       if (/^#\/(tools\/)?compare(\/|$)/.test(window.location.hash)) {

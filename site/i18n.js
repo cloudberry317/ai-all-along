@@ -118,16 +118,6 @@ export function t(value, lang = "zh") {
   return String(value);
 }
 
-export function formatDate(isoDate, lang = "zh") {
-  if (typeof isoDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
-    return typeof isoDate === "string" ? isoDate : "";
-  }
-  const [y, m, d] = isoDate.split("-").map(Number);
-  if (m < 1 || m > 12 || d < 1 || d > 31) return isoDate;
-  if (lang === "zh") return `${y} 年 ${m} 月 ${d} 日`;
-  return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
-}
-
 const WEEKDAYS = {
   zh: ["日", "一", "二", "三", "四", "五", "六"],
   en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],

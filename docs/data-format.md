@@ -36,7 +36,7 @@
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **本週提醒** 有期限的提醒 | `config/notices.yaml` | `schemas/notices.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉每日精選、本週焦點和「本週提醒」裡 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
-| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
+| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 留著備用：2026-12-28 起網站不放名詞解釋，不再找新名詞 |
 
 ## 新聞類別 id
 
