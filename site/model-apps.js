@@ -19,8 +19,8 @@ const MODEL_APPS = {
   // about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features
   "Muse Image 2": { zh: "Muse、Meta AI", en: "Muse, Meta AI" },
   "Muse Video 2": { zh: "Muse、Instagram、Edits", en: "Muse, Instagram, Edits" },
-  // 9to5google.com/2026/12/08/nano-banana-3
-  "Gemini Nano Banana 3": { zh: "Gemini、Google 搜尋", en: "Gemini, Google Search" },
+  // 9to5google.com/2026/12/08/nano-banana-3、blog.google/…/google-flow-nano-banana-3
+  "Gemini Nano Banana 3": { zh: "Gemini、Flow、Google 搜尋", en: "Gemini, Flow, Google Search" },
   // blog.google/…/introducing-gemini-omni-1-2-flash；1.1：Flow 和 Gemini 的付費方案
   "Gemini Omni 1.2 Flash": { zh: "Flow、Google Vids、Gemini（Ultra 方案）", en: "Flow, Google Vids, Gemini (Ultra plan)" },
   "Gemini Omni 1.1 Flash": { zh: "Flow、Gemini（付費方案）", en: "Flow, Gemini (paid plans)" },

@@ -178,6 +178,32 @@
           }
         },
         {
+          "id": "flow",
+          "name": "Google Flow",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://labs.google/fx/tools/flow",
+          "blurb": {
+            "zh": "Google 的 AI 影像創作工具，用文字或圖片就能做出圖片和影片，也能接著修改。每天有免費額度，要滿 18 歲才能用。",
+            "en": "Google's AI creative tool. Make images and videos from text or pictures, then keep editing them. It includes free daily credits and is for ages 18 and up."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想用文字做出圖片和短片的人",
+              "en": "People who want to make images and short videos from text"
+            },
+            "highlight": {
+              "zh": "圖片和影片在同一個地方做，每天有免費額度",
+              "en": "Images and videos in one place, with free daily credits"
+            }
+          }
+        },
+        {
           "id": "gemini-agent",
           "name": "Gemini Agent",
           "type": "assistant",
@@ -416,6 +442,34 @@
               "en": "Run several Bots that share the work"
             }
           }
+        },
+        {
+          "id": "grok-build",
+          "name": "Grok Build (Cursor)",
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://grok.com/product/build",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 寫程式工具，2026 年 11 月由 Cursor 改名而來。可以在程式編輯器裡請 AI 寫和修改程式，也能交給雲端的 AI 代理處理。免費方案的用量有限，手機 App 需要付費方案。",
+            "en": "SpaceXSI (xAI)'s AI coding tool, renamed from Cursor in November 2026. Ask AI to write and change code right in the editor, or hand work to AI agents in the cloud. The Free plan has limited usage; the mobile app needs a paid plan."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想在程式編輯器裡和 AI 一起寫程式的開發者",
+              "en": "Developers who want to code with AI in an editor"
+            },
+            "highlight": {
+              "zh": "付費方案可以選用其他公司的 AI 模型",
+              "en": "Paid plans can use AI models from other companies"
+            }
+          }
         }
       ]
     },
@@ -554,6 +608,74 @@
             "en": "Cognition's AI software engineer. Hand it coding work or bugs to fix, and it writes, runs and tests the code, then passes it to developers for review. The Free plan has a light quota; running in the cloud needs a paid plan."
           },
           "is_new": false
+        }
+      ]
+    },
+    {
+      "id": "adobe",
+      "brand": "Firefly",
+      "company": "Adobe",
+      "models": [],
+      "apps": [
+        {
+          "id": "firefly",
+          "name": "Adobe Firefly",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://www.adobe.com/products/firefly.html",
+          "blurb": {
+            "zh": "Adobe 的 AI 創作工具，可以做圖片、影片和音訊，再用內建的編輯功能修改。免費方案每天能做的數量有限。",
+            "en": "Adobe's AI creative tool. Make images, videos and audio, then refine them with built-in editing. The Free plan has limited daily generations."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "做完圖片或影片後，還想仔細修改的人",
+              "en": "People who want to refine images or videos after making them"
+            },
+            "highlight": {
+              "zh": "能改圖片裡的文字、調整打光，也能做音訊",
+              "en": "Edits text and lighting in images, and makes audio too"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "midjourney",
+      "brand": "Midjourney",
+      "company": "Midjourney",
+      "models": [],
+      "apps": [
+        {
+          "id": "midjourney",
+          "name": "Midjourney",
+          "type": "creative",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "in-app"
+          ],
+          "url": "https://www.midjourney.com/",
+          "blurb": {
+            "zh": "用文字產生圖片的 AI 工具，也能把圖片變成短片，還能依你的喜好調整風格。可以在網頁或 Discord 使用，需要付費訂閱。",
+            "en": "An AI tool that turns text into images. It can also turn images into short videos and adapt to the style you like. Works on the web or in Discord and needs a paid subscription."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "重視畫面風格的人",
+              "en": "People who care about visual style"
+            },
+            "highlight": {
+              "zh": "會學習你的喜好，做出你偏好的風格",
+              "en": "Learns your taste to match the style you like"
+            }
+          }
         }
       ]
     }

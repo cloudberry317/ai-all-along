@@ -221,3 +221,37 @@ updates:
         zh: "Chrome 擴充功能更新：可以在自己的瀏覽器裡請它操作網頁"
         en: "Updated Chrome extension lets it work on web pages in your own browser"
       url: "https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension"
+  grok-build:
+    - date: "2026-12-16"
+      title:
+        zh: "推出 Android 版（測試版，付費方案），用手機也能請 AI 改程式"
+        en: "Android app (beta, paid plans): ask AI to change code from your phone"
+      url: "https://grok.com/product/build/changelog"
+    - date: "2026-11-30"
+      title:
+        zh: "Cursor 改名為 Grok Build 電腦版，原本的 Grok Build 終端機工具繼續提供"
+        en: "Cursor becomes the Grok Build desktop app; the Grok Build terminal tool stays"
+      url: "https://grok.com/news/cursor-is-now-grok-build"
+  flow:
+    - date: "2026-12-08"
+      title:
+        zh: "加入圖片模型 Nano Banana 3，圖片文字更清楚，進階功能要付費"
+        en: "Nano Banana 3 adds crisper text in images; advanced features are paid"
+      url: "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/"
+    - date: "2026-11-05"
+      title:
+        zh: "加入新的影片模型 Gemini Omni 1.2 Flash，多人對話和嘴型更自然"
+        en: "New video model Gemini Omni 1.2 Flash with better dialogue and lip-sync"
+      url: "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+  firefly:
+    - date: "2026-11-10"
+      title:
+        zh: "可以直接修改圖片裡的文字、調整打光，也有常用工作的範本"
+        en: "Edit text and lighting in images, plus ready-made workflows for common jobs"
+      url: "https://news.adobe.com/news/2026/11/adobe-firefly-expands"
+  midjourney:
+    - date: "2026-12-09"
+      title:
+        zh: "預設改用新版 V9：更照著描述做，圖片裡的文字也更準確"
+        en: "V9 is now the default: follows prompts more closely and renders text better"
+      url: "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
