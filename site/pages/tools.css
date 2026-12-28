@@ -102,14 +102,13 @@
   }
 }
 
-/* 產品圖示：一排最多 4 個，多的排到下一排。圖示中心的距離都是 --step（放不下時稍微縮小），第一個的中心離公司名左緣 --first，
+/* 產品圖示：只排一行，超過 4 個時左右滑（.app-row）。圖示中心的距離都是 --step（放不下時稍微縮小），第一個的中心離公司名左緣 --first，
    所以每家公司的圖示上下也對齊；圖示在名稱正中間。點了和點區塊一樣，打開公司頁 */
 .app-icons {
   --step: 76px;
   --first: 28px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, var(--step)));
-  row-gap: 4px;
   margin: 10px 0 8px calc(var(--first) - var(--step) / 2);
   padding: 0;
   list-style: none;
@@ -155,23 +154,104 @@
   max-width: calc(var(--step) - 10px);
 }
 
-/* 其他產品：一塊放好幾家公司的產品，每個產品圖示各自打開細節視窗 */
-.company-others .app-icons {
+/* 超過 4 個產品：一行左右滑，撐到區塊兩邊，最後一個露出一部分，看得出後面還有。
+   --item 是一個圖示佔的寬度，隨區塊寬度調整；第一個圖示的中心和其他公司對齊 */
+.app-row {
+  --block-x: 22px;
+  container-type: inline-size;
+  position: relative;
+  margin: 10px calc(var(--block-x) * -1) 8px;
+  pointer-events: none; /* 圖示右邊有空位時，點了算點到整塊的連結 */
+}
+
+.app-row .app-icons {
+  --item: clamp(68px, 21.4cqw, 92px);
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 10px 0 calc(var(--block-x) + var(--first) - var(--item) / 2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   pointer-events: auto;
 }
 
-button.app-icon {
-  width: 100%;
-  min-height: 44px;
-  border: none;
-  background: none;
-  font-family: inherit;
+/* 區塊夠寬，放得下 6 個：間距和其他公司一樣 */
+@container (min-width: 500px) {
+  .app-row .app-icons {
+    --item: var(--step);
+  }
 }
 
-@media (hover: hover) {
-  button.app-icon:hover > span:not(.new-mark) {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.app-row .app-icon {
+  flex: 0 0 var(--item);
+}
+
+.icon-link {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 900px) and (max-width: 1059px) {
+  .app-row .app-icons {
+    --item: 84px;
+  }
+}
+
+.app-row.more-right .app-icons {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 44px);
+  mask-image: linear-gradient(to left, transparent, #000 44px);
+}
+
+.app-row.more-left .app-icons {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px);
+  mask-image: linear-gradient(to right, transparent, #000 44px);
+}
+
+.app-row.more-left.more-right .app-icons {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
+}
+
+.row-arrow {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-arrow {
+    position: absolute;
+    top: 4px;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink);
+    visibility: hidden;
+  }
+
+  .row-arrow[data-dir="1"] {
+    right: 8px;
+    rotate: -90deg;
+  }
+
+  .row-arrow[data-dir="-1"] {
+    left: 8px;
+    rotate: 90deg;
+  }
+
+  .more-right .row-arrow[data-dir="1"],
+  .more-left .row-arrow[data-dir="-1"] {
+    visibility: visible;
+  }
+
+  .row-arrow .chevron {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -635,6 +715,10 @@ a.update-row::after {
     padding: 18px 18px 10px;
   }
 
+  .app-row {
+    --block-x: 18px;
+  }
+
   .company-page {
     padding-top: 0;
   }
@@ -673,6 +757,10 @@ a.update-row::after {
 
   .app-icon {
     font-size: 11.5px;
+  }
+
+  .app-row .app-icons {
+    --item: 27cqw;
   }
 
   .app-icon > span:not(.new-mark) {

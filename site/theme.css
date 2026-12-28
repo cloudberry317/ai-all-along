@@ -1207,7 +1207,6 @@ button.block,
 .company-block,
 .home-rank,
 .home-row,
-button.app-icon,
 .how-open,
 .pill-link,
 .pill-quiet,
@@ -1218,14 +1217,13 @@ button.app-icon,
 
 a.block:active,
 button.block:active,
-.company-block:has(.company-open:active),
+.company-block:has(.company-open:active, .icon-link:active),
 .home-rank:has(.home-rank-link:active) {
   scale: 0.97;
   transition: scale 0.1s ease-out;
 }
 
 .home-row:active,
-button.app-icon:active,
 .how-open:active,
 .pill-link:active,
 .pill-quiet:active,
