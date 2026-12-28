@@ -156,6 +156,14 @@ a:focus-visible,
   outline-offset: 3px;
 }
 
+/* 用手指或滑鼠操作時不畫外框，改用鍵盤才畫（data-pointer 由 app.js 切換）。
+   只靠 :focus-visible 不夠：打開和關掉視窗時程式會移動焦點，Safari 一律當成鍵盤操作 */
+[data-pointer] *,
+[data-pointer] *::before,
+[data-pointer] *::after {
+  outline: none !important;
+}
+
 /* 選取文字時用網站的顏色 */
 ::selection {
   background: var(--ink);
