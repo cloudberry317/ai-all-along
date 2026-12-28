@@ -581,6 +581,14 @@ html:has(.sheet[open]) {
   overflow-wrap: anywhere;
 }
 
+.welcome-tip a {
+  display: inline-block;
+  padding: 11px 0; /* 手指按得到的高度 */
+  margin: -11px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .welcome-tip-dismiss {
   flex-shrink: 0;
   min-height: 40px;

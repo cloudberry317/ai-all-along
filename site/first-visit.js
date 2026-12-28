@@ -2,11 +2,13 @@ const STORAGE_KEY = "ai-all-along:welcome-dismissed";
 
 const WELCOME_COPY = {
   zh: {
-    message: "AI 新聞每天更新，由 AI 撰寫與審查。詳見「設定」。",
+    message: "AI 新聞每天更新，由 AI 撰寫與審查。",
+    more: "詳見設定",
     dismiss: "關閉",
   },
   en: {
-    message: "Daily AI news, written and checked by AI. See Settings.",
+    message: "Daily AI news, written and checked by AI.",
+    more: "See Settings",
     dismiss: "Dismiss",
   },
 };
@@ -51,7 +53,7 @@ export async function render(slot, ctx) {
   slot.hidden = false;
   slot.innerHTML = `
     <div class="welcome-tip" role="status">
-      <span>${ctx.i18n.phraseHtml(copy.message, lang)}</span>
+      <span>${ctx.i18n.phraseHtml(copy.message, lang)}${lang === "zh" ? "" : " "}<a href="#/settings">${esc(copy.more)}</a></span>
       <button type="button" class="welcome-tip-dismiss" id="dismiss-welcome">${esc(copy.dismiss)}</button>
     </div>
   `;
