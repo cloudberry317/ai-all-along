@@ -141,7 +141,8 @@
   }
 }
 
-/* 小框：和細節視窗共用開關方式（sheet.js），但只有一小塊，位置由 ranking.js 對齊那一行 */
+/* 小框：和細節視窗共用開關方式（sheet.js），但只有一小塊，位置由 ranking.js 對齊那一行。
+   打開時後面的畫面一樣變暗，小框才不會和排行的區塊混在一起 */
 .sheet.how-sheet {
   inset: auto;
   width: max-content;
@@ -166,10 +167,6 @@
     transform: scale(0.96);
     opacity: 0;
   }
-}
-
-.how-sheet::backdrop {
-  background: none;
 }
 
 /* 指著那一行的尖角 */
