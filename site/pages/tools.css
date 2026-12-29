@@ -102,7 +102,7 @@
   }
 }
 
-/* 產品圖示：一排最多 4 個，多的排到下一排；手機和平板改成一行左右滑（.app-row）。圖示中心的距離都是 --step（放不下時稍微縮小），第一個的中心離公司名左緣 --first，
+/* 產品圖示：一排最多 4 個，多的排到下一排；手機改成一行左右滑（.app-row）。圖示中心的距離都是 --step（放不下時稍微縮小），第一個的中心離公司名左緣 --first，
    所以每家公司的圖示上下也對齊；圖示在名稱正中間。點了和點區塊一樣，打開公司頁 */
 .app-icons {
   --step: 76px;
@@ -155,14 +155,14 @@
   max-width: calc(var(--step) - 10px);
 }
 
-/* 用手指操作的裝置，超過 4 個產品：一行左右滑，撐到區塊兩邊，最後一個露出一部分，看得出後面還有。
+/* 手機，超過 4 個產品：一行左右滑，撐到區塊兩邊，最後一個露出一部分，看得出後面還有。
    --item 是一個圖示佔的寬度，隨區塊寬度調整；第一個圖示的中心和其他公司對齊。
-   用滑鼠的電腦不套用，照上面一排 4 個往下排 */
+   平板和電腦不套用，照上面一排 4 個往下排 */
 .icon-link {
   display: none;
 }
 
-@media (pointer: coarse) {
+@media (max-width: 760px) and (pointer: coarse) {
   .app-row {
     --block-x: 22px;
     container-type: inline-size;
@@ -208,12 +208,6 @@
   .app-row.more-left.more-right .app-icons {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
     mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
-  }
-
-  @media (min-width: 900px) and (max-width: 1059px) {
-    .app-row .app-icons {
-      --item: 84px;
-    }
   }
 
   /* 區塊夠寬，放得下 6 個：間距和其他公司一樣 */
