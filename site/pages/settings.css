@@ -47,17 +47,9 @@
   justify-content: space-between;
   gap: 6px 16px;
   min-height: 60px;
-  margin: 0;
   padding: 10px 0;
-  border: none;
   font-size: 16px;
   font-weight: 600;
-}
-
-/* legend 預設不參與 flex 排列 */
-.set-row > legend {
-  float: left;
-  padding: 0;
 }
 
 .set-value {
