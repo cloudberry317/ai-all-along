@@ -2,263 +2,6 @@
   "generated_at": "2026-12-11T06:00:00Z",
   "companies": [
     {
-      "id": "anthropic",
-      "brand": "Claude",
-      "company": "Anthropic",
-      "models": [],
-      "apps": [
-        {
-          "id": "claude",
-          "name": "Claude",
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://claude.ai/",
-          "blurb": {
-            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。能畫圖表，但不能產生照片或插畫。",
-            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis. It draws charts and diagrams, but doesn't generate photos or illustrations."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "常讀寫長篇文件",
-              "en": "Reading and writing long documents"
-            },
-            "highlight": {
-              "zh": "擅長長文，不能產生照片",
-              "en": "Strong at long text; no photo creation"
-            }
-          }
-        },
-        {
-          "id": "claude-code",
-          "name": "Claude Code",
-          "type": "coding",
-          "pricing": "paid",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://claude.com/product/claude-code",
-          "blurb": {
-            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
-            "en": "A coding tool where AI reads and edits your whole code project."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想讓 AI 修改整個專案",
-              "en": "Having AI change a whole project"
-            },
-            "highlight": {
-              "zh": "在終端機裡讀懂並修改專案",
-              "en": "Reads and edits projects in the terminal"
-            }
-          }
-        },
-        {
-          "id": "claude-duet",
-          "name": "Claude Duet",
-          "type": "assistant",
-          "pricing": "paid",
-          "platforms": [
-            "web",
-            "mobile",
-            "mac"
-          ],
-          "url": "https://claude.com/product/claude-duet",
-          "blurb": {
-            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
-            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "信件、會議和待辦事項很多",
-              "en": "Heavy email, meetings and to-dos"
-            },
-            "highlight": {
-              "zh": "主動追進度，先擬好草稿",
-              "en": "Follows up and drafts ahead for you"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "google",
-      "brand": "Gemini",
-      "company": "Google",
-      "models": [],
-      "apps": [
-        {
-          "id": "gemini",
-          "name": "Gemini",
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://gemini.google.com/",
-          "blurb": {
-            "zh": "Google 的 AI 聊天助理，能回答問題、寫作和產生圖片，也能搭配 Google 的其他服務使用。",
-            "en": "Google's AI chat assistant that answers questions, writes and creates images, and works with other Google services."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "常用 Google 服務",
-              "en": "Regular users of Google services"
-            },
-            "highlight": {
-              "zh": "能連結 Gmail 和雲端硬碟",
-              "en": "Connects to Gmail and Drive"
-            }
-          }
-        },
-        {
-          "id": "ai-mode",
-          "name": "Google AI Mode",
-          "type": "research",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://google.com/ai",
-          "blurb": {
-            "zh": "Google 搜尋裡的 AI 問答，中文介面叫「AI 模式」。可以用文字、語音或圖片提問，AI 會查網頁後整理成一篇回答並附上來源，還能接著追問。",
-            "en": "AI answers inside Google Search. Ask with text, voice or images; it searches the web, writes up an answer with sources, and takes follow-up questions."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "平常用 Google 找資料",
-              "en": "People who already search with Google"
-            },
-            "highlight": {
-              "zh": "在 Google 搜尋裡就能提問",
-              "en": "Ask right inside Google Search"
-            }
-          }
-        },
-        {
-          "id": "antigravity",
-          "name": "Antigravity",
-          "type": "coding",
-          "pricing": "free",
-          "platforms": [
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://antigravity.google/",
-          "blurb": {
-            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
-            "en": "Google's AI coding tool where several AI agents can work for you at once."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想同時指揮多個 AI",
-              "en": "Directing several AIs at once"
-            },
-            "highlight": {
-              "zh": "一個畫面管理多個 AI 代理",
-              "en": "Manages several AI agents in one place"
-            }
-          }
-        },
-        {
-          "id": "notebooklm",
-          "name": "Gemini Notebook",
-          "type": "research",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://notebooklm.google.com/",
-          "blurb": {
-            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
-            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想整理自己的資料",
-              "en": "Organizing your own material"
-            },
-            "highlight": {
-              "zh": "只根據上傳的資料回答",
-              "en": "Answers only from what you upload"
-            }
-          }
-        },
-        {
-          "id": "flow",
-          "name": "Google Flow",
-          "type": "creative",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://labs.google/fx/tools/flow",
-          "blurb": {
-            "zh": "Google 的 AI 影像創作工具，用文字或圖片就能做出圖片和影片，也能接著修改。每天有免費額度，要滿 18 歲才能用。",
-            "en": "Google's AI creative tool. Make images and videos from text or pictures, then keep editing them. It includes free daily credits and is for ages 18 and up."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想用文字做圖片和短片",
-              "en": "Making images and clips from text"
-            },
-            "highlight": {
-              "zh": "圖片和影片在同一處製作",
-              "en": "Images and videos made in one place"
-            }
-          }
-        },
-        {
-          "id": "gemini-agent",
-          "name": "Gemini Agent",
-          "type": "assistant",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://gemini.google/overview/agent/",
-          "blurb": {
-            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
-            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "常用 Gmail 和 Google 日曆",
-              "en": "Gmail and Google Calendar users"
-            },
-            "highlight": {
-              "zh": "一次同時處理好幾件事",
-              "en": "Handles several tasks at once"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "openai",
       "brand": "ChatGPT",
       "company": "OpenAI",
@@ -349,6 +92,376 @@
       ]
     },
     {
+      "id": "google",
+      "brand": "Gemini",
+      "company": "Google",
+      "models": [],
+      "apps": [
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://gemini.google.com/",
+          "blurb": {
+            "zh": "Google 的 AI 聊天助理，能回答問題、寫作和產生圖片，也能搭配 Google 的其他服務使用。",
+            "en": "Google's AI chat assistant that answers questions, writes and creates images, and works with other Google services."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Google 服務",
+              "en": "Regular users of Google services"
+            },
+            "highlight": {
+              "zh": "能連結 Gmail 和雲端硬碟",
+              "en": "Connects to Gmail and Drive"
+            }
+          }
+        },
+        {
+          "id": "ai-mode",
+          "name": "Google AI Mode",
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://google.com/ai",
+          "blurb": {
+            "zh": "Google 搜尋裡的 AI 問答，中文介面叫「AI 模式」。可以用文字、語音或圖片提問，AI 會查網頁後整理成一篇回答並附上來源，還能接著追問。",
+            "en": "AI answers inside Google Search. Ask with text, voice or images; it searches the web, writes up an answer with sources, and takes follow-up questions."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "平常用 Google 找資料",
+              "en": "People who already search with Google"
+            },
+            "highlight": {
+              "zh": "在 Google 搜尋裡就能提問",
+              "en": "Ask right inside Google Search"
+            }
+          }
+        },
+        {
+          "id": "notebooklm",
+          "name": "Gemini Notebook",
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://notebooklm.google.com/",
+          "blurb": {
+            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
+            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想整理自己的資料",
+              "en": "Organizing your own material"
+            },
+            "highlight": {
+              "zh": "只根據上傳的資料回答",
+              "en": "Answers only from what you upload"
+            }
+          }
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity",
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://antigravity.google/",
+          "blurb": {
+            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
+            "en": "Google's AI coding tool where several AI agents can work for you at once."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想同時指揮多個 AI",
+              "en": "Directing several AIs at once"
+            },
+            "highlight": {
+              "zh": "一個畫面管理多個 AI 代理",
+              "en": "Manages several AI agents in one place"
+            }
+          }
+        },
+        {
+          "id": "flow",
+          "name": "Google Flow",
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://labs.google/fx/tools/flow",
+          "blurb": {
+            "zh": "Google 的 AI 影像創作工具，用文字或圖片就能做出圖片和影片，也能接著修改。每天有免費額度，要滿 18 歲才能用。",
+            "en": "Google's AI creative tool. Make images and videos from text or pictures, then keep editing them. It includes free daily credits and is for ages 18 and up."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想用文字做圖片和短片",
+              "en": "Making images and clips from text"
+            },
+            "highlight": {
+              "zh": "圖片和影片在同一處製作",
+              "en": "Images and videos made in one place"
+            }
+          }
+        },
+        {
+          "id": "gemini-agent",
+          "name": "Gemini Agent",
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://gemini.google/overview/agent/",
+          "blurb": {
+            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
+            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常用 Gmail 和 Google 日曆",
+              "en": "Gmail and Google Calendar users"
+            },
+            "highlight": {
+              "zh": "一次同時處理好幾件事",
+              "en": "Handles several tasks at once"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "brand": "Claude",
+      "company": "Anthropic",
+      "models": [],
+      "apps": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://claude.ai/",
+          "blurb": {
+            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。能畫圖表，但不能產生照片或插畫。",
+            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis. It draws charts and diagrams, but doesn't generate photos or illustrations."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "常讀寫長篇文件",
+              "en": "Reading and writing long documents"
+            },
+            "highlight": {
+              "zh": "擅長長文，不能產生照片",
+              "en": "Strong at long text; no photo creation"
+            }
+          }
+        },
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "type": "coding",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://claude.com/product/claude-code",
+          "blurb": {
+            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
+            "en": "A coding tool where AI reads and edits your whole code project."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想讓 AI 修改整個專案",
+              "en": "Having AI change a whole project"
+            },
+            "highlight": {
+              "zh": "在終端機裡讀懂並修改專案",
+              "en": "Reads and edits projects in the terminal"
+            }
+          }
+        },
+        {
+          "id": "claude-duet",
+          "name": "Claude Duet",
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "mac"
+          ],
+          "url": "https://claude.com/product/claude-duet",
+          "blurb": {
+            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
+            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "信件、會議和待辦事項很多",
+              "en": "Heavy email, meetings and to-dos"
+            },
+            "highlight": {
+              "zh": "主動追進度，先擬好草稿",
+              "en": "Follows up and drafts ahead for you"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "brand": "DeepSeek",
+      "company": "DeepSeek",
+      "models": [],
+      "apps": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://chat.deepseek.com/",
+          "blurb": {
+            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
+            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
+          },
+          "is_new": false
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "brand": "Grok",
+      "company": "SpaceXSI (xAI)",
+      "models": [],
+      "apps": [
+        {
+          "id": "grok-app",
+          "name": "Grok",
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://grok.com/",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
+            "en": "SpaceXSI (xAI)'s AI chat assistant with access to real-time posts on X (formerly Twitter)."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想追蹤 X 上的即時話題",
+              "en": "Following live topics on X"
+            },
+            "highlight": {
+              "zh": "能看 X 上的即時內容",
+              "en": "Sees real-time posts on X"
+            }
+          }
+        },
+        {
+          "id": "grok-build",
+          "name": "Grok Build (Cursor)",
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://grok.com/product/build",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 寫程式工具，2026 年 11 月由 Cursor 改名而來。可以在程式編輯器裡請 AI 寫和修改程式，也能交給雲端的 AI 代理處理。免費方案的用量有限，手機 App 需要付費方案。",
+            "en": "SpaceXSI (xAI)'s AI coding tool, renamed from Cursor in November 2026. Ask AI to write and change code right in the editor, or hand work to AI agents in the cloud. The Free plan has limited usage; the mobile app needs a paid plan."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想在編輯器裡和 AI 寫程式",
+              "en": "Coding with AI in an editor"
+            },
+            "highlight": {
+              "zh": "付費後可選其他公司的模型",
+              "en": "Paid plans offer other companies' models"
+            }
+          }
+        },
+        {
+          "id": "grok-bot",
+          "name": "Grok Bot",
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://grok.com/product/bot",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
+            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "工作需要跨工具、跨網站",
+              "en": "Work across tools and websites"
+            },
+            "highlight": {
+              "zh": "多個 Bot 可以分工合作",
+              "en": "Several Bots can share the work"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "meta",
       "brand": "Meta AI",
       "company": "Meta",
@@ -411,172 +524,6 @@
       ]
     },
     {
-      "id": "xai",
-      "brand": "Grok",
-      "company": "SpaceXSI (xAI)",
-      "models": [],
-      "apps": [
-        {
-          "id": "grok-app",
-          "name": "Grok",
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://grok.com/",
-          "blurb": {
-            "zh": "SpaceXSI (xAI) 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
-            "en": "SpaceXSI (xAI)'s AI chat assistant with access to real-time posts on X (formerly Twitter)."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想追蹤 X 上的即時話題",
-              "en": "Following live topics on X"
-            },
-            "highlight": {
-              "zh": "能看 X 上的即時內容",
-              "en": "Sees real-time posts on X"
-            }
-          }
-        },
-        {
-          "id": "grok-bot",
-          "name": "Grok Bot",
-          "type": "assistant",
-          "pricing": "paid",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://grok.com/product/bot",
-          "blurb": {
-            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
-            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "工作需要跨工具、跨網站",
-              "en": "Work across tools and websites"
-            },
-            "highlight": {
-              "zh": "多個 Bot 可以分工合作",
-              "en": "Several Bots can share the work"
-            }
-          }
-        },
-        {
-          "id": "grok-build",
-          "name": "Grok Build (Cursor)",
-          "type": "coding",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://grok.com/product/build",
-          "blurb": {
-            "zh": "SpaceXSI (xAI) 的 AI 寫程式工具，2026 年 11 月由 Cursor 改名而來。可以在程式編輯器裡請 AI 寫和修改程式，也能交給雲端的 AI 代理處理。免費方案的用量有限，手機 App 需要付費方案。",
-            "en": "SpaceXSI (xAI)'s AI coding tool, renamed from Cursor in November 2026. Ask AI to write and change code right in the editor, or hand work to AI agents in the cloud. The Free plan has limited usage; the mobile app needs a paid plan."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想在編輯器裡和 AI 寫程式",
-              "en": "Coding with AI in an editor"
-            },
-            "highlight": {
-              "zh": "付費後可選其他公司的模型",
-              "en": "Paid plans offer other companies' models"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "deepseek",
-      "brand": "DeepSeek",
-      "company": "DeepSeek",
-      "models": [],
-      "apps": [
-        {
-          "id": "deepseek-chat",
-          "name": "DeepSeek",
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://chat.deepseek.com/",
-          "blurb": {
-            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
-            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
-          },
-          "is_new": false
-        }
-      ]
-    },
-    {
-      "id": "microsoft",
-      "brand": "Copilot",
-      "company": "Microsoft",
-      "models": [],
-      "apps": [
-        {
-          "id": "copilot",
-          "name": "Copilot",
-          "type": "work",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://copilot.com/",
-          "blurb": {
-            "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
-            "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
-          },
-          "is_new": false
-        },
-        {
-          "id": "github-copilot",
-          "name": "GitHub Copilot",
-          "type": "coding",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://github.com/features/copilot",
-          "blurb": {
-            "zh": "寫程式時即時提供建議的 AI 助手，可在多種程式編輯器使用。",
-            "en": "An AI helper that suggests code as you type, available in many code editors."
-          },
-          "is_new": false,
-          "compare": {
-            "best_for": {
-              "zh": "想在編輯器裡獲得即時建議",
-              "en": "Live suggestions in your editor"
-            },
-            "highlight": {
-              "zh": "支援多種程式編輯器",
-              "en": "Works in many code editors"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "perplexity",
       "brand": "Perplexity",
       "company": "Perplexity",
@@ -632,6 +579,59 @@
             "highlight": {
               "zh": "能直接操作網頁的瀏覽器",
               "en": "A browser that can act on web pages"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "brand": "Copilot",
+      "company": "Microsoft",
+      "models": [],
+      "apps": [
+        {
+          "id": "copilot",
+          "name": "Copilot",
+          "type": "work",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://copilot.com/",
+          "blurb": {
+            "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
+            "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
+          },
+          "is_new": false
+        },
+        {
+          "id": "github-copilot",
+          "name": "GitHub Copilot",
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://github.com/features/copilot",
+          "blurb": {
+            "zh": "寫程式時即時提供建議的 AI 助手，可在多種程式編輯器使用。",
+            "en": "An AI helper that suggests code as you type, available in many code editors."
+          },
+          "is_new": false,
+          "compare": {
+            "best_for": {
+              "zh": "想在編輯器裡獲得即時建議",
+              "en": "Live suggestions in your editor"
+            },
+            "highlight": {
+              "zh": "支援多種程式編輯器",
+              "en": "Works in many code editors"
             }
           }
         }

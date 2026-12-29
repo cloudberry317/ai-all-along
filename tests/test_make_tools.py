@@ -27,8 +27,12 @@ def validate_schema(data):
     assert errors == [], errors
 
 
+def by_id(companies, cid):
+    return next(c for c in companies if c["id"] == cid)
+
+
 def company(data, cid):
-    return next(c for c in data["companies"] if c["id"] == cid)
+    return by_id(data["companies"], cid)
 
 
 def board(bid, models):
@@ -145,7 +149,7 @@ def test_rerun_with_last_output_changes_nothing():
 def test_published_text_is_replaced_by_the_approved_one():
     prev = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), prev=None, seed_path=SEED_PATH, now=NOW)
     approved = company(prev, "anthropic")["apps"][0]["blurb"]
-    prev["companies"][0]["apps"][0]["blurb"] = text("old")
+    company(prev, "anthropic")["apps"][0]["blurb"] = text("old")
     data = make_tools.make_tools(make_tools.load_tool_list(TOOLS_YAML), prev=prev, seed_path=SEED_PATH, now=NOW)
     assert company(data, "anthropic")["apps"][0]["blurb"] == approved
 
@@ -155,15 +159,16 @@ def test_new_app_needs_approved_text_and_is_marked_new(tmp_path):
            "pricing": "paid", "platforms": ["web"], "compare": True}
     tools = make_tools.load_tool_list(TOOLS_YAML)
     prev = make_tools.make_tools(tools, prev=None, seed_path=SEED_PATH, now=NOW)
-    tools[0]["apps"].append(new)
-    tools[1]["apps"] = [a for a in tools[1]["apps"] if a["id"] != "notebooklm"]
+    by_id(tools, "anthropic")["apps"].append(new)
+    google = by_id(tools, "google")
+    google["apps"] = [a for a in google["apps"] if a["id"] != "notebooklm"]
     data = make_tools.make_tools(tools, prev=prev, seed_path=SEED_PATH, now=NOW)
     assert "claude-design" not in [a["id"] for a in company(data, "anthropic")["apps"]]  # 還沒有介紹文字
     assert "notebooklm" not in [a["id"] for a in company(data, "google")["apps"]]  # 清單拿掉的不再出現
 
     seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     compare = {"best_for": text("best"), "highlight": text("hl")}
-    seed["companies"][0]["apps"].append({"id": "claude-design", "blurb": text("intro"), "compare": compare})
+    company(seed, "anthropic")["apps"].append({"id": "claude-design", "blurb": text("intro"), "compare": compare})
     seed_path = tmp_path / "seed.json"
     seed_path.write_text(json.dumps(seed), encoding="utf-8")
     data = make_tools.make_tools(tools, prev=prev, seed_path=seed_path, now=NOW)
@@ -187,7 +192,7 @@ def test_every_listed_app_has_approved_text():
 
 def test_compare_removed_when_list_drops_it():
     tools = make_tools.load_tool_list(TOOLS_YAML)
-    tools[0]["apps"][0].pop("compare")
+    by_id(tools, "anthropic")["apps"][0].pop("compare")
     data = make_tools.make_tools(tools, ranking=None, prev=None, seed_path=SEED_PATH, now=NOW)
     assert "compare" not in company(data, "anthropic")["apps"][0]
 
