@@ -1,7 +1,26 @@
 {
   "week": "2026-W53",
-  "generated_at": "2026-12-29T01:01:08Z",
+  "generated_at": "2026-12-29T22:41:53Z",
   "items": [
+    {
+      "id": "ithome-2026-12-30-2",
+      "date": "2026-12-30",
+      "category": "products",
+      "title": {
+        "zh": "ChatGPT可直接在iPhone開發預覽App",
+        "en": "ChatGPT Now Builds and Previews Apps on iPhones"
+      },
+      "teaser": {
+        "zh": "免裝專用開發工具，透過雲端就能在手機改程式看結果。",
+        "en": "Subscribers can build and preview apps directly on mobile without desktop tools."
+      },
+      "url": "https://www.ithome.com.tw/news/181760",
+      "source": "ithome",
+      "summary": {
+        "zh": "OpenAI開放付費會員用Codex Cloud在雲端開發iOS應用。使用者能用手機預覽，但若要打包安裝原生App仍需要Mac電腦。",
+        "en": "OpenAI rolled out Codex Cloud for paid users to develop iOS apps remotely. Mobile previews are supported, but installing native apps still requires a Mac."
+      }
+    },
     {
       "id": "ithome-2026-12-24-1",
       "date": "2026-12-24",
@@ -41,41 +60,62 @@
       }
     },
     {
-      "id": "openai-2026-12-23-1",
-      "date": "2026-12-23",
+      "id": "the-verge-ai-2026-12-30-2",
+      "date": "2026-12-30",
       "category": "products",
       "title": {
-        "zh": "OpenAI 推出全新金融服務專用 ChatGPT，搭載 GPT-6.3 Astra 模型",
-        "en": "OpenAI launches new ChatGPT for Financial Services powered by GPT-6.3 Astra"
+        "zh": "Claude電腦版移除偷查設備的防弊測試代碼",
+        "en": "Anthropic Removes Silent System Scanning from Claude"
       },
       "teaser": {
-        "zh": "新版 ChatGPT 針對金融業強化推理與搜尋能力，並加入公司篩選與擴充數據工具。",
-        "en": "The new ChatGPT version strengthens reasoning and search for finance professionals, adding screening tools and expanded data."
+        "zh": "官方稱是為了防範假帳號，已刪除程式並將銷毀收集的資料。",
+        "en": "Anthropic called it an anti-fraud test and is deleting collected user data."
       },
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "source": "openai",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "the-verge-ai",
       "summary": {
-        "zh": "OpenAI 推出了專為金融服務設計的 ChatGPT，採用 GPT-6.3 Astra 模型。新版本具備更強的金融推理與搜尋能力，並內建公司篩選工具與擴充的金融數據。",
-        "en": "OpenAI has rolled out a new ChatGPT tailored for financial services using the GPT-6.3 Astra model. It features improved financial reasoning, search, company screening tools, and expanded data."
+        "zh": "開發者發現Claude桌面版暗中執行上百項系統查詢。Anthropic表示測試涵蓋不到一成用戶且未讀取對話，目前已全面撤下。",
+        "en": "A developer discovered Claude Desktop ran over a hundred silent system checks. Anthropic stated the test affected under 10 percent of users without reading chats and is now deleted."
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "id": "ithome-2026-12-30-1",
+      "date": "2026-12-30",
+      "category": "safety-policy",
+      "title": {
+        "zh": "MyData近46萬筆戶籍疑遭AI繞過外洩",
+        "en": "Taiwan MyData Breach Exposes Nearly 460,000 Records"
+      },
+      "teaser": {
+        "zh": "舊檢測都沒發現，官方改用新AI工具才抓出高風險弱點。",
+        "en": "Prior security audits failed, and only a new AI tool detected the flaw."
+      },
+      "url": "https://www.ithome.com.tw/news/181788",
+      "source": "ithome",
+      "summary": {
+        "zh": "數發部研判駭客用AI繞過驗證，以少量多次讀取戶政資料。外洩內容不含銀行帳戶、手機與信箱，官方已開放民眾查詢。",
+        "en": "Authorities suspect attackers bypassed verification to access civil records in small batches. Leaked data excludes bank accounts and phone numbers, and an inquiry system is now open."
       }
     },
     {
-      "id": "the-verge-ai-2026-12-23-2",
-      "date": "2026-12-23",
-      "category": "use-cases",
+      "id": "the-verge-ai-2026-12-30-1",
+      "date": "2026-12-30",
+      "category": "safety-policy",
       "title": {
-        "zh": "Google 坦承 AI 搜尋功能讓造訪外部網站的人數「大幅減少」",
-        "en": "Google admits AI search features are causing website traffic to drop significantly"
+        "zh": "PlayStation拿玩家個資練AI且未給退出選項",
+        "en": "PlayStation Trains AI on User Data Without Opt-Out"
       },
       "teaser": {
-        "zh": "Google 內部文件與代表指出，AI 搜尋功能的普及正直接減少引導至原始發布網站的流量。",
-        "en": "Internal posts and representatives from Google indicate that AI search features are actively reducing click-through traffic to publisher websites."
+        "zh": "Sony新條款9月生效卻延遲通知，且未提供拒絕機制。",
+        "en": "Sony quietly changed terms in September without offering users an opt-out choice."
       },
-      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
       "source": "the-verge-ai",
       "summary": {
-        "zh": "Google 官方在一篇先前發布的雲端網誌中坦承，隨著 AI 搜尋功能的推出，透過搜尋結果點擊進入原始新聞和內容網站的人數已經「大幅減少」，對傳統發布商流量造成影響。",
-        "en": "Google representatives acknowledged in a cloud blog post that AI-powered search features are actively reducing the number of people clicking through to original publisher websites and sources."
+        "zh": "Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型。外媒指出修改早在9月生效，且包含姓名與帳單等個資。",
+        "en": "Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records."
       }
     }
   ]

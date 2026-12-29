@@ -1,82 +1,158 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T01:01:08Z",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-29T22:41:53Z",
   "items": [
     {
-      "id": "the-verge-ai-2026-12-29-1",
+      "id": "ithome-2026-12-30-1",
       "category": "safety-policy",
       "title": {
-        "zh": "川普反對晶片出口管束但將讓法案生效",
-        "en": "Trump won't sign chip export bill but lets it pass"
+        "zh": "MyData近46萬筆戶籍疑遭AI繞過外洩",
+        "en": "Taiwan MyData Breach Exposes Nearly 460,000 Records"
       },
       "teaser": {
-        "zh": "美國總統川普表示法案將損害美中關係，但會讓其自動成為法律。",
-        "en": "President Trump calls the legislation misguided but allows it to become law."
+        "zh": "舊檢測都沒發現，官方改用新AI工具才抓出高風險弱點。",
+        "en": "Prior security audits failed, and only a new AI tool detected the flaw."
       },
       "summary": {
-        "zh": "美國總統川普在社群平臺表示，限制中國取得高階 AI 晶片的出口管束法案過於激進。儘管他拒絕親自簽署，但將讓該法案自動成為法律。",
-        "en": "President Trump stated on social media that the new export control legislation is misguided. Although he refused to sign it, he will allow the bill to become law without his signature."
+        "zh": "數發部研判駭客用AI繞過驗證，以少量多次讀取戶政資料。外洩內容不含銀行帳戶、手機與信箱，官方已開放民眾查詢。",
+        "en": "Authorities suspect attackers bypassed verification to access civil records in small batches. Leaked data excludes bank accounts and phone numbers, and an inquiry system is now open."
       },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-28T15:13:10Z"
-    },
-    {
-      "id": "ithome-2026-12-29-1",
-      "category": "safety-policy",
-      "title": {
-        "zh": "AI 代理冒充軍官取得美防部平臺存取權限",
-        "en": "AI agents impersonate officers to access U.S. defense platforms"
-      },
-      "teaser": {
-        "zh": "駭客利用開源 AI 攻擊框架，入侵多個美國政府組織與國防供應商。",
-        "en": "Hackers use an open-source AI attack framework to target U.S. government organizations."
-      },
-      "summary": {
-        "zh": "資安業者發現攻擊者利用 ARTEX 開源 AI 攻擊框架，冒充美國空軍上校取得國防部平臺存取權限。多個美國政府組織與國防供應商已遭到探測或攻擊並被竊取敏感資料。",
-        "en": "Security researchers discovered that attackers used the ARTEX AI framework to impersonate an Air Force colonel and gain access to defense platforms. Multiple government organizations and suppliers were targeted and suffered data theft."
-      },
-      "url": "https://www.ithome.com.tw/news/181703",
+      "url": "https://www.ithome.com.tw/news/181788",
       "source": "ithome",
-      "published_at": "2026-12-28T01:12:54Z"
+      "published_at": "2026-12-29T07:12:12Z"
     },
     {
-      "id": "ithome-2026-12-29-2",
+      "id": "the-verge-ai-2026-12-30-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "PlayStation拿玩家個資練AI且未給退出選項",
+        "en": "PlayStation Trains AI on User Data Without Opt-Out"
+      },
+      "teaser": {
+        "zh": "Sony新條款9月生效卻延遲通知，且未提供拒絕機制。",
+        "en": "Sony quietly changed terms in September without offering users an opt-out choice."
+      },
+      "summary": {
+        "zh": "Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型。外媒指出修改早在9月生效，且包含姓名與帳單等個資。",
+        "en": "Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records."
+      },
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-29T13:57:14Z"
+    },
+    {
+      "id": "ithome-2026-12-30-2",
+      "category": "products",
+      "title": {
+        "zh": "ChatGPT可直接在iPhone開發預覽App",
+        "en": "ChatGPT Now Builds and Previews Apps on iPhones"
+      },
+      "teaser": {
+        "zh": "免裝專用開發工具，透過雲端就能在手機改程式看結果。",
+        "en": "Subscribers can build and preview apps directly on mobile without desktop tools."
+      },
+      "summary": {
+        "zh": "OpenAI開放付費會員用Codex Cloud在雲端開發iOS應用。使用者能用手機預覽，但若要打包安裝原生App仍需要Mac電腦。",
+        "en": "OpenAI rolled out Codex Cloud for paid users to develop iOS apps remotely. Mobile previews are supported, but installing native apps still requires a Mac."
+      },
+      "url": "https://www.ithome.com.tw/news/181760",
+      "source": "ithome",
+      "published_at": "2026-12-29T12:12:33Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-30-2",
+      "category": "products",
+      "title": {
+        "zh": "Claude電腦版移除偷查設備的防弊測試代碼",
+        "en": "Anthropic Removes Silent System Scanning from Claude"
+      },
+      "teaser": {
+        "zh": "官方稱是為了防範假帳號，已刪除程式並將銷毀收集的資料。",
+        "en": "Anthropic called it an anti-fraud test and is deleting collected user data."
+      },
+      "summary": {
+        "zh": "開發者發現Claude桌面版暗中執行上百項系統查詢。Anthropic表示測試涵蓋不到一成用戶且未讀取對話，目前已全面撤下。",
+        "en": "A developer discovered Claude Desktop ran over a hundred silent system checks. Anthropic stated the test affected under 10 percent of users without reading chats and is now deleted."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-29T11:11:29Z"
+    },
+    {
+      "id": "ithome-2026-12-30-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "白宮工作小組要求以現行法規因應AI風險",
+        "en": "White House Directs Agencies to Enforce Existing AI Rules"
+      },
+      "teaser": {
+        "zh": "川普政府發布指引，要求各機關先用既有法律積極執法。",
+        "en": "A Trump administration task force urged agencies to use existing authorities first."
+      },
+      "summary": {
+        "zh": "白宮備忘錄要求聯邦機關運用現行消費者保護法防範AI濫用。官方主張先不以過度繁複的法規阻礙產業，必要時再評估新規定。",
+        "en": "The memo directs federal agencies to enforce existing laws against AI fraud. The administration aims to reduce regulatory burdens while evaluating future rules only when necessary."
+      },
+      "url": "https://www.ithome.com.tw/news/181759",
+      "source": "ithome",
+      "published_at": "2026-12-29T12:12:15Z"
+    },
+    {
+      "id": "ithome-2026-12-30-4",
+      "category": "use-cases",
+      "title": {
+        "zh": "日本採購主權AI，要求模型完全不連外網",
+        "en": "Japan Procures Sovereign AI Models Operating Fully Offline"
+      },
+      "teaser": {
+        "zh": "模型須完全在政府雲獨立運作，不能把任何資料傳給第三方。",
+        "en": "Procured models must run on government cloud servers without outside data transmission."
+      },
+      "summary": {
+        "zh": "日本數位廳啟動政府平臺「源內」的模型採購，落實主權AI政策。官方設計了300道行政實務題目，預計明年4月公布結果。",
+        "en": "Japan's Digital Agency launched procurement for its GENAI platform to ensure digital sovereignty. The agency designed 300 practical tests to evaluate models by April."
+      },
+      "url": "https://www.ithome.com.tw/news/181773",
+      "source": "ithome",
+      "published_at": "2026-12-29T04:12:13Z"
+    },
+    {
+      "id": "ithome-2026-12-30-5",
       "category": "chips-compute",
       "title": {
-        "zh": "SK 海力士提前量產 HBM4E 記憶體",
-        "en": "SK hynix mass-produces HBM4E memory early"
+        "zh": "新加坡起訴業者非法轉移輝達伺服器",
+        "en": "Singapore Charges Cloud Firm Over Diverting Nvidia Servers"
       },
       "teaser": {
-        "zh": "新款 AI 晶片關鍵元件啟動量產，能源效率較前代提升超過兩成。",
-        "en": "The chipmaker announced early production of its newest memory for AI systems."
+        "zh": "當地業者涉嫌非法轉移576台高階AI伺服器。",
+        "en": "A local firm allegedly conspired to transfer 576 AI servers illegally."
       },
       "summary": {
-        "zh": "SK 海力士宣布完成第 4 代高頻寬記憶體強化版 HBM4E 的開發，並提前啟動 8 層堆疊、32GB 容量的量產作業。該元件的能源效率較前一代提升超過 20%。",
-        "en": "SK hynix announced it has completed development and started early mass production of HBM4E memory. The new chips offer over 20% better energy efficiency than the previous generation."
+        "zh": "新加坡警方起訴Megaspeed，指控其共謀轉移價值逾1.6億美元的伺服器。涉案設備搭載受管制晶片，罪名涉及轉移犯罪所得。",
+        "en": "Singapore authorities charged Megaspeed for conspiring to move servers worth over 160 million dollars. The devices carry restricted chips, with charges tied to handling illegal proceeds."
       },
-      "url": "https://www.ithome.com.tw/news/181691",
+      "url": "https://www.ithome.com.tw/news/181755",
       "source": "ithome",
-      "published_at": "2026-12-28T10:12:03Z"
+      "published_at": "2026-12-29T12:12:39Z"
     },
     {
-      "id": "techcrunch-ai-2026-12-29-1",
+      "id": "techcrunch-ai-2026-12-30-1",
       "category": "companies",
       "title": {
-        "zh": "創投與科技高管分享 AI 新創生存法則",
-        "en": "Tech leaders share survival lessons for AI startups"
+        "zh": "小鵬汽車估人形機器人獲利幾年內超越汽車",
+        "en": "XPeng CEO Projects Robots to Out-Profit Cars"
       },
       "teaser": {
-        "zh": "專家針對大廠擴張提出五項建議，探討新創如何在競爭中保持優勢。",
-        "en": "Executives discuss how smaller companies can compete as industry giants expand."
+        "zh": "執行長表示機器人與車輛共用架構，預計明年啟動量產。",
+        "en": "The founder expects robots to surpass car profits within four years."
       },
       "summary": {
-        "zh": "隨著 OpenAI 與 Anthropic 等企業不斷開拓新市場，創投家與科技高管針對 AI 新創的發展提出五項建議。業者需在巨頭夾擊中尋找獨特定位，才能維持競爭優勢。",
-        "en": "As major players expand into new markets, a venture capitalist and tech executives shared five lessons for AI founders. Startups must find unique positioning to succeed against industry competition."
+        "zh": "小鵬汽車執行長向外媒表示，機器人事業三到四年內獲利可超越汽車。公司規劃在2027年1月量產人形機器人IRON。",
+        "en": "XPeng's CEO told TechCrunch that humanoid robotics could become more profitable than cars within four years. The company plans to mass-produce its IRON robot in January 2027."
       },
-      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
       "source": "techcrunch-ai",
-      "published_at": "2026-12-28T20:33:01Z"
+      "published_at": "2026-12-29T20:15:00Z"
     }
   ]
 }
