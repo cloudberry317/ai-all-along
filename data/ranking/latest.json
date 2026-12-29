@@ -1,6 +1,6 @@
 {
-  "week": "2026-W52",
-  "generated_at": "2026-12-26T21:05:52Z",
+  "week": "2026-W53",
+  "generated_at": "2026-12-29T14:50:18Z",
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -17,14 +17,14 @@
         "zh": "聊天",
         "en": "Chat"
       },
-      "published": "2026-12-24",
+      "published": "2026-12-28",
       "models": [
         {
           "rank": 1,
           "name": "GPT-6.3 Astra (Max)",
           "raw_name": "GPT-6.3 Astra (Max)",
           "organization": "openai",
-          "rating": 1552,
+          "rating": 1551,
           "previous_rank": null
         },
         {
@@ -32,7 +32,7 @@
           "name": "Gemini 4 Carbon (High)",
           "raw_name": "Gemini 4 Carbon (High)",
           "organization": "google",
-          "rating": 1529,
+          "rating": 1531,
           "previous_rank": 1
         },
         {
@@ -48,7 +48,7 @@
           "name": "Gemini 4 Neon (xHigh)",
           "raw_name": "Gemini 4 Neon (xHigh)",
           "organization": "google",
-          "rating": 1518,
+          "rating": 1519,
           "previous_rank": 3
         },
         {
@@ -56,19 +56,11 @@
           "name": "Muse Wonder (Max)",
           "raw_name": "Muse Wonder (Max)",
           "organization": "meta",
-          "rating": 1515,
+          "rating": 1514,
           "previous_rank": 4
         },
         {
           "rank": 6,
-          "name": "Claude Fable 5.2 (Max)",
-          "raw_name": "Claude Fable 5.2 (Max)",
-          "organization": "anthropic",
-          "rating": 1505,
-          "previous_rank": 8
-        },
-        {
-          "rank": 7,
           "name": "Claude Fable 5 (High)",
           "raw_name": "Claude Fable 5 (High)",
           "organization": "anthropic",
@@ -76,15 +68,15 @@
           "previous_rank": 6
         },
         {
-          "rank": 8,
-          "name": "Claude Opus 4.6 (High)",
-          "raw_name": "Claude Opus 4.6 (High)",
+          "rank": 7,
+          "name": "Claude Fable 5.2 (Max)",
+          "raw_name": "Claude Fable 5.2 (Max)",
           "organization": "anthropic",
-          "rating": 1503,
-          "previous_rank": 7
+          "rating": 1504,
+          "previous_rank": 8
         },
         {
-          "rank": 9,
+          "rank": 8,
           "name": "Claude Opus 5.5 (High)",
           "raw_name": "Claude Opus 5.5 (High)",
           "organization": "anthropic",
@@ -92,12 +84,20 @@
           "previous_rank": 5
         },
         {
+          "rank": 9,
+          "name": "Claude Opus 4.6 (High)",
+          "raw_name": "Claude Opus 4.6 (High)",
+          "organization": "anthropic",
+          "rating": 1503,
+          "previous_rank": 7
+        },
+        {
           "rank": 10,
-          "name": "Claude Fable 5.1 (Max)",
-          "raw_name": "Claude Fable 5.1 (Max)",
+          "name": "Claude Opus 4.7 (High)",
+          "raw_name": "Claude Opus 4.7 (High)",
           "organization": "anthropic",
           "rating": 1501,
-          "previous_rank": 9
+          "previous_rank": 10
         }
       ]
     },
@@ -107,14 +107,14 @@
         "zh": "AI 代理",
         "en": "Agents"
       },
-      "published": "2026-12-23",
+      "published": "2026-12-28",
       "models": [
         {
           "rank": 1,
           "name": "Claude Fable 5.2 (Max)",
           "raw_name": "Claude Fable 5.2 (Max)",
           "organization": "anthropic",
-          "rating": 0.35,
+          "rating": 0.34,
           "previous_rank": 1
         },
         {
@@ -130,7 +130,7 @@
           "name": "Claude Opus 5.5 (Max)",
           "raw_name": "Claude Opus 5.5 (Max)",
           "organization": "anthropic",
-          "rating": 0.29,
+          "rating": 0.28,
           "previous_rank": 3
         },
         {
@@ -138,7 +138,7 @@
           "name": "Claude Opus 5.6 (High)",
           "raw_name": "Claude Opus 5.6 (High)",
           "organization": "anthropic",
-          "rating": 0.27,
+          "rating": 0.28,
           "previous_rank": null
         },
         {
@@ -146,7 +146,7 @@
           "name": "Claude Sonnet 5.6 (Max)",
           "raw_name": "Claude Sonnet 5.6 (Max)",
           "organization": "anthropic",
-          "rating": 0.24,
+          "rating": 0.25,
           "previous_rank": null
         },
         {
@@ -170,7 +170,7 @@
           "name": "Claude Sonnet 5.5 (Max)",
           "raw_name": "Claude Sonnet 5.5 (Max)",
           "organization": "anthropic",
-          "rating": 0.19,
+          "rating": 0.21,
           "previous_rank": 7
         },
         {
@@ -197,14 +197,14 @@
         "zh": "網頁製作",
         "en": "Web Apps"
       },
-      "published": "2026-12-23",
+      "published": "2026-12-28",
       "models": [
         {
           "rank": 1,
           "name": "GPT-6.3 Astra (Max)",
           "raw_name": "GPT-6.3 Astra (Max)",
           "organization": "openai",
-          "rating": 1938,
+          "rating": 1936,
           "previous_rank": null
         },
         {
@@ -212,7 +212,7 @@
           "name": "Claude Opus 5.6 (High)",
           "raw_name": "Claude Opus 5.6 (High)",
           "organization": "anthropic",
-          "rating": 1853,
+          "rating": 1861,
           "previous_rank": null
         },
         {
@@ -220,7 +220,7 @@
           "name": "Claude Opus 5.5 (Max)",
           "raw_name": "Claude Opus 5.5 (Max)",
           "organization": "anthropic",
-          "rating": 1820,
+          "rating": 1821,
           "previous_rank": 1
         },
         {
@@ -228,31 +228,31 @@
           "name": "Claude Fable 5.2 (xHigh)",
           "raw_name": "Claude Fable 5.2 (xHigh)",
           "organization": "anthropic",
-          "rating": 1815,
+          "rating": 1816,
           "previous_rank": 2
         },
         {
           "rank": 5,
-          "name": "Kimi K3.2 Flash (Max)",
-          "raw_name": "Kimi K3.2 Flash (Max)",
-          "organization": "moonshot",
-          "rating": 1780,
-          "previous_rank": null
-        },
-        {
-          "rank": 6,
           "name": "GPT-6.2 Astra (Max)",
           "raw_name": "GPT-6.2 Astra (Max)",
           "organization": "openai",
-          "rating": 1779,
+          "rating": 1778,
           "previous_rank": 3
+        },
+        {
+          "rank": 6,
+          "name": "Kimi K3.2 Flash (Max)",
+          "raw_name": "Kimi K3.2 Flash (Max)",
+          "organization": "moonshot",
+          "rating": 1773,
+          "previous_rank": null
         },
         {
           "rank": 7,
           "name": "Claude Sonnet 5.5 (xHigh)",
           "raw_name": "Claude Sonnet 5.5 (xHigh)",
           "organization": "anthropic",
-          "rating": 1771,
+          "rating": 1770,
           "previous_rank": 4
         },
         {
@@ -268,7 +268,7 @@
           "name": "Gemini 4 Neon (xHigh)",
           "raw_name": "Gemini 4 Neon (xHigh)",
           "organization": "google",
-          "rating": 1762,
+          "rating": 1761,
           "previous_rank": 6
         },
         {
@@ -276,7 +276,7 @@
           "name": "Gemini 4 Carbon (High)",
           "raw_name": "Gemini 4 Carbon (High)",
           "organization": "google",
-          "rating": 1758,
+          "rating": 1759,
           "previous_rank": 7
         }
       ]
