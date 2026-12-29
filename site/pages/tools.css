@@ -156,6 +156,7 @@
 }
 
 /* 用手指操作的裝置，超過 4 個產品：一行左右滑，撐到區塊兩邊，最後一個露出一部分，看得出後面還有。
+   能滑的範圍撐滿整塊（--above、--below 是這一行上面和下面的高度，由 tools.js 量），手指放哪裡都滑得動。
    --item 是一個圖示佔的寬度，隨區塊寬度調整；第一個圖示的中心和其他公司對齊。
    用滑鼠的電腦不套用，照上面一排 4 個往下排 */
 .icon-link {
@@ -168,17 +169,18 @@
     container-type: inline-size;
     position: relative;
     margin: 10px calc(var(--block-x) * -1) 8px;
-    pointer-events: none; /* 圖示旁邊的空位，點了算點到整塊的連結 */
+    pointer-events: none; /* 圖示不滿一行時，旁邊的空位點了算點到整塊的連結 */
   }
 
   .app-row .app-icons {
     --item: clamp(68px, 21.4cqw, 92px);
+    --lead: calc(var(--block-x) + var(--first) - var(--item) / 2);
     display: flex;
     width: fit-content;
     max-width: 100%;
-    margin: 0;
+    margin: calc(var(--above, 0px) * -1) 0 calc(var(--below, 0px) * -1);
+    padding: var(--above, 0px) 10px var(--below, 0px) var(--lead);
     pointer-events: auto; /* 接得到左右滑的手勢 */
-    padding: 0 10px 0 calc(var(--block-x) + var(--first) - var(--item) / 2);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -188,11 +190,23 @@
     flex: 0 0 var(--item);
   }
 
+  /* 每個圖示的連結往上下撐滿整塊，頭尾兩個再補滿左右的空位，點哪裡都打開公司頁 */
   .icon-link {
     display: block;
     position: absolute;
-    inset: 0;
+    inset: calc(var(--above, 0px) * -1) 0 calc(var(--below, 0px) * -1);
     pointer-events: auto;
+    /* iPad 按著連結會變成拖曳，就滑不動了 */
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+  }
+
+  .app-icon:first-child .icon-link {
+    left: calc(var(--lead) * -1);
+  }
+
+  .app-icon:last-child .icon-link {
+    right: -10px;
   }
 
   .app-row.more-right .app-icons {

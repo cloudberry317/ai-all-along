@@ -79,8 +79,18 @@ function mountAppRow(row) {
     row.classList.toggle("more-left", list.scrollLeft > 4);
     row.classList.toggle("more-right", list.scrollLeft < list.scrollWidth - list.clientWidth - 4);
   };
+  // 能滑的範圍撐滿整塊：量這一行上面和下面還有多高
+  const block = row.closest(".company-block");
+  const measure = () => {
+    const above = row.offsetTop;
+    list.style.setProperty("--above", `${above}px`);
+    list.style.setProperty("--below", `${Math.max(0, block.clientHeight - above - row.offsetHeight)}px`);
+    update();
+  };
   list.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(list);
+  const observer = new ResizeObserver(measure);
+  observer.observe(block);
+  observer.observe(row);
 }
 
 export async function render(container, ctx) {
@@ -146,7 +156,7 @@ export async function render(container, ctx) {
   const appRowHtml = (c) => {
     const apps = appsOf(c);
     const scrolls = apps.length > ICONS_IN_ROW;
-    const link = scrolls ? `<a class="icon-link" href="${companyHref(c)}" tabindex="-1" aria-hidden="true"></a>` : "";
+    const link = scrolls ? `<a class="icon-link" href="${companyHref(c)}" draggable="false" tabindex="-1" aria-hidden="true"></a>` : "";
     const icons = apps
       .map(
         (a, i) => `
