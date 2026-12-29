@@ -1,589 +1,6 @@
 {
-  "generated_at": "2026-12-29T14:50:18Z",
+  "generated_at": "2026-12-29T14:55:43Z",
   "companies": [
-    {
-      "id": "anthropic",
-      "brand": "Claude",
-      "company": "Anthropic",
-      "models": [
-        {
-          "id": "claude-fable-5-2",
-          "name": "Claude Fable 5.2",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 7
-            },
-            {
-              "board": "agents",
-              "rank": 1
-            },
-            {
-              "board": "coding",
-              "rank": 4
-            }
-          ]
-        },
-        {
-          "id": "claude-opus-5-6",
-          "name": "Claude Opus 5.6",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 16
-            },
-            {
-              "board": "agents",
-              "rank": 4
-            },
-            {
-              "board": "coding",
-              "rank": 2
-            }
-          ]
-        },
-        {
-          "id": "claude-sonnet-5-6",
-          "name": "Claude Sonnet 5.6",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 18
-            },
-            {
-              "board": "agents",
-              "rank": 5
-            }
-          ]
-        },
-        {
-          "id": "claude-haiku-5-5",
-          "name": "Claude Haiku 5.5",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 130
-            },
-            {
-              "board": "agents",
-              "rank": 31
-            },
-            {
-              "board": "coding",
-              "rank": 54
-            }
-          ]
-        },
-        {
-          "id": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 8
-            },
-            {
-              "board": "agents",
-              "rank": 3
-            },
-            {
-              "board": "coding",
-              "rank": 3
-            }
-          ],
-          "previous": true
-        },
-        {
-          "id": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 48
-            },
-            {
-              "board": "agents",
-              "rank": 8
-            },
-            {
-              "board": "coding",
-              "rank": 7
-            }
-          ],
-          "previous": true
-        },
-        {
-          "id": "claude-fable-5-1",
-          "name": "Claude Fable 5.1",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 11
-            },
-            {
-              "board": "agents",
-              "rank": 12
-            },
-            {
-              "board": "coding",
-              "rank": 14
-            }
-          ],
-          "previous": true
-        }
-      ],
-      "apps": [
-        {
-          "id": "claude",
-          "name": "Claude",
-          "blurb": {
-            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。能畫圖表，但不能產生照片或插畫。",
-            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis. It draws charts and diagrams, but doesn't generate photos or illustrations."
-          },
-          "is_new": false,
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://claude.ai/",
-          "compare": {
-            "best_for": {
-              "zh": "常讀寫長篇文件",
-              "en": "Reading and writing long documents"
-            },
-            "highlight": {
-              "zh": "擅長長文，不能產生照片",
-              "en": "Strong at long text; no photo creation"
-            }
-          }
-        },
-        {
-          "id": "claude-code",
-          "name": "Claude Code",
-          "blurb": {
-            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
-            "en": "A coding tool where AI reads and edits your whole code project."
-          },
-          "is_new": false,
-          "type": "coding",
-          "pricing": "paid",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://claude.com/product/claude-code",
-          "compare": {
-            "best_for": {
-              "zh": "想讓 AI 修改整個專案",
-              "en": "Having AI change a whole project"
-            },
-            "highlight": {
-              "zh": "在終端機裡讀懂並修改專案",
-              "en": "Reads and edits projects in the terminal"
-            }
-          }
-        },
-        {
-          "id": "claude-duet",
-          "name": "Claude Duet",
-          "blurb": {
-            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
-            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
-          },
-          "is_new": false,
-          "type": "assistant",
-          "pricing": "paid",
-          "platforms": [
-            "web",
-            "mobile",
-            "mac"
-          ],
-          "url": "https://claude.com/product/claude-duet",
-          "compare": {
-            "best_for": {
-              "zh": "信件、會議和待辦事項很多",
-              "en": "Heavy email, meetings and to-dos"
-            },
-            "highlight": {
-              "zh": "主動追進度，先擬好草稿",
-              "en": "Follows up and drafts ahead for you"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "google",
-      "brand": "Gemini",
-      "company": "Google",
-      "models": [
-        {
-          "id": "gemini-4-neon",
-          "name": "Gemini 4 Neon",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 4
-            },
-            {
-              "board": "agents",
-              "rank": 6
-            },
-            {
-              "board": "coding",
-              "rank": 9
-            }
-          ]
-        },
-        {
-          "id": "gemini-4-carbon",
-          "name": "Gemini 4 Carbon",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 2
-            },
-            {
-              "board": "agents",
-              "rank": 7
-            },
-            {
-              "board": "coding",
-              "rank": 10
-            }
-          ]
-        },
-        {
-          "id": "gemini-helium",
-          "name": "Gemini Helium",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 15
-            },
-            {
-              "board": "agents",
-              "rank": 9
-            },
-            {
-              "board": "coding",
-              "rank": 12
-            }
-          ]
-        },
-        {
-          "id": "gemini-4-hydrogen",
-          "name": "Gemini 4 Hydrogen",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 12
-            },
-            {
-              "board": "agents",
-              "rank": 10
-            },
-            {
-              "board": "coding",
-              "rank": 19
-            }
-          ]
-        },
-        {
-          "id": "gemini-4-argon",
-          "name": "Gemini 4 Argon",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 3
-            },
-            {
-              "board": "agents",
-              "rank": 16
-            },
-            {
-              "board": "coding",
-              "rank": 24
-            }
-          ]
-        },
-        {
-          "id": "gemini-omni-1-2-flash",
-          "name": "Gemini Omni 1.2 Flash",
-          "kind": "video",
-          "ranks": [
-            {
-              "board": "video",
-              "rank": 3
-            }
-          ]
-        },
-        {
-          "id": "gemini-nano-banana-3",
-          "name": "Gemini Nano Banana 3",
-          "kind": "image",
-          "ranks": [
-            {
-              "board": "images",
-              "rank": 8
-            }
-          ]
-        },
-        {
-          "id": "gemini-3-1-flash-lite-image",
-          "name": "Gemini 3.1 Flash-Lite Image",
-          "kind": "image",
-          "ranks": [
-            {
-              "board": "images",
-              "rank": 19
-            }
-          ]
-        },
-        {
-          "id": "gemini-3-8-flash",
-          "name": "Gemini 3.8 Flash",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 13
-            },
-            {
-              "board": "agents",
-              "rank": 34
-            },
-            {
-              "board": "coding",
-              "rank": 58
-            }
-          ],
-          "previous": true
-        },
-        {
-          "id": "gemini-3-1-pro-preview",
-          "name": "Gemini 3.1 Pro Preview",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 24
-            },
-            {
-              "board": "agents",
-              "rank": 63
-            },
-            {
-              "board": "coding",
-              "rank": 101
-            }
-          ],
-          "previous": true
-        },
-        {
-          "id": "gemini-omni-1-1-flash",
-          "name": "Gemini Omni 1.1 Flash",
-          "kind": "video",
-          "ranks": [
-            {
-              "board": "video",
-              "rank": 4
-            }
-          ],
-          "previous": true
-        },
-        {
-          "id": "gemini-nano-banana-2-1",
-          "name": "Gemini Nano Banana 2.1",
-          "kind": "image",
-          "ranks": [
-            {
-              "board": "images",
-              "rank": 11
-            }
-          ],
-          "previous": true
-        }
-      ],
-      "apps": [
-        {
-          "id": "gemini",
-          "name": "Gemini",
-          "blurb": {
-            "zh": "Google 的 AI 聊天助理，能回答問題、寫作和產生圖片，也能搭配 Google 的其他服務使用。",
-            "en": "Google's AI chat assistant that answers questions, writes and creates images, and works with other Google services."
-          },
-          "is_new": false,
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://gemini.google.com/",
-          "compare": {
-            "best_for": {
-              "zh": "常用 Google 服務",
-              "en": "Regular users of Google services"
-            },
-            "highlight": {
-              "zh": "能連結 Gmail 和雲端硬碟",
-              "en": "Connects to Gmail and Drive"
-            }
-          }
-        },
-        {
-          "id": "ai-mode",
-          "name": "Google AI Mode",
-          "blurb": {
-            "zh": "Google 搜尋裡的 AI 問答，中文介面叫「AI 模式」。可以用文字、語音或圖片提問，AI 會查網頁後整理成一篇回答並附上來源，還能接著追問。",
-            "en": "AI answers inside Google Search. Ask with text, voice or images; it searches the web, writes up an answer with sources, and takes follow-up questions."
-          },
-          "is_new": true,
-          "type": "research",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://google.com/ai",
-          "compare": {
-            "best_for": {
-              "zh": "平常用 Google 找資料",
-              "en": "People who already search with Google"
-            },
-            "highlight": {
-              "zh": "在 Google 搜尋裡就能提問",
-              "en": "Ask right inside Google Search"
-            }
-          }
-        },
-        {
-          "id": "antigravity",
-          "name": "Antigravity",
-          "blurb": {
-            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
-            "en": "Google's AI coding tool where several AI agents can work for you at once."
-          },
-          "is_new": false,
-          "type": "coding",
-          "pricing": "free",
-          "platforms": [
-            "mobile",
-            "desktop",
-            "terminal"
-          ],
-          "url": "https://antigravity.google/",
-          "compare": {
-            "best_for": {
-              "zh": "想同時指揮多個 AI",
-              "en": "Directing several AIs at once"
-            },
-            "highlight": {
-              "zh": "一個畫面管理多個 AI 代理",
-              "en": "Manages several AI agents in one place"
-            }
-          }
-        },
-        {
-          "id": "notebooklm",
-          "name": "Gemini Notebook",
-          "blurb": {
-            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
-            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
-          },
-          "is_new": false,
-          "type": "research",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://notebooklm.google.com/",
-          "compare": {
-            "best_for": {
-              "zh": "想整理自己的資料",
-              "en": "Organizing your own material"
-            },
-            "highlight": {
-              "zh": "只根據上傳的資料回答",
-              "en": "Answers only from what you upload"
-            }
-          }
-        },
-        {
-          "id": "flow",
-          "name": "Google Flow",
-          "blurb": {
-            "zh": "Google 的 AI 影像創作工具，用文字或圖片就能做出圖片和影片，也能接著修改。每天有免費額度，要滿 18 歲才能用。",
-            "en": "Google's AI creative tool. Make images and videos from text or pictures, then keep editing them. It includes free daily credits and is for ages 18 and up."
-          },
-          "is_new": true,
-          "type": "creative",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://labs.google/fx/tools/flow",
-          "compare": {
-            "best_for": {
-              "zh": "想用文字做圖片和短片",
-              "en": "Making images and clips from text"
-            },
-            "highlight": {
-              "zh": "圖片和影片在同一處製作",
-              "en": "Images and videos made in one place"
-            }
-          }
-        },
-        {
-          "id": "gemini-agent",
-          "name": "Gemini Agent",
-          "blurb": {
-            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
-            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
-          },
-          "is_new": false,
-          "type": "assistant",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://gemini.google/overview/agent/",
-          "compare": {
-            "best_for": {
-              "zh": "常用 Gmail 和 Google 日曆",
-              "en": "Gmail and Google Calendar users"
-            },
-            "highlight": {
-              "zh": "一次同時處理好幾件事",
-              "en": "Handles several tasks at once"
-            }
-          }
-        }
-      ]
-    },
     {
       "id": "openai",
       "brand": "ChatGPT",
@@ -870,6 +287,780 @@
       ]
     },
     {
+      "id": "google",
+      "brand": "Gemini",
+      "company": "Google",
+      "models": [
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 4
+            },
+            {
+              "board": "agents",
+              "rank": 6
+            },
+            {
+              "board": "coding",
+              "rank": 9
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 2
+            },
+            {
+              "board": "agents",
+              "rank": 7
+            },
+            {
+              "board": "coding",
+              "rank": 10
+            }
+          ]
+        },
+        {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 15
+            },
+            {
+              "board": "agents",
+              "rank": 9
+            },
+            {
+              "board": "coding",
+              "rank": 12
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 12
+            },
+            {
+              "board": "agents",
+              "rank": 10
+            },
+            {
+              "board": "coding",
+              "rank": 19
+            }
+          ]
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 3
+            },
+            {
+              "board": "agents",
+              "rank": 16
+            },
+            {
+              "board": "coding",
+              "rank": 24
+            }
+          ]
+        },
+        {
+          "id": "gemini-omni-1-2-flash",
+          "name": "Gemini Omni 1.2 Flash",
+          "kind": "video",
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "id": "gemini-nano-banana-3",
+          "name": "Gemini Nano Banana 3",
+          "kind": "image",
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 8
+            }
+          ]
+        },
+        {
+          "id": "gemini-3-1-flash-lite-image",
+          "name": "Gemini 3.1 Flash-Lite Image",
+          "kind": "image",
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 19
+            }
+          ]
+        },
+        {
+          "id": "gemini-3-8-flash",
+          "name": "Gemini 3.8 Flash",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 13
+            },
+            {
+              "board": "agents",
+              "rank": 34
+            },
+            {
+              "board": "coding",
+              "rank": 58
+            }
+          ],
+          "previous": true
+        },
+        {
+          "id": "gemini-3-1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 24
+            },
+            {
+              "board": "agents",
+              "rank": 63
+            },
+            {
+              "board": "coding",
+              "rank": 101
+            }
+          ],
+          "previous": true
+        },
+        {
+          "id": "gemini-omni-1-1-flash",
+          "name": "Gemini Omni 1.1 Flash",
+          "kind": "video",
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 4
+            }
+          ],
+          "previous": true
+        },
+        {
+          "id": "gemini-nano-banana-2-1",
+          "name": "Gemini Nano Banana 2.1",
+          "kind": "image",
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 11
+            }
+          ],
+          "previous": true
+        }
+      ],
+      "apps": [
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "blurb": {
+            "zh": "Google 的 AI 聊天助理，能回答問題、寫作和產生圖片，也能搭配 Google 的其他服務使用。",
+            "en": "Google's AI chat assistant that answers questions, writes and creates images, and works with other Google services."
+          },
+          "is_new": false,
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://gemini.google.com/",
+          "compare": {
+            "best_for": {
+              "zh": "常用 Google 服務",
+              "en": "Regular users of Google services"
+            },
+            "highlight": {
+              "zh": "能連結 Gmail 和雲端硬碟",
+              "en": "Connects to Gmail and Drive"
+            }
+          }
+        },
+        {
+          "id": "ai-mode",
+          "name": "Google AI Mode",
+          "blurb": {
+            "zh": "Google 搜尋裡的 AI 問答，中文介面叫「AI 模式」。可以用文字、語音或圖片提問，AI 會查網頁後整理成一篇回答並附上來源，還能接著追問。",
+            "en": "AI answers inside Google Search. Ask with text, voice or images; it searches the web, writes up an answer with sources, and takes follow-up questions."
+          },
+          "is_new": true,
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://google.com/ai",
+          "compare": {
+            "best_for": {
+              "zh": "平常用 Google 找資料",
+              "en": "People who already search with Google"
+            },
+            "highlight": {
+              "zh": "在 Google 搜尋裡就能提問",
+              "en": "Ask right inside Google Search"
+            }
+          }
+        },
+        {
+          "id": "notebooklm",
+          "name": "Gemini Notebook",
+          "blurb": {
+            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
+            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
+          },
+          "is_new": false,
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://notebooklm.google.com/",
+          "compare": {
+            "best_for": {
+              "zh": "想整理自己的資料",
+              "en": "Organizing your own material"
+            },
+            "highlight": {
+              "zh": "只根據上傳的資料回答",
+              "en": "Answers only from what you upload"
+            }
+          }
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity",
+          "blurb": {
+            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
+            "en": "Google's AI coding tool where several AI agents can work for you at once."
+          },
+          "is_new": false,
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://antigravity.google/",
+          "compare": {
+            "best_for": {
+              "zh": "想同時指揮多個 AI",
+              "en": "Directing several AIs at once"
+            },
+            "highlight": {
+              "zh": "一個畫面管理多個 AI 代理",
+              "en": "Manages several AI agents in one place"
+            }
+          }
+        },
+        {
+          "id": "flow",
+          "name": "Google Flow",
+          "blurb": {
+            "zh": "Google 的 AI 影像創作工具，用文字或圖片就能做出圖片和影片，也能接著修改。每天有免費額度，要滿 18 歲才能用。",
+            "en": "Google's AI creative tool. Make images and videos from text or pictures, then keep editing them. It includes free daily credits and is for ages 18 and up."
+          },
+          "is_new": true,
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://labs.google/fx/tools/flow",
+          "compare": {
+            "best_for": {
+              "zh": "想用文字做圖片和短片",
+              "en": "Making images and clips from text"
+            },
+            "highlight": {
+              "zh": "圖片和影片在同一處製作",
+              "en": "Images and videos made in one place"
+            }
+          }
+        },
+        {
+          "id": "gemini-agent",
+          "name": "Gemini Agent",
+          "blurb": {
+            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
+            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
+          },
+          "is_new": false,
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://gemini.google/overview/agent/",
+          "compare": {
+            "best_for": {
+              "zh": "常用 Gmail 和 Google 日曆",
+              "en": "Gmail and Google Calendar users"
+            },
+            "highlight": {
+              "zh": "一次同時處理好幾件事",
+              "en": "Handles several tasks at once"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "brand": "Claude",
+      "company": "Anthropic",
+      "models": [
+        {
+          "id": "claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 7
+            },
+            {
+              "board": "agents",
+              "rank": 1
+            },
+            {
+              "board": "coding",
+              "rank": 4
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5-6",
+          "name": "Claude Opus 5.6",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 16
+            },
+            {
+              "board": "agents",
+              "rank": 4
+            },
+            {
+              "board": "coding",
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 18
+            },
+            {
+              "board": "agents",
+              "rank": 5
+            }
+          ]
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "name": "Claude Haiku 5.5",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 130
+            },
+            {
+              "board": "agents",
+              "rank": 31
+            },
+            {
+              "board": "coding",
+              "rank": 54
+            }
+          ]
+        },
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 8
+            },
+            {
+              "board": "agents",
+              "rank": 3
+            },
+            {
+              "board": "coding",
+              "rank": 3
+            }
+          ],
+          "previous": true
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 48
+            },
+            {
+              "board": "agents",
+              "rank": 8
+            },
+            {
+              "board": "coding",
+              "rank": 7
+            }
+          ],
+          "previous": true
+        },
+        {
+          "id": "claude-fable-5-1",
+          "name": "Claude Fable 5.1",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 11
+            },
+            {
+              "board": "agents",
+              "rank": 12
+            },
+            {
+              "board": "coding",
+              "rank": 14
+            }
+          ],
+          "previous": true
+        }
+      ],
+      "apps": [
+        {
+          "id": "claude",
+          "name": "Claude",
+          "blurb": {
+            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。能畫圖表，但不能產生照片或插畫。",
+            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis. It draws charts and diagrams, but doesn't generate photos or illustrations."
+          },
+          "is_new": false,
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://claude.ai/",
+          "compare": {
+            "best_for": {
+              "zh": "常讀寫長篇文件",
+              "en": "Reading and writing long documents"
+            },
+            "highlight": {
+              "zh": "擅長長文，不能產生照片",
+              "en": "Strong at long text; no photo creation"
+            }
+          }
+        },
+        {
+          "id": "claude-code",
+          "name": "Claude Code",
+          "blurb": {
+            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
+            "en": "A coding tool where AI reads and edits your whole code project."
+          },
+          "is_new": false,
+          "type": "coding",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://claude.com/product/claude-code",
+          "compare": {
+            "best_for": {
+              "zh": "想讓 AI 修改整個專案",
+              "en": "Having AI change a whole project"
+            },
+            "highlight": {
+              "zh": "在終端機裡讀懂並修改專案",
+              "en": "Reads and edits projects in the terminal"
+            }
+          }
+        },
+        {
+          "id": "claude-duet",
+          "name": "Claude Duet",
+          "blurb": {
+            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
+            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
+          },
+          "is_new": false,
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "mac"
+          ],
+          "url": "https://claude.com/product/claude-duet",
+          "compare": {
+            "best_for": {
+              "zh": "信件、會議和待辦事項很多",
+              "en": "Heavy email, meetings and to-dos"
+            },
+            "highlight": {
+              "zh": "主動追進度，先擬好草稿",
+              "en": "Follows up and drafts ahead for you"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "brand": "DeepSeek",
+      "company": "DeepSeek",
+      "models": [
+        {
+          "id": "deepseek-v4-1-flash",
+          "name": "DeepSeek-V4.1-Flash",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "agents",
+              "rank": 25
+            },
+            {
+              "board": "coding",
+              "rank": 20
+            }
+          ]
+        }
+      ],
+      "apps": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek",
+          "blurb": {
+            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
+            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
+          },
+          "is_new": false,
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://chat.deepseek.com/"
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "brand": "Grok",
+      "company": "SpaceXSI (xAI)",
+      "models": [
+        {
+          "id": "grok-4-7",
+          "name": "Grok 4.7",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 95
+            },
+            {
+              "board": "agents",
+              "rank": 36
+            },
+            {
+              "board": "coding",
+              "rank": 37
+            }
+          ]
+        },
+        {
+          "id": "grok-imagine-video-1-5",
+          "name": "Grok Imagine Video 1.5",
+          "kind": "video",
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 7
+            }
+          ]
+        },
+        {
+          "id": "grok-imagine-image-2-0",
+          "name": "Grok Imagine Image 2.0",
+          "kind": "image",
+          "ranks": [
+            {
+              "board": "images",
+              "rank": 10
+            }
+          ]
+        },
+        {
+          "id": "grok-4-6",
+          "name": "Grok 4.6",
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 71
+            },
+            {
+              "board": "agents",
+              "rank": 50
+            },
+            {
+              "board": "coding",
+              "rank": 46
+            }
+          ],
+          "previous": true
+        }
+      ],
+      "apps": [
+        {
+          "id": "grok-app",
+          "name": "Grok",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
+            "en": "SpaceXSI (xAI)'s AI chat assistant with access to real-time posts on X (formerly Twitter)."
+          },
+          "is_new": false,
+          "type": "chat",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://grok.com/",
+          "compare": {
+            "best_for": {
+              "zh": "想追蹤 X 上的即時話題",
+              "en": "Following live topics on X"
+            },
+            "highlight": {
+              "zh": "能看 X 上的即時內容",
+              "en": "Sees real-time posts on X"
+            }
+          }
+        },
+        {
+          "id": "grok-build",
+          "name": "Grok Build (Cursor)",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 寫程式工具，2026 年 11 月由 Cursor 改名而來。可以在程式編輯器裡請 AI 寫和修改程式，也能交給雲端的 AI 代理處理。免費方案的用量有限，手機 App 需要付費方案。",
+            "en": "SpaceXSI (xAI)'s AI coding tool, renamed from Cursor in November 2026. Ask AI to write and change code right in the editor, or hand work to AI agents in the cloud. The Free plan has limited usage; the mobile app needs a paid plan."
+          },
+          "is_new": true,
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://grok.com/product/build",
+          "compare": {
+            "best_for": {
+              "zh": "想在編輯器裡和 AI 寫程式",
+              "en": "Coding with AI in an editor"
+            },
+            "highlight": {
+              "zh": "付費後可選其他公司的模型",
+              "en": "Paid plans offer other companies' models"
+            }
+          }
+        },
+        {
+          "id": "grok-bot",
+          "name": "Grok Bot",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
+            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
+          },
+          "is_new": false,
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://grok.com/product/bot",
+          "compare": {
+            "best_for": {
+              "zh": "工作需要跨工具、跨網站",
+              "en": "Work across tools and websites"
+            },
+            "highlight": {
+              "zh": "多個 Bot 可以分工合作",
+              "en": "Several Bots can share the work"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "meta",
       "brand": "Meta AI",
       "company": "Meta",
@@ -1102,193 +1293,63 @@
       ]
     },
     {
-      "id": "xai",
-      "brand": "Grok",
-      "company": "SpaceXSI (xAI)",
-      "models": [
-        {
-          "id": "grok-4-7",
-          "name": "Grok 4.7",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 95
-            },
-            {
-              "board": "agents",
-              "rank": 36
-            },
-            {
-              "board": "coding",
-              "rank": 37
-            }
-          ]
-        },
-        {
-          "id": "grok-imagine-video-1-5",
-          "name": "Grok Imagine Video 1.5",
-          "kind": "video",
-          "ranks": [
-            {
-              "board": "video",
-              "rank": 7
-            }
-          ]
-        },
-        {
-          "id": "grok-imagine-image-2-0",
-          "name": "Grok Imagine Image 2.0",
-          "kind": "image",
-          "ranks": [
-            {
-              "board": "images",
-              "rank": 10
-            }
-          ]
-        },
-        {
-          "id": "grok-4-6",
-          "name": "Grok 4.6",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 71
-            },
-            {
-              "board": "agents",
-              "rank": 50
-            },
-            {
-              "board": "coding",
-              "rank": 46
-            }
-          ],
-          "previous": true
-        }
-      ],
+      "id": "perplexity",
+      "brand": "Perplexity",
+      "company": "Perplexity",
+      "models": [],
       "apps": [
         {
-          "id": "grok-app",
-          "name": "Grok",
+          "id": "perplexity",
+          "name": "Perplexity",
           "blurb": {
-            "zh": "SpaceXSI (xAI) 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
-            "en": "SpaceXSI (xAI)'s AI chat assistant with access to real-time posts on X (formerly Twitter)."
+            "zh": "會先上網搜尋、再附上來源回答問題的 AI 搜尋引擎。",
+            "en": "An AI search engine that searches the web and answers with sources."
           },
           "is_new": false,
-          "type": "chat",
+          "type": "research",
           "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://grok.com/",
-          "compare": {
-            "best_for": {
-              "zh": "想追蹤 X 上的即時話題",
-              "en": "Following live topics on X"
-            },
-            "highlight": {
-              "zh": "能看 X 上的即時內容",
-              "en": "Sees real-time posts on X"
-            }
-          }
-        },
-        {
-          "id": "grok-bot",
-          "name": "Grok Bot",
-          "blurb": {
-            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
-            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
-          },
-          "is_new": false,
-          "type": "assistant",
-          "pricing": "paid",
           "platforms": [
             "web",
             "mobile",
             "desktop"
           ],
-          "url": "https://grok.com/product/bot",
+          "url": "https://www.perplexity.ai/",
           "compare": {
             "best_for": {
-              "zh": "工作需要跨工具、跨網站",
-              "en": "Work across tools and websites"
+              "zh": "想快速查資料、看來源",
+              "en": "Quick research with sources"
             },
             "highlight": {
-              "zh": "多個 Bot 可以分工合作",
-              "en": "Several Bots can share the work"
+              "zh": "每個回答都附上來源連結",
+              "en": "Every answer links its sources"
             }
           }
         },
         {
-          "id": "grok-build",
-          "name": "Grok Build (Cursor)",
+          "id": "comet",
+          "name": "Comet",
           "blurb": {
-            "zh": "SpaceXSI (xAI) 的 AI 寫程式工具，2026 年 11 月由 Cursor 改名而來。可以在程式編輯器裡請 AI 寫和修改程式，也能交給雲端的 AI 代理處理。免費方案的用量有限，手機 App 需要付費方案。",
-            "en": "SpaceXSI (xAI)'s AI coding tool, renamed from Cursor in November 2026. Ask AI to write and change code right in the editor, or hand work to AI agents in the cloud. The Free plan has limited usage; the mobile app needs a paid plan."
+            "zh": "Perplexity 的 AI 瀏覽器。看網頁時可以請 AI 整理重點、比較資料，也能請它幫忙處理信件、購物、安排行程。",
+            "en": "Perplexity's AI browser. While you browse, ask AI to summarize pages and compare information, or have it help with email, shopping and planning."
           },
           "is_new": true,
-          "type": "coding",
+          "type": "assistant",
           "pricing": "free",
           "platforms": [
-            "web",
             "mobile",
-            "desktop",
-            "terminal"
+            "desktop"
           ],
-          "url": "https://grok.com/product/build",
+          "url": "https://www.perplexity.ai/comet",
           "compare": {
             "best_for": {
-              "zh": "想在編輯器裡和 AI 寫程式",
-              "en": "Coding with AI in an editor"
+              "zh": "想邊看網頁邊交辦事情",
+              "en": "Handing off tasks as you browse"
             },
             "highlight": {
-              "zh": "付費後可選其他公司的模型",
-              "en": "Paid plans offer other companies' models"
+              "zh": "能直接操作網頁的瀏覽器",
+              "en": "A browser that can act on web pages"
             }
           }
-        }
-      ]
-    },
-    {
-      "id": "deepseek",
-      "brand": "DeepSeek",
-      "company": "DeepSeek",
-      "models": [
-        {
-          "id": "deepseek-v4-1-flash",
-          "name": "DeepSeek-V4.1-Flash",
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "agents",
-              "rank": 25
-            },
-            {
-              "board": "coding",
-              "rank": 20
-            }
-          ]
-        }
-      ],
-      "apps": [
-        {
-          "id": "deepseek-chat",
-          "name": "DeepSeek",
-          "blurb": {
-            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
-            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
-          },
-          "is_new": false,
-          "type": "chat",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile"
-          ],
-          "url": "https://chat.deepseek.com/"
         }
       ]
     },
@@ -1375,67 +1436,6 @@
             "highlight": {
               "zh": "支援多種程式編輯器",
               "en": "Works in many code editors"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "perplexity",
-      "brand": "Perplexity",
-      "company": "Perplexity",
-      "models": [],
-      "apps": [
-        {
-          "id": "perplexity",
-          "name": "Perplexity",
-          "blurb": {
-            "zh": "會先上網搜尋、再附上來源回答問題的 AI 搜尋引擎。",
-            "en": "An AI search engine that searches the web and answers with sources."
-          },
-          "is_new": false,
-          "type": "research",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://www.perplexity.ai/",
-          "compare": {
-            "best_for": {
-              "zh": "想快速查資料、看來源",
-              "en": "Quick research with sources"
-            },
-            "highlight": {
-              "zh": "每個回答都附上來源連結",
-              "en": "Every answer links its sources"
-            }
-          }
-        },
-        {
-          "id": "comet",
-          "name": "Comet",
-          "blurb": {
-            "zh": "Perplexity 的 AI 瀏覽器。看網頁時可以請 AI 整理重點、比較資料，也能請它幫忙處理信件、購物、安排行程。",
-            "en": "Perplexity's AI browser. While you browse, ask AI to summarize pages and compare information, or have it help with email, shopping and planning."
-          },
-          "is_new": true,
-          "type": "assistant",
-          "pricing": "free",
-          "platforms": [
-            "mobile",
-            "desktop"
-          ],
-          "url": "https://www.perplexity.ai/comet",
-          "compare": {
-            "best_for": {
-              "zh": "想邊看網頁邊交辦事情",
-              "en": "Handing off tasks as you browse"
-            },
-            "highlight": {
-              "zh": "能直接操作網頁的瀏覽器",
-              "en": "A browser that can act on web pages"
             }
           }
         }
