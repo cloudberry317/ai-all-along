@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:55:43Z",
+  "generated_at": "2026-12-29T15:12:22Z",
   "companies": [
     {
       "id": "openai",
@@ -219,13 +219,9 @@
           ],
           "url": "https://chatgpt.com/",
           "compare": {
-            "best_for": {
-              "zh": "想用一個工具處理日常問題",
-              "en": "One tool for everyday questions"
-            },
             "highlight": {
-              "zh": "聊天、寫作、產生圖片都能做",
-              "en": "Chats, writes and creates images"
+              "zh": "問問題、寫文章、看照片、畫圖，一個工具都能做",
+              "en": "Answers questions, writes, reads photos and draws"
             }
           }
         },
@@ -247,13 +243,9 @@
           ],
           "url": "https://openai.com/codex/",
           "compare": {
-            "best_for": {
-              "zh": "想把整項工作交給 AI",
-              "en": "Handing whole tasks to AI"
-            },
             "highlight": {
-              "zh": "在雲端同時處理多個工作",
-              "en": "Runs several tasks at once in the cloud"
+              "zh": "把寫程式的工作交給它在雲端做，電腦關掉也會繼續",
+              "en": "Codes in the cloud, even with your computer off"
             }
           }
         },
@@ -274,13 +266,9 @@
           ],
           "url": "https://chatgpt.com/features/dots",
           "compare": {
-            "best_for": {
-              "zh": "想交辦需要長期追蹤的事",
-              "en": "Tasks that need long-term tracking"
-            },
             "highlight": {
-              "zh": "電腦關機後仍會繼續工作",
-              "en": "Keeps working when your computer is off"
+              "zh": "幫你記著答應別人的事，買過的東西降價也會提醒",
+              "en": "Tracks what you promised and price drops on things you bought"
             }
           }
         }
@@ -502,13 +490,9 @@
           ],
           "url": "https://gemini.google.com/",
           "compare": {
-            "best_for": {
-              "zh": "常用 Google 服務",
-              "en": "Regular users of Google services"
-            },
             "highlight": {
-              "zh": "能連結 Gmail 和雲端硬碟",
-              "en": "Connects to Gmail and Drive"
+              "zh": "能找出你 Gmail 和雲端硬碟裡的內容，再回答問題",
+              "en": "Finds things in your Gmail and Drive, then answers"
             }
           }
         },
@@ -528,13 +512,9 @@
           ],
           "url": "https://google.com/ai",
           "compare": {
-            "best_for": {
-              "zh": "平常用 Google 找資料",
-              "en": "People who already search with Google"
-            },
             "highlight": {
-              "zh": "在 Google 搜尋裡就能提問",
-              "en": "Ask right inside Google Search"
+              "zh": "在 Google 搜尋直接問一整句話，它會查網頁整理出答案",
+              "en": "Ask Google a full question and get an answer from the web"
             }
           }
         },
@@ -554,13 +534,9 @@
           ],
           "url": "https://notebooklm.google.com/",
           "compare": {
-            "best_for": {
-              "zh": "想整理自己的資料",
-              "en": "Organizing your own material"
-            },
             "highlight": {
-              "zh": "只根據上傳的資料回答",
-              "en": "Answers only from what you upload"
+              "zh": "上傳自己的資料，它只根據這些內容回答，還能做成語音摘要",
+              "en": "Answers only from files you add; makes audio summaries"
             }
           }
         },
@@ -581,13 +557,9 @@
           ],
           "url": "https://antigravity.google/",
           "compare": {
-            "best_for": {
-              "zh": "想同時指揮多個 AI",
-              "en": "Directing several AIs at once"
-            },
             "highlight": {
-              "zh": "一個畫面管理多個 AI 代理",
-              "en": "Manages several AI agents in one place"
+              "zh": "同時派出好幾個 AI 寫程式，在一個畫面掌握進度",
+              "en": "Runs several coding AIs at once, all on one screen"
             }
           }
         },
@@ -607,13 +579,9 @@
           ],
           "url": "https://labs.google/fx/tools/flow",
           "compare": {
-            "best_for": {
-              "zh": "想用文字做圖片和短片",
-              "en": "Making images and clips from text"
-            },
             "highlight": {
-              "zh": "圖片和影片在同一處製作",
-              "en": "Images and videos made in one place"
+              "zh": "用文字或照片做出影片，人物還能開口對話",
+              "en": "Turns text or photos into videos with talking characters"
             }
           }
         },
@@ -634,13 +602,9 @@
           ],
           "url": "https://gemini.google/overview/agent/",
           "compare": {
-            "best_for": {
-              "zh": "常用 Gmail 和 Google 日曆",
-              "en": "Gmail and Google Calendar users"
-            },
             "highlight": {
-              "zh": "一次同時處理好幾件事",
-              "en": "Handles several tasks at once"
+              "zh": "幫你寫 Gmail 回信草稿，把信裡的活動加進 Google 日曆",
+              "en": "Drafts Gmail replies and adds events to Google Calendar"
             }
           }
         }
@@ -802,13 +766,9 @@
           ],
           "url": "https://claude.ai/",
           "compare": {
-            "best_for": {
-              "zh": "常讀寫長篇文件",
-              "en": "Reading and writing long documents"
-            },
             "highlight": {
-              "zh": "擅長長文，不能產生照片",
-              "en": "Strong at long text; no photo creation"
+              "zh": "擅長讀長文件、寫長文章，但不能產生照片",
+              "en": "Great with long documents, but cannot create photos"
             }
           }
         },
@@ -830,13 +790,9 @@
           ],
           "url": "https://claude.com/product/claude-code",
           "compare": {
-            "best_for": {
-              "zh": "想讓 AI 修改整個專案",
-              "en": "Having AI change a whole project"
-            },
             "highlight": {
-              "zh": "在終端機裡讀懂並修改專案",
-              "en": "Reads and edits projects in the terminal"
+              "zh": "說出想改什麼，它會讀懂整個專案，再直接修改檔案",
+              "en": "Say what to change; it reads the project and edits files"
             }
           }
         },
@@ -857,13 +813,9 @@
           ],
           "url": "https://claude.com/product/claude-duet",
           "compare": {
-            "best_for": {
-              "zh": "信件、會議和待辦事項很多",
-              "en": "Heavy email, meetings and to-dos"
-            },
             "highlight": {
-              "zh": "主動追進度，先擬好草稿",
-              "en": "Follows up and drafts ahead for you"
+              "zh": "每天整理信件和行程的重點，開會前幫你準備資料",
+              "en": "Sums up your email and day, and preps you for meetings"
             }
           }
         }
@@ -993,13 +945,9 @@
           ],
           "url": "https://grok.com/",
           "compare": {
-            "best_for": {
-              "zh": "想追蹤 X 上的即時話題",
-              "en": "Following live topics on X"
-            },
             "highlight": {
-              "zh": "能看 X 上的即時內容",
-              "en": "Sees real-time posts on X"
+              "zh": "能查 X 上的最新貼文，告訴你大家正在討論什麼",
+              "en": "Searches the latest X posts to tell you what is being discussed"
             }
           }
         },
@@ -1021,13 +969,9 @@
           ],
           "url": "https://grok.com/product/build",
           "compare": {
-            "best_for": {
-              "zh": "想在編輯器裡和 AI 寫程式",
-              "en": "Coding with AI in an editor"
-            },
             "highlight": {
-              "zh": "付費後可選其他公司的模型",
-              "en": "Paid plans offer other companies' models"
+              "zh": "在程式編輯器裡請 AI 改程式，付費可以換用別家公司的 AI",
+              "en": "Edits code for you; paid plans add other companies' AI"
             }
           }
         },
@@ -1048,13 +992,9 @@
           ],
           "url": "https://grok.com/product/bot",
           "compare": {
-            "best_for": {
-              "zh": "工作需要跨工具、跨網站",
-              "en": "Work across tools and websites"
-            },
             "highlight": {
-              "zh": "多個 Bot 可以分工合作",
-              "en": "Several Bots can share the work"
+              "zh": "登入你常用的網站和工具，在背景把交辦的事做完",
+              "en": "Signs in to sites you use and does tasks in the background"
             }
           }
         }
@@ -1253,13 +1193,9 @@
           ],
           "url": "https://www.meta.ai/",
           "compare": {
-            "best_for": {
-              "zh": "常用 Instagram、WhatsApp",
-              "en": "Instagram and WhatsApp users"
-            },
             "highlight": {
-              "zh": "在聊天軟體裡就能直接提問",
-              "en": "Ask right inside your chat apps"
+              "zh": "用 WhatsApp、Instagram 聊天時就能直接問，不用另外裝 App",
+              "en": "Ask it inside WhatsApp or Instagram, no extra app"
             }
           }
         },
@@ -1280,13 +1216,9 @@
           ],
           "url": "https://muse.ai/",
           "compare": {
-            "best_for": {
-              "zh": "想請 AI 處理日常事務",
-              "en": "Handing off everyday tasks"
-            },
             "highlight": {
-              "zh": "關掉 App 後仍會繼續處理",
-              "en": "Keeps working after you close the app"
+              "zh": "和家人朋友的 Muse 一起安排計畫，也能共用清單",
+              "en": "Plan and share lists with family and friends who use Muse"
             }
           }
         }
@@ -1315,13 +1247,9 @@
           ],
           "url": "https://www.perplexity.ai/",
           "compare": {
-            "best_for": {
-              "zh": "想快速查資料、看來源",
-              "en": "Quick research with sources"
-            },
             "highlight": {
-              "zh": "每個回答都附上來源連結",
-              "en": "Every answer links its sources"
+              "zh": "先上網查資料再回答，每個答案都附出處，方便查證",
+              "en": "Searches the web first and links sources in every answer"
             }
           }
         },
@@ -1341,13 +1269,9 @@
           ],
           "url": "https://www.perplexity.ai/comet",
           "compare": {
-            "best_for": {
-              "zh": "想邊看網頁邊交辦事情",
-              "en": "Handing off tasks as you browse"
-            },
             "highlight": {
-              "zh": "能直接操作網頁的瀏覽器",
-              "en": "A browser that can act on web pages"
+              "zh": "本身就是瀏覽器，看網頁時可以請它整理重點、比較商品",
+              "en": "A browser that sums up pages and compares products"
             }
           }
         }
@@ -1429,13 +1353,9 @@
           ],
           "url": "https://github.com/features/copilot",
           "compare": {
-            "best_for": {
-              "zh": "想在編輯器裡獲得即時建議",
-              "en": "Live suggestions in your editor"
-            },
             "highlight": {
-              "zh": "支援多種程式編輯器",
-              "en": "Works in many code editors"
+              "zh": "寫程式時即時建議下一段，常見的程式編輯器都能用",
+              "en": "Suggests the next lines as you code, in most editors"
             }
           }
         }
@@ -1463,13 +1383,9 @@
           ],
           "url": "https://www.adobe.com/products/firefly.html",
           "compare": {
-            "best_for": {
-              "zh": "做完圖片後想仔細修改",
-              "en": "Refining images after making them"
-            },
             "highlight": {
-              "zh": "能改圖中文字，也能做音訊",
-              "en": "Edits text in images; makes audio too"
+              "zh": "做圖片和影片，還能改圖裡的文字和光線，也能做配樂",
+              "en": "Makes images and video, edits text in images, adds music"
             }
           }
         }
@@ -1498,13 +1414,9 @@
           ],
           "url": "https://www.canva.com/canva-cora/",
           "compare": {
-            "best_for": {
-              "zh": "製作簡報、海報和社群貼文",
-              "en": "Slides, posters and social posts"
-            },
             "highlight": {
-              "zh": "範本多，AI 的設計可以再改",
-              "en": "Many templates; AI designs stay editable"
+              "zh": "說出需求就能做出簡報和社群貼文，每個部分都能再改",
+              "en": "Describe slides or social posts, then change any part"
             }
           }
         }
@@ -1532,13 +1444,9 @@
           ],
           "url": "https://www.midjourney.com/",
           "compare": {
-            "best_for": {
-              "zh": "重視畫面風格",
-              "en": "People who care about visual style"
-            },
             "highlight": {
-              "zh": "會學習使用者偏好的風格",
-              "en": "Learns the style you prefer"
+              "zh": "會從你喜歡的圖片學習偏好，做出合你口味的畫面",
+              "en": "Learns from images you like to match your taste"
             }
           }
         }
