@@ -26,7 +26,7 @@
           "compare": {
             "highlight": {
               "zh": "問問題、寫文章、看照片、畫圖，一個工具都能做",
-              "en": "Answers questions, writes, reads photos and draws, all in one place"
+              "en": "Answers questions, writes, reads photos and draws"
             }
           }
         },
@@ -50,7 +50,7 @@
           "compare": {
             "highlight": {
               "zh": "把寫程式的工作交給它在雲端做，電腦關掉也會繼續",
-              "en": "Hand it coding work in the cloud; it keeps going with your computer off"
+              "en": "Codes in the cloud, even with your computer off"
             }
           }
         },
@@ -73,7 +73,7 @@
           "compare": {
             "highlight": {
               "zh": "幫你記著答應別人的事，買過的東西降價也會提醒",
-              "en": "Remembers what you promised, and spots price drops on things you bought"
+              "en": "Tracks what you promised and price drops on things you bought"
             }
           }
         }
@@ -104,7 +104,7 @@
           "compare": {
             "highlight": {
               "zh": "能找出你 Gmail 和雲端硬碟裡的內容，再回答問題",
-              "en": "Finds what you need in your Gmail and Drive, then answers"
+              "en": "Finds things in your Gmail and Drive, then answers"
             }
           }
         },
@@ -126,7 +126,7 @@
           "compare": {
             "highlight": {
               "zh": "在 Google 搜尋直接問一整句話，它會查網頁整理出答案",
-              "en": "Ask Google Search a full question; it checks the web and writes an answer"
+              "en": "Ask Google a full question and get an answer from the web"
             }
           }
         },
@@ -148,7 +148,7 @@
           "compare": {
             "highlight": {
               "zh": "上傳自己的資料，它只根據這些內容回答，還能做成語音摘要",
-              "en": "Upload your sources; it answers only from them and can make audio summaries"
+              "en": "Answers only from files you add; makes audio summaries"
             }
           }
         },
@@ -171,7 +171,7 @@
           "compare": {
             "highlight": {
               "zh": "同時派出好幾個 AI 寫程式，在一個畫面掌握進度",
-              "en": "Sends several AIs to code at once and shows their progress in one place"
+              "en": "Runs several coding AIs at once, all on one screen"
             }
           }
         },
@@ -193,7 +193,7 @@
           "compare": {
             "highlight": {
               "zh": "用文字或照片做出影片，人物還能開口對話",
-              "en": "Turns text or photos into videos, with characters that talk"
+              "en": "Turns text or photos into videos with talking characters"
             }
           }
         },
@@ -216,7 +216,7 @@
           "compare": {
             "highlight": {
               "zh": "幫你寫 Gmail 回信草稿，把信裡的活動加進 Google 日曆",
-              "en": "Drafts Gmail replies and adds events from your email to Google Calendar"
+              "en": "Drafts Gmail replies and adds events to Google Calendar"
             }
           }
         }
@@ -247,7 +247,7 @@
           "compare": {
             "highlight": {
               "zh": "擅長讀長文件、寫長文章，但不能產生照片",
-              "en": "Great at reading and writing long documents, but cannot create photos"
+              "en": "Great with long documents, but cannot create photos"
             }
           }
         },
@@ -271,7 +271,7 @@
           "compare": {
             "highlight": {
               "zh": "說出想改什麼，它會讀懂整個專案，再直接修改檔案",
-              "en": "Say what to change; it reads the whole project and edits the files"
+              "en": "Say what to change; it reads the project and edits files"
             }
           }
         },
@@ -294,7 +294,7 @@
           "compare": {
             "highlight": {
               "zh": "每天整理信件和行程的重點，開會前幫你準備資料",
-              "en": "Sums up your email and schedule each day and preps you for meetings"
+              "en": "Sums up your email and day, and preps you for meetings"
             }
           }
         }
@@ -348,7 +348,7 @@
           "compare": {
             "highlight": {
               "zh": "能查 X 上的最新貼文，告訴你大家正在討論什麼",
-              "en": "Searches the latest posts on X to tell you what people are talking about"
+              "en": "Searches the latest X posts to tell you what is being discussed"
             }
           }
         },
@@ -372,7 +372,7 @@
           "compare": {
             "highlight": {
               "zh": "在程式編輯器裡請 AI 改程式，付費可以換用別家公司的 AI",
-              "en": "Ask AI to edit code in an editor; paid plans can use other companies' AI"
+              "en": "Edits code for you; paid plans add other companies' AI"
             }
           }
         },
@@ -395,7 +395,7 @@
           "compare": {
             "highlight": {
               "zh": "登入你常用的網站和工具，在背景把交辦的事做完",
-              "en": "Signs in to the sites and tools you use and finishes tasks in the background"
+              "en": "Signs in to sites you use and does tasks in the background"
             }
           }
         }
@@ -426,7 +426,7 @@
           "compare": {
             "highlight": {
               "zh": "用 WhatsApp、Instagram 聊天時就能直接問，不用另外裝 App",
-              "en": "Ask it right inside WhatsApp or Instagram, with no extra app"
+              "en": "Ask it inside WhatsApp or Instagram, no extra app"
             }
           }
         },
@@ -449,7 +449,7 @@
           "compare": {
             "highlight": {
               "zh": "和家人朋友的 Muse 一起安排計畫，也能共用清單",
-              "en": "Makes plans with your family's and friends' Muses, and shares lists"
+              "en": "Plan and share lists with family and friends who use Muse"
             }
           }
         }
@@ -480,7 +480,7 @@
           "compare": {
             "highlight": {
               "zh": "先上網查資料再回答，每個答案都附出處，方便查證",
-              "en": "Searches the web first, and every answer links its sources so you can check"
+              "en": "Searches the web first and links sources in every answer"
             }
           }
         },
@@ -502,7 +502,7 @@
           "compare": {
             "highlight": {
               "zh": "本身就是瀏覽器，看網頁時可以請它整理重點、比較商品",
-              "en": "A browser you can ask to sum up pages and compare products"
+              "en": "A browser that sums up pages and compares products"
             }
           }
         }
@@ -551,7 +551,7 @@
           "compare": {
             "highlight": {
               "zh": "寫程式時即時建議下一段，常見的程式編輯器都能用",
-              "en": "Suggests the next lines as you code, in most popular editors"
+              "en": "Suggests the next lines as you code, in most editors"
             }
           }
         }
@@ -580,8 +580,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "做好圖片後還能改裡面的文字和光線，也能加配樂和音效",
-              "en": "Edit the text and lighting in your images, and add music and sound effects"
+              "zh": "做圖片和影片，還能改圖裡的文字和光線，也能做配樂",
+              "en": "Makes images and video, edits text in images, adds music"
             }
           }
         }
@@ -612,7 +612,7 @@
           "compare": {
             "highlight": {
               "zh": "說出需求就能做出簡報和社群貼文，每個部分都能再改",
-              "en": "Describe it to get slides or social posts, then change any part"
+              "en": "Describe slides or social posts, then change any part"
             }
           }
         }
@@ -642,7 +642,7 @@
           "compare": {
             "highlight": {
               "zh": "會從你喜歡的圖片學習偏好，做出合你口味的畫面",
-              "en": "Learns from the images you like to match your taste"
+              "en": "Learns from images you like to match your taste"
             }
           }
         }
