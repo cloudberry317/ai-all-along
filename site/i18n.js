@@ -248,6 +248,11 @@ export function appTypeName(typeId, lang = "zh") {
   return found ? found[lang] : typeId;
 }
 
+/** 公司和產品全站都照英文名稱的字母排，不分大小寫（2026-12-29 擁有者決定）。 */
+export function sortByName(list, nameOf) {
+  return [...list].sort((a, b) => String(nameOf(a)).localeCompare(String(nameOf(b)), "en", { sensitivity: "base" }));
+}
+
 /** 官方還沒開放台灣使用的產品才有字。 */
 export function taiwanNote(app, lang = "zh") {
   if (app?.taiwan !== false) return "";

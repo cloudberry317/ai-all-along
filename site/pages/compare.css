@@ -1,0 +1,164 @@
+/* 產品比較：電腦和平板排成對齊的欄位，手機把特色和適合疊在名稱下面 */
+.cmp {
+  padding: 6px 24px;
+}
+
+.cmp-head,
+.cmp-row {
+  display: grid;
+  grid-template-columns: 32px minmax(120px, 0.8fr) 96px minmax(0, 1.5fr) minmax(0, 1.5fr);
+  align-items: center;
+  column-gap: 16px;
+}
+
+.cmp-head {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.cmp-row {
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 0;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  background: none;
+  font: inherit;
+  text-align: start;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.cmp-row .logo {
+  font-size: 32px;
+}
+
+.cmp-row:focus-visible {
+  border-radius: 12px;
+  outline-offset: 2px;
+}
+
+.cmp-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.cmp-price {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.cmp-tw {
+  display: block;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cmp-fact {
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.cmp-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (hover: hover) {
+  .cmp-row:hover .cmp-name {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (min-width: 761px) and (not (pointer: coarse)) {
+  .cmp-row {
+    min-height: 52px;
+    padding: 8px 0;
+  }
+
+  .cmp-row .logo {
+    font-size: 28px;
+  }
+
+  .cmp-name {
+    font-size: 15px;
+  }
+
+  .cmp-fact {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cmp {
+    padding: 4px 16px;
+  }
+
+  .cmp-head {
+    display: none;
+  }
+
+  .cmp-row {
+    grid-template-columns: 32px auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 14px 0;
+  }
+
+  .cmp-head + .cmp-row {
+    border-top: none;
+  }
+
+  .cmp-row .logo {
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-top: 2px;
+  }
+
+  .cmp-price {
+    justify-self: start;
+  }
+
+  .cmp-tw {
+    display: inline;
+    margin-left: 10px;
+    white-space: nowrap;
+  }
+
+  .cmp-fact {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 10px;
+    font-size: 15px;
+  }
+
+  .cmp-name + .cmp-price + .cmp-fact {
+    margin-top: 2px;
+  }
+
+  .cmp-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--ink-muted);
+  }
+
+  /* 英文的兩個標籤長短不同，留一樣的寬度，後面的字才對齊 */
+  .cmp-label:lang(en) {
+    min-width: 64px;
+  }
+}

@@ -155,7 +155,7 @@
       "apps": [
         {"id": "claude-code", "name": "Claude Code", "type": "coding", "pricing": "paid",
          "platforms": ["terminal", "desktop"], "url": "https://claude.com/product/claude-code", "blurb": {"zh": "…", "en": "…"}, "is_new": false,
-         "compare": {"best_for": {"zh": "適合對象", "en": "…"}, "highlight": {"zh": "主要特色", "en": "…"}}}
+         "compare": {"best_for": {"zh": "適合對象", "en": "…"}, "highlight": {"zh": "特色", "en": "…"}}}
       ]
     }
   ]

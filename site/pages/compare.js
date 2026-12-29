@@ -1,27 +1,22 @@
-import { siteLinkHtml, withTaiwanHtml } from "../app-info.js";
+import { appSheetHtml } from "../app-sheet.js";
 import { mountPager } from "../pager.js";
+import { mountSheet } from "../sheet.js";
 
 const COMPARE_COPY = {
   zh: {
     typeTabsAria: "產品類型",
     app: "產品",
-    officialSite: "官方網站",
     rows: {
-      company: "公司",
       pricing: "價格",
-      platforms: "支援平台",
-      bestFor: "適合對象",
-      highlight: "主要特色",
+      bestFor: "適合",
+      highlight: "特色",
     },
   },
   en: {
     typeTabsAria: "App types",
     app: "App",
-    officialSite: "Official site",
     rows: {
-      company: "Company",
       pricing: "Pricing",
-      platforms: "Platforms",
       bestFor: "Best for",
       highlight: "Highlight",
     },
@@ -34,9 +29,9 @@ let currentType = "";
 /** 產品比較：一次看一種產品類型，產品由上往下排，數量不限；左右滑或按類型切換。 */
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, APP_TYPES, t, pricingName, platformsText, taiwanNote, phraseHtml } = ctx.i18n;
+  const { SHELL_I18N, APP_TYPES, t, pricingName, taiwanNote, phraseHtml, sortByName } = ctx.i18n;
   const esc = ctx.escapeHtml;
-  const { logoSvg, appLogoKey, CHEVRON } = ctx.brand;
+  const { logoSvg, appLogoKey } = ctx.brand;
   const copy = COMPARE_COPY[lang];
   const rows = copy.rows;
   const pageTitle = t(SHELL_I18N.nav.compare, lang);
@@ -44,22 +39,16 @@ export async function render(container, ctx) {
   const tools = await ctx.fetchData("tools");
   if (ctx.isStale()) return;
 
-  /** 「手機 App、電腦版」這種清單只在頓號或逗號後面換行，不拆開名稱。 */
-  const keepItemsHtml = (value) =>
-    esc(value).replace(/[^、,]+[、,]?/g, (part) => {
-      const name = part.trim();
-      // 三個詞以上的英文名稱（Built into other apps）做記號，比較表格窄的時候可以換行
-      const long = lang === "en" && name.split(" ").length > 2 ? " keep-long" : "";
-      return `<span class="keep${long}">${name}</span>${lang === "zh" ? "<wbr>" : " "}`;
-    });
-
   const companies = Array.isArray(tools?.companies) ? tools.companies.filter(Boolean) : [];
   const groups = APP_TYPES.map((type) => ({
     type,
-    items: companies.flatMap((company) =>
-      (Array.isArray(company.apps) ? company.apps : [])
-        .filter((a) => a?.type === type.id && a.compare?.best_for && a.compare?.highlight)
-        .map((app) => ({ company, app }))
+    items: sortByName(
+      companies.flatMap((company) =>
+        (Array.isArray(company.apps) ? company.apps : [])
+          .filter((a) => a?.type === type.id && a.compare?.best_for && a.compare?.highlight)
+          .map((app) => ({ company, app }))
+      ),
+      ({ app }) => app.name
     ),
   })).filter((group) => group.items.length >= 2);
   if (groups.length === 0) {
@@ -71,63 +60,24 @@ export async function render(container, ctx) {
   if (ctx.segments[0] && !ctx.isRefresh) currentType = ctx.segments[0];
   const start = Math.max(0, groups.findIndex(({ type }) => type.id === currentType));
 
-  const compareTableHtml = ({ type, items }) => {
-    return `
-      <div class="block compare-table-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>${[copy.app, rows.bestFor, rows.highlight, rows.pricing, rows.platforms].map((label) => `<th scope="col">${esc(label)}</th>`).join("")}<th scope="col"><span class="sr-only">${esc(copy.officialSite)}</span></th></tr>
-          </thead>
-          <tbody>
-            ${items
-              .map(
-                ({ company, app }) => `
-            <tr>
-              <th scope="row"><span class="compare-app">${logoSvg(appLogoKey(app.id, company.id), app.name)}<span><span class="compare-item-name">${esc(app.name)}</span><span class="compare-item-sub">${withTaiwanHtml(company.company, app, lang)}</span></span></span></th>
-              <td>${esc(t(app.compare.best_for, lang))}</td>
-              <td>${esc(t(app.compare.highlight, lang))}</td>
-              <td>${esc(pricingName(app.pricing, lang))}</td>
-              <td>${keepItemsHtml(platformsText(app.platforms, lang))}</td>
-              <td>${siteLinkHtml(app, lang)}</td>
-            </tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>`;
-  };
-
-  const compareListHtml = ({ items }) => {
-    return `
-      <div class="block compare-list">
+  /** 一個產品一列，整列點了打開產品視窗。電腦排成對齊的欄位，手機把特色和適合疊在名稱下面。 */
+  const compareListHtml = ({ items }) => `
+      <div class="block cmp">
+        <div class="cmp-head" aria-hidden="true"><span></span><span>${esc(copy.app)}</span><span>${esc(rows.pricing)}</span><span>${esc(rows.highlight)}</span><span>${esc(rows.bestFor)}</span></div>
         ${items
-          .map(
-            ({ company, app }) => `
-        <details class="compare-item" id="compare-${esc(app.id)}">
-          <summary data-compare="${esc(app.id)}">
-            ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-            <span class="compare-item-app">
-              <span class="compare-item-name">${esc(app.name)}</span>
-              <span class="compare-item-sub">${esc(pricingName(app.pricing, lang))}${taiwanNote(app, lang) ? `<br>${esc(taiwanNote(app, lang))}` : ""}</span>
-            </span>
-            <span class="compare-item-for"><span class="sr-only">${esc(rows.bestFor)} </span>${phraseHtml(t(app.compare.best_for, lang), lang)}</span>
-            ${CHEVRON}
-          </summary>
-          <dl class="compare-item-body">
-            ${[
-              [rows.highlight, esc(t(app.compare.highlight, lang))],
-              [rows.platforms, keepItemsHtml(platformsText(app.platforms, lang))],
-              [rows.company, esc(company.company)],
-            ]
-              .map(([k, html]) => `<div><dt>${esc(k)}</dt><dd>${html}</dd></div>`)
-              .join("")}
-          </dl>
-          ${siteLinkHtml(app, lang)}
-        </details>`
-          )
+          .map(({ company, app }) => {
+            const taiwan = taiwanNote(app, lang);
+            return `
+        <button type="button" class="cmp-row" data-app="${esc(app.id)}" aria-haspopup="dialog">
+          ${logoSvg(appLogoKey(app.id, company.id), app.name)}
+          <span class="cmp-name">${esc(app.name)}</span>
+          <span class="cmp-price">${esc(pricingName(app.pricing, lang))}${taiwan ? `<b class="cmp-tw">${esc(taiwan)}</b>` : ""}</span>
+          <span class="cmp-fact"><span class="cmp-label">${esc(rows.highlight)}</span><span>${phraseHtml(t(app.compare.highlight, lang), lang)}</span></span>
+          <span class="cmp-fact"><span class="cmp-label">${esc(rows.bestFor)}</span><span>${phraseHtml(t(app.compare.best_for, lang), lang)}</span></span>
+        </button>`;
+          })
           .join("")}
       </div>`;
-  };
 
   container.innerHTML = `
     <div class="page-head">
@@ -137,9 +87,23 @@ export async function render(container, ctx) {
       ${groups.map(({ type }, i) => `<button type="button" role="tab" id="type-tab-${type.id}" aria-selected="${i === start}" aria-controls="type-panel-${type.id}" class="board-tab">${esc(type[lang])}</button>`).join("")}
     </div>
     <div class="pager">
-      ${groups.map((group) => `<div class="pager-page" id="type-panel-${group.type.id}" role="tabpanel" aria-labelledby="type-tab-${group.type.id}">${compareTableHtml(group)}${compareListHtml(group)}</div>`).join("")}
+      ${groups.map((group) => `<div class="pager-page" id="type-panel-${group.type.id}" role="tabpanel" aria-labelledby="type-tab-${group.type.id}">${compareListHtml(group)}</div>`).join("")}
     </div>
   `;
+
+  const found = new Map(groups.flatMap(({ items }) => items).map((item) => [item.app.id, item]));
+  const sheet = mountSheet(container, {
+    html: (id) => {
+      const item = found.get(id);
+      return item ? appSheetHtml(ctx, item.app, { companyId: item.company.id, sub: item.company.company }) : "";
+    },
+    opener: (id) => container.querySelector(`.cmp-row[data-app="${CSS.escape(id)}"]`),
+    isRefresh: ctx.isRefresh,
+  });
+  container.querySelector(".pager").addEventListener("click", (event) => {
+    const row = event.target.closest(".cmp-row");
+    if (row) sheet.open(row.dataset.app, row);
+  });
 
   const tabBar = container.querySelector(".board-tabs");
   ctx.bindTablist(tabBar, ".board-tab");

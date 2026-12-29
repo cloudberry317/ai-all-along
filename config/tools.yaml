@@ -42,7 +42,7 @@ companies:
     company: Meta
     arena_org: [Meta]
     apps:
-      - {id: meta-ai, name: Meta AI, type: assistant, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/", compare: true}
+      - {id: meta-ai, name: Meta AI, type: chat, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/", compare: true}
       - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [web, mobile, desktop], url: "https://muse.ai/", compare: true}
   - id: xai
     brand: Grok

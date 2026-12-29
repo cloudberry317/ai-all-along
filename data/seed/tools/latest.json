@@ -25,12 +25,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "需要閱讀或撰寫長篇文件的人",
-              "en": "People who read or write long documents"
+              "zh": "常讀寫長篇文件",
+              "en": "Reading and writing long documents"
             },
             "highlight": {
-              "zh": "長文寫作與文件分析；不能產生照片或插畫",
-              "en": "Long-form writing and document analysis; no photo or illustration generation"
+              "zh": "擅長長文，不能產生照片",
+              "en": "Strong at long text; no photo creation"
             }
           }
         },
@@ -53,12 +53,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想讓 AI 改整個專案的開發者",
-              "en": "Developers who want AI to change a whole project"
+              "zh": "想讓 AI 修改整個專案",
+              "en": "Having AI change a whole project"
             },
             "highlight": {
-              "zh": "在終端機裡直接讀懂並修改專案",
-              "en": "Reads and edits the project right in the terminal"
+              "zh": "在終端機裡讀懂並修改專案",
+              "en": "Reads and edits projects in the terminal"
             }
           }
         },
@@ -80,12 +80,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "信件、會議和待辦事項很多的上班族",
-              "en": "Workers juggling email, meetings and to-dos"
+              "zh": "信件、會議和待辦事項很多",
+              "en": "Heavy email, meetings and to-dos"
             },
             "highlight": {
-              "zh": "不用開口，也會主動追進度、先起草稿",
-              "en": "Follows up and starts drafts without being asked"
+              "zh": "主動追進度，先擬好草稿",
+              "en": "Follows up and drafts ahead for you"
             }
           }
         }
@@ -115,12 +115,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "常用 Google 服務的人",
-              "en": "People who use Google services often"
+              "zh": "常用 Google 服務",
+              "en": "Regular users of Google services"
             },
             "highlight": {
-              "zh": "能產生圖片，也能連結 Gmail、雲端硬碟等 Google 服務",
-              "en": "Creates images and connects to Gmail, Drive and other Google services"
+              "zh": "能連結 Gmail 和雲端硬碟",
+              "en": "Connects to Gmail and Drive"
             }
           }
         },
@@ -141,12 +141,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "平常用 Google 找資料的人",
+              "zh": "平常用 Google 找資料",
               "en": "People who already search with Google"
             },
             "highlight": {
-              "zh": "不用另外裝 App，在 Google 搜尋裡就能問",
-              "en": "No extra app needed: ask right inside Google Search"
+              "zh": "在 Google 搜尋裡就能提問",
+              "en": "Ask right inside Google Search"
             }
           }
         },
@@ -168,8 +168,8 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想同時指揮多個 AI 的開發者",
-              "en": "Developers who direct several AIs at once"
+              "zh": "想同時指揮多個 AI",
+              "en": "Directing several AIs at once"
             },
             "highlight": {
               "zh": "一個畫面管理多個 AI 代理",
@@ -194,12 +194,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想整理自己資料的學生和上班族",
-              "en": "Students and workers organizing their own material"
+              "zh": "想整理自己的資料",
+              "en": "Organizing your own material"
             },
             "highlight": {
-              "zh": "只根據你上傳的資料回答",
-              "en": "Answers only from the sources you upload"
+              "zh": "只根據上傳的資料回答",
+              "en": "Answers only from what you upload"
             }
           }
         },
@@ -220,12 +220,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想用文字做出圖片和短片的人",
-              "en": "People who want to make images and short videos from text"
+              "zh": "想用文字做圖片和短片",
+              "en": "Making images and clips from text"
             },
             "highlight": {
-              "zh": "圖片和影片在同一個地方做，每天有免費額度",
-              "en": "Images and videos in one place, with free daily credits"
+              "zh": "圖片和影片在同一處製作",
+              "en": "Images and videos made in one place"
             }
           }
         },
@@ -247,12 +247,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "常用 Gmail 和 Google 日曆的人",
-              "en": "People who use Gmail and Google Calendar"
+              "zh": "常用 Gmail 和 Google 日曆",
+              "en": "Gmail and Google Calendar users"
             },
             "highlight": {
-              "zh": "免費，一段對話同時處理好幾件事",
-              "en": "Free, and handles several tasks in one conversation"
+              "zh": "一次同時處理好幾件事",
+              "en": "Handles several tasks at once"
             }
           }
         }
@@ -282,12 +282,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想用一個工具處理各種日常問題的人",
-              "en": "People who want one tool for everyday questions"
+              "zh": "想用一個工具處理日常問題",
+              "en": "One tool for everyday questions"
             },
             "highlight": {
-              "zh": "聊天、寫作、看圖和產生圖片都能做",
-              "en": "Chats, writes, reads images and creates them"
+              "zh": "聊天、寫作、產生圖片都能做",
+              "en": "Chats, writes and creates images"
             }
           }
         },
@@ -310,11 +310,11 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想把整項工作交給 AI 的開發者",
-              "en": "Developers who hand whole tasks to AI"
+              "zh": "想把整項工作交給 AI",
+              "en": "Handing whole tasks to AI"
             },
             "highlight": {
-              "zh": "可以在雲端同時跑多個工作",
+              "zh": "在雲端同時處理多個工作",
               "en": "Runs several tasks at once in the cloud"
             }
           }
@@ -337,12 +337,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想把長期追蹤的事交給 AI 的 ChatGPT Plus 以上用戶",
-              "en": "ChatGPT Plus (or higher) users who want to hand off ongoing tasks"
+              "zh": "想交辦需要長期追蹤的事",
+              "en": "Tasks that need long-term tracking"
             },
             "highlight": {
-              "zh": "有自己的雲端電腦，使用者的電腦關機後也能繼續工作",
-              "en": "Has its own cloud computer, so it keeps working when yours is off"
+              "zh": "電腦關機後仍會繼續工作",
+              "en": "Keeps working when your computer is off"
             }
           }
         }
@@ -357,7 +357,7 @@
         {
           "id": "meta-ai",
           "name": "Meta AI",
-          "type": "assistant",
+          "type": "chat",
           "pricing": "free",
           "platforms": [
             "web",
@@ -372,12 +372,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "常用 Facebook、Instagram、WhatsApp 的人",
-              "en": "People who already use Facebook, Instagram or WhatsApp"
+              "zh": "常用 Instagram、WhatsApp",
+              "en": "Instagram and WhatsApp users"
             },
             "highlight": {
-              "zh": "不用另外裝 App，在聊天軟體裡就能問",
-              "en": "No extra app needed: ask right inside your chat apps"
+              "zh": "在聊天軟體裡就能直接提問",
+              "en": "Ask right inside your chat apps"
             }
           }
         },
@@ -399,12 +399,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想要 AI 幫忙處理日常事務的人",
-              "en": "People who want AI help with daily tasks"
+              "zh": "想請 AI 處理日常事務",
+              "en": "Handing off everyday tasks"
             },
             "highlight": {
-              "zh": "能處理日常事務，也能產生影像",
-              "en": "Handles daily tasks and can create visuals"
+              "zh": "關掉 App 後仍會繼續處理",
+              "en": "Keeps working after you close the app"
             }
           }
         }
@@ -433,11 +433,11 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想追 X 上即時話題的人",
-              "en": "People who follow real-time topics on X"
+              "zh": "想追蹤 X 上的即時話題",
+              "en": "Following live topics on X"
             },
             "highlight": {
-              "zh": "能看 X 的即時內容",
+              "zh": "能看 X 上的即時內容",
               "en": "Sees real-time posts on X"
             }
           }
@@ -460,12 +460,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想把跨工具、跨網站的工作交給 AI 的人",
-              "en": "People who want AI to handle work across tools and websites"
+              "zh": "工作需要跨工具、跨網站",
+              "en": "Work across tools and websites"
             },
             "highlight": {
-              "zh": "可以同時用好幾個 Bot 分工合作",
-              "en": "Run several Bots that share the work"
+              "zh": "多個 Bot 可以分工合作",
+              "en": "Several Bots can share the work"
             }
           }
         },
@@ -488,12 +488,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想在程式編輯器裡和 AI 一起寫程式的開發者",
-              "en": "Developers who want to code with AI in an editor"
+              "zh": "想在編輯器裡和 AI 寫程式",
+              "en": "Coding with AI in an editor"
             },
             "highlight": {
-              "zh": "付費方案可以選用其他公司的 AI 模型",
-              "en": "Paid plans can use AI models from other companies"
+              "zh": "付費後可選其他公司的模型",
+              "en": "Paid plans offer other companies' models"
             }
           }
         }
@@ -565,11 +565,11 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想在編輯器裡獲得即時建議的開發者",
-              "en": "Developers who want suggestions inside their editor"
+              "zh": "想在編輯器裡獲得即時建議",
+              "en": "Live suggestions in your editor"
             },
             "highlight": {
-              "zh": "可在多種程式編輯器使用",
+              "zh": "支援多種程式編輯器",
               "en": "Works in many code editors"
             }
           }
@@ -600,8 +600,8 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想快速查資料、看來源的人",
-              "en": "People who want quick answers with sources"
+              "zh": "想快速查資料、看來源",
+              "en": "Quick research with sources"
             },
             "highlight": {
               "zh": "每個回答都附上來源連結",
@@ -626,12 +626,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "想在瀏覽網頁時請 AI 代辦的人",
-              "en": "People who want AI to handle tasks as they browse"
+              "zh": "想邊看網頁邊交辦事情",
+              "en": "Handing off tasks as you browse"
             },
             "highlight": {
-              "zh": "本身就是瀏覽器，AI 能直接操作網頁",
-              "en": "A full browser whose AI can act on web pages"
+              "zh": "能直接操作網頁的瀏覽器",
+              "en": "A browser that can act on web pages"
             }
           }
         }
@@ -660,12 +660,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "做完圖片或影片後，還想仔細修改的人",
-              "en": "People who want to refine images or videos after making them"
+              "zh": "做完圖片後想仔細修改",
+              "en": "Refining images after making them"
             },
             "highlight": {
-              "zh": "能改圖片裡的文字、調整打光，也能做音訊",
-              "en": "Edits text and lighting in images, and makes audio too"
+              "zh": "能改圖中文字，也能做音訊",
+              "en": "Edits text in images; makes audio too"
             }
           }
         }
@@ -695,12 +695,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "要做簡報、海報和社群貼文的人",
-              "en": "People making presentations, posters and social posts"
+              "zh": "製作簡報、海報和社群貼文",
+              "en": "Slides, posters and social posts"
             },
             "highlight": {
-              "zh": "範本很多，AI 做好的設計還能自己改",
-              "en": "Plenty of templates, and AI designs stay editable"
+              "zh": "範本多，AI 的設計可以再改",
+              "en": "Many templates; AI designs stay editable"
             }
           }
         }
@@ -729,12 +729,12 @@
           "is_new": false,
           "compare": {
             "best_for": {
-              "zh": "重視畫面風格的人",
+              "zh": "重視畫面風格",
               "en": "People who care about visual style"
             },
             "highlight": {
-              "zh": "會學習你的喜好，做出你偏好的風格",
-              "en": "Learns your taste to match the style you like"
+              "zh": "會學習使用者偏好的風格",
+              "en": "Learns the style you prefer"
             }
           }
         }
