@@ -33,7 +33,8 @@ const SETTINGS_COPY = {
   },
 };
 
-/** 二到三選一的選項。用原生 radio，鍵盤和報讀軟體都能操作。 */
+/** 二到三選一的選項。用原生 radio，鍵盤和報讀軟體都能操作。
+ * 外層不用 fieldset：Safari 不會把 legend 和選項排在同一行。 */
 function choiceHtml(esc, name, label, options, current) {
   const items = options
     .map(
@@ -45,10 +46,10 @@ function choiceHtml(esc, name, label, options, current) {
     )
     .join("");
   return `
-    <fieldset class="set-row">
-      <legend>${esc(label)}</legend>
+    <div class="set-row" role="radiogroup" aria-labelledby="${name}-label">
+      <span id="${name}-label">${esc(label)}</span>
       <div class="set-options">${items}</div>
-    </fieldset>`;
+    </div>`;
 }
 
 export async function render(container, ctx) {
