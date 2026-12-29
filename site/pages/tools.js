@@ -1,12 +1,11 @@
-import { siteLinkHtml, withTaiwanHtml } from "../app-info.js";
-import { mountSheet, sheetHeadHtml } from "../sheet.js";
+import { appSheetHtml } from "../app-sheet.js";
+import { mountSheet } from "../sheet.js";
 
 const BOARD_ORDER = ["agents", "chat", "coding", "images", "video"];
 
 const TOOLS_COPY = {
   zh: {
     newMark: "新",
-    recentUpdates: "最近更新",
     seeAll: "的產品與全部模型",
     seeProducts: "的產品介紹",
     others: "其他產品",
@@ -14,12 +13,9 @@ const TOOLS_COPY = {
     modelKinds: { language: "語言", image: "圖像", video: "影片" },
     previousModels: "前一代模型：",
     listSeparator: "、",
-    pricing: "價格",
-    platforms: "支援平台",
   },
   en: {
     newMark: "New",
-    recentUpdates: "Recent updates",
     seeAll: "apps and all models",
     seeProducts: "details",
     others: "More products",
@@ -27,8 +23,6 @@ const TOOLS_COPY = {
     modelKinds: { language: "Language", image: "Image", video: "Video" },
     previousModels: "Previous models: ",
     listSeparator: ", ",
-    pricing: "Pricing",
-    platforms: "Platforms",
   },
 };
 
@@ -99,13 +93,11 @@ export async function render(container, ctx) {
     SHELL_I18N,
     t,
     appTypeName,
-    pricingName,
-    platformsText,
     taiwanNote,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
-  const { sanitizeHttpUrl, spaced, phraseHtml, formatShortDate } = ctx.i18n;
-  const { logoSvg, appLogoKey, CHEVRON, PLATFORM_ICONS } = ctx.brand;
+  const { phraseHtml, sortByName } = ctx.i18n;
+  const { logoSvg, appLogoKey, CHEVRON } = ctx.brand;
   const copy = TOOLS_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.tools, lang);
 
@@ -178,37 +170,6 @@ export async function render(container, ctx) {
           </section>`;
   };
 
-  /** 最近更新的日期；不是今年的帶年份，中文在年份後面換行才放得下。 */
-  const updateDateHtml = (date) => {
-    const year = String(date ?? "").slice(0, 4);
-    const day = esc(formatShortDate(date, lang));
-    if (year === String(new Date().getFullYear())) return day;
-    return lang === "zh" ? `${esc(year)}/<wbr>${day}` : `${day}, ${esc(year)}`;
-  };
-
-  /** 產品的細節視窗：介紹、價格、支援平台、最近更新、官方網站。 */
-  const appSheetHtml = (c, a) => {
-    const updates = Array.isArray(a.updates) ? a.updates.filter((u) => t(u?.title, lang)) : [];
-    const updateHtml = (u) => {
-      const url = sanitizeHttpUrl(u.url);
-      const row = `<time datetime="${esc(u.date)}">${updateDateHtml(u.date)}</time><span>${esc(spaced(t(u.title, lang)))}</span>`;
-      return `<li>${url ? `<a class="update-row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${row}</a>` : `<div class="update-row">${row}</div>`}</li>`;
-    };
-    const price = pricingName(a.pricing, lang);
-    const platforms = Array.isArray(a.platforms) ? a.platforms.filter(Boolean) : [];
-    const platformHtml = (p) => `<li>${PLATFORM_ICONS[p] ?? ""}<span>${phraseHtml(platformsText([p], lang), lang)}</span></li>`;
-    const factsHtml = [
-      price && `<div class="fact-price"><dt>${esc(copy.pricing)}</dt><dd>${esc(price)}</dd></div>`,
-      platforms.length && `<div><dt class="sr-only">${esc(copy.platforms)}</dt><dd><ul class="fact-platforms">${platforms.map(platformHtml).join("")}</ul></dd></div>`,
-    ].filter(Boolean).join("");
-    return `
-      ${sheetHeadHtml(logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name), `${esc(a.name)}${a.is_new === true ? ` ${newMark(a)}` : ""}`, withTaiwanHtml(appTypeName(a.type, lang), a, lang), lang)}
-      <p class="sheet-desc">${esc(spaced(t(a.blurb, lang)))}</p>
-      ${factsHtml ? `<dl class="sheet-facts">${factsHtml}</dl>` : ""}
-      ${updates.length ? `<h3 class="block-title">${esc(copy.recentUpdates)}</h3><ul class="sheet-updates">${updates.map(updateHtml).join("")}</ul>` : ""}
-      ${siteLinkHtml(a, lang, "pill-link")}`;
-  };
-
   /** 公司頁：代表色的大色塊、產品一個一塊（點開是細節視窗）、全部的現行模型；前一代只用小灰字列名稱。 */
   const companyPageHtml = (c) => {
     const apps = appsOf(c);
@@ -244,7 +205,7 @@ export async function render(container, ctx) {
     const sheet = mountSheet(container, {
       html: (id) => {
         const app = appsOf(c).find((a) => a.id === id);
-        return app ? appSheetHtml(c, app) : "";
+        return app ? appSheetHtml(ctx, app, { companyId: c.id, sub: appTypeName(app.type, lang) }) : "";
       },
       opener: (id) => container.querySelector(`[data-app="${CSS.escape(id)}"]`),
       isRefresh: ctx.isRefresh,
@@ -278,7 +239,7 @@ export async function render(container, ctx) {
 
   // 產品少的公司合成一塊「其他產品」，點進去的頁面和公司頁一樣（大色塊用新聞類別「產品」的配色）
   const grouped = companies.filter((c) => c.grouped === true);
-  const others = grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id })));
+  const others = sortByName(grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id }))), (a) => a.name);
   const blocks = companies.filter((c) => c.grouped !== true);
   if (others.length) blocks.push({ id: OTHERS_ID, company: copy.others, apps: others });
 

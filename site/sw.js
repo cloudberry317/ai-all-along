@@ -6,7 +6,7 @@ const CORE_ASSETS = [
   "./index.html",
   "./app.js",
   "./i18n.js",
-  "./app-info.js",
+  "./app-sheet.js",
   "./brand.js",
   "./logos.js",
   "./model-apps.js",
@@ -18,11 +18,10 @@ const CORE_ASSETS = [
   "./first-visit.js",
   "./sheet.js",
   "./pages/news-sheet.js",
-  ...["home", "brief", "ranking", "tools", "settings"].flatMap((page) => [
+  ...["home", "brief", "ranking", "tools", "compare", "settings"].flatMap((page) => [
     `./pages/${page}.js`,
     `./pages/${page}.css`,
   ]),
-  "./pages/compare.js", // 樣式在 tools.css
   "./manifest.webmanifest",
   "./icons/favicon.svg",
   "./icons/icon-192.png",
