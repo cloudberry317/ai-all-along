@@ -28,7 +28,7 @@ def update(date):
 
 
 def test_listed_facts_and_updates_replace_old_ones_but_texts_stay():
-    compare = {"best_for": {"zh": "人", "en": "p"}, "highlight": {"zh": "色", "en": "h"}}
+    compare = {"highlight": {"zh": "色", "en": "h"}}
     data = {"generated_at": "2026-12-25T00:00:00Z", "companies": [
         {"id": "co", "brand": "B", "company": "Old Co", "models": [{"id": "m"}],
          "apps": [app("one", compare=compare, updates=[update("2026-01-01")]), app("two", compare=compare)]}]}

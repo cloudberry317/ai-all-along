@@ -200,12 +200,12 @@
                 "compare": {
                   "type": "object",
                   "required": [
-                    "best_for",
                     "highlight"
                   ],
                   "additionalProperties": false,
                   "properties": {
                     "best_for": {
+                      "$comment": "2026-12-29 起不再使用，只有以前的資料有",
                       "$ref": "#/$defs/text"
                     },
                     "highlight": {

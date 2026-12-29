@@ -167,7 +167,7 @@ def test_new_app_needs_approved_text_and_is_marked_new(tmp_path):
     assert "notebooklm" not in [a["id"] for a in company(data, "google")["apps"]]  # 清單拿掉的不再出現
 
     seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-    compare = {"best_for": text("best"), "highlight": text("hl")}
+    compare = {"highlight": text("hl")}
     company(seed, "anthropic")["apps"].append({"id": "claude-design", "blurb": text("intro"), "compare": compare})
     seed_path = tmp_path / "seed.json"
     seed_path.write_text(json.dumps(seed), encoding="utf-8")
