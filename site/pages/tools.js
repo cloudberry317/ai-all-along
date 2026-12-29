@@ -132,7 +132,7 @@ export async function render(container, ctx) {
       .join("")}</div>`;
   };
 
-  const appsOf = (c) => sortByName(Array.isArray(c.apps) ? c.apps.filter(Boolean) : [], (a) => a.name);
+  const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
   /** 產品圖示：圖示、名稱、台灣未開放和「新」。 */
@@ -239,8 +239,8 @@ export async function render(container, ctx) {
 
   // 產品少的公司合成一塊「其他產品」，點進去的頁面和公司頁一樣（大色塊用新聞類別「產品」的配色）
   const grouped = companies.filter((c) => c.grouped === true);
-  const others = grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id })));
-  const blocks = sortByName(companies.filter((c) => c.grouped !== true), (c) => c.company);
+  const others = sortByName(grouped.flatMap((c) => appsOf(c).map((a) => ({ ...a, owner: c.id }))), (a) => a.name);
+  const blocks = companies.filter((c) => c.grouped !== true);
   if (others.length) blocks.push({ id: OTHERS_ID, company: copy.others, apps: others });
 
   // 合進「其他產品」的公司，以前的網址也打開這一頁
