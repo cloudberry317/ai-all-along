@@ -5,21 +5,9 @@ import { mountSheet } from "../sheet.js";
 const COMPARE_COPY = {
   zh: {
     typeTabsAria: "產品類型",
-    app: "產品",
-    rows: {
-      pricing: "價格",
-      bestFor: "適合",
-      highlight: "特色",
-    },
   },
   en: {
     typeTabsAria: "App types",
-    app: "App",
-    rows: {
-      pricing: "Pricing",
-      bestFor: "Best for",
-      highlight: "Highlight",
-    },
   },
 };
 
@@ -33,7 +21,6 @@ export async function render(container, ctx) {
   const esc = ctx.escapeHtml;
   const { logoSvg, appLogoKey } = ctx.brand;
   const copy = COMPARE_COPY[lang];
-  const rows = copy.rows;
   const pageTitle = t(SHELL_I18N.nav.compare, lang);
 
   const tools = await ctx.fetchData("tools");
@@ -45,7 +32,7 @@ export async function render(container, ctx) {
     items: sortByName(
       companies.flatMap((company) =>
         (Array.isArray(company.apps) ? company.apps : [])
-          .filter((a) => a?.type === type.id && a.compare?.best_for && a.compare?.highlight)
+          .filter((a) => a?.type === type.id && a.compare?.highlight)
           .map((app) => ({ company, app }))
       ),
       ({ app }) => app.name
@@ -60,10 +47,9 @@ export async function render(container, ctx) {
   if (ctx.segments[0] && !ctx.isRefresh) currentType = ctx.segments[0];
   const start = Math.max(0, groups.findIndex(({ type }) => type.id === currentType));
 
-  /** 一個產品一列，整列點了打開產品視窗。電腦排成對齊的欄位，手機把特色和適合疊在名稱下面。 */
+  /** 一個產品一列，整列點了打開產品視窗。電腦排成對齊的欄位，手機把那句話放在名稱下面。 */
   const compareListHtml = ({ items }) => `
       <div class="block cmp">
-        <div class="cmp-head" aria-hidden="true"><span></span><span>${esc(copy.app)}</span><span>${esc(rows.pricing)}</span><span>${esc(rows.highlight)}</span><span>${esc(rows.bestFor)}</span></div>
         ${items
           .map(({ company, app }) => {
             const taiwan = taiwanNote(app, lang);
@@ -72,8 +58,7 @@ export async function render(container, ctx) {
           ${logoSvg(appLogoKey(app.id, company.id), app.name)}
           <span class="cmp-name">${esc(app.name)}</span>
           <span class="cmp-price">${esc(pricingName(app.pricing, lang))}${taiwan ? `<b class="cmp-tw">${esc(taiwan)}</b>` : ""}</span>
-          <span class="cmp-fact"><span class="cmp-label">${esc(rows.highlight)}</span><span>${phraseHtml(t(app.compare.highlight, lang), lang)}</span></span>
-          <span class="cmp-fact"><span class="cmp-label">${esc(rows.bestFor)}</span><span>${phraseHtml(t(app.compare.best_for, lang), lang)}</span></span>
+          <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}</span>
         </button>`;
           })
           .join("")}

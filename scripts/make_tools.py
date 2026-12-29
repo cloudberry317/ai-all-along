@@ -252,9 +252,9 @@ def make_tools(
                 app["url"] = a["url"]
             if a.get("compare") is True:
                 compare = text.get("compare") or {}
-                best_for, highlight = bilingual.clean(compare.get("best_for")), bilingual.clean(compare.get("highlight"))
-                if best_for and highlight:
-                    app["compare"] = {"best_for": best_for, "highlight": highlight}
+                highlight = bilingual.clean(compare.get("highlight"))
+                if highlight:
+                    app["compare"] = {"highlight": highlight}
                 else:
                     log.warning("產品 %s 還沒有比較文字，先不放進同類比較", a["id"])
             apps.append(app)
