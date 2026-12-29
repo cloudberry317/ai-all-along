@@ -41,7 +41,7 @@ const MODEL_KINDS = ["language", "image", "video"];
 
 const MAIN_BOARD = BOARD_ORDER[0];
 
-/** 產品圖示一排放得下的數量，手機和平板超過就左右滑。 */
+/** 產品圖示一排放得下的數量，手機超過就左右滑。 */
 const ICONS_IN_ROW = 4;
 
 /** 產品少的公司合成的「其他產品」用的 id，真的公司不能用這個名稱。 */
@@ -150,7 +150,7 @@ export async function render(container, ctx) {
   const companyHref = (c) => `#/tools/company/${encodeURIComponent(c.id)}`;
 
   /**
-   * 產品圖示，點了和點整塊一樣，打開公司頁。超過 4 個時，電腦排到下一排，手機和平板排一行左右滑；
+   * 產品圖示，點了和點整塊一樣，打開公司頁。超過 4 個時，電腦和平板排到下一排，手機排一行左右滑；
    * 左右滑的圖示要接得到手勢，整塊的連結蓋不到，所以每個圖示各放一個同樣的連結。
    */
   const appRowHtml = (c) => {
