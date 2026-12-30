@@ -55,8 +55,7 @@ export async function render(container, ctx) {
             return `
         <button type="button" class="cmp-row" data-app="${esc(app.id)}" aria-haspopup="dialog">
           ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-          <span class="cmp-name">${esc(app.name)}</span>
-          ${app.pricing === "paid" ? `<span class="cmp-paid">${COIN_ICON}${esc(pricingName(app.pricing, lang))}</span>` : ""}
+          <span class="cmp-name">${esc(app.name)}${app.pricing === "paid" ? `<span class="cmp-paid" role="img" aria-label="${esc(pricingName(app.pricing, lang))}" title="${esc(pricingName(app.pricing, lang))}">${COIN_ICON}</span>` : ""}</span>
           <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}</span>
         </button>`;
           })

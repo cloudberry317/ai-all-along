@@ -212,7 +212,7 @@ export const PLATFORM_ICONS = {
   "in-app": platformIcon('<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><path d="M16.5 13.5v6M13.5 16.5h6"/>'),
 };
 
-/** 「付費」標籤裡的錢幣（自己畫的線條）。 */
+/** 產品比較裡代表「付費」的錢幣（自己畫的線條）。 */
 export const COIN_ICON = platformIcon('<circle cx="12" cy="12" r="9.2"/><path d="M15 9.2c-.5-1.1-1.6-1.7-3-1.7-1.7 0-3 .8-3 2.2 0 3.2 6.2 1.4 6.2 4.6 0 1.4-1.4 2.3-3.2 2.3-1.5 0-2.7-.7-3.2-1.9M12 5.8v12.4"/>');
 
 /** 可展開區塊右側的箭頭。 */
