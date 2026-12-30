@@ -46,15 +46,8 @@
   font-size: 15px;
   line-height: 1.5;
   color: var(--ink-muted);
-  word-break: keep-all;
   overflow-wrap: anywhere;
-}
-
-/* 一段一段換行；一段自己要換行時，兩行長度平均，不會只剩兩三個字 */
-.cmp-part {
-  display: inline-block;
-  max-width: 100%;
-  text-wrap: balance;
+  text-wrap: wrap; /* 排滿才換行，每列換行的位置才一致 */
 }
 
 @media (hover: hover) {
