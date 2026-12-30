@@ -20,6 +20,9 @@ on:
       done:
         description: 部署成功是 true
         value: ${{ jobs.deploy.outputs.done }}
+      applied:
+        description: main 的產品資料、新聞更正或提醒有任何一項沒套上時是 false
+        value: ${{ jobs.build.outputs.applied }}
 
 permissions:
   contents: read
@@ -37,6 +40,7 @@ jobs:
     continue-on-error: ${{ inputs.quiet == true }}
     outputs:
       done: ${{ steps.done.outputs.done }}
+      applied: ${{ steps.applied.outputs.applied }}
     # 所有部署（這個流程、每日更新、排行更新）排同一個隊，一次只跑一個。
     # 放在 job 上（不放整個流程），被其他流程呼叫時也排同一個隊。
     concurrency:
@@ -56,12 +60,13 @@ jobs:
           mkdir -p _site/data
           cp -r _content/data/. _site/data/
       # 擁有者確認過的產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等排行更新。
-      # 失敗時不擋部署：網站照常發布每日內容，產品資料先用 content 分支的（沒有「最近更新」，更正也還沒套上）。
+      # 失敗時不擋部署（最後會通知擁有者）：網站照常發布每日內容，產品資料先用 content 分支的（沒有「最近更新」，更正也還沒套上）。
       - uses: actions/setup-python@v5
         continue-on-error: true
         with:
           python-version: "3.12"
       - name: Apply the confirmed app facts and recent updates
+        id: tools
         if: ${{ hashFiles('_site/data/tools/latest.json') != '' }}
         continue-on-error: true
         run: |
@@ -69,17 +74,30 @@ jobs:
           python scripts/apply_tool_list.py _site/data/tools/latest.json
       # 已經發布的新聞寫錯時的更正。失敗時不擋部署，新聞先維持原本的文字。
       - name: Apply corrections to published news
+        id: corrections
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: |
           pip install -q PyYAML==6.0.2 jsonschema==4.23.0
           python scripts/apply_news_corrections.py _site/data
       - name: Add the confirmed notices with a deadline
+        id: notices
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: |
           pip install -q PyYAML==6.0.2 jsonschema==4.23.0
           python scripts/apply_notices.py _site/data
+      # 上面三步設了 continue-on-error，失敗時 outcome 是 failure、conclusion 是 success，所以看 outcome。
+      - name: Check that everything from main was applied
+        id: applied
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ contains(steps.*.outcome, 'failure') }}" = true ]; then
+            echo "::warning::產品資料、新聞更正或提醒沒有套上，網站先用原本的內容。看前面哪一步有錯誤"
+            echo "applied=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "applied=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -117,3 +135,17 @@ jobs:
       - name: Mark this job as done
         id: done
         run: echo "done=true" >> "$GITHUB_OUTPUT"
+
+  # 網站已經發布，但 main 的產品資料、新聞更正或提醒沒套上：讓這次執行失敗，GitHub 才會通知。
+  # 每日更新和排行更新呼叫時（quiet）由它們的 report 通知，一天最多一次。
+  applied:
+    needs: [build, deploy]
+    if: ${{ !cancelled() && inputs.quiet != true && needs.build.outputs.applied == 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail so that the owner is notified
+        run: |
+          echo "::error::網站已發布，但產品資料、新聞更正或提醒沒有套上。看 build 裡失敗的步驟"
+          exit 1

@@ -19,9 +19,9 @@ for workflow in daily.yml weekly.yml; do
   earlier=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?status=failure&created=>=$since&per_page=100" \
     --jq "[.workflow_runs[] | select((.id | tostring) != \"${GITHUB_RUN_ID:-}\")][0].id // empty") || earlier=""
   if [ -n "$earlier" ]; then
-    echo "::warning::這次更新失敗，網站照舊顯示上一次的內容。今天已經通知過（執行 $earlier），不再通知"
+    echo "::warning::這次更新有步驟失敗，沒更新到的部分網站照舊顯示原本的內容。今天已經通知過（執行 $earlier），不再通知"
     exit 0
   fi
 done
-echo "::error::這次更新失敗，網站照舊顯示上一次的內容，後面的排程會再試。原因見這次執行裡失敗的步驟"
+echo "::error::這次更新有步驟失敗，沒更新到的部分網站照舊顯示原本的內容。原因見這次執行裡失敗的步驟"
 exit 1

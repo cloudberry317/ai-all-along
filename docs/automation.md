@@ -30,7 +30,7 @@
 | `config/tools.yaml` 裡原有公司和產品的事實資料（包括 `grouped`、拿掉產品、拿掉 `compare`）、`config/app-updates.yaml`、`config/model-positioning.yaml`、`config/notices.yaml`、`config/news-corrections.yaml` | merge 後自動部署，部署時套上去，`content` 分支不動 |
 | `config/tools.yaml` 新增產品、加上 `compare`、改順序或 `arena_org`，`config/model-series.yaml`、`data/seed/` | merge 後手動觸發一次 Rankings update（Actions → Rankings update → Run workflow），不然隔天早上才更新 |
 
-套用設定失敗時不擋部署：產品資料先用 `content` 分支的（沒有 **最近更新** 和 **定位**，更正也還沒套上），新聞先維持原文，所以 merge 後要看一下部署紀錄。
+套用設定失敗時不擋部署，但那次執行會標成失敗、通知擁有者（每日更新和排行更新時，照「一天最多一次」）：產品資料先用 `content` 分支的（沒有 **最近更新** 和 **定位**，更正也還沒套上），新聞先維持原文，所以 merge 後要看一下部署紀錄。
 
 已經發布的新聞寫錯時，在 `config/news-corrections.yaml` 對照原文寫更正。
 

@@ -118,7 +118,8 @@ jobs:
       ${{ !cancelled() && (
         needs.check.outputs.action == '' ||
         (needs.check.outputs.action == 'run' && needs.update.result != 'cancelled' && needs.update.outputs.done != 'true') ||
-        ((needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') && needs.deploy.result != 'cancelled' && needs.deploy.outputs.done != 'true')
+        ((needs.update.outputs.changed == 'true' || needs.check.outputs.action == 'redeploy') && needs.deploy.result != 'cancelled' && needs.deploy.outputs.done != 'true') ||
+        needs.deploy.outputs.applied == 'false'
       ) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

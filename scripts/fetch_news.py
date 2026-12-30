@@ -320,7 +320,7 @@ def window_start(data_dir: pathlib.Path, now: dt.datetime) -> dt.datetime:
 
 def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] | None = None,
                  sources_path: pathlib.Path = DEFAULT_SOURCES) -> list[dict]:
-    """回傳上一次每日精選之後、去重、排除過去 7 天已出現過的文章（新的在前）。
+    """回傳上一次每日精選之後、去重、排除過去 7 天已出現過的文章（新的在前）。所有來源都讀不到時丟出例外。
 
     每則有 title、url、source、published（ISO 8601 UTC）、summary。
     """
@@ -333,14 +333,20 @@ def fetch_recent(data_dir, now: dt.datetime | None = None, sources: list[dict] |
     cutoff = window_start(pathlib.Path(data_dir), now)
 
     articles: list[dict] = []
+    working = 0
     for source in sources:
         try:
             found = fetch_source(source)
             if not found:  # 網頁改版時常常不會出錯，只是一則都讀不到
                 log.warning("source %s returned no articles", source.get("id"))
+            else:
+                working += 1
             articles.extend(found)
         except Exception as e:  # 單一來源壞掉不影響其他來源
             log.warning("skip source %s: %s", source.get("id"), e)
+
+    if sources and not working:  # 不是今天沒新聞，是抓新聞的地方壞了：要算失敗，才會通知
+        raise RuntimeError(f"{len(sources)} 個來源全部讀不到文章")
 
     articles.sort(key=lambda a: a["published"], reverse=True)
     result, urls, titles = [], set(), set()
