@@ -52,9 +52,11 @@ MAX_ITEMS = 10
 CATEGORIES = ["products", "models", "safety-policy", "use-cases",
               "companies", "chips-compute", "funding"]
 CATEGORY_CAP = {c: 3 for c in CATEGORIES} | {"products": 4}
-# 太長的上限（亮點句和摘要比提示詞要求的多留一點；標題超過 16 個字，412px 寬的手機就放不進一行）：中文是全形字數（英數字算半個字），英文是單字數。
-# 超過時請 AI 縮短，但不會因此拿掉新聞。
-LENGTH_LIMITS = {"title": ("標題", 16, 12), "teaser": ("亮點句", 30, 18), "summary": ("摘要", 75, 42)}
+# 太長的上限（比提示詞要求的多留一點）：中文是全形字數（英數字算半個字），英文是單字數。
+# 超過時請 AI 縮短，但不會因此拿掉新聞。標題 32 個字是 412px 寬的手機兩行放得下的長度。
+LENGTH_LIMITS = {"title": ("標題", 32, 14), "teaser": ("亮點句", 30, 18), "summary": ("摘要", 75, 42)}
+# 中文標題在手機上一行放得下（16 個字以內），或明顯用到第二行（24 個字以上）；介於中間時第二行只剩幾個字，請 AI 改寫。
+TITLE_ONE_LINE, TITLE_TWO_LINES = 16, 24
 SUMMARY_CHARS = 600  # 每篇原文摘要最多送給 AI 的字數，省 token
 
 _TEXT = {
@@ -277,8 +279,11 @@ def zh_length(text: str) -> float:
 
 
 def length_note(item: dict) -> str:
-    """哪些文字太長、要縮到多少；都不長就回傳空字串。給內容審查的 polish 用。"""
+    """哪些文字的長度要調整；都合適就回傳空字串。給內容審查的 polish 用。"""
     notes = []
+    if TITLE_ONE_LINE < zh_length(item["title"]["zh"]) < TITLE_TWO_LINES:
+        notes.append(f"標題（title）的中文只比一行多一點：補上 source 裡有的重點，寫到 {TITLE_TWO_LINES}–30 個字；"
+                     f"沒有值得補的，就縮到 {TITLE_ONE_LINE} 個字以內")
     for key, (label, zh_max, en_max) in LENGTH_LIMITS.items():
         text = item[key]
         if zh_length(text["zh"]) > zh_max:
