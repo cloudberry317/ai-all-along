@@ -16,6 +16,8 @@
   --up: #14713F;
   --down: #B3341F;
   --bar-lift: 0%;
+  --mark-pink: #B94C6A; /* 網站標誌左右兩個 A */
+  --mark-gold: #A06C14;
 
   --r-md: 16px;
   --r-lg: 22px;
@@ -45,6 +47,8 @@
     --up: #7FDDA0;
     --down: #FFA795;
     --bar-lift: 24%;
+    --mark-pink: #CC6B84;
+    --mark-gold: #D2A448;
   }
 }
 
@@ -65,4 +69,6 @@
   --up: #7FDDA0;
   --down: #FFA795;
   --bar-lift: 24%;
+  --mark-pink: #CC6B84;
+  --mark-gold: #D2A448;
 }
