@@ -6,8 +6,8 @@
 ## 放在哪裡（ADR 0007）
 
 - **正式內容**：只在 `content` 分支的 `data/`，由內容排程寫入。部署時和 `main` 的 `site/` 合在一起發布。
-- **範例資料**：在 `main` 的 `data/sample/`，路徑和格式與正式內容相同（例如 `data/sample/brief/latest.json`），只給開發畫面用。名詞解釋網站不顯示，沒有範例。
-- **產品和術語的文字**：在 `main` 的 `data/seed/tools/latest.json`（產品介紹、比較；模型是空的，由排行產生）和 `data/seed/terms/latest.json`（名詞解釋），由 Claude 寫、擁有者同意後才改（ADR 0008）。排行更新時照抄到 `content` 分支。清單加了新項目，這裡也要在同一個 PR 補上文字，否則測試不會過。
+- **範例資料**：在 `main` 的 `data/sample/`，路徑和格式與正式內容相同（例如 `data/sample/brief/latest.json`），只給開發畫面用。
+- **產品的文字**：在 `main` 的 `data/seed/tools/latest.json`（產品介紹、比較；模型是空的，由排行產生），由 Claude 寫、擁有者同意後才改（ADR 0008）。排行更新時照抄到 `content` 分支。清單加了新項目，這裡也要在同一個 PR 補上文字，否則測試不會過。
 - 網站讀 `data/<種類>/latest.json`，找不到就顯示「準備中」。**不可以**在讀不到正式內容時改讀範例資料。
 - 讀檔只用網站骨架（`site/app.js`）提供的共用函式。網址加上 `?sample=1` 時，這個函式才改讀 `data/sample/<種類>/latest.json`，給開發和審查畫面用；正式網站不放這個參數的連結。
 - 資料夾名稱沿用 `brief`、`tools`（舊名，改了要動很多程式），網站畫面和文字一律用 GLOSSARY 的名詞（每日精選、公司、產品比較）。排行的顯示名稱以網站語言檔 `site/i18n.js` 為準，資料裡的 `name` 只供參考。
@@ -28,7 +28,6 @@
 | **本週焦點** | `data/highlights/latest.json`、`data/highlights/YYYY-Www.json` | `schemas/highlights.schema.json` | 每日排程 |
 | **模型排行** | `data/ranking/latest.json`、`data/ranking/YYYY-MM-DD.json`（有變動的日子才有） | `schemas/ranking.schema.json` | 排行更新（每天） |
 | **公司與產品** | `data/tools/latest.json` | `schemas/tools.schema.json` | 排行更新（每天） |
-| **名詞解釋** | `data/terms/latest.json` | `schemas/terms.schema.json` | 排行更新（每天） |
 | **精選來源清單** | `config/sources.yaml` | `schemas/sources.schema.json` | 擁有者勾選，PR |
 | **公司與產品清單** | `config/tools.yaml` | `schemas/tool-list.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 模型的 **定位** | `config/model-positioning.yaml` | `schemas/model-positioning.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
@@ -36,7 +35,6 @@
 | **最近更新** | `config/app-updates.yaml` | `schemas/app-updates.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | **本週提醒** 有期限的提醒 | `config/notices.yaml` | `schemas/notices.schema.json` | 擁有者同意 **產品更新檢查** 的項目，PR |
 | 新聞更正 | `config/news-corrections.yaml` | `schemas/news-corrections.schema.json` | Claude 對照原文寫，PR。部署時換掉每日精選、本週焦點和「本週提醒」裡 id 和網址都相同那一則的標題、亮點句、摘要；`content` 分支的原始內容不變 |
-| **術語清單** | `config/terms.yaml` | `schemas/term-list.schema.json` | 留著備用：2026-12-28 起網站不放名詞解釋，不再找新名詞；要改仍要擁有者同意，PR |
 
 ## 新聞類別 id
 
@@ -184,29 +182,6 @@
 | `pricing` | `free` 提供免費版 Free plan（有免費版就算，即使也有付費方案）、`paid` 付費 Paid |
 | `platforms` | `web` 網頁版 Web、`mobile` 手機 App Mobile、`desktop` 電腦版 Desktop、`mac` 電腦版（限 Mac）Desktop (Mac only)、`terminal` 終端機 Terminal、`in-app` 內建於其他 App Built into other apps |
 
-## 名詞解釋 `data/terms/latest.json`
-
-網站從 2026-12-28 起不顯示這份資料；檔案照常產生，之後想放回來可以再用。
-
-```json
-{
-  "generated_at": "2026-12-13T23:50:00Z",
-  "terms": [
-    {
-      "id": "mcp",
-      "name":    "MCP（模型上下文協定）",
-      "what":    {"zh": "是什麼", "en": "What it is"},
-      "who":     {"zh": "誰會用到", "en": "Who uses it"},
-      "example": {"zh": "一個例子", "en": "An example"},
-      "is_new": false
-    }
-  ]
-}
-```
-
-- `name` 只有一個字串，格式「英文（中文）」，中英文版都顯示它；`what`、`who`、`example` 才有中英文。
-- `is_new` 為 `true` 的術語是這週剛加入的。
-
 ## 清單（`config/*.yaml`）
 
 ```yaml
@@ -234,9 +209,4 @@ companies:
         platforms: [terminal, desktop]     # 支援平台
         url: https://claude.com/product/claude-code   # 官網連結，必填，只填官方網址
         compare: true                      # 放進產品比較（每種類型至少 2 個主流產品）
-
-# config/terms.yaml
-terms:
-  - id: mcp
-    name: "MCP（模型上下文協定）"   # 英文（中文），切換語言時不變
 ```

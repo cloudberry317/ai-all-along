@@ -40,7 +40,7 @@
 這些一定要先得到擁有者明確同意，不能只靠審查通過：
 
 - 改變網站方向、會花錢、難以還原的事。
-- 新增、移除或改寫 **產品**、**名詞** 的文字（見 ADR 0008）。
+- 新增、移除或改寫 **產品** 的文字（見 ADR 0008）。
 - 放寬 merge、審查或權限的規則。
 
 merge 後看一次 `main` 上的 `PR checks`、部署紀錄和正式網站，確認真的上線。
@@ -76,7 +76,7 @@ PR 開了或推了新 commit，但 `PR checks` 一直沒出現時：
 - 已經發布的新聞寫錯時，在 `config/news-corrections.yaml` 對照原文寫更正，merge 後自動部署；`content` 分支不動。
 - 某次產生失敗時保留上一次的內容，網站標出內容的日期；後面的排程會自動再試。打開一篇新聞原文最多 20 秒，超過就只用來源的簡介；每日更新產生內容最多 55 分鐘、超過就停止並算失敗。整個 `update` 另有 60 分鐘的上限，只是預防：那算「取消」，不會通知，後面的排程會再試。
 - 每日更新和排行更新（含它們的部署）失敗時，擁有者一天最多收到一次 GitHub 通知（2026-12-28 擁有者決定）：今天第一次失敗的執行顯示失敗，之後的只在執行頁面留警告、執行顯示成功（`scripts/ci/report_failure.sh`）。所以要看那次更新有沒有成功，看 `update` 這個 job，不要只看整次執行的顏色。
-- **公司列表** 和 **產品比較** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。排行更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/model-series.yaml`、`config/terms.yaml` 或 `data/seed/`，merge 後手動觸發一次 Rankings update（Actions → Rankings update → Run workflow，檔名仍是 `weekly.yml`），不用等到隔天。
+- **公司列表** 和 **產品比較** 的文字不由 Gemini 寫：在 `main` 的 `data/seed/`，由 Claude 寫、擁有者同意後才改（**產品更新檢查**，ADR 0008）。排行更新只把這些文字和最新排行合起來，不呼叫 AI。改了 `config/tools.yaml` 的產品、`config/model-series.yaml` 或 `data/seed/`，merge 後手動觸發一次 Rankings update（Actions → Rankings update → Run workflow，檔名仍是 `weekly.yml`），不用等到隔天。
 - 呼叫 Gemini 要省額度：一個步驟只呼叫一次（例如 10 則一次寫完、一次審完）、呼叫之間留間隔；遇到每日額度用完的錯誤不要一直重試。
 - Gemini API key 只放在 GitHub Secrets，不可以寫進任何檔案。
 
