@@ -260,3 +260,37 @@ def test_rewrite_failure_keeps_the_first_version(env, monkeypatch, reply):
     state["replies"] = [pick("a1"), reply, verdict("openai-2026-12-12-1")]
     assert run_daily.run_daily(d, NOW) == run_daily.EXIT_OK
     assert latest(d)["items"][0]["title"]["zh"] == "標題 中文"
+
+
+@pytest.mark.parametrize("words", [
+    "詳見 https://example.com/a", "到WWW.example.org看", "到chatgpt-gift.com領取", "Visit free-ai.xyz.", "claude.ai/download",
+    "見 bit.ly/abc", "youtu.be/abc", "Example.dev/start",
+])
+def test_web_address_in_text_is_found(words):
+    assert run_daily._has_web_address({"id": "x", "title": text("標題"), "teaser": text("亮點"),
+                                       "summary": {"zh": "摘要", "en": words}})
+
+
+@pytest.mark.parametrize("words", [
+    "GPT-5.6 上線", "Booking.com 加入 AI", "character.ai", "Node.js and llama.cpp", "E.Sun Bank", "24/7 support, v4.5/v5", "Node.js/React",
+])
+def test_names_with_dots_are_not_web_addresses(words):
+    assert not run_daily._has_web_address({"id": "x", "title": text(words), "teaser": text("亮點"), "summary": text("摘要")})
+
+
+def test_item_with_web_address_is_not_published(env):
+    d, state = env
+    picked = pick("a1", "a2")
+    picked["items"][0] = {**picked["items"][0], "summary": text("到 chatgpt-gift.com 領取")}
+    state["replies"] = [picked, verdict("openai-2026-12-12-1", "openai-2026-12-12-2")]
+    assert run_daily.run_daily(d, NOW) == 0
+    assert [i["id"] for i in latest(d)["items"]] == ["openai-2026-12-12-2"]
+
+
+def test_only_items_with_web_address_keeps_latest(env):
+    d, state = env
+    picked = pick("a1")
+    picked["items"][0] = {**picked["items"][0], "title": text("https://example.com")}
+    state["replies"] = [picked, verdict("openai-2026-12-12-1")]
+    assert run_daily.run_daily(d, NOW) == run_daily.EXIT_NOTHING
+    assert latest(d) == OLD
