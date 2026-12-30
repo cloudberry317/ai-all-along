@@ -116,6 +116,11 @@ export async function fetchData(kind) {
   return payload;
 }
 
+/** 某一天的每日精選，給分享出去的舊連結用。不放進快取，也不算讀取失敗。回傳 { payload, offline }。 */
+async function fetchBriefOf(date) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? loadKind("brief", { name: date }) : { payload: null, offline: false };
+}
+
 function dataCacheKey(kind) {
   return `${isSampleMode() ? "sample" : "prod"}:${kind}`;
 }
@@ -124,8 +129,8 @@ function dataCacheKey(kind) {
  * 讀一份資料檔。`fresh` 用 cache: "reload"，sw.js 看到就只走網路、不拿舊快取來頂替，
  * 這樣更新鍵才能如實分辨「已是最新」和「連不上」。
  */
-async function loadKind(kind, { fresh = false } = {}) {
-  const subPath = isSampleMode() ? `sample/${kind}/latest.json` : `${kind}/latest.json`;
+async function loadKind(kind, { fresh = false, name = "latest" } = {}) {
+  const subPath = `${isSampleMode() ? "sample/" : ""}${kind}/${name}.json`;
   const candidates = [`${dataBasePrefix}/${subPath}`];
   if (dataBasePrefix === "./data" && isLocalSiteSubdir()) {
     candidates.push(`../data/${subPath}`);
@@ -486,6 +491,7 @@ function buildContext(route, seq, isRefresh, settled) {
       if (seq === renderSeq) pageKinds.add(kind);
       return fetchData(kind);
     },
+    fetchBriefOf,
     bindTablist,
     renderComingSoon,
     escapeHtml,

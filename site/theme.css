@@ -526,8 +526,26 @@ html:has(.sheet[open]) {
   gap: 10px;
 }
 
-.pill-quiet {
+/* 分享和下一則：靠右，放不下時一起換到下一行 */
+.news-sheet-more {
+  display: flex;
+  gap: 8px;
   margin-left: auto;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.share-btn > svg {
+  width: 19px;
+  height: 19px;
+}
+
+.pill-quiet {
   min-height: 40px;
   padding: 7px 18px;
   border: none;
@@ -538,6 +556,29 @@ html:has(.sheet[open]) {
 }
 
 @media (max-width: 760px) {
+  /* 分享只留圖示，才和「閱讀原文」排得進同一行 */
+  .news-sheet-actions {
+    gap: 8px;
+  }
+
+  .news-sheet-more > .pill-quiet {
+    padding-inline: 14px;
+  }
+
+  .news-sheet-more > .share-btn:not(.is-done) {
+    width: 44px;
+    padding: 0;
+  }
+
+  .share-btn:not(.is-done) > .share-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* 手機從底部滑出，拇指按得到 */
   .sheet {
     width: 100%;
