@@ -44,7 +44,6 @@
   color: var(--ink-secondary);
   word-break: keep-all;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
 }
 
 @media (hover: hover) {

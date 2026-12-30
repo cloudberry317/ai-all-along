@@ -82,11 +82,6 @@
   box-sizing: border-box;
 }
 
-/* 避免最後一行只剩一兩個字 */
-p {
-  text-wrap: pretty;
-}
-
 [hidden] {
   display: none !important;
 }
@@ -733,7 +728,6 @@ details[open] > summary .chevron {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.45;
-  text-wrap: pretty;
   word-break: keep-all; /* 只在詞之間換行，見 i18n.js 的 phraseHtml */
   overflow-wrap: anywhere;
 }

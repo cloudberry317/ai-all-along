@@ -73,7 +73,6 @@
   font-size: 17px;
   font-weight: 500; /* 一頁只有封面和區塊標題用粗體，才看得出先後 */
   line-height: 1.4;
-  text-wrap: balance;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -113,7 +112,7 @@
 
 .cover-text {
   position: relative;
-  max-width: 520px;
+  min-width: 0;
 }
 
 .cover-title {
@@ -122,7 +121,6 @@
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.01em;
-  text-wrap: balance;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
