@@ -41,7 +41,7 @@ export async function render(container, ctx) {
   const list = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
   const picks = list(brief?.items);
   const pickIds = new Set(picks.map((item) => item.id));
-  // 上面已經放了頭條和接著的幾則，本週焦點不重複放；右邊有日期，所以新的排前面
+  // 上面已經放了頭條和接著的幾則，本週焦點不重複放；有標日期，所以新的排前面
   const shownIds = new Set(picks.slice(0, 1 + MORE_PICKS).map((item) => item.id));
   // 有期限的先放，剩下的位置放詐騙、資安提醒；上面已經有的新聞不重複放
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // 台灣日期
@@ -68,16 +68,14 @@ export async function render(container, ctx) {
     ? `
       <a class="block cover" data-story="${esc(lead.id)}" aria-haspopup="dialog" style="${coverStyle(lead)}" href="#/brief/${encodeURIComponent(lead.id || "")}">
         ${coverArt(lead)}
-        <span class="cover-text">
-          <h1 class="cover-title">${title(lead.title)}</h1>
-          <span class="cover-source">${esc(catName(lead.category, lang))}</span>
-        </span>
+        <h1 class="cover-title">${title(lead.title)}</h1>
+        <span class="cover-source">${esc(catName(lead.category, lang))}</span>
       </a>`
     : ctx.loadFailed("brief")
       ? `<p class="coming-soon">${esc(t(SHELL_I18N.loadFailed, lang))}</p>`
       : "";
 
-  /** 一塊新聞清單，一列一則：圖示、標題，本週焦點右邊多一個日期。 */
+  /** 一塊新聞清單，一列一則：圖示、標題，本週提醒和本週焦點多一個日期（手機在標題下面，其他在右邊）。 */
   const newsRowsHtml = (items, { heading = "", withDate = false, className = "" } = {}) => `
       <section class="block home-list ${className}">
         ${heading ? `<h2 class="block-title">${esc(heading)}</h2>` : ""}

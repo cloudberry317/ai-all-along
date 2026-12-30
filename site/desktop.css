@@ -61,7 +61,7 @@
 
   .cover {
     min-height: 140px;
-    padding: 16px 30px 16px 26px;
+    padding: 16px 26px;
   }
 
   .cover-title {
@@ -69,7 +69,7 @@
   }
 
   .cover > .cover-art {
-    width: 84px;
+    width: 56px;
   }
 
   .home-list {

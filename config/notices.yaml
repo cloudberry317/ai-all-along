@@ -1,7 +1,7 @@
 # 首頁「本週提醒」裡有期限的提醒（服務換版、停用、要在某天前做的事）。由 Claude 在產品更新檢查時找，
 # 擁有者同意後才寫進來；詐騙和資安的提醒由 AI 每天從每日精選挑，不寫在這裡。
 # from：從哪天開始顯示（台灣日期，建議期限前 14 天內）；until：期限那天，過了就自動不顯示。
-# title 不用寫日期，網站會在旁邊顯示「12/31 前」。url 只放官方網頁。source：官方網頁的名稱，顯示在「官方說明」按鈕上。
+# title 不用寫日期，網站會另外顯示「12/31 前」；中文標題的字數上限和每日精選一樣（docs/data-format.md）。url 只放官方網頁。source：官方網頁的名稱，顯示在「官方說明」按鈕上。
 # merge 到 main 後會自動重新部署。過期的下次檢查時刪掉。
 notices:
   - id: copilot-old-chats
@@ -19,7 +19,7 @@ notices:
     from: "2027-01-01"
     until: "2027-01-15"
     title:
-      zh: "ChatGPT 電腦版將不再支援 Intel 處理器的 Mac"
+      zh: "ChatGPT 電腦版將不支援 Intel Mac"
       en: "ChatGPT's desktop app is ending support for Intel Macs"
     summary:
       zh: "2027 年 1 月 15 日起，ChatGPT 電腦版，以及 Codex 的終端機版和編輯器擴充功能，不再支援 Intel 處理器的 Mac。已安裝的不會被停用，但要改用 Apple 晶片的 Mac 才能繼續使用受支援的版本。可以從蘋果選單的「關於這台 Mac」查看處理器。"

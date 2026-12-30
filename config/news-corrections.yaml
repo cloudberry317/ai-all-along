@@ -17,10 +17,10 @@ corrections:
       en: About 80% of 360 test conversations ended in an unsafe answer. Google and OpenAI said the tests did not use their consumer chatbots.
   - id: the-verge-ai-2026-12-24-1
     url: https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now
-    reason: 「封鎖協助預先訓練新模型」寫得像兩款都有，其實只有 Opus 5.6；也沒寫到和數學有關的限制。
+    reason: 「封鎖協助預先訓練新模型」寫得像兩款都有，其實只有 Opus 5.6；也沒寫到和數學有關的限制。標題縮短，手機上一行放得下。
     checked: https://www.anthropic.com/news/claude-opus-5-6
     title:
-      zh: Claude 5.6 遇到部分數學研究，會改由舊版回答
+      zh: Claude 5.6 部分數學研究改用舊版
       en: Claude 5.6 hands some math research to older versions
     teaser:
       zh: 影響的是密碼學和高階數學研究，數學作業照常能問。
@@ -28,6 +28,19 @@ corrections:
     summary:
       zh: Opus 5.6 和 Sonnet 5.6 都有這項安全限制，估計影響不到 0.1% 的對話。Anthropic 表示兩款都比前一代進步，價格不變。
       en: Both Opus 5.6 and Sonnet 5.6 have this safeguard, estimated to affect under 0.1% of sessions. Anthropic says both improve on the previous generation at the same price.
+  - id: ithome-2026-12-24-1
+    url: https://www.ithome.com.tw/news/181629
+    reason: 標題縮短，手機上一行放得下（擁有者要求）；推出時間移到摘要。
+    checked: https://www.ithome.com.tw/news/181629
+    title:
+      zh: 臺灣保險業將聯手打造保險 AI 模型
+      en: Taiwan insurers to build their own insurance AI model
+    teaser:
+      zh: 由國泰人壽召集 30 多家業者，計畫用一年時間打造真正懂臺灣金融保險需求的繁體中文大語言模型。
+      en: Cathay Life and over 30 insurance firms partner to build a localized Traditional Chinese AI model for Taiwan's financial sector.
+    summary:
+      zh: 金融科技產業聯盟啟動「InsurLLM」專案，由國泰人壽召集，聯手超過 30 家保險業者，打造懂臺灣金融保險的繁體中文 AI 模型。第一版預計 2027 年底推出。
+      en: Taiwan's FinTech Industry Alliance launched the InsurLLM project, led by Cathay Life with over 30 insurance firms, to build an AI model that understands Traditional Chinese and local insurance. The first version is expected in late 2027.
   - id: ithome-2026-12-30-1
     url: https://www.ithome.com.tw/news/181788
     reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）；原文是 45 萬 8,986「戶」，不是「筆」。

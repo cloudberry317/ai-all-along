@@ -9,6 +9,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import apply_notices  # noqa: E402
+import make_brief  # noqa: E402
 
 
 def notice(nid, until, **extra):
@@ -38,3 +39,9 @@ def test_empty_list_is_fine_and_bad_list_writes_nothing(tmp_path, monkeypatch):
     (tmp_path / "b").mkdir()
     assert run(tmp_path / "a", monkeypatch, []) == (0, {"notices": []})
     assert run(tmp_path / "b", monkeypatch, [notice("x", "12/31")]) == (1, None)
+
+
+def test_real_notice_titles_fit_one_phone_line():
+    limit = make_brief.LENGTH_LIMITS["title"][1]
+    for n in yaml.safe_load(apply_notices.NOTICES.read_text(encoding="utf-8"))["notices"]:
+        assert make_brief.zh_length(n["title"]["zh"]) <= limit, n["id"]

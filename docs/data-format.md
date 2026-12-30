@@ -103,7 +103,7 @@
 
 - `items` 3–5 則（最少 1 則），文字照抄每日精選，`id` 和 `date` 是原本那一天的新聞條目。
 - `summary` 可省略（舊資料沒有）；網站點開時顯示摘要，沒有就顯示 `teaser`。
-- `alerts`（選用，最多 2 則，格式和 `items` 一樣）是首頁 **本週提醒** 的詐騙和資安提醒。有期限的提醒不在這裡：部署時由 `scripts/apply_notices.py` 從 `config/notices.yaml` 寫成 `data/notices/latest.json`，不經過 `content` 分支。
+- `alerts`（選用，最多 2 則，格式和 `items` 一樣）是首頁 **本週提醒** 的詐騙和資安提醒。有期限的提醒不在這裡：部署時由 `scripts/apply_notices.py` 從 `config/notices.yaml` 寫成 `data/notices/latest.json`，不經過 `content` 分支；中文標題和每日精選一樣 16 個字以內。
 
 ## 模型排行 `data/ranking/*.json`
 
