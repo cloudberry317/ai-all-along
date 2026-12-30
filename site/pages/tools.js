@@ -29,7 +29,7 @@ const TOOLS_COPY = {
 /** 剛才是不是從公司列表點進公司頁：是的話，「返回」就回到列表原本看到的地方。 */
 let openedFromList = false;
 
-/** 公司區塊放幾個語言模型；其他的和圖像、影片模型點開看（2026-12-25 擁有者決定）。 */
+/** 公司區塊放幾個語言模型；其他的和圖像、影片模型點開看。 */
 const MODELS_SHOWN = 3;
 const MODEL_KINDS = ["language", "image", "video"];
 

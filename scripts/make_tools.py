@@ -126,8 +126,7 @@ def slug(name: str) -> str:
 def pick_models(ranking: dict | None, arena_org: list[str], series: dict | None = None) -> list[dict]:
     """從排行的完整名單挑這家公司的模型：[{id, name, kind, ranks, previous?}]。
 
-    現行模型在前，前一代在後；各自先排上了主要排行（AI 代理）的，依名次，再排其他排行的最好名次
-    （2026-12-25 擁有者決定）。
+    現行模型在前，前一代在後；各自先排上了主要排行（AI 代理）的，依名次，再排其他排行的最好名次。
     """
     orgs = {o.strip().lower() for o in arena_org or [] if isinstance(o, str)}
     if not orgs or not isinstance(ranking, dict):

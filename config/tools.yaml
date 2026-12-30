@@ -1,17 +1,6 @@
-# 公司與產品清單（Maker List）。2026-12-11 擁有者勾選 8 家公司（不含 Mistral）；2026-12-28 擁有者決定加入 Adobe、Midjourney 和 Canva（Devin 加入後當天又拿掉：主要給工程師用）。
-# 模型不寫在這裡：每天從 Arena 的 5 張排行依 arena_org 挑這家公司各系列的最新模型（ADR 0005）；例外寫在 config/model-series.yaml。
-# 產品的 type（產品類型）、pricing（價格）、platforms（支援平台）：2026-12-11 由 Claude 依當時所知填寫，請擁有者確認；id 見 docs/data-format.md。
-# compare: true 表示放進產品比較（每種類型至少 2 個主流產品，沒有上限；2026-12-26 擁有者決定去掉 4 個的上限）。
-# url（官網連結）：產品的官方網頁，只填 https 開頭的官方網址；網站的官網按鈕用它（2026-12-25 擁有者決定加上）。
-# 2026-12-25 擁有者同意：拿掉已停止服務的 Sora、Gemini 補上電腦程式、Codex 改成可免費用。
-# 產品改名時 name 寫成「新名稱 (舊名稱)」，id 不變，介紹文字才會沿用。擁有者決定不用寫舊名的例外：Gemini Notebook（2026-07 前叫 NotebookLM，2026-12-25 決定）。
-# grouped: true 的公司不單獨一塊，合在公司列表最下面的「其他產品」。新公司先放這裡；有模型上榜或有 2 個以上產品時，再問擁有者要不要獨立出來（2026-12-28 擁有者決定）。
-# 順序：公司和每家公司的產品照這個檔案由上往下顯示（「其他產品」裡面和產品比較由網站照英文字母排）。
-# 2026-12-29 擁有者決定：公司照 Similarweb 2026-11 的 AI 網站流量排；產品主力在前，其他照公開的使用人數，沒有公布的由 Claude 估計。
-# 這個順序固定不動，流量或人數變了也不重排；只有加新產品或新公司時，才決定新的那一個放哪裡（一起給擁有者看）。
-# taiwan: false 表示官方還沒開放台灣使用，網站在產品名稱旁寫「台灣未開放」；開放後把這一項刪掉。能用的不寫。
-# 「最近更新」在 config/app-updates.yaml。改了這兩個檔案，merge 後會自動重新部署上線。
-# arena_org：Arena 資料的 organization 欄位寫法；實作時對照資料確認。
+# 公司與產品清單（Maker List）。欄位的意思、順序和其他規則見 docs/data-format.md「公司與產品清單」。
+# 公司頁照這個檔案由上往下顯示，順序固定，不要重排（「其他產品」裡面和產品比較由網站照英文字母排）。改動要擁有者同意。
+# 「最近更新」在 config/app-updates.yaml，介紹文字在 data/seed/tools/latest.json。
 companies:
   - id: openai
     brand: ChatGPT
@@ -71,7 +60,7 @@ companies:
   - id: microsoft
     brand: Copilot
     company: Microsoft
-    arena_org: [Microsoft, microsoft-ai]  # Arena 實際寫 microsoft-ai（2026-12-25 對照資料）
+    arena_org: [Microsoft, microsoft-ai]  # Arena 實際寫 microsoft-ai
     apps:
       - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop], url: "https://copilot.com/"}
       - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://github.com/features/copilot", compare: true}

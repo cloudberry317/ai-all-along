@@ -15,12 +15,14 @@
 | [docs/spec.md](docs/spec.md) | 產品規格：要做什麼、不做什麼 |
 | [GLOSSARY.md](GLOSSARY.md) | 名詞定義。程式、文件、UI 文字都用這裡的名詞，避開 _Avoid_ 列出的詞 |
 | [docs/adr/](docs/adr/) | 重大技術決定與原因 |
-| [docs/workflow.md](docs/workflow.md) | 誰寫 code、誰審查、分支與 PR 規則 |
+| [docs/workflow.md](docs/workflow.md) | 誰寫 code、誰審查、什麼時候可以 merge |
+
+做到相關的工作才讀：[docs/data-format.md](docs/data-format.md)（資料檔、清單和文字怎麼寫）、[docs/automation.md](docs/automation.md)（自動更新、產品更新檢查、故障處理）、[mockups/DESIGN.md](mockups/DESIGN.md)（外觀）。
 
 ## 硬性規則
 
 1. **全部免費**：不可以加入需要付費的服務、套件或 API。用免費方案時，在 PR 說明額度限制。
-2. **不改 spec 就不改方向**：需求和 spec 或 ADR 衝突時，先問擁有者；決定後更新 spec 或新增 ADR，再寫 code。
+2. **不改 spec 就不改方向**：需求和 spec、spec 連到的規則（docs/data-format.md、docs/automation.md、mockups/DESIGN.md）或 ADR 衝突時，先問擁有者；決定後更新文件或新增 ADR，再寫 code。
 3. **不直接 push 到 `main`**。開 PR，由沒有參與寫作的子代理審查；審查通過、自動檢查通過後由 Claude 自己 merge，條件和例外見 docs/workflow.md「merge」。已經推上去的 commit 不可以改寫（不用 `--amend`、rebase 後再推），也不可以強制推送（`-f`、`--force`、`--force-with-lease`、`+分支` 都不行）；自動檢查沒跑時，見 docs/workflow.md「自動檢查沒跑」。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
@@ -37,7 +39,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 3. **審查只看改動**：只看 PR 的 diff，加上必讀規則檔，不重讀整個 repo。
 4. **依難度選模型**：PR 標 `medium` 或 `hard` 標籤（作者標）。思考程度（effort）用 `medium`，擁有者另外指定時照指定的做。
 
-本專案只用兩個開發模型：Claude Opus 5.6、Claude Sonnet 5.6（2026-12-25 擁有者決定）。
+本專案只用兩個開發模型：Claude Opus 5.6、Claude Sonnet 5.6。
 
 | 工作 | 模型 |
 | --- | --- |
@@ -50,7 +52,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 **一定算 `hard`**，就算標了 `medium` 也一樣：
 - 沒有標難度的 issue 或 PR。
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
-- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、`.claude/`。
+- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、docs/automation.md、docs/data-format.md、mockups/DESIGN.md 的規則，或 `.claude/`。
 - 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
 - 決定內容品質的主要提示詞（每日精選、內容審查、本週焦點）。
 - 跨很多頁面或版面複雜的工作（例如首頁、公司、產品比較頁、整站檢查）。
@@ -61,6 +63,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 ## 文件與名詞
 
 - 新名詞或名詞改變：更新 `GLOSSARY.md`（必須留在 repo 根目錄）。
+- 文件只寫現況，不寫「哪天誰決定」「取代原本的」：修改歷史看 Git，重大決定的原因寫在 ADR。每條規則只寫在一個地方，其他地方用連結。
 - 重大、難以回頭的決定：在 `docs/adr/` 新增 ADR，編號接續。
 - 格式依 `domain-modeling` skill。
 
@@ -83,7 +86,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 
 擔任審查者時（見 docs/workflow.md）：
 
-- 審查者不能是寫這個 PR 的人：由子代理審，只看 PR 的改動，不改檔案。
+- 只看 PR 的改動，不改檔案；不能審自己寫的 PR。
 - 檢查：符合 spec 與 ADR、正確性與 bug、secret 外洩、是否仍免費、名詞是否和 GLOSSARY 一致。
 - 審查意見以 PR 留言呈現，留言裡要有一行 `審查者：Claude Code`（全形冒號）和一行 `審查模型：<模型名稱>`，結論寫 `✅ 可以 merge` 或 `❌ 需要修改`。
 - 不擋 merge 的建議，每一條都以「小建議：」開頭（不用「順帶一提」「小提醒」等其他說法）。擋 merge 的問題不要標成小建議。

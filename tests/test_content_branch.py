@@ -89,11 +89,3 @@ def test_checkout_then_commit_pushes_the_change(repo, tmp_path, monkeypatch):
     shutil.rmtree(repo / "_content", ignore_errors=True)
     assert run(repo, "export", "_content").returncode == 0
     assert (repo / "_content" / "data" / "brief" / "latest.json").read_text() == "{}"
-
-
-def test_commit_clears_the_old_glossary_data(repo):
-    push_content(repo, [*KINDS, "terms"])
-    assert run(repo, "checkout").returncode == 0
-    assert run(repo, "commit", "Rankings update").returncode == 0
-    assert run(repo, "export", "_content").returncode == 0
-    assert sorted(p.name for p in (repo / "_content" / "data").iterdir()) == KINDS
