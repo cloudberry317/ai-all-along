@@ -1,3 +1,8 @@
+/* 分頁的字比模型排行小 1px，其他都一樣；反白那一層的字要一起改 */
+.cmp-tabs > :is(.board-tab, .tabs-lit) {
+  font-size: calc(1em - 1px);
+}
+
 /* 產品比較：電腦和平板排成對齊的欄位，手機把那句話放在圖示和名稱下面 */
 .cmp {
   padding: 6px 24px;
@@ -33,13 +38,13 @@
 }
 
 .cmp-name {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .cmp-text {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink-secondary);
   word-break: keep-all;
@@ -64,11 +69,11 @@
   }
 
   .cmp-name {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .cmp-text {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 
@@ -90,12 +95,12 @@
   }
 
   .cmp-name {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .cmp-text {
     grid-column: 1 / -1;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
   }
 }
