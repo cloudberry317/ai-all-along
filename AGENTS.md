@@ -22,7 +22,7 @@
 ## 硬性規則
 
 1. **全部免費**：不可以加入需要付費的服務、套件或 API。用免費方案時，在 PR 說明額度限制。
-2. **不改 spec 就不改方向**：需求和 spec 或 ADR 衝突時，先問擁有者；決定後更新 spec 或新增 ADR，再寫 code。
+2. **不改 spec 就不改方向**：需求和 spec、spec 連到的規則（docs/data-format.md、docs/automation.md、mockups/DESIGN.md）或 ADR 衝突時，先問擁有者；決定後更新文件或新增 ADR，再寫 code。
 3. **不直接 push 到 `main`**。開 PR，由沒有參與寫作的子代理審查；審查通過、自動檢查通過後由 Claude 自己 merge，條件和例外見 docs/workflow.md「merge」。已經推上去的 commit 不可以改寫（不用 `--amend`、rebase 後再推），也不可以強制推送（`-f`、`--force`、`--force-with-lease`、`+分支` 都不行）；自動檢查沒跑時，見 docs/workflow.md「自動檢查沒跑」。
 4. **PR 標題與 commit 標題用英文**；內文可以用中文或英文。
 5. **不寫入任何 secret**：API key 只放在 GitHub Secrets。
@@ -52,7 +52,7 @@ AI 工具的免費額度有限，做事時照這些規則：
 **一定算 `hard`**，就算標了 `medium` 也一樣：
 - 沒有標難度的 issue 或 PR。
 - 改到 `.github/`（GitHub Actions）、API key、secret 或權限設定。
-- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、docs/automation.md、`.claude/`。
+- 改到 spec、GLOSSARY、ADR、AGENTS.md、CLAUDE.md、docs/workflow.md、docs/automation.md、docs/data-format.md、mockups/DESIGN.md 的規則，或 `.claude/`。
 - 架構或很多工作都會用到的共用部分（例如網站骨架、Gemini 共用模組）。
 - 決定內容品質的主要提示詞（每日精選、內容審查、本週焦點）。
 - 跨很多頁面或版面複雜的工作（例如首頁、公司、產品比較頁、整站檢查）。

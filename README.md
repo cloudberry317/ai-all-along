@@ -21,7 +21,7 @@
 2. 模型排行每天檢查，有新資料就更新。資料來自 [Arena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)（CC BY 4.0），名次經過重排。
 3. 產品介紹每 3 天由 AI（Claude）查官方網頁，由網站負責人確認後才更新。
 
-全部使用免費服務，在 GitHub 上自動執行。新聞沒有人工逐則確認，重要的事請以原文為準。
+新聞和排行在 GitHub 上自動執行，網站只用免費服務。新聞沒有人工逐則確認，重要的事請以原文為準。
 
 ## 資料夾
 
