@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:26:14Z",
+  "generated_at": "2026-12-30T08:41:29Z",
   "companies": [
     {
       "id": "openai",
@@ -244,7 +244,7 @@
           "url": "https://openai.com/codex/",
           "compare": {
             "highlight": {
-              "zh": "寫程式的工作交給它在雲端做，關掉電腦也不停",
+              "zh": "在雲端幫你寫程式，關掉電腦也不停",
               "en": "Codes in the cloud with your computer off"
             }
           }
@@ -267,7 +267,7 @@
           "url": "https://chatgpt.com/features/dots",
           "compare": {
             "highlight": {
-              "zh": "記著你答應別人的事，買過的東西降價也會提醒",
+              "zh": "記著你答應的事，買過的降價也提醒",
               "en": "Tracks your promises and price drops"
             }
           }
@@ -491,7 +491,7 @@
           "url": "https://gemini.google.com/",
           "compare": {
             "highlight": {
-              "zh": "查你的 Gmail、雲端硬碟再回答，也能寫作畫圖",
+              "zh": "查你的 Gmail、雲端硬碟，也能寫作畫圖",
               "en": "Uses your Gmail and Drive; writes, draws"
             }
           }
@@ -558,7 +558,7 @@
           "url": "https://antigravity.google/",
           "compare": {
             "highlight": {
-              "zh": "同時派出好幾個 AI 寫程式，在一個畫面掌握進度",
+              "zh": "多個 AI 同時寫程式，一個畫面掌握",
               "en": "Runs many coding AIs on one screen"
             }
           }
@@ -603,7 +603,7 @@
           "url": "https://gemini.google/overview/agent/",
           "compare": {
             "highlight": {
-              "zh": "幫你寫 Gmail 回信草稿，把信裡的活動加進日曆",
+              "zh": "寫 Gmail 回信草稿，把活動加進日曆",
               "en": "Drafts Gmail replies, fills your calendar"
             }
           }
@@ -814,7 +814,7 @@
           "url": "https://claude.com/product/claude-duet",
           "compare": {
             "highlight": {
-              "zh": "每天幫你整理信件和行程重點，開會前準備好資料",
+              "zh": "每天整理信件行程，開會前備好資料",
               "en": "Sums up email and plans, preps meetings"
             }
           }
@@ -946,7 +946,7 @@
           "url": "https://grok.com/",
           "compare": {
             "highlight": {
-              "zh": "查得到 X 上的最新貼文，告訴你大家正在討論什麼",
+              "zh": "查 X 最新貼文，看大家在討論什麼",
               "en": "Finds new X posts and what people discuss"
             }
           }
@@ -970,7 +970,7 @@
           "url": "https://grok.com/product/build",
           "compare": {
             "highlight": {
-              "zh": "在程式編輯器裡請 AI 改程式，付費可換用別家 AI",
+              "zh": "請 AI 改程式，付費可換別家 AI",
               "en": "Edits your code; paid plans add other AI"
             }
           }
@@ -1384,7 +1384,7 @@
           "url": "https://www.adobe.com/products/firefly.html",
           "compare": {
             "highlight": {
-              "zh": "做圖片、影片和配樂，圖裡的文字和光線也能改",
+              "zh": "做圖、影片、配樂，也能改圖中文字",
               "en": "Images, video and music, with editing"
             }
           }
@@ -1415,7 +1415,7 @@
           "url": "https://www.canva.com/canva-cora/",
           "compare": {
             "highlight": {
-              "zh": "說出需求就做好簡報、貼文，每個部分都能再改",
+              "zh": "說出需求就做出簡報貼文，還能再改",
               "en": "Makes slides and posts you can fine-tune"
             }
           }
@@ -1445,7 +1445,7 @@
           "url": "https://www.midjourney.com/",
           "compare": {
             "highlight": {
-              "zh": "從你喜歡的圖片學習偏好，做出合你口味的畫面",
+              "zh": "學你的喜好，畫出合口味的畫面",
               "en": "Learns your taste in pictures"
             }
           }
