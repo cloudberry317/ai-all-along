@@ -3,7 +3,7 @@
 用法：
     python scripts/run_weekly.py --data-dir <資料夾> [--now 2026-12-13T23:20:00Z]
 
-（檔名沿用舊名：2026-12-26 以前每週跑一次。）
+（檔名沿用舊名，現在每天跑。）
 <資料夾> 是 data 資料夾（排程會指到 content 分支的 data/，見 ADR 0007），會讀寫：
 - `ranking/YYYY-MM-DD.json`、`ranking/latest.json`
 - `tools/latest.json`

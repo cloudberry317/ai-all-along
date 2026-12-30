@@ -6,7 +6,7 @@
 #   bash scripts/ci/content_branch.sh export <資料夾>   # 把內容複製到資料夾，給部署用；少了任何一種內容就失敗
 #
 # 要在 main 的 checkout 根目錄執行。只動 content/ 這個 worktree，不碰 main。
-# 找不到 content 分支時一律失敗，不另建空的：不然網站會變空白（2026-12-25 誤刪過一次）。還原方法見 docs/workflow.md。
+# 找不到 content 分支時一律失敗，不另建空的：不然網站會變空白。還原方法見 docs/automation.md。
 set -euo pipefail
 
 DIR=content
@@ -20,7 +20,7 @@ fetch_content() {
   local code=0
   git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" >/dev/null || code=$?
   if [ "$code" -eq 2 ]; then
-    echo "::error::GitHub 上沒有 content 分支，可能被誤刪。這次停止，網站保留原本的內容。還原方法見 docs/workflow.md「content 分支不見了」" >&2
+    echo "::error::GitHub 上沒有 content 分支，可能被誤刪。這次停止，網站保留原本的內容。還原方法見 docs/automation.md「content 分支不見了」" >&2
     exit 1
   elif [ "$code" -ne 0 ]; then
     echo "::error::查不到 content 分支（git ls-remote 結束碼 $code），這次停止" >&2
@@ -37,7 +37,6 @@ case "${1:-}" in
     ;;
   commit)
     msg="${2:?需要 commit 訊息}"
-    rm -rf "$DIR/data/terms"  # 名詞解釋已經拿掉，順便清掉 content 分支上的舊檔
     git -C "$DIR" add -A data
     if git -C "$DIR" diff --cached --quiet; then
       echo "content 沒有變動"
