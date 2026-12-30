@@ -33,15 +33,15 @@
 }
 
 .cmp-name {
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .cmp-text {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   word-break: keep-all;
   overflow-wrap: anywhere;
   text-wrap: pretty;
@@ -65,11 +65,11 @@
   }
 
   .cmp-name {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .cmp-text {
-    font-size: 14.5px;
+    font-size: 16px;
   }
 }
 
@@ -80,23 +80,23 @@
 
   /* 小圖示緊接名稱，下面一句話用滿整列，讀起來是一整塊 */
   .cmp-row {
-    grid-template-columns: 22px minmax(0, 1fr);
+    grid-template-columns: 24px minmax(0, 1fr);
     column-gap: 8px;
     row-gap: 6px;
     padding: 16px 0;
   }
 
   .cmp-row .logo {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .cmp-name {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   .cmp-text {
     grid-column: 1 / -1;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.6;
   }
 }
