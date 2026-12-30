@@ -1,8 +1,8 @@
 import { mountNewsSheet } from "./news-sheet.js";
 
 const EXPIRED = {
-  zh: "這則新聞已不在最新一期。以下是最新的每日精選。",
-  en: "That story is no longer in the latest edition. Here are the newest picks.",
+  zh: "找不到這則新聞。以下是最新的每日精選。",
+  en: "Couldn't find that story. Here are the newest picks.",
 };
 
 export async function render(container, ctx) {
@@ -28,6 +28,14 @@ export async function render(container, ctx) {
     if (ctx.isStale()) return;
     const story = [highlights?.items, highlights?.alerts].flatMap((rows) => (Array.isArray(rows) ? rows : [])).find((item) => item?.id === wanted);
     if (story) stories.unshift(story);
+    else {
+      // 分享出去的舊連結：id 裡有那一天的日期，去讀那一天的每日精選
+      const date = wanted.match(/-(\d{4}-\d{2}-\d{2})-\d+$/)?.[1];
+      const past = date ? await ctx.fetchBriefOf(date) : null;
+      if (ctx.isStale()) return;
+      const old = (Array.isArray(past?.items) ? past.items : []).find((item) => item?.id === wanted);
+      if (old) stories.unshift({ ...old, date: past.date });
+    }
   }
   const expired = wanted && !ctx.isRefresh && !ctx.loadFailed("highlights") && !stories.some((item) => item.id === wanted);
 
