@@ -976,6 +976,13 @@ details[open] > summary .chevron {
   }
 }
 
+/* 英文導覽比較長，剛好過手機寬度時會超出右邊 */
+@media (min-width: 761px) and (max-width: 800px) {
+  .head-nav a {
+    padding: 6px;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --pad: 18px;
