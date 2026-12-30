@@ -17,9 +17,9 @@ let currentType = "";
 /** 產品比較：一次看一種產品類型，產品由上往下排，數量不限；左右滑或按類型切換。 */
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, APP_TYPES, t, phraseHtml, sortByName } = ctx.i18n;
+  const { SHELL_I18N, APP_TYPES, t, phraseHtml, pricingName, sortByName } = ctx.i18n;
   const esc = ctx.escapeHtml;
-  const { logoSvg, appLogoKey } = ctx.brand;
+  const { logoSvg, appLogoKey, COIN_ICON } = ctx.brand;
   const copy = COMPARE_COPY[lang];
   const pageTitle = t(SHELL_I18N.nav.compare, lang);
 
@@ -47,7 +47,7 @@ export async function render(container, ctx) {
   if (ctx.segments[0] && !ctx.isRefresh) currentType = ctx.segments[0];
   const start = Math.max(0, groups.findIndex(({ type }) => type.id === currentType));
 
-  /** 一個產品一列，整列點了打開產品視窗。電腦排成對齊的欄位，手機把那句話放在名稱下面。 */
+  /** 一個產品一列，整列點了打開產品視窗。電腦排成對齊的欄位，手機把那句話放在名稱下面。只標一定要付費的，沒標的都有免費版。 */
   const compareListHtml = ({ items }) => `
       <div class="block cmp">
         ${items
@@ -56,6 +56,7 @@ export async function render(container, ctx) {
         <button type="button" class="cmp-row" data-app="${esc(app.id)}" aria-haspopup="dialog">
           ${logoSvg(appLogoKey(app.id, company.id), app.name)}
           <span class="cmp-name">${esc(app.name)}</span>
+          ${app.pricing === "paid" ? `<span class="cmp-paid">${COIN_ICON}${esc(pricingName(app.pricing, lang))}</span>` : ""}
           <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}</span>
         </button>`;
           })
