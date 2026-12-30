@@ -17,7 +17,7 @@ let currentType = "";
 /** 產品比較：一次看一種產品類型，產品由上往下排，數量不限；左右滑或按類型切換。 */
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, APP_TYPES, t, pricingName, taiwanNote, phraseHtml, sortByName } = ctx.i18n;
+  const { SHELL_I18N, APP_TYPES, t, taiwanNote, phraseHtml, sortByName } = ctx.i18n;
   const esc = ctx.escapeHtml;
   const { logoSvg, appLogoKey } = ctx.brand;
   const copy = COMPARE_COPY[lang];
@@ -56,8 +56,7 @@ export async function render(container, ctx) {
             return `
         <button type="button" class="cmp-row" data-app="${esc(app.id)}" aria-haspopup="dialog">
           ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-          <span class="cmp-name">${esc(app.name)}</span>
-          <span class="cmp-price">${esc(pricingName(app.pricing, lang))}${taiwan ? `<b class="cmp-tw">${esc(taiwan)}</b>` : ""}</span>
+          <span class="cmp-head"><span class="cmp-name">${esc(app.name)}</span>${taiwan ? `<b class="cmp-tw">${esc(taiwan)}</b>` : ""}</span>
           <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}</span>
         </button>`;
           })
