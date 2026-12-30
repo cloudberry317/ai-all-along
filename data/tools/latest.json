@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:41:29Z",
+  "generated_at": "2026-12-30T13:43:58Z",
   "companies": [
     {
       "id": "openai",
@@ -857,7 +857,13 @@
             "web",
             "mobile"
           ],
-          "url": "https://chat.deepseek.com/"
+          "url": "https://chat.deepseek.com/",
+          "compare": {
+            "highlight": {
+              "zh": "上網查資料，還能讀 PDF 和 Office 檔",
+              "en": "Searches the web; reads PDFs, Office files"
+            }
+          }
         }
       ]
     },
