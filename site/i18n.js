@@ -19,7 +19,6 @@ export const SHELL_I18N = {
     skipToContent: { zh: "跳至主要內容", en: "Skip to main content" },
   },
   controls: {
-    language: { zh: "語言", en: "Language" },
     appearance: { zh: "外觀", en: "Appearance" },
     lastUpdate: { zh: "上次更新", en: "Last updated" },
     themeAuto: { zh: "跟隨系統", en: "System" },

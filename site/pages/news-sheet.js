@@ -9,8 +9,9 @@ const COPY = {
  * 新聞的細節視窗：全站的新聞點下去都開這一個，有說明、原文連結和下一則。
  * stories 照「下一則」的順序排；linked 是從連結直接打開的那一則。
  * 頁面上要打開的地方加 data-story="<id>"。
+ * otherHtml(key)：不是新聞的內容（首頁的產品更新），同一頁才不用放兩個視窗。
  */
-export function mountNewsSheet(container, ctx, stories, { linked = "", listHash = "" } = {}) {
+export function mountNewsSheet(container, ctx, stories, { linked = "", listHash = "", otherHtml } = {}) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { t, spaced, phraseHtml, sanitizeHttpUrl, sourceName, catName, formatMonthDay } = ctx.i18n;
   const esc = ctx.escapeHtml;
@@ -19,7 +20,7 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
 
   const html = (id) => {
     const index = stories.findIndex((item) => item.id === id);
-    if (index < 0) return "";
+    if (index < 0) return otherHtml?.(id) ?? "";
     const item = stories[index];
     const url = sanitizeHttpUrl(item.url);
     const next = stories[index + 1];
@@ -44,8 +45,12 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
     linked,
     listHash,
     settled: ctx.settled,
+    // 新聞才套新聞的排法；產品和公司頁、產品比較打開的一樣
+    onShow: () => {
+      const el = container.querySelector(":scope > .sheet");
+      el.classList.toggle("news-sheet", Boolean(el.querySelector(".news-sheet-actions")));
+    },
   });
-  sheet.element.classList.add("news-sheet");
   sheet.element.addEventListener("click", (event) => {
     const next = event.target.closest("[data-next]");
     if (!next) return;

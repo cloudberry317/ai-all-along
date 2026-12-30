@@ -1,4 +1,4 @@
-/** 產品的細節視窗：公司頁和產品比較都打開這一個，內容才會一樣。 */
+/** 產品的細節視窗：首頁、公司頁和產品比較都打開這一個，內容才會一樣。 */
 import { appTypeName, escapeHtml, sanitizeHttpUrl, taiwanNote } from "./i18n.js";
 import { sheetHeadHtml } from "./sheet.js";
 
