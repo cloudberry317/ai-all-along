@@ -50,8 +50,6 @@ def test_first_run_writes_every_block(tmp_path):
     assert rk["week"] == WEEK and (tmp_path / "ranking" / "2026-12-14.json").exists()
     tools = valid("tools", tmp_path / "tools" / "latest.json")
     assert any(c["models"] for c in tools["companies"])  # 模型來自這週的排行
-    terms = valid("terms", tmp_path / "terms" / "latest.json")
-    assert terms["terms"]
     assert not list(tmp_path.rglob("*.tmp"))
 
 
@@ -73,24 +71,22 @@ def test_ranking_failure_keeps_old_ranking_and_tools_keep_models(tmp_path):
 
 
 def test_invalid_output_is_not_written(monkeypatch, tmp_path):
-    import make_terms
-    monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: {"generated_at": "bad", "terms": []})
+    import make_tools
+    monkeypatch.setattr(make_tools, "make_tools", lambda *a, **k: {"generated_at": "bad", "companies": []})
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     assert code == run_weekly.EXIT_PARTIAL
-    assert not (tmp_path / "terms" / "latest.json").exists()
+    assert not (tmp_path / "tools" / "latest.json").exists()
 
 
 def test_every_step_failing_returns_error(monkeypatch, tmp_path):
-    import make_terms
     import make_tools
 
     def broken(subset):
         raise make_ranking.RankingError("Arena 資料異常")
     monkeypatch.setattr(make_tools, "make_tools", lambda *a, **k: None)
-    monkeypatch.setattr(make_terms, "make_terms", lambda *a, **k: None)
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken)
     assert code == run_weekly.EXIT_ERROR
-    assert not any((tmp_path / k).exists() for k in ("ranking", "tools", "terms"))
+    assert not any((tmp_path / k).exists() for k in ("ranking", "tools"))
 
 
 def test_run_never_calls_ai():
@@ -166,21 +162,18 @@ def test_companies_keep_old_models_when_the_ranking_cannot_be_saved(monkeypatch,
 
 def test_rerun_in_the_same_week_keeps_new_marks(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
-    for kind, pick in (("tools", lambda d: d["companies"][0]["apps"][0]), ("terms", lambda d: d["terms"][-1])):
-        path = tmp_path / kind / "latest.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        pick(data)["is_new"] = True
-        marked = pick(data)["id"]
-        path.write_text(json.dumps(data), encoding="utf-8")
-        run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
-        data = valid(kind, path)
-        items = data["terms"] if kind == "terms" else run_weekly._apps(data)
-        assert [i["id"] for i in items if i["is_new"]] == [marked]
-        if kind == "terms":
-            assert items[0]["id"] == marked  # 新的排最前面
-    # 下一週就不再是新的
-    run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=7), ranking_loader=LOADER)
-    assert not any(t["is_new"] for t in valid("terms", tmp_path / "terms" / "latest.json")["terms"])
+    path = tmp_path / "tools" / "latest.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    marked = data["companies"][0]["apps"][0]
+    marked["is_new"] = True
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+    def new_after(days):
+        run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=days), ranking_loader=LOADER)
+        return [a["id"] for a in run_weekly._apps(valid("tools", path)) if a["is_new"]]
+
+    assert new_after(0) == [marked["id"]]
+    assert new_after(7) == []  # 下一週就不再是新的
 
 
 def test_retry_after_arena_failure_updates_the_models_too(tmp_path):
@@ -189,9 +182,7 @@ def test_retry_after_arena_failure_updates_the_models_too(tmp_path):
 
     hour = dt.timedelta(hours=1)
     assert run_weekly.run_weekly(tmp_path, NOW, ranking_loader=broken) == run_weekly.EXIT_PARTIAL
-    terms = (tmp_path / "terms" / "latest.json").read_text(encoding="utf-8")
     assert run_weekly.run_weekly(tmp_path, NOW + hour, ranking_loader=LOADER) == run_weekly.EXIT_OK
-    assert (tmp_path / "terms" / "latest.json").read_text(encoding="utf-8") == terms
     assert any(c["models"] for c in valid("tools", tmp_path / "tools" / "latest.json")["companies"])
 
     # 其他部分都好了，Arena 讀不到仍算失敗，後面的排程才會再試
@@ -243,32 +234,10 @@ def test_models_below_the_top_ten_reach_the_makers_page(monkeypatch, tmp_path):
     assert "DeepSeek-V9" in names()
 
 
-def test_missing_app_texts_keep_the_old_file_and_the_other_steps_still_write(tmp_path):
+def test_missing_app_texts_keep_the_old_file_and_the_ranking_is_still_written(tmp_path):
     run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
     before = files(tmp_path)
-    for kind in ("ranking", "terms"):
-        (tmp_path / kind / "latest.json").unlink()
+    (tmp_path / "ranking" / "latest.json").unlink()
     code = run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER, tools_seed=tmp_path / "missing.json")
     assert code == run_weekly.EXIT_PARTIAL
-    assert files(tmp_path) == before  # 產品留著舊檔，排行和名詞照常寫回來
-
-
-def test_terms_added_on_two_days_of_a_week_stay_sorted(tmp_path):
-    run_weekly.run_weekly(tmp_path, NOW, ranking_loader=LOADER)
-    path = tmp_path / "terms" / "latest.json"
-    full = valid("terms", path)
-    by_name = sorted((t["name"].lower(), t["id"]) for t in full["terms"])
-    early, late = by_name[1][1], by_name[-1][1]
-
-    def add_on(days, *not_yet):
-        """那天之前還沒有 not_yet 這幾個名詞。"""
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["terms"] = [t for t in data["terms"] if t["id"] not in not_yet]
-        path.write_text(json.dumps(data), encoding="utf-8")
-        run_weekly.run_weekly(tmp_path, NOW + dt.timedelta(days=days), ranking_loader=LOADER)
-        return [t["id"] for t in valid("terms", path)["terms"]]
-
-    add_on(1, late)
-    ids = add_on(3, early)
-    # 兩個都是新的，排最前面，彼此照字母，不照加入的先後；其餘也照字母
-    assert ids == [early, late] + [i for _, i in by_name if i not in (early, late)]
+    assert files(tmp_path) == before  # 產品留著舊檔，排行照常寫回來

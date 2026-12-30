@@ -13,7 +13,7 @@ DIR=content
 BRANCH=content
 
 # 網站要用的內容，每種都要有 latest.json。
-KINDS="brief highlights ranking terms tools"
+KINDS="brief highlights ranking tools"
 
 # ls-remote 結束碼：0 有這個分支、2 沒有；其他是查不到（例如網路錯誤）。
 fetch_content() {
@@ -37,6 +37,7 @@ case "${1:-}" in
     ;;
   commit)
     msg="${2:?需要 commit 訊息}"
+    rm -rf "$DIR/data/terms"  # 名詞解釋已經拿掉，順便清掉 content 分支上的舊檔
     git -C "$DIR" add -A data
     if git -C "$DIR" diff --cached --quiet; then
       echo "content 沒有變動"

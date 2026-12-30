@@ -1,4 +1,4 @@
-"""排行更新的進入點：模型排行 → 公司與產品 → 名詞解釋 → 寫檔。每天跑一次。
+"""排行更新的進入點：模型排行 → 公司與產品 → 寫檔。每天跑一次。
 
 用法：
     python scripts/run_weekly.py --data-dir <資料夾> [--now 2026-12-13T23:20:00Z]
@@ -7,18 +7,17 @@
 <資料夾> 是 data 資料夾（排程會指到 content 分支的 data/，見 ADR 0007），會讀寫：
 - `ranking/YYYY-MM-DD.json`、`ranking/latest.json`
 - `tools/latest.json`
-- `terms/latest.json`
 
 每一步都重新算一次，和現在的 latest.json 比（不看產生時間和週次），有變動才寫檔；沒有變動就不寫，也就不會重新部署。
 某一步失敗（資料異常、不符合 schema）時，那一塊一個檔案都不寫，保留上次的內容，其他步驟照常。
-- 都不呼叫 AI：產品和術語的文字讀 `main` 的 data/seed/，由 Claude 寫、擁有者同意後才放進去；
+- 都不呼叫 AI：產品的文字讀 `main` 的 data/seed/，由 Claude 寫、擁有者同意後才放進去；
   這裡只套上最新的排行和「新」標記。
 - 本週焦點不在這裡做，由每日排程（run_daily.py）每天重挑。
 - 模型排行失敗時，公司與產品的模型沿用上一次的內容。
 
 雖然每天跑，下面兩件事仍以一週為單位：
 - 模型排行的升降和 7 天前的名次比（7 天前或更早的最新一份排行檔），不是和昨天比。
-- 剛加入的產品、術語，到那一週（週一到週日）結束前都標「新」。
+- 剛加入的產品，到那一週（週一到週日）結束前都標「新」。
 
 日期和 ISO 週次一律用台灣時間（Asia/Taipei）算。
 結束碼：0 沒有步驟失敗（包含沒有變動）；1 有步驟失敗、其他步驟正常（排程仍要把寫好的存起來）；2 全部失敗。
@@ -38,7 +37,6 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import make_ranking  # noqa: E402
-import make_terms  # noqa: E402
 import make_tools  # noqa: E402
 
 log = logging.getLogger("run_weekly")
@@ -55,9 +53,7 @@ def run_weekly(
     *,
     ranking_loader: Callable | None = None,
     tools_path: pathlib.Path = make_tools.DEFAULT_TOOLS,
-    terms_path: pathlib.Path = make_terms.DEFAULT_TERMS,
     tools_seed: pathlib.Path = make_tools.DEFAULT_SEED,
-    terms_seed: pathlib.Path = make_terms.DEFAULT_SEED,
 ) -> int:
     """跑一次排行更新；回傳結束碼。"""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -93,20 +89,7 @@ def run_weekly(
         _keep_new_marks(_apps(data), _apps(this_week("tools")))
         return _save_if_changed(data_dir, "tools", data, ["latest.json"])
 
-    def terms() -> bool:
-        data = make_terms.make_terms(
-            make_terms.load_term_list(terms_path),
-            prev_terms=data_dir / "terms" / "latest.json",
-            seed_path=terms_seed,
-            now=now,
-        )
-        if data is None:
-            raise ValueError("術語清單是空的")
-        _keep_new_marks(data["terms"], (this_week("terms") or {}).get("terms") or [])
-        data["terms"].sort(key=lambda t: (not t["is_new"], t["name"].lower()))  # 新的在最前面，其餘照字母
-        return _save_if_changed(data_dir, "terms", data, ["latest.json"])
-
-    steps = [("模型排行", ranking), ("公司與產品", tools), ("名詞解釋", terms)]
+    steps = [("模型排行", ranking), ("公司與產品", tools)]
     failed = []
     for name, step in steps:
         try:
@@ -197,7 +180,7 @@ def _save(data_dir: pathlib.Path, kind: str, data: dict, names: list[str]) -> No
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Update rankings, Companies and Glossary (runs daily).")
+    p = argparse.ArgumentParser(description="Update rankings and Companies (runs daily).")
     p.add_argument("--data-dir", required=True, help="讀寫的 data 資料夾")
     p.add_argument("--ranking-input-dir", help="離線測試用：從本機目錄讀 Arena 各子集 <subset>.json")
     p.add_argument("--now", help="現在時間（ISO 8601），測試用；預設是目前時間")

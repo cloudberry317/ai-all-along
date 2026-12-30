@@ -94,7 +94,7 @@ def test_rewrite_still_fails_is_dropped(fake):
         {"items": [item("a", zh="還是錯")]},
         verdicts(a=False),
     ])
-    res = review.review_items([item("a"), item("b")], kind="名詞解釋", check_links=False)
+    res = review.review_items([item("a"), item("b")], kind="每日精選", check_links=False)
     assert [i["id"] for i in res.items] == ["b"]
     assert res.dropped == [{"id": "a", "reasons": ["a 有問題"]}]
 
