@@ -89,8 +89,7 @@
 
   .cmp-row .logo {
     grid-row: 1 / span 2;
-    align-self: start;
-    margin-top: 2px;
+    align-self: center;
   }
 
   .cmp-name {
