@@ -264,6 +264,7 @@ def test_rewrite_failure_keeps_the_first_version(env, monkeypatch, reply):
 
 @pytest.mark.parametrize("words", [
     "詳見 https://example.com/a", "到WWW.example.org看", "到chatgpt-gift.com領取", "Visit free-ai.xyz.", "claude.ai/download",
+    "見 bit.ly/abc", "youtu.be/abc", "Example.dev/start",
 ])
 def test_web_address_in_text_is_found(words):
     assert run_daily._has_web_address({"id": "x", "title": text("標題"), "teaser": text("亮點"),
@@ -271,7 +272,7 @@ def test_web_address_in_text_is_found(words):
 
 
 @pytest.mark.parametrize("words", [
-    "GPT-5.6 上線", "Booking.com 加入 AI", "character.ai", "Node.js and llama.cpp", "E.Sun Bank", "24/7 support, v4.5/v5",
+    "GPT-5.6 上線", "Booking.com 加入 AI", "character.ai", "Node.js and llama.cpp", "E.Sun Bank", "24/7 support, v4.5/v5", "Node.js/React",
 ])
 def test_names_with_dots_are_not_web_addresses(words):
     assert not run_daily._has_web_address({"id": "x", "title": text(words), "teaser": text("亮點"), "summary": text("摘要")})

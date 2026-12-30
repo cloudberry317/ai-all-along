@@ -50,12 +50,12 @@ GUIDANCE = (
 
 EXIT_OK, EXIT_ERROR, EXIT_NOTHING = 0, 2, 3
 
-# 文字裡的網址：有 https:// 或 www. 開頭、網域後面接路徑、或單獨一個小寫網域。
+# 文字裡的網址：有 https:// 或 www. 開頭、網域後面接路徑、或單獨一個小寫的常見網域。
 # 大寫開頭的當作公司名（例如 Booking.com），.ai 不接路徑時當作產品名（例如 character.ai），不算網址。
 _TLD = "com|net|org|io|app|xyz|top|site|online|shop|info|link|click|tw|cn"
 _WEB_ADDRESS = re.compile(
     rf"(?i:https?://|(?<![a-z0-9.-])www\.)"
-    rf"|(?i:(?<![a-z0-9.-])[a-z0-9][a-z0-9.-]*\.(?:{_TLD}|ai)/[a-z0-9])"
+    rf"|(?i:(?<![a-z0-9.-])[a-z0-9][a-z0-9.-]*\.(?!(?:js|py|cpp|md)/)[a-z]{{2,}}/[a-z0-9])"
     rf"|(?<![A-Za-z0-9.-])[a-z0-9][A-Za-z0-9.-]*\.(?:{_TLD})(?![A-Za-z0-9-])"
 )
 
@@ -85,7 +85,7 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
             polish=make_brief.length_note)
         items = [i for i in reviewed.items if not _has_web_address(i)]
         if not items:
-            log.warning("內容審查後沒有條目留下，保留上一次的內容")
+            log.warning("內容審查和網址檢查後沒有條目留下，保留上一次的內容")
             return EXIT_NOTHING
         brief = {**result.data, "items": items}
         _save(data_dir, "brief", date, brief)
