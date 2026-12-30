@@ -1,4 +1,4 @@
-# 第一版後端（scripts/）會用到的套件，一次列齊；之後的 issue 不用再改這個檔案。
+# 後端（scripts/）會用到的套件。
 # 開發與檢查用的套件在 requirements-dev.txt。
 requests==2.34.2          # 呼叫 Gemini API（scripts/lib/gemini.py）、抓網頁
 feedparser==6.0.14        # 讀 RSS（精選來源清單）

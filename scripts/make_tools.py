@@ -256,7 +256,7 @@ def make_tools(
                 if highlight:
                     app["compare"] = {"highlight": highlight}
                 else:
-                    log.warning("產品 %s 還沒有比較文字，先不放進同類比較", a["id"])
+                    log.warning("產品 %s 還沒有比較文字，先不放進產品比較", a["id"])
             apps.append(app)
         out_companies.append({
             "id": cfg["id"],

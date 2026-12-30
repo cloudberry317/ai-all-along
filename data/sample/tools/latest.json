@@ -2,69 +2,84 @@
   "generated_at": "2026-12-13T23:40:00Z",
   "companies": [
     {
-      "id": "anthropic",
-      "brand": "Claude",
-      "company": "Anthropic",
+      "id": "openai",
+      "brand": "ChatGPT",
+      "company": "OpenAI",
       "models": [
         {
-          "id": "claude-opus-5-5",
-          "name": "Claude Opus 5.5",
+          "id": "gpt-image-3",
+          "name": "GPT Image 3",
           "blurb": {
-            "zh": "目前最強的 Claude 模型，擅長寫程式與複雜任務。",
-            "en": "Claude's strongest model, great at coding and complex tasks."
+            "zh": "OpenAI 的畫圖模型，圖中文字也寫得清楚。",
+            "en": "OpenAI's image model with crisp text inside images."
           },
-          "kind": "language",
+          "kind": "image",
           "ranks": [
             {
-              "board": "chat",
-              "rank": 1
-            },
-            {
-              "board": "agents",
-              "rank": 1
-            },
-            {
-              "board": "coding",
+              "board": "images",
               "rank": 1
             }
-          ],
-          "positioning": {
-            "zh": "前一代 Opus，已由 5.6 版接替",
-            "en": "Previous Opus, now replaced by version 5.6"
-          }
+          ]
         },
         {
-          "id": "claude-sonnet-5-5",
-          "name": "Claude Sonnet 5.5",
+          "id": "gpt-6",
+          "name": "GPT-6",
           "blurb": {
-            "zh": "速度與能力平衡的 Claude 模型，適合日常工作。",
-            "en": "A balanced Claude model for everyday work."
+            "zh": "OpenAI 的旗艦模型，推理和長任務都很強。",
+            "en": "OpenAI's flagship model, strong at reasoning and long tasks."
           },
           "kind": "language",
           "ranks": [
             {
               "board": "chat",
-              "rank": 6
+              "rank": 3
             },
             {
               "board": "agents",
-              "rank": 4
-            },
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "id": "gpt-6-codex",
+          "name": "GPT-6 Codex",
+          "blurb": {
+            "zh": "OpenAI 專門寫程式的模型版本。",
+            "en": "OpenAI's coding-focused model."
+          },
+          "kind": "language",
+          "ranks": [
             {
               "board": "coding",
-              "rank": 4
+              "rank": 2
             }
-          ],
-          "positioning": {
-            "zh": "前一代 Sonnet，已由 5.6 版接替",
-            "en": "Previous Sonnet, now replaced by version 5.6"
-          }
+          ]
+        },
+        {
+          "id": "sora-3",
+          "name": "Sora 3",
+          "blurb": {
+            "zh": "OpenAI 的影片模型，畫面連貫自然。",
+            "en": "OpenAI's video model with smooth, coherent scenes."
+          },
+          "kind": "video",
+          "ranks": [
+            {
+              "board": "video",
+              "rank": 2
+            }
+          ]
         }
       ],
       "apps": [
         {
-          "id": "claude",
-          "name": "Claude",
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "blurb": {
+            "zh": "OpenAI 的 AI 聊天助理，能回答問題、寫作、看圖和產生圖片。",
+            "en": "OpenAI's AI chat assistant that answers questions, writes, reads images and creates them."
+          },
+          "is_new": false,
           "type": "chat",
           "pricing": "free",
           "platforms": [
@@ -72,90 +87,98 @@
             "mobile",
             "desktop"
           ],
-          "url": "https://claude.ai/",
-          "blurb": {
-            "zh": "Anthropic 的 AI 聊天助理，擅長寫作、整理長文件和分析資料。",
-            "en": "Anthropic's AI chat assistant, good at writing, long documents and analysis."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "擅長讀長文件、寫長文章，但不能產生照片",
-              "en": "Great with long documents, but cannot create photos"
-            }
-          },
+          "url": "https://chatgpt.com/",
           "updates": [
             {
-              "date": "2026-12-21",
+              "date": "2026-12-23",
               "title": {
-                "zh": "3D 設計（測試版，付費方案）：描述想要的物品，Claude 會做出可以修改的 3D 模型",
-                "en": "3D Builds (beta, paid plans): describe an object and Claude designs a 3D model you can refine"
+                "zh": "用文字產生音效、音樂和語音（付費方案，網頁和電腦版）",
+                "en": "Create sound effects, music and speech from text (paid plans, web and desktop)"
               },
-              "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+              "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
             },
             {
-              "date": "2026-12-17",
+              "date": "2026-12-18",
               "title": {
-                "zh": "面對面口譯（測試版，付費方案）：兩個人共用一支手機，Claude 會把對話翻譯唸出來",
-                "en": "Face-to-face translation (beta, paid plans): two people share a phone and Claude translates aloud"
+                "zh": "語音對話升級，Plus 和 Pro 在手機上可以開鏡頭或分享螢幕給 ChatGPT 看",
+                "en": "Upgraded voice chat; Plus and Pro can share their camera or screen on phones"
               },
-              "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
+              "url": "https://help.openai.com/en/articles/20001274"
             },
             {
               "date": "2026-12-14",
               "title": {
-                "zh": "手機桌面小工具（測試版，付費方案）：用一句話請 Claude 做出自己的小工具，iPhone 和 Android 都能用",
-                "en": "Home Screen widgets (beta, paid plans): ask Claude to make your own widget on iPhone or Android"
+                "zh": "「聊天」和「工作」合併，同一段對話就能問問題和請它做事（付費方案）",
+                "en": "Chat and Work are now one place: ask questions and hand off tasks in the same chat (paid plans)"
               },
-              "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+              "url": "https://help.openai.com/en/articles/20001733"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "問問題、寫文章、看照片、畫圖，一個工具都能做",
+              "en": "Answers questions, writes, reads photos and draws"
+            }
+          }
         },
         {
-          "id": "claude-code",
-          "name": "Claude Code",
+          "id": "codex",
+          "name": "Codex",
+          "blurb": {
+            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理完成。",
+            "en": "OpenAI's AI coding tool that hands coding tasks to an AI agent."
+          },
+          "is_new": false,
           "type": "coding",
-          "pricing": "paid",
+          "pricing": "free",
           "platforms": [
             "web",
             "mobile",
             "desktop",
             "terminal"
           ],
-          "url": "https://claude.com/product/claude-code",
-          "blurb": {
-            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
-            "en": "A coding tool where AI reads and edits your whole code project."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "說出想改什麼，它會讀懂整個專案，再直接修改檔案",
-              "en": "Say what to change; it reads the project and edits files"
-            }
-          },
+          "url": "https://openai.com/codex/",
           "updates": [
             {
-              "date": "2026-12-21",
+              "date": "2026-12-23",
               "title": {
-                "zh": "多數方案的預設模型換成 Claude Opus 5.6 和 Sonnet 5.6",
-                "en": "Claude Opus 5.6 and Sonnet 5.6 are now the default models on most plans"
+                "zh": "做專案時可以用文字產生音效和音樂（付費方案）",
+                "en": "Generate sound effects and music for your projects from text (paid plans)"
               },
-              "url": "https://code.claude.com/docs/en/changelog"
+              "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
             },
             {
-              "date": "2026-12-14",
+              "date": "2026-12-18",
               "title": {
-                "zh": "新的安全檢查：拒絕執行會刪掉整個個人資料夾或整顆硬碟的指令（Mac、Linux）",
-                "en": "New safety check: refuses commands that would delete your home folder or whole disk (Mac, Linux)"
+                "zh": "2027 年 1 月 15 日起不再支援 Intel 處理器的 Mac，已安裝的仍可使用",
+                "en": "Support for Intel-based Macs ends January 15, 2027; existing installs keep working"
               },
-              "url": "https://code.claude.com/docs/en/changelog"
+              "url": "https://help.openai.com/articles/20001756"
+            },
+            {
+              "date": "2026-12-11",
+              "title": {
+                "zh": "可以使用新模型 GPT-6.3 Astra（付費方案，陸續開放）",
+                "en": "The new GPT-6.3 Astra model is available (paid plans, rolling out)"
+              },
+              "url": "https://help.openai.com/en/articles/20001354"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "把寫程式的工作交給它在雲端做，電腦關掉也會繼續",
+              "en": "Codes in the cloud, even with your computer off"
+            }
+          }
         },
         {
-          "id": "claude-duet",
-          "name": "Claude Duet",
+          "id": "dots",
+          "name": "Dots",
+          "blurb": {
+            "zh": "ChatGPT 裡的個人 AI 助理，連接信箱、行事曆等 App 後，會追蹤待辦事項、整理每天的重點，也能留意商品降價、草擬訊息。需要 Plus 以上的方案，手機上只能用 App。",
+            "en": "The personal AI assistant inside ChatGPT. Once connected to your email, calendar and other apps, it tracks follow-ups, briefs you each day, watches for price drops and drafts messages. Needs a Plus plan or higher; on phones it works only in the app."
+          },
+          "is_new": false,
           "type": "assistant",
           "pricing": "paid",
           "platforms": [
@@ -163,36 +186,13 @@
             "mobile",
             "desktop"
           ],
-          "url": "https://claude.com/product/claude-duet",
-          "blurb": {
-            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。電腦版只有 Mac。",
-            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over. The desktop app is Mac only."
-          },
-          "is_new": false,
+          "url": "https://chatgpt.com/features/dots",
           "compare": {
             "highlight": {
-              "zh": "每天整理信件和行程的重點，開會前幫你準備資料",
-              "en": "Sums up your email and day, and preps you for meetings"
+              "zh": "幫你記著答應別人的事，買過的東西降價也會提醒",
+              "en": "Tracks what you promised and price drops on things you bought"
             }
-          },
-          "updates": [
-            {
-              "date": "2026-12-21",
-              "title": {
-                "zh": "可以自己選 AI 模型和思考程度（Team 方案要看公司設定）",
-                "en": "Choose the AI model and how hard it thinks (on Team, if your organization allows it)"
-              },
-              "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
-            },
-            {
-              "date": "2026-12-10",
-              "title": {
-                "zh": "結束試用階段，不用再排隊等名額（付費方案）",
-                "en": "Out of research preview, with no waitlist (paid plans)"
-              },
-              "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
-            }
-          ]
+          }
         }
       ]
     },
@@ -282,6 +282,11 @@
         {
           "id": "gemini",
           "name": "Gemini",
+          "blurb": {
+            "zh": "Google 的 AI 聊天助理，能回答問題、寫作和產生圖片，也能搭配 Google 的其他服務使用。",
+            "en": "Google's AI chat assistant that answers questions, writes and creates images, and works with other Google services."
+          },
+          "is_new": false,
           "type": "chat",
           "pricing": "free",
           "platforms": [
@@ -290,17 +295,6 @@
             "desktop"
           ],
           "url": "https://gemini.google.com/",
-          "blurb": {
-            "zh": "Google 的 AI 聊天助理，可以搭配 Gmail、雲端硬碟等 Google 服務使用。",
-            "en": "Google's AI chat assistant that works with Gmail, Drive and other Google services."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "能找出你 Gmail 和雲端硬碟裡的內容，再回答問題",
-              "en": "Finds things in your Gmail and Drive, then answers"
-            }
-          },
           "updates": [
             {
               "date": "2026-12-15",
@@ -318,52 +312,44 @@
               },
               "url": "https://gemini.google/release-notes/"
             }
-          ]
-        },
-        {
-          "id": "antigravity",
-          "name": "Antigravity",
-          "type": "coding",
-          "pricing": "free",
-          "platforms": [
-            "mobile",
-            "desktop",
-            "terminal"
           ],
-          "url": "https://antigravity.google/",
-          "blurb": {
-            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
-            "en": "Google's AI coding tool where several AI agents can work for you at once."
-          },
-          "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "同時派出好幾個 AI 寫程式，在一個畫面掌握進度",
-              "en": "Runs several coding AIs at once, all on one screen"
+              "zh": "能找出你 Gmail 和雲端硬碟裡的內容，再回答問題",
+              "en": "Finds things in your Gmail and Drive, then answers"
             }
+          }
+        },
+        {
+          "id": "ai-mode",
+          "name": "Google AI Mode",
+          "blurb": {
+            "zh": "Google 搜尋裡的 AI 問答，中文介面叫「AI 模式」。可以用文字、語音或圖片提問，AI 會查網頁後整理成一篇回答並附上來源，還能接著追問。",
+            "en": "AI answers inside Google Search. Ask with text, voice or images; it searches the web, writes up an answer with sources, and takes follow-up questions."
           },
-          "updates": [
-            {
-              "date": "2026-12-22",
-              "title": {
-                "zh": "所有個人方案都能用遠端代理：AI 在雲端工作，不用一直開著電腦",
-                "en": "Remote Agents on all personal plans: agents work in the cloud, so your computer can stay off"
-              },
-              "url": "https://antigravity.google/docs/changelog/"
-            },
-            {
-              "date": "2026-12-21",
-              "title": {
-                "zh": "手機 App 上架 Android 和 iPhone：隨時看 AI 做到哪裡、回答問題、批准重要步驟（歐洲多數國家還不能用）",
-                "en": "Mobile app for Android and iPhone: follow your agents, answer questions and approve key steps (not yet in most of Europe)"
-              },
-              "url": "https://antigravity.google/blog/antigravity-mobile/"
+          "is_new": false,
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://google.com/ai",
+          "compare": {
+            "highlight": {
+              "zh": "在 Google 搜尋直接問一整句話，它會查網頁整理出答案",
+              "en": "Ask Google a full question and get an answer from the web"
             }
-          ]
+          }
         },
         {
           "id": "notebooklm",
           "name": "Gemini Notebook",
+          "blurb": {
+            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
+            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
+          },
+          "is_new": true,
           "type": "research",
           "pricing": "free",
           "platforms": [
@@ -371,17 +357,6 @@
             "mobile"
           ],
           "url": "https://notebooklm.google.com/",
-          "blurb": {
-            "zh": "上傳自己的資料，讓 AI 根據這些資料回答問題、整理重點，還能做成語音摘要。",
-            "en": "Upload your own sources and let AI answer questions, summarize, and make audio overviews."
-          },
-          "is_new": true,
-          "compare": {
-            "highlight": {
-              "zh": "上傳自己的資料，它只根據這些內容回答，還能做成語音摘要",
-              "en": "Answers only from files you add; makes audio summaries"
-            }
-          },
           "updates": [
             {
               "date": "2026-12-18",
@@ -407,11 +382,85 @@
               },
               "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "上傳自己的資料，它只根據這些內容回答，還能做成語音摘要",
+              "en": "Answers only from files you add; makes audio summaries"
+            }
+          }
+        },
+        {
+          "id": "antigravity",
+          "name": "Antigravity",
+          "blurb": {
+            "zh": "Google 的 AI 寫程式工具，可以讓多個 AI 代理同時幫你做事。",
+            "en": "Google's AI coding tool where several AI agents can work for you at once."
+          },
+          "is_new": false,
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://antigravity.google/",
+          "updates": [
+            {
+              "date": "2026-12-22",
+              "title": {
+                "zh": "所有個人方案都能用遠端代理：AI 在雲端工作，不用一直開著電腦",
+                "en": "Remote Agents on all personal plans: agents work in the cloud, so your computer can stay off"
+              },
+              "url": "https://antigravity.google/docs/changelog/"
+            },
+            {
+              "date": "2026-12-21",
+              "title": {
+                "zh": "手機 App 上架 Android 和 iPhone：隨時看 AI 做到哪裡、回答問題、批准重要步驟（歐洲多數國家還不能用）",
+                "en": "Mobile app for Android and iPhone: follow your agents, answer questions and approve key steps (not yet in most of Europe)"
+              },
+              "url": "https://antigravity.google/blog/antigravity-mobile/"
+            }
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "同時派出好幾個 AI 寫程式，在一個畫面掌握進度",
+              "en": "Runs several coding AIs at once, all on one screen"
+            }
+          }
+        },
+        {
+          "id": "flow",
+          "name": "Google Flow",
+          "blurb": {
+            "zh": "Google 的 AI 影像創作工具，用文字或圖片就能做出圖片和影片，也能接著修改。每天有免費額度，要滿 18 歲才能用。",
+            "en": "Google's AI creative tool. Make images and videos from text or pictures, then keep editing them. It includes free daily credits and is for ages 18 and up."
+          },
+          "is_new": false,
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile"
+          ],
+          "url": "https://labs.google/fx/tools/flow",
+          "compare": {
+            "highlight": {
+              "zh": "用文字或照片做出影片，人物還能開口對話",
+              "en": "Turns text or photos into videos with talking characters"
+            }
+          }
         },
         {
           "id": "gemini-agent",
           "name": "Gemini Agent",
+          "blurb": {
+            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
+            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
+          },
+          "is_new": false,
           "type": "assistant",
           "pricing": "free",
           "platforms": [
@@ -420,17 +469,7 @@
             "desktop"
           ],
           "url": "https://gemini.google/overview/agent/",
-          "blurb": {
-            "zh": "Gemini App 裡的 AI 代理，會整理信件和行程、草擬回信，也能同時處理好幾件事。目前台灣還不能用。",
-            "en": "The AI agent inside the Gemini app: it sorts your email and schedule, drafts replies and handles several tasks at once. Not yet available in Taiwan."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "幫你寫 Gmail 回信草稿，把信裡的活動加進 Google 日曆",
-              "en": "Drafts Gmail replies and adds events to Google Calendar"
-            }
-          },
+          "taiwan": false,
           "updates": [
             {
               "date": "2026-12-14",
@@ -440,84 +479,85 @@
               },
               "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "幫你寫 Gmail 回信草稿，把信裡的活動加進 Google 日曆",
+              "en": "Drafts Gmail replies and adds events to Google Calendar"
+            }
+          }
         }
       ]
     },
     {
-      "id": "openai",
-      "brand": "ChatGPT",
-      "company": "OpenAI",
+      "id": "anthropic",
+      "brand": "Claude",
+      "company": "Anthropic",
       "models": [
         {
-          "id": "gpt-image-3",
-          "name": "GPT Image 3",
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
           "blurb": {
-            "zh": "OpenAI 的畫圖模型，圖中文字也寫得清楚。",
-            "en": "OpenAI's image model with crisp text inside images."
-          },
-          "kind": "image",
-          "ranks": [
-            {
-              "board": "images",
-              "rank": 1
-            }
-          ]
-        },
-        {
-          "id": "gpt-6",
-          "name": "GPT-6",
-          "blurb": {
-            "zh": "OpenAI 的旗艦模型，推理和長任務都很強。",
-            "en": "OpenAI's flagship model, strong at reasoning and long tasks."
+            "zh": "目前最強的 Claude 模型，擅長寫程式與複雜任務。",
+            "en": "Claude's strongest model, great at coding and complex tasks."
           },
           "kind": "language",
           "ranks": [
             {
               "board": "chat",
-              "rank": 3
+              "rank": 1
             },
             {
               "board": "agents",
-              "rank": 2
+              "rank": 1
+            },
+            {
+              "board": "coding",
+              "rank": 1
             }
-          ]
+          ],
+          "positioning": {
+            "zh": "前一代 Opus，已由 5.6 版接替",
+            "en": "Previous Opus, now replaced by version 5.6"
+          }
         },
         {
-          "id": "gpt-6-codex",
-          "name": "GPT-6 Codex",
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
           "blurb": {
-            "zh": "OpenAI 專門寫程式的模型版本。",
-            "en": "OpenAI's coding-focused model."
+            "zh": "速度與能力平衡的 Claude 模型，適合日常工作。",
+            "en": "A balanced Claude model for everyday work."
           },
           "kind": "language",
           "ranks": [
             {
-              "board": "coding",
-              "rank": 2
-            }
-          ]
-        },
-        {
-          "id": "sora-3",
-          "name": "Sora 3",
-          "blurb": {
-            "zh": "OpenAI 的影片模型，畫面連貫自然。",
-            "en": "OpenAI's video model with smooth, coherent scenes."
-          },
-          "kind": "video",
-          "ranks": [
+              "board": "chat",
+              "rank": 6
+            },
             {
-              "board": "video",
-              "rank": 2
+              "board": "agents",
+              "rank": 4
+            },
+            {
+              "board": "coding",
+              "rank": 4
             }
-          ]
+          ],
+          "positioning": {
+            "zh": "前一代 Sonnet，已由 5.6 版接替",
+            "en": "Previous Sonnet, now replaced by version 5.6"
+          }
         }
       ],
       "apps": [
         {
-          "id": "chatgpt",
-          "name": "ChatGPT",
+          "id": "claude",
+          "name": "Claude",
+          "blurb": {
+            "zh": "Anthropic 的 AI 聊天助理，擅長長文寫作與文件分析。能畫圖表，但不能產生照片或插畫。",
+            "en": "Anthropic's AI chat assistant, strong at long-form writing and document analysis. It draws charts and diagrams, but doesn't generate photos or illustrations."
+          },
+          "is_new": false,
           "type": "chat",
           "pricing": "free",
           "platforms": [
@@ -525,190 +565,154 @@
             "mobile",
             "desktop"
           ],
-          "url": "https://chatgpt.com/",
-          "blurb": {
-            "zh": "OpenAI 的 AI 聊天助理，使用人數最多，功能也最齊全。",
-            "en": "OpenAI's AI chat assistant, the most widely used and most full-featured."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "問問題、寫文章、看照片、畫圖，一個工具都能做",
-              "en": "Answers questions, writes, reads photos and draws"
-            }
-          },
+          "url": "https://claude.ai/",
           "updates": [
             {
-              "date": "2026-12-23",
+              "date": "2026-12-21",
               "title": {
-                "zh": "用文字產生音效、音樂和語音（付費方案，網頁和電腦版）",
-                "en": "Create sound effects, music and speech from text (paid plans, web and desktop)"
+                "zh": "3D 設計（測試版，付費方案）：描述想要的物品，Claude 會做出可以修改的 3D 模型",
+                "en": "3D Builds (beta, paid plans): describe an object and Claude designs a 3D model you can refine"
               },
-              "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+              "url": "https://claude.com/changelog/design-3d-parts-in-claude"
             },
             {
-              "date": "2026-12-18",
+              "date": "2026-12-17",
               "title": {
-                "zh": "語音對話升級，Plus 和 Pro 在手機上可以開鏡頭或分享螢幕給 ChatGPT 看",
-                "en": "Upgraded voice chat; Plus and Pro can share their camera or screen on phones"
+                "zh": "面對面口譯（測試版，付費方案）：兩個人共用一支手機，Claude 會把對話翻譯唸出來",
+                "en": "Face-to-face translation (beta, paid plans): two people share a phone and Claude translates aloud"
               },
-              "url": "https://help.openai.com/en/articles/20001274"
+              "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations"
             },
             {
               "date": "2026-12-14",
               "title": {
-                "zh": "「聊天」和「工作」合併，同一段對話就能問問題和請它做事（付費方案）",
-                "en": "Chat and Work are now one place: ask questions and hand off tasks in the same chat (paid plans)"
+                "zh": "手機桌面小工具（測試版，付費方案）：用一句話請 Claude 做出自己的小工具，iPhone 和 Android 都能用",
+                "en": "Home Screen widgets (beta, paid plans): ask Claude to make your own widget on iPhone or Android"
               },
-              "url": "https://help.openai.com/en/articles/20001733"
+              "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "擅長讀長文件、寫長文章，但不能產生照片",
+              "en": "Great with long documents, but cannot create photos"
+            }
+          }
         },
         {
-          "id": "codex",
-          "name": "Codex",
+          "id": "claude-code",
+          "name": "Claude Code",
+          "blurb": {
+            "zh": "讓 AI 直接讀懂並修改整個程式專案的寫程式工具。",
+            "en": "A coding tool where AI reads and edits your whole code project."
+          },
+          "is_new": false,
           "type": "coding",
-          "pricing": "free",
+          "pricing": "paid",
           "platforms": [
             "web",
             "mobile",
             "desktop",
             "terminal"
           ],
-          "url": "https://openai.com/codex/",
-          "blurb": {
-            "zh": "OpenAI 的 AI 寫程式工具，可以把寫程式的工作交給 AI 代理完成。",
-            "en": "OpenAI's AI coding tool that hands coding tasks to an AI agent."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "把寫程式的工作交給它在雲端做，電腦關掉也會繼續",
-              "en": "Codes in the cloud, even with your computer off"
-            }
-          },
+          "url": "https://claude.com/product/claude-code",
           "updates": [
             {
-              "date": "2026-12-23",
+              "date": "2026-12-21",
               "title": {
-                "zh": "做專案時可以用文字產生音效和音樂（付費方案）",
-                "en": "Generate sound effects and music for your projects from text (paid plans)"
+                "zh": "多數方案的預設模型換成 Claude Opus 5.6 和 Sonnet 5.6",
+                "en": "Claude Opus 5.6 and Sonnet 5.6 are now the default models on most plans"
               },
-              "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+              "url": "https://code.claude.com/docs/en/changelog"
             },
             {
-              "date": "2026-12-18",
+              "date": "2026-12-14",
               "title": {
-                "zh": "2027 年 1 月 15 日起不再支援 Intel 處理器的 Mac，已安裝的仍可使用",
-                "en": "Support for Intel-based Macs ends January 15, 2027; existing installs keep working"
+                "zh": "新的安全檢查：拒絕執行會刪掉整個個人資料夾或整顆硬碟的指令（Mac、Linux）",
+                "en": "New safety check: refuses commands that would delete your home folder or whole disk (Mac, Linux)"
               },
-              "url": "https://help.openai.com/articles/20001756"
-            },
-            {
-              "date": "2026-12-11",
-              "title": {
-                "zh": "可以使用新模型 GPT-6.3 Astra（付費方案，陸續開放）",
-                "en": "The new GPT-6.3 Astra model is available (paid plans, rolling out)"
-              },
-              "url": "https://help.openai.com/en/articles/20001354"
+              "url": "https://code.claude.com/docs/en/changelog"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "說出想改什麼，它會讀懂整個專案，再直接修改檔案",
+              "en": "Say what to change; it reads the project and edits files"
+            }
+          }
+        },
+        {
+          "id": "claude-duet",
+          "name": "Claude Duet",
+          "blurb": {
+            "zh": "Anthropic 的主動式 AI 助理，連接信箱、行事曆等 App 後，會先整理每天的重點、幫你準備會議，也能接手交辦的工作。",
+            "en": "Anthropic's proactive AI assistant. Once connected to your email, calendar and other apps, it briefs you each day, prepares you for meetings and takes on work you hand over."
+          },
+          "is_new": false,
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "mac"
+          ],
+          "url": "https://claude.com/product/claude-duet",
+          "updates": [
+            {
+              "date": "2026-12-21",
+              "title": {
+                "zh": "可以自己選 AI 模型和思考程度（Team 方案要看公司設定）",
+                "en": "Choose the AI model and how hard it thinks (on Team, if your organization allows it)"
+              },
+              "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+            },
+            {
+              "date": "2026-12-10",
+              "title": {
+                "zh": "結束試用階段，不用再排隊等名額（付費方案）",
+                "en": "Out of research preview, with no waitlist (paid plans)"
+              },
+              "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+            }
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "每天整理信件和行程的重點，開會前幫你準備資料",
+              "en": "Sums up your email and day, and preps you for meetings"
+            }
+          }
         }
       ]
     },
     {
-      "id": "meta",
-      "brand": "Meta AI",
-      "company": "Meta",
-      "models": [
-        {
-          "id": "llama-5",
-          "name": "Llama 5",
-          "blurb": {
-            "zh": "Meta 的開放模型，可以下載後自己架設。",
-            "en": "Meta's open model that you can download and self-host."
-          },
-          "kind": "language",
-          "ranks": [
-            {
-              "board": "chat",
-              "rank": 7
-            }
-          ]
-        }
-      ],
+      "id": "deepseek",
+      "brand": "DeepSeek",
+      "company": "DeepSeek",
+      "models": [],
       "apps": [
         {
-          "id": "meta-ai",
-          "name": "Meta AI",
-          "type": "assistant",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "in-app"
-          ],
-          "url": "https://www.meta.ai/",
+          "id": "deepseek-chat",
+          "name": "DeepSeek",
           "blurb": {
-            "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
-            "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
+            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
+            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
           },
           "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "用 WhatsApp、Instagram 聊天時就能直接問，不用另外裝 App",
-              "en": "Ask it inside WhatsApp or Instagram, no extra app"
-            }
-          },
-          "updates": [
-            {
-              "date": "2026-12-16",
-              "title": {
-                "zh": "產生和修改圖片的效果更好，在 WhatsApp、Messenger、Instagram 的聊天裡也能用",
-                "en": "Better image creation and editing, also inside WhatsApp, Messenger and Instagram chats"
-              },
-              "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
-            }
-          ]
-        },
-        {
-          "id": "muse",
-          "name": "Muse",
-          "type": "assistant",
+          "type": "chat",
           "pricing": "free",
           "platforms": [
             "web",
-            "mobile",
-            "desktop"
+            "mobile"
           ],
-          "url": "https://muse.ai/",
-          "blurb": {
-            "zh": "Meta 的個人 AI 助理 App，可以幫你處理行程、訊息和日常待辦事項。",
-            "en": "Meta's personal AI assistant app that helps with plans, messages and everyday tasks."
-          },
-          "is_new": true,
-          "compare": {
-            "highlight": {
-              "zh": "和家人朋友的 Muse 一起安排計畫，也能共用清單",
-              "en": "Plan and share lists with family and friends who use Muse"
-            }
-          },
+          "url": "https://chat.deepseek.com/",
           "updates": [
             {
-              "date": "2026-12-16",
+              "date": "2026-12-14",
               "title": {
-                "zh": "可以產生最長 30 秒、有聲音的影片，也能接續原本的影片往下做",
-                "en": "Create videos up to 30 seconds long with sound, or extend a clip you already have"
+                "zh": "網頁和手機 App 換上新版模型 V4.1-Flash-1214，更會處理步驟多的工作",
+                "en": "The web and mobile apps now use the V4.1-Flash-1214 model, better at long multi-step tasks"
               },
-              "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
-            },
-            {
-              "date": "2026-11-05",
-              "title": {
-                "zh": "可以用語音和 Muse 對話，還能挑選聲音和動態頭像（先在美國開放）",
-                "en": "Talk to Muse by voice and choose its voice and animated avatar (US first)"
-              },
-              "url": "https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/"
+              "url": "https://api-docs.deepseek.com/updates"
             }
           ]
         }
@@ -758,6 +762,11 @@
         {
           "id": "grok-app",
           "name": "Grok",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
+            "en": "SpaceXSI (xAI)'s AI chat assistant with access to real-time posts on X (formerly Twitter)."
+          },
+          "is_new": false,
           "type": "chat",
           "pricing": "free",
           "platforms": [
@@ -765,17 +774,6 @@
             "mobile"
           ],
           "url": "https://grok.com/",
-          "blurb": {
-            "zh": "xAI 的 AI 聊天助理，可以看到 X（前 Twitter）上的即時內容。",
-            "en": "xAI's AI chat assistant with access to real-time posts on X (formerly Twitter)."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "能查 X 上的最新貼文，告訴你大家正在討論什麼",
-              "en": "Searches the latest X posts to tell you what is being discussed"
-            }
-          },
           "updates": [
             {
               "date": "2026-10-03",
@@ -785,41 +783,229 @@
               },
               "url": "https://grok.com/product/grok/changelog"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "能查 X 上的最新貼文，告訴你大家正在討論什麼",
+              "en": "Searches the latest X posts to tell you what is being discussed"
+            }
+          }
+        },
+        {
+          "id": "grok-build",
+          "name": "Grok Build (Cursor)",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的 AI 寫程式工具，2026 年 11 月由 Cursor 改名而來。可以在程式編輯器裡請 AI 寫和修改程式，也能交給雲端的 AI 代理處理。免費方案的用量有限，手機 App 需要付費方案。",
+            "en": "SpaceXSI (xAI)'s AI coding tool, renamed from Cursor in November 2026. Ask AI to write and change code right in the editor, or hand work to AI agents in the cloud. The Free plan has limited usage; the mobile app needs a paid plan."
+          },
+          "is_new": false,
+          "type": "coding",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop",
+            "terminal"
+          ],
+          "url": "https://grok.com/product/build",
+          "compare": {
+            "highlight": {
+              "zh": "在程式編輯器裡請 AI 改程式，付費可以換用別家公司的 AI",
+              "en": "Edits code for you; paid plans add other companies' AI"
+            }
+          }
+        },
+        {
+          "id": "grok-bot",
+          "name": "Grok Bot",
+          "blurb": {
+            "zh": "SpaceXSI (xAI) 的個人 AI 助理，和 Grok 是不同的產品。它有自己的雲端電腦，可以登入常用的工具和網站，在背景處理交辦的工作，需要時再請使用者同意。需要 X 訂閱的 Premium、Super 或 Ultra 方案，Plus 不包含。",
+            "en": "SpaceXSI (xAI)'s personal AI assistant, separate from Grok. It has its own cloud computer, signs in to the tools and sites you use, works on tasks in the background and asks for your approval when needed. Needs X's Premium, Super or Ultra subscription; Plus doesn't include it."
+          },
+          "is_new": false,
+          "type": "assistant",
+          "pricing": "paid",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://grok.com/product/bot",
+          "compare": {
+            "highlight": {
+              "zh": "登入你常用的網站和工具，在背景把交辦的事做完",
+              "en": "Signs in to sites you use and does tasks in the background"
+            }
+          }
         }
       ]
     },
     {
-      "id": "deepseek",
-      "brand": "DeepSeek",
-      "company": "DeepSeek",
-      "models": [],
+      "id": "meta",
+      "brand": "Meta AI",
+      "company": "Meta",
+      "models": [
+        {
+          "id": "llama-5",
+          "name": "Llama 5",
+          "blurb": {
+            "zh": "Meta 的開放模型，可以下載後自己架設。",
+            "en": "Meta's open model that you can download and self-host."
+          },
+          "kind": "language",
+          "ranks": [
+            {
+              "board": "chat",
+              "rank": 7
+            }
+          ]
+        }
+      ],
       "apps": [
         {
-          "id": "deepseek-chat",
-          "name": "DeepSeek",
+          "id": "meta-ai",
+          "name": "Meta AI",
+          "blurb": {
+            "zh": "Meta 的 AI 助理，可以在 Facebook、Instagram、WhatsApp、Messenger 裡直接使用。",
+            "en": "Meta's AI assistant, built into Facebook, Instagram, WhatsApp and Messenger."
+          },
+          "is_new": false,
           "type": "chat",
           "pricing": "free",
           "platforms": [
             "web",
-            "mobile"
+            "mobile",
+            "in-app"
           ],
-          "url": "https://chat.deepseek.com/",
-          "blurb": {
-            "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
-            "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
-          },
-          "is_new": false,
+          "url": "https://www.meta.ai/",
           "updates": [
             {
-              "date": "2026-12-14",
+              "date": "2026-12-16",
               "title": {
-                "zh": "網頁和手機 App 換上新版模型 V4.1-Flash-1214，更會處理步驟多的工作",
-                "en": "The web and mobile apps now use the V4.1-Flash-1214 model, better at long multi-step tasks"
+                "zh": "產生和修改圖片的效果更好，在 WhatsApp、Messenger、Instagram 的聊天裡也能用",
+                "en": "Better image creation and editing, also inside WhatsApp, Messenger and Instagram chats"
               },
-              "url": "https://api-docs.deepseek.com/updates"
+              "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
             }
-          ]
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "用 WhatsApp、Instagram 聊天時就能直接問，不用另外裝 App",
+              "en": "Ask it inside WhatsApp or Instagram, no extra app"
+            }
+          }
+        },
+        {
+          "id": "muse",
+          "name": "Muse",
+          "blurb": {
+            "zh": "Meta 的個人 AI 助理 App，協助處理日常事務，也能產生影像。",
+            "en": "Meta's personal AI assistant app that helps with daily tasks and can create visuals."
+          },
+          "is_new": true,
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://muse.ai/",
+          "updates": [
+            {
+              "date": "2026-12-16",
+              "title": {
+                "zh": "可以產生最長 30 秒、有聲音的影片，也能接續原本的影片往下做",
+                "en": "Create videos up to 30 seconds long with sound, or extend a clip you already have"
+              },
+              "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+            },
+            {
+              "date": "2026-11-05",
+              "title": {
+                "zh": "可以用語音和 Muse 對話，還能挑選聲音和動態頭像（先在美國開放）",
+                "en": "Talk to Muse by voice and choose its voice and animated avatar (US first)"
+              },
+              "url": "https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/"
+            }
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "和家人朋友的 Muse 一起安排計畫，也能共用清單",
+              "en": "Plan and share lists with family and friends who use Muse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "brand": "Perplexity",
+      "company": "Perplexity",
+      "models": [],
+      "apps": [
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "blurb": {
+            "zh": "會先上網搜尋、再附上來源回答問題的 AI 搜尋引擎。",
+            "en": "An AI search engine that searches the web and answers with sources."
+          },
+          "is_new": false,
+          "type": "research",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://www.perplexity.ai/",
+          "updates": [
+            {
+              "date": "2026-11-25",
+              "title": {
+                "zh": "Pro 方案每週都有 Computer 的使用量，可以請它一步步完成工作",
+                "en": "The Pro plan now includes weekly use of Computer, which completes multi-step tasks for you"
+              },
+              "url": "https://www.perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage"
+            },
+            {
+              "date": "2026-11-24",
+              "title": {
+                "zh": "Chrome 擴充功能更新：可以在自己的瀏覽器裡請它操作網頁",
+                "en": "Updated Chrome extension lets it work on web pages in your own browser"
+              },
+              "url": "https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension"
+            }
+          ],
+          "compare": {
+            "highlight": {
+              "zh": "先上網查資料再回答，每個答案都附出處，方便查證",
+              "en": "Searches the web first and links sources in every answer"
+            }
+          }
+        },
+        {
+          "id": "comet",
+          "name": "Comet",
+          "blurb": {
+            "zh": "Perplexity 的 AI 瀏覽器。看網頁時可以請 AI 整理重點、比較資料，也能請它幫忙處理信件、購物、安排行程。",
+            "en": "Perplexity's AI browser. While you browse, ask AI to summarize pages and compare information, or have it help with email, shopping and planning."
+          },
+          "is_new": false,
+          "type": "assistant",
+          "pricing": "free",
+          "platforms": [
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://www.perplexity.ai/comet",
+          "compare": {
+            "highlight": {
+              "zh": "本身就是瀏覽器，看網頁時可以請它整理重點、比較商品",
+              "en": "A browser that sums up pages and compares products"
+            }
+          }
         }
       ]
     },
@@ -832,6 +1018,11 @@
         {
           "id": "copilot",
           "name": "Copilot",
+          "blurb": {
+            "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
+            "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
+          },
+          "is_new": false,
           "type": "work",
           "pricing": "free",
           "platforms": [
@@ -840,11 +1031,6 @@
             "desktop"
           ],
           "url": "https://copilot.com/",
-          "blurb": {
-            "zh": "Microsoft 的 AI 助理，可以搭配 Word、Excel、Outlook 等辦公軟體使用。",
-            "en": "Microsoft's AI assistant that works with Word, Excel, Outlook and other Office apps."
-          },
-          "is_new": false,
           "updates": [
             {
               "date": "2026-08-18",
@@ -859,6 +1045,11 @@
         {
           "id": "github-copilot",
           "name": "GitHub Copilot",
+          "blurb": {
+            "zh": "寫程式時即時提供建議的 AI 助手，可在多種程式編輯器使用。",
+            "en": "An AI helper that suggests code as you type, available in many code editors."
+          },
+          "is_new": false,
           "type": "coding",
           "pricing": "free",
           "platforms": [
@@ -868,17 +1059,6 @@
             "terminal"
           ],
           "url": "https://github.com/features/copilot",
-          "blurb": {
-            "zh": "在寫程式時即時提供建議、幫忙完成程式碼的 AI 助手。",
-            "en": "An AI helper that suggests and completes code as you write."
-          },
-          "is_new": false,
-          "compare": {
-            "highlight": {
-              "zh": "寫程式時即時建議下一段，常見的程式編輯器都能用",
-              "en": "Suggests the next lines as you code, in most editors"
-            }
-          },
           "updates": [
             {
               "date": "2026-12-21",
@@ -904,56 +1084,13 @@
               },
               "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
             }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "perplexity",
-      "brand": "Perplexity",
-      "company": "Perplexity",
-      "models": [],
-      "apps": [
-        {
-          "id": "perplexity",
-          "name": "Perplexity",
-          "type": "research",
-          "pricing": "free",
-          "platforms": [
-            "web",
-            "mobile",
-            "desktop"
           ],
-          "url": "https://www.perplexity.ai/",
-          "blurb": {
-            "zh": "會先上網搜尋、再附上來源回答問題的 AI 搜尋引擎。",
-            "en": "An AI search engine that searches the web and answers with sources."
-          },
-          "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "先上網查資料再回答，每個答案都附出處，方便查證",
-              "en": "Searches the web first and links sources in every answer"
+              "zh": "寫程式時即時建議下一段，常見的程式編輯器都能用",
+              "en": "Suggests the next lines as you code, in most editors"
             }
-          },
-          "updates": [
-            {
-              "date": "2026-11-25",
-              "title": {
-                "zh": "Pro 方案每週都有 Computer 的使用量，可以請它一步步完成工作",
-                "en": "The Pro plan now includes weekly use of Computer, which completes multi-step tasks for you"
-              },
-              "url": "https://www.perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage"
-            },
-            {
-              "date": "2026-11-24",
-              "title": {
-                "zh": "Chrome 擴充功能更新：可以在自己的瀏覽器裡請它操作網頁",
-                "en": "Updated Chrome extension lets it work on web pages in your own browser"
-              },
-              "url": "https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension"
-            }
-          ]
+          }
         }
       ]
     },
@@ -961,12 +1098,16 @@
       "id": "adobe",
       "brand": "Firefly",
       "company": "Adobe",
-      "grouped": true,
       "models": [],
       "apps": [
         {
           "id": "firefly",
           "name": "Adobe Firefly",
+          "blurb": {
+            "zh": "Adobe 的 AI 創作工具，可以做圖片、影片和音訊，再用內建的編輯功能修改。免費方案每天能做的數量有限。",
+            "en": "Adobe's AI creative tool. Make images, videos and audio, then refine them with built-in editing. The Free plan has limited daily generations."
+          },
+          "is_new": false,
           "type": "creative",
           "pricing": "free",
           "platforms": [
@@ -974,11 +1115,6 @@
             "mobile"
           ],
           "url": "https://www.adobe.com/products/firefly.html",
-          "blurb": {
-            "zh": "Adobe 的 AI 創作工具，可以做圖片、影片和音訊，再用內建的編輯功能修改。免費方案每天能做的數量有限。",
-            "en": "Adobe's AI creative tool. Make images, videos and audio, then refine them with built-in editing. The Free plan has limited daily generations."
-          },
-          "is_new": false,
           "compare": {
             "highlight": {
               "zh": "做圖片和影片，還能改圖裡的文字和光線，也能做配樂",
@@ -986,18 +1122,55 @@
             }
           }
         }
-      ]
+      ],
+      "grouped": true
+    },
+    {
+      "id": "canva",
+      "brand": "Canva",
+      "company": "Canva",
+      "models": [],
+      "apps": [
+        {
+          "id": "canva",
+          "name": "Canva",
+          "blurb": {
+            "zh": "線上設計工具，內建 AI 助理 Cora。說出想要的內容，就能做出簡報、海報、社群貼文、圖片和影片，再自己修改。支援繁體中文，免費方案的 AI 用量有限。",
+            "en": "An online design tool with a built-in AI assistant, Cora. Describe what you want to get presentations, posters, social posts, images and videos, then edit them yourself. The Free plan has a limited AI allowance."
+          },
+          "is_new": false,
+          "type": "creative",
+          "pricing": "free",
+          "platforms": [
+            "web",
+            "mobile",
+            "desktop"
+          ],
+          "url": "https://www.canva.com/canva-cora/",
+          "compare": {
+            "highlight": {
+              "zh": "說出需求就能做出簡報和社群貼文，每個部分都能再改",
+              "en": "Describe slides or social posts, then change any part"
+            }
+          }
+        }
+      ],
+      "grouped": true
     },
     {
       "id": "midjourney",
       "brand": "Midjourney",
       "company": "Midjourney",
-      "grouped": true,
       "models": [],
       "apps": [
         {
           "id": "midjourney",
           "name": "Midjourney",
+          "blurb": {
+            "zh": "用文字產生圖片的 AI 工具，也能把圖片變成短片，還能依你的喜好調整風格。可以在網頁或 Discord 使用，需要付費訂閱。",
+            "en": "An AI tool that turns text into images. It can also turn images into short videos and adapt to the style you like. Works on the web or in Discord and needs a paid subscription."
+          },
+          "is_new": false,
           "type": "creative",
           "pricing": "paid",
           "platforms": [
@@ -1005,11 +1178,6 @@
             "in-app"
           ],
           "url": "https://www.midjourney.com/",
-          "blurb": {
-            "zh": "用文字產生圖片的 AI 工具，也能把圖片變成短片，還能依你的喜好調整風格。可以在網頁或 Discord 使用，需要付費訂閱。",
-            "en": "An AI tool that turns text into images. It can also turn images into short videos and adapt to the style you like. Works on the web or in Discord and needs a paid subscription."
-          },
-          "is_new": false,
           "compare": {
             "highlight": {
               "zh": "會從你喜歡的圖片學習偏好，做出合你口味的畫面",
@@ -1017,7 +1185,8 @@
             }
           }
         }
-      ]
+      ],
+      "grouped": true
     }
   ]
 }
