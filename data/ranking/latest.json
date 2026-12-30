@@ -1,6 +1,6 @@
 {
   "week": "2026-W53",
-  "generated_at": "2026-12-29T14:50:18Z",
+  "generated_at": "2026-12-30T07:26:56Z",
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -197,22 +197,22 @@
         "zh": "網頁製作",
         "en": "Web Apps"
       },
-      "published": "2026-12-28",
+      "published": "2026-12-29",
       "models": [
         {
           "rank": 1,
           "name": "GPT-6.3 Astra (Max)",
           "raw_name": "GPT-6.3 Astra (Max)",
           "organization": "openai",
-          "rating": 1936,
+          "rating": 1933,
           "previous_rank": null
         },
         {
           "rank": 2,
-          "name": "Claude Opus 5.6 (High)",
-          "raw_name": "Claude Opus 5.6 (High)",
+          "name": "Claude Opus 5.6 (Max)",
+          "raw_name": "Claude Opus 5.6 (Max)",
           "organization": "anthropic",
-          "rating": 1861,
+          "rating": 1914,
           "previous_rank": null
         },
         {
@@ -244,7 +244,7 @@
           "name": "Kimi K3.2 Flash (Max)",
           "raw_name": "Kimi K3.2 Flash (Max)",
           "organization": "moonshot",
-          "rating": 1773,
+          "rating": 1772,
           "previous_rank": null
         },
         {
@@ -252,7 +252,7 @@
           "name": "Claude Sonnet 5.5 (xHigh)",
           "raw_name": "Claude Sonnet 5.5 (xHigh)",
           "organization": "anthropic",
-          "rating": 1770,
+          "rating": 1769,
           "previous_rank": 4
         },
         {
@@ -268,7 +268,7 @@
           "name": "Gemini 4 Neon (xHigh)",
           "raw_name": "Gemini 4 Neon (xHigh)",
           "organization": "google",
-          "rating": 1761,
+          "rating": 1760,
           "previous_rank": 6
         },
         {
@@ -276,7 +276,7 @@
           "name": "Gemini 4 Carbon (High)",
           "raw_name": "Gemini 4 Carbon (High)",
           "organization": "google",
-          "rating": 1759,
+          "rating": 1758,
           "previous_rank": 7
         }
       ]
