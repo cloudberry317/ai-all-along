@@ -236,11 +236,11 @@ def test_cli_writes_valid_file(tmp_path):
 
 def test_app_without_compare_text_is_left_out_of_compare():
     tools = make_tools.load_tool_list(TOOLS_YAML)
-    deepseek = next(a for c in tools for a in c["apps"] if a["id"] == "deepseek-chat")
-    deepseek["compare"] = True  # DeepSeek 沒有比較文字
+    copilot = next(a for c in tools for a in c["apps"] if a["id"] == "copilot")
+    copilot["compare"] = True  # Copilot 沒有比較文字
     data = make_tools.make_tools(tools, ranking=None, prev=None, seed_path=SEED_PATH, now=NOW)
     validate_schema(data)
-    app = next(a for a in company(data, "deepseek")["apps"] if a["id"] == "deepseek-chat")
+    app = next(a for a in company(data, "microsoft")["apps"] if a["id"] == "copilot")
     assert app["blurb"] and "compare" not in app
 
 

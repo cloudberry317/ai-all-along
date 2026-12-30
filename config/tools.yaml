@@ -34,7 +34,7 @@ companies:
     company: DeepSeek
     arena_org: [DeepSeek]
     apps:
-      - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile], url: "https://chat.deepseek.com/"}
+      - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile], url: "https://chat.deepseek.com/", compare: true}
   - id: xai
     brand: Grok
     company: SpaceXSI (xAI)

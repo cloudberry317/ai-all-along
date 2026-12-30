@@ -320,7 +320,13 @@
             "zh": "中國公司 DeepSeek 的 AI 聊天助理，免費、推理能力強。",
             "en": "The AI chat assistant from Chinese company DeepSeek, free and strong at reasoning."
           },
-          "is_new": false
+          "is_new": false,
+          "compare": {
+            "highlight": {
+              "zh": "上網查資料，還能讀 PDF 和 Office 檔",
+              "en": "Searches the web; reads PDFs, Office files"
+            }
+          }
         }
       ]
     },
