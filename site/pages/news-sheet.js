@@ -64,8 +64,7 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
     const meta = item.until
       ? [copy.until(formatMonthDay(item.until, lang))]
       : [catName(item.category, lang), formatMonthDay(item.date, lang)].filter(Boolean);
-    // 舊的本週焦點沒有摘要，改放亮點句
-    const text = t(item.summary, lang) || t(item.teaser, lang);
+    const text = t(item.summary, lang);
     return `
       ${sheetHeadHtml(ctx.brand.newsIcon(item), phraseHtml(t(item.title, lang), lang), meta.map((m) => `<span>${esc(m)}</span>`).join(""), lang)}
       <p class="sheet-desc">${esc(spaced(text))}</p>

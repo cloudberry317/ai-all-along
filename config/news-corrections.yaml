@@ -9,9 +9,6 @@ corrections:
     title:
       zh: 研究：遭使用者質疑，AI 常收回安全的醫療建議
       en: "Study: AI chatbots often drop safe medical advice when challenged"
-    teaser:
-      zh: 測試的 13 個模型，都曾放棄原本安全的建議。
-      en: All 13 models tested abandoned safe advice they had first given.
     summary:
       zh: 研究測試 360 段對話，約八成最後出現不安全的回答。Google 和 OpenAI 表示，測的不是一般人用的聊天機器人。
       en: About 80% of 360 test conversations ended in an unsafe answer. Google and OpenAI said the tests did not use their consumer chatbots.
@@ -22,9 +19,6 @@ corrections:
     title:
       zh: Claude 5.6 遇到部分密碼學和高階數學研究，會改用舊版模型
       en: Claude 5.6 hands some math research to older versions
-    teaser:
-      zh: 影響的是密碼學和高階數學研究，數學作業照常能問。
-      en: It affects cryptography and advanced math research, not math coursework.
     summary:
       zh: Opus 5.6 和 Sonnet 5.6 都有這項安全限制，估計影響不到 0.1% 的對話。Anthropic 表示兩款都比前一代進步，價格不變。
       en: Both Opus 5.6 and Sonnet 5.6 have this safeguard, estimated to affect under 0.1% of sessions. Anthropic says both improve on the previous generation at the same price.
@@ -35,9 +29,6 @@ corrections:
     title:
       zh: 國泰人壽等 30 多家保險業者，將聯手打造繁體中文 AI 模型
       en: Taiwan insurers to build their own insurance AI model
-    teaser:
-      zh: 由國泰人壽召集 30 多家業者，計畫用一年時間打造真正懂臺灣金融保險需求的繁體中文大語言模型。
-      en: Cathay Life and over 30 insurance firms partner to build a localized Traditional Chinese AI model for Taiwan's financial sector.
     summary:
       zh: 金融科技產業聯盟啟動「InsurLLM」專案，由國泰人壽召集，聯手超過 30 家保險業者，打造懂臺灣金融保險的繁體中文 AI 模型。第一版預計 2027 年底推出。
       en: Taiwan's FinTech Industry Alliance launched the InsurLLM project, led by Cathay Life with over 30 insurance firms, to build an AI model that understands Traditional Chinese and local insurance. The first version is expected in late 2027.
@@ -48,9 +39,6 @@ corrections:
     title:
       zh: 數發部：MyData 近 46 萬戶的戶籍資料疑似外洩，已開放查詢
       en: Nearly 460,000 households' records may have leaked from Taiwan's MyData
-    teaser:
-      zh: 舊檢測都沒發現，官方改用新AI工具才抓出高風險弱點。
-      en: Prior security audits failed, and only a new AI tool detected the flaw.
     summary:
       zh: 數發部研判駭客用AI繞過驗證，以少量多次讀取戶政資料。外洩內容不含銀行帳戶、手機與信箱，官方已開放民眾查詢。
       en: Authorities suspect attackers bypassed verification to access civil records in small batches. Leaked data excludes bank accounts and phone numbers, and an inquiry system is now open.
@@ -61,9 +49,6 @@ corrections:
     title:
       zh: PlayStation 新條款可以拿玩家個資訓練 AI，沒有退出選項
       en: PlayStation Trains AI on User Data Without Opt-Out
-    teaser:
-      zh: Sony新條款9月生效卻延遲通知，且未提供拒絕機制。
-      en: Sony quietly changed terms in September without offering users an opt-out choice.
     summary:
       zh: Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型，且未提供退出選項。外媒指出修改早在9月生效，且包含姓名與帳單等個資。
       en: Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records.
@@ -74,9 +59,6 @@ corrections:
     title:
       zh: ChatGPT 付費版可以直接在 iPhone 上開發 App 並預覽成果
       en: ChatGPT Now Builds and Previews Apps on iPhones
-    teaser:
-      zh: 免裝專用開發工具，透過雲端就能在手機改程式看結果。
-      en: Subscribers can build and preview apps directly on mobile without desktop tools.
     summary:
       zh: OpenAI開放付費會員用Codex Cloud在雲端開發iOS應用。使用者能用手機預覽，但若要打包安裝原生App仍需要Mac電腦。
       en: OpenAI rolled out Codex Cloud for paid users to develop iOS apps remotely. Mobile previews are supported, but installing native apps still requires a Mac.
@@ -87,9 +69,6 @@ corrections:
     title:
       zh: Claude 電腦版停掉一項暗中檢查使用者電腦設備的測試
       en: Anthropic Removes Silent System Scanning from Claude
-    teaser:
-      zh: 官方稱是為了防範假帳號，已刪除程式並將銷毀收集的資料。
-      en: Anthropic called it an anti-fraud test and is deleting collected user data.
     summary:
       zh: 開發者發現Claude桌面版暗中執行上百項系統查詢。Anthropic表示測試涵蓋不到一成用戶且未讀取對話，目前已全面撤下。
       en: A developer discovered Claude Desktop ran over a hundred silent system checks. Anthropic stated the test affected under 10 percent of users without reading chats and is now deleted.
@@ -100,9 +79,6 @@ corrections:
     title:
       zh: 白宮要求各機關先用現有法律管 AI，必要時再訂新規定
       en: White House Directs Agencies to Enforce Existing AI Rules
-    teaser:
-      zh: 川普政府發布指引，要求各機關先用既有法律積極執法。
-      en: A Trump administration task force urged agencies to use existing authorities first.
     summary:
       zh: 白宮備忘錄要求聯邦機關運用現行消費者保護法防範AI濫用。官方主張先不以過度繁複的法規阻礙產業，必要時再評估新規定。
       en: The memo directs federal agencies to enforce existing laws against AI fraud. The administration aims to reduce regulatory burdens while evaluating future rules only when necessary.
@@ -113,9 +89,6 @@ corrections:
     title:
       zh: 日本政府採購 AI 模型，要求不靠外網也能用、資料不外傳
       en: Japan Procures Sovereign AI Models Operating Fully Offline
-    teaser:
-      zh: 模型須完全在政府雲獨立運作，不能把任何資料傳給第三方。
-      en: Procured models must run on government cloud servers without outside data transmission.
     summary:
       zh: 日本數位廳啟動政府平臺「源內」的模型採購，落實主權AI政策。官方設計了300道行政實務題目，預計明年4月公布結果。
       en: Japan's Digital Agency launched procurement for its GENAI platform to ensure digital sovereignty. The agency designed 300 practical tests to evaluate models by April.
@@ -126,9 +99,6 @@ corrections:
     title:
       zh: 小鵬汽車執行長預估，人形機器人三到四年內會比汽車賺錢
       en: XPeng CEO Projects Robots to Out-Profit Cars
-    teaser:
-      zh: 執行長表示機器人與車輛共用架構，預計明年啟動量產。
-      en: The founder expects robots to surpass car profits within four years.
     summary:
       zh: 小鵬汽車執行長向外媒表示，機器人事業三到四年內獲利可超越汽車。公司規劃在2027年1月量產人形機器人IRON。
       en: XPeng's CEO told TechCrunch that humanoid robotics could become more profitable than cars within four years. The company plans to mass-produce its IRON robot in January 2027.

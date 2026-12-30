@@ -29,7 +29,7 @@ def text(s):
 
 def row(ref, category="models", **extra):
     return {"ref": ref, "category": category, "title": text("標題"),
-            "teaser": text("亮點"), "summary": text("摘要"), **extra}
+            "summary": text("摘要"), **extra}
 
 
 @pytest.fixture
@@ -86,7 +86,7 @@ def test_category_caps_and_max_items(fake):
 def test_bad_rows_are_skipped(fake):
     articles = [art(1), art(2), art(3), art(4), art(5, url="http://insecure.example/5")]
     bad_text = row("a3")
-    bad_text["teaser"] = {"zh": "  ", "en": "x"}
+    bad_text["summary"] = {"zh": "  ", "en": "x"}
     rows = [
         row("a1"),
         row("a1"),                     # 重複
@@ -139,15 +139,14 @@ def test_prompt_section_exists():
     assert make_brief._writing_rules().startswith("- 文字要短")
 
 
-RECENT = [{"date": "2026-12-11", "title": "前一天的 {articles} 新聞", "teaser": "前一天的亮點",
-           "summary": "前一天的摘要，型號 GPT-Live-1.2"}]
+RECENT = [{"date": "2026-12-11", "title": "前一天的 {articles} 新聞", "summary": "前一天的摘要，型號 GPT-Live-1.2"}]
 
 
 def test_recent_items_go_into_the_prompt(fake):
     calls = fake({"items": [row("a1")]})
     make_brief.make_brief([art(1)], now=NOW, source_info=INFO, recent=RECENT)
     prompt = calls[0]["prompt"]
-    assert '"id": "r1"' in prompt and "2026-12-11" in prompt and "前一天的亮點" in prompt
+    assert '"id": "r1"' in prompt and "2026-12-11" in prompt
     assert "GPT-Live-1.2" in prompt.split("文章：")[0]
     assert "前一天的 {articles} 新聞" in prompt  # 標題裡的大括號不會被換掉
     assert "{recent}" not in prompt
@@ -179,7 +178,7 @@ def test_other_reports_of_old_news_are_skipped_too(fake):
 
 def test_old_news_with_missing_text_still_blocks_its_other_reports(fake):
     old = row("a1", related=["a2"], repeat_of="r1", whats_new="")
-    old["teaser"] = {"zh": "", "en": ""}
+    old["summary"] = {"zh": "", "en": ""}
     fake({"items": [old, row("a2"), row("a3")]})
     res = make_brief.make_brief([art(1), art(2), art(3)], now=NOW, source_info=INFO, recent=RECENT)
     assert [i["url"] for i in res.data["items"]] == ["https://example.com/3"]
@@ -189,7 +188,7 @@ def test_cli_reads_recent_from_data_dir(fake, tmp_path):
     calls = fake({"items": [row("a1")]})
     (tmp_path / "brief").mkdir()
     (tmp_path / "brief" / "2026-12-11.json").write_text(
-        json.dumps({"items": [{"title": text("昨天"), "teaser": text("亮點"), "url": "https://x.example"}]}),
+        json.dumps({"items": [{"title": text("昨天"), "url": "https://x.example"}]}),
         encoding="utf-8")
     src = tmp_path / "articles.json"
     src.write_text(json.dumps([art(1)]), encoding="utf-8")
@@ -200,16 +199,16 @@ def test_cli_reads_recent_from_data_dir(fake, tmp_path):
 
 def test_length_note_counts_latin_letters_as_half():
     ok = {"title": {"zh": "ChatGPT 可以開鏡頭，邊看邊聊", "en": "ChatGPT can now see through your camera"},
-          "teaser": text("短"), "summary": text("短")}
+          "summary": text("短")}
     assert make_brief.zh_length("GPT-6 好") == 4
     assert make_brief.length_note(ok) == ""
     long = {**ok, "title": {"zh": "字" * 33, "en": "ok"}, "summary": {"zh": "短", "en": "word " * 43}}
     note = make_brief.length_note(long)
-    assert "標題（title）的中文" in note and "摘要（summary）的英文" in note and "亮點句" not in note
+    assert "標題（title）的中文" in note and "摘要（summary）的英文" in note
 
 
 def test_length_note_flags_titles_barely_over_one_line():
     def note(n):
-        return make_brief.length_note({"title": {"zh": "字" * n, "en": "ok"}, "teaser": text("短"), "summary": text("短")})
+        return make_brief.length_note({"title": {"zh": "字" * n, "en": "ok"}, "summary": text("短")})
     assert [n for n in range(1, 33) if note(n)] == list(range(17, 24))
     assert "只比一行多一點" in note(20)

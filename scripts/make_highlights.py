@@ -9,7 +9,7 @@
   不呼叫 Gemini，直接全部放進去。
 - 同一次呼叫也挑最多 2 則「本週提醒」（詐騙、假 App、個資等一般人要小心的事），放在 `alerts`；沒有就不放。
 - 只能挑每日精選裡已有的條目：`id`、`date`、`category`、`url`、`source` 從原條目帶入，
-  標題、亮點句和摘要一字不改。
+  標題和摘要一字不改。
 - 不再審查一次：這些文字在每日精選那時已經對照原文審過。這裡只剩摘要可以對照，再審、再重寫，
   會把已經審過的條件（例如「預計」「疑似」）改掉。
 - 一則都沒有時回傳 None（呼叫端不覆寫上一次的本週焦點）。
@@ -47,7 +47,7 @@ RESPONSE_SCHEMA = {
     "properties": {k: {"type": "array", "items": {"type": "string"}} for k in ("ids", "alert_ids")},
     "required": ["ids", "alert_ids"],
 }
-_FIELDS = ("id", "date", "category", "title", "teaser", "url", "source")
+_FIELDS = ("id", "date", "category", "title", "url", "source")
 
 
 def load_recent_items(brief_dir: pathlib.Path | str, now: dt.datetime, days: int = DAYS) -> list[dict]:
@@ -112,7 +112,7 @@ def _row(item: dict) -> dict:
 def _pick(items: list[dict], week: str) -> tuple[list[dict], list[dict]]:
     """回傳（本週焦點, 本週提醒）；同一則只會出現在其中一邊。"""
     payload = [
-        {k: item.get(k) for k in ("id", "date", "category", "title", "teaser", "summary")}
+        {k: item.get(k) for k in ("id", "date", "category", "title", "summary")}
         for item in items
     ]
     prompt = _fill(_prompt(), {
@@ -144,10 +144,7 @@ def _complete(item) -> bool:
     for key in ("id", "category", "url", "source"):
         if not isinstance(item.get(key), str) or not item[key]:
             return False
-    for key in ("title", "teaser"):
-        if not _bilingual(item.get(key)):
-            return False
-    return True
+    return _bilingual(item.get("title"))
 
 
 def _bilingual(value) -> bool:

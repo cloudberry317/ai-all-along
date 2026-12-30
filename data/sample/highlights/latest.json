@@ -10,10 +10,6 @@
         "zh": "GPT-6 發表，推理與長任務能力大幅提升",
         "en": "GPT-6 launches with big gains in reasoning and long tasks"
       },
-      "teaser": {
-        "zh": "OpenAI 新旗艦模型，主打能獨立完成長任務。",
-        "en": "OpenAI's new flagship, built to finish long tasks independently."
-      },
       "summary": {
         "zh": "OpenAI 發表新的旗艦模型 GPT-6，能自己完成需要好幾個步驟的工作。付費用戶先用，之後開放給所有人。",
         "en": "OpenAI released GPT-6, a flagship model that can finish multi-step work by itself. Paid users get it first, then everyone."
@@ -29,10 +25,6 @@
         "zh": "Claude 新增記憶功能，免費用戶也能用",
         "en": "Claude adds memory, available to free users too"
       },
-      "teaser": {
-        "zh": "AI 記得你的偏好，不用每次重講。",
-        "en": "The AI remembers your preferences so you don't repeat yourself."
-      },
       "url": "https://www.anthropic.com/news/sample-h2",
       "source": "anthropic"
     },
@@ -44,10 +36,6 @@
         "zh": "台灣中小企業大量導入 AI 客服",
         "en": "Taiwanese small businesses adopt AI customer service in droves"
       },
-      "teaser": {
-        "zh": "導入成本降低，客服回應速度快三倍。",
-        "en": "Lower costs and replies three times faster."
-      },
       "url": "https://www.ithome.com.tw/news/sample-h3",
       "source": "ithome"
     },
@@ -58,10 +46,6 @@
       "title": {
         "zh": "OpenAI 推出可長時間自主工作的新代理功能",
         "en": "OpenAI launches an agent mode that works on its own for hours"
-      },
-      "teaser": {
-        "zh": "交代一件事，AI 可以自己做好幾個小時再回報。",
-        "en": "Hand off a task and the AI works for hours before reporting back."
       },
       "url": "https://openai.com/news/sample-1",
       "source": "openai"

@@ -9,7 +9,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "url", "reason", "checked", "title", "teaser", "summary"],
+        "required": ["id", "url", "reason", "checked", "title", "summary"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
@@ -17,7 +17,6 @@
           "reason": { "type": "string", "minLength": 1 },
           "checked": { "type": "string", "pattern": "^https://" },
           "title": { "$ref": "#/$defs/text" },
-          "teaser": { "$ref": "#/$defs/text" },
           "summary": { "$ref": "#/$defs/text" }
         }
       }

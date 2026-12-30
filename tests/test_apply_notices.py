@@ -44,4 +44,4 @@ def test_empty_list_is_fine_and_bad_list_writes_nothing(tmp_path, monkeypatch):
 def test_real_notice_titles_follow_the_title_length_rule():
     for n in yaml.safe_load(apply_notices.NOTICES.read_text(encoding="utf-8"))["notices"]:
         short = {"zh": "短", "en": "ok"}
-        assert make_brief.length_note({"title": n["title"], "teaser": short, "summary": short}) == "", n["id"]
+        assert make_brief.length_note({"title": n["title"], "summary": short}) == "", n["id"]

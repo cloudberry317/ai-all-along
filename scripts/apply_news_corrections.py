@@ -3,7 +3,7 @@
 用法：
     python scripts/apply_news_corrections.py <要發布的 data 資料夾>
 
-content 分支的原始內容不變；id 和 url 都相同的條目才換掉標題、亮點句和摘要。
+content 分支的原始內容不變；id 和 url 都相同的條目才換掉標題和摘要。
 更正檔不符合 schema 時什麼都不改，並以結束碼 1 結束。
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ from jsonschema import Draft202012Validator
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CORRECTIONS = ROOT / "config" / "news-corrections.yaml"
 SCHEMA = ROOT / "schemas" / "news-corrections.schema.json"
-TEXTS = ("title", "teaser", "summary")
+TEXTS = ("title", "summary")
 
 
 def main(argv: list[str]) -> int:

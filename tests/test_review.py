@@ -14,7 +14,6 @@ def item(i, zh="原本的中文", en="Original English", url=None):
         "id": i,
         "category": "products",
         "title": {"zh": zh, "en": en},
-        "teaser": {"zh": "亮點", "en": "Teaser"},
     }
     if url:
         data["url"] = url
@@ -251,11 +250,12 @@ def test_polish_ignores_a_longer_version(fake):
 
 
 def test_polish_accepts_a_version_that_meets_the_limits_even_if_longer_overall(fake):
+    original = {**item("a", zh="很長很長的標題"), "summary": {"zh": "短", "en": "Short"}}
     better = item("a", zh="短標題")
-    better["teaser"] = {"zh": "把標題拿掉的細節寫在這裡，所以比原本長", "en": "Teaser"}
+    better["summary"] = {"zh": "把標題拿掉的細節寫在這裡，所以比原本長", "en": "Summary"}
     fake([verdicts(a=True), {"items": [better]}, verdicts(a=True)])
-    res = review.review_items([item("a", zh="很長很長的標題")], kind="每日精選", check_links=False, polish=too_long)
-    assert res.items[0]["title"]["zh"] == "短標題" and res.rewritten == ["a"]
+    res = review.review_items([original], kind="每日精選", check_links=False, polish=too_long)
+    assert res.items[0]["title"]["zh"] == "短標題" and res.items[0]["summary"] == better["summary"] and res.rewritten == ["a"]
 
 
 def test_quota_exhausted_while_rewriting_a_mixed_batch_propagates(fake):

@@ -28,7 +28,6 @@
           "id",
           "category",
           "title",
-          "teaser",
           "summary",
           "url",
           "source"
@@ -54,6 +53,7 @@
             "$ref": "#/$defs/text"
           },
           "teaser": {
+            "description": "只在 2026-12-30 以前的舊資料裡，已經不寫也不顯示",
             "$ref": "#/$defs/text"
           },
           "summary": {
