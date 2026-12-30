@@ -112,7 +112,7 @@
 
 .cover-text {
   position: relative;
-  max-width: 520px;
+  min-width: 0;
 }
 
 .cover-title {
