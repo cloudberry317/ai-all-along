@@ -48,6 +48,8 @@
   display: inline-block;
   margin-inline-start: 6px;
   vertical-align: -0.17em;
+  /* 用 transform 微調：改 vertical-align 會被吸到整數像素 */
+  transform: translateY(0.045em);
   color: var(--accent);
 }
 
