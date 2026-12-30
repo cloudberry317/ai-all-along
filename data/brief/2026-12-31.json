@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-30T22:45:07Z",
+  "items": [
+    {
+      "id": "the-verge-ai-2026-12-31-1",
+      "category": "products",
+      "title": {
+        "zh": "Google 將於 1 月底移除 Pixel 手機的 AI 拍照指導功能",
+        "en": "Google to remove Camera Coach AI feature from Pixel phones"
+      },
+      "summary": {
+        "zh": "Google 已寄信通知 Pixel 10 與 Pixel 11 用戶，相機應用程式中的拍照指導功能將於 1 月 31 日自動刪除。Google 表示，這項功能是因為使用率偏低而決定退場。",
+        "en": "Google notified Pixel 10 and 11 users that Camera Coach will be removed on January 31. Google stated the feature is being retired due to limited use."
+      },
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-30T11:00:48Z"
+    },
+    {
+      "id": "ithome-2026-12-31-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Anthropic 證實手機版 Claude 曾掃描裝置，將刪除資料",
+        "en": "Anthropic confirms Claude mobile apps scanned devices and promises data deletion"
+      },
+      "summary": {
+        "zh": "Anthropic 證實 iOS 與 Android 版 Claude 曾進行裝置掃描測試，目前已全面停止。官方承諾將刪除已蒐集的資料，並透過軟體更新移除相關程式碼。",
+        "en": "Anthropic confirmed iOS and Android Claude apps included device scanning tests and have stopped testing. The company promised to delete collected data and remove the code via updates."
+      },
+      "url": "https://www.ithome.com.tw/news/181798",
+      "source": "ithome",
+      "published_at": "2026-12-30T11:12:21Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-31-2",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Google 證實 AI 模型程式碼遭駭，外媒報導 FBI 已介入調查",
+        "en": "FBI reportedly investigates cyberattack on Google that exposed Gemini AI code"
+      },
+      "summary": {
+        "zh": "駭客在聖誕假期入侵 Google 雲端測試環境，竊走 Gemini 4 兩款模型的程式碼。外媒報導美國聯邦調查局已展開調查，Google 正與執法部門合作。",
+        "en": "Hackers breached Google's cloud test environment and stole code from two Gemini 4 models. The FBI is reportedly investigating as Google works with law enforcement."
+      },
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-30T14:28:47Z"
+    },
+    {
+      "id": "ithome-2026-12-31-2",
+      "category": "models",
+      "title": {
+        "zh": "Telegram 釋出語音模型，支援 75 種語言且能在手機上離線轉文字",
+        "en": "Telegram open-sources speech model supporting 75 languages for offline mobile transcription"
+      },
+      "summary": {
+        "zh": "Telegram 將語音辨識模型 TinyASR 改採 Apache 2.0 授權釋出。使用者下載模型後，無須將錄音上傳雲端，即可在手機上進行離線轉錄。",
+        "en": "Telegram relicensed its TinyASR speech model under Apache 2.0. Users can download the model to transcribe speech locally on mobile devices without uploading audio to the cloud."
+      },
+      "url": "https://www.ithome.com.tw/news/181815",
+      "source": "ithome",
+      "published_at": "2026-12-30T07:12:51Z"
+    },
+    {
+      "id": "ithome-2026-12-31-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "美眾院將舉行 AI 聽證會，傳喚五大科技公司執行長作證",
+        "en": "US House schedules AI hearing and summons five tech CEOs to testify"
+      },
+      "summary": {
+        "zh": "美國眾議院委員會預計於 2 月 9 日舉行 AI 聽證會，民主黨已將制定具法律約束力的 AI 監管規範列為優先事項。OpenAI、Meta 等五家業者執行長將出席作證。",
+        "en": "The US House committee scheduled an AI hearing for February 9 as lawmakers prioritize legally binding regulations. CEOs from OpenAI, Meta, and three other firms will testify."
+      },
+      "url": "https://www.ithome.com.tw/news/181797",
+      "source": "ithome",
+      "published_at": "2026-12-30T12:12:56Z"
+    },
+    {
+      "id": "ithome-2026-12-31-4",
+      "category": "use-cases",
+      "title": {
+        "zh": "AI 代理在 Linux 系統中發現漏洞，可免密碼取得最高權限",
+        "en": "AI agent discovers Linux vulnerability that grants root access without password"
+      },
+      "summary": {
+        "zh": "資安新創 Wakefield 表示，旗下 AI 代理在 Linux 核心函式庫 glibc 中發現漏洞。攻擊者無須密碼即可取得最高權限，相關版本已釋出修補程式。",
+        "en": "Security startup Wakefield stated its AI agent found a flaw in the Linux glibc library. Attackers can gain root privileges without a password, and patches have been released."
+      },
+      "url": "https://www.ithome.com.tw/news/181796",
+      "source": "ithome",
+      "published_at": "2026-12-30T11:12:10Z"
+    },
+    {
+      "id": "the-verge-ai-2026-12-31-3",
+      "category": "companies",
+      "title": {
+        "zh": "Meta AI 主管私下發言錄音外流，預言未來人類將不再工作",
+        "en": "Leaked recording reveals Meta AI chief predicted society where humans don't work"
+      },
+      "summary": {
+        "zh": "外媒報導 Meta 人工智慧主管亞歷山大·王在閉門活動中表示，AI 將超越人類能力並取代工作。他事後發聲明致歉，並表示該言論是在特定情境下被斷章取義。",
+        "en": "A report revealed Meta's AI chief told startup founders that AI will outpace humans and replace jobs. Wang later apologized, stating his remarks made during a debate were taken out of context."
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-29T22:44:41Z"
+    }
+  ]
+}

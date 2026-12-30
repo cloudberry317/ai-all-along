@@ -1,158 +1,111 @@
 {
-  "date": "2026-12-30",
-  "generated_at": "2026-12-29T22:41:53Z",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-30T22:45:07Z",
   "items": [
     {
-      "id": "ithome-2026-12-30-1",
-      "category": "safety-policy",
-      "title": {
-        "zh": "MyData近46萬筆戶籍疑遭AI繞過外洩",
-        "en": "Taiwan MyData Breach Exposes Nearly 460,000 Records"
-      },
-      "teaser": {
-        "zh": "舊檢測都沒發現，官方改用新AI工具才抓出高風險弱點。",
-        "en": "Prior security audits failed, and only a new AI tool detected the flaw."
-      },
-      "summary": {
-        "zh": "數發部研判駭客用AI繞過驗證，以少量多次讀取戶政資料。外洩內容不含銀行帳戶、手機與信箱，官方已開放民眾查詢。",
-        "en": "Authorities suspect attackers bypassed verification to access civil records in small batches. Leaked data excludes bank accounts and phone numbers, and an inquiry system is now open."
-      },
-      "url": "https://www.ithome.com.tw/news/181788",
-      "source": "ithome",
-      "published_at": "2026-12-29T07:12:12Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-30-1",
-      "category": "safety-policy",
-      "title": {
-        "zh": "PlayStation拿玩家個資練AI且未給退出選項",
-        "en": "PlayStation Trains AI on User Data Without Opt-Out"
-      },
-      "teaser": {
-        "zh": "Sony新條款9月生效卻延遲通知，且未提供拒絕機制。",
-        "en": "Sony quietly changed terms in September without offering users an opt-out choice."
-      },
-      "summary": {
-        "zh": "Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型。外媒指出修改早在9月生效，且包含姓名與帳單等個資。",
-        "en": "Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records."
-      },
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "source": "the-verge-ai",
-      "published_at": "2026-12-29T13:57:14Z"
-    },
-    {
-      "id": "ithome-2026-12-30-2",
+      "id": "the-verge-ai-2026-12-31-1",
       "category": "products",
       "title": {
-        "zh": "ChatGPT可直接在iPhone開發預覽App",
-        "en": "ChatGPT Now Builds and Previews Apps on iPhones"
-      },
-      "teaser": {
-        "zh": "免裝專用開發工具，透過雲端就能在手機改程式看結果。",
-        "en": "Subscribers can build and preview apps directly on mobile without desktop tools."
+        "zh": "Google 將於 1 月底移除 Pixel 手機的 AI 拍照指導功能",
+        "en": "Google to remove Camera Coach AI feature from Pixel phones"
       },
       "summary": {
-        "zh": "OpenAI開放付費會員用Codex Cloud在雲端開發iOS應用。使用者能用手機預覽，但若要打包安裝原生App仍需要Mac電腦。",
-        "en": "OpenAI rolled out Codex Cloud for paid users to develop iOS apps remotely. Mobile previews are supported, but installing native apps still requires a Mac."
+        "zh": "Google 已寄信通知 Pixel 10 與 Pixel 11 用戶，相機應用程式中的拍照指導功能將於 1 月 31 日自動刪除。Google 表示，這項功能是因為使用率偏低而決定退場。",
+        "en": "Google notified Pixel 10 and 11 users that Camera Coach will be removed on January 31. Google stated the feature is being retired due to limited use."
       },
-      "url": "https://www.ithome.com.tw/news/181760",
-      "source": "ithome",
-      "published_at": "2026-12-29T12:12:33Z"
-    },
-    {
-      "id": "the-verge-ai-2026-12-30-2",
-      "category": "products",
-      "title": {
-        "zh": "Claude電腦版移除偷查設備的防弊測試代碼",
-        "en": "Anthropic Removes Silent System Scanning from Claude"
-      },
-      "teaser": {
-        "zh": "官方稱是為了防範假帳號，已刪除程式並將銷毀收集的資料。",
-        "en": "Anthropic called it an anti-fraud test and is deleting collected user data."
-      },
-      "summary": {
-        "zh": "開發者發現Claude桌面版暗中執行上百項系統查詢。Anthropic表示測試涵蓋不到一成用戶且未讀取對話，目前已全面撤下。",
-        "en": "A developer discovered Claude Desktop ran over a hundred silent system checks. Anthropic stated the test affected under 10 percent of users without reading chats and is now deleted."
-      },
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "source": "the-verge-ai",
-      "published_at": "2026-12-29T11:11:29Z"
+      "published_at": "2026-12-30T11:00:48Z"
     },
     {
-      "id": "ithome-2026-12-30-3",
+      "id": "ithome-2026-12-31-1",
       "category": "safety-policy",
       "title": {
-        "zh": "白宮工作小組要求以現行法規因應AI風險",
-        "en": "White House Directs Agencies to Enforce Existing AI Rules"
-      },
-      "teaser": {
-        "zh": "川普政府發布指引，要求各機關先用既有法律積極執法。",
-        "en": "A Trump administration task force urged agencies to use existing authorities first."
+        "zh": "Anthropic 證實手機版 Claude 曾掃描裝置，將刪除資料",
+        "en": "Anthropic confirms Claude mobile apps scanned devices and promises data deletion"
       },
       "summary": {
-        "zh": "白宮備忘錄要求聯邦機關運用現行消費者保護法防範AI濫用。官方主張先不以過度繁複的法規阻礙產業，必要時再評估新規定。",
-        "en": "The memo directs federal agencies to enforce existing laws against AI fraud. The administration aims to reduce regulatory burdens while evaluating future rules only when necessary."
+        "zh": "Anthropic 證實 iOS 與 Android 版 Claude 曾進行裝置掃描測試，目前已全面停止。官方承諾將刪除已蒐集的資料，並透過軟體更新移除相關程式碼。",
+        "en": "Anthropic confirmed iOS and Android Claude apps included device scanning tests and have stopped testing. The company promised to delete collected data and remove the code via updates."
       },
-      "url": "https://www.ithome.com.tw/news/181759",
+      "url": "https://www.ithome.com.tw/news/181798",
       "source": "ithome",
-      "published_at": "2026-12-29T12:12:15Z"
+      "published_at": "2026-12-30T11:12:21Z"
     },
     {
-      "id": "ithome-2026-12-30-4",
+      "id": "the-verge-ai-2026-12-31-2",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Google 證實 AI 模型程式碼遭駭，外媒報導 FBI 已介入調查",
+        "en": "FBI reportedly investigates cyberattack on Google that exposed Gemini AI code"
+      },
+      "summary": {
+        "zh": "駭客在聖誕假期入侵 Google 雲端測試環境，竊走 Gemini 4 兩款模型的程式碼。外媒報導美國聯邦調查局已展開調查，Google 正與執法部門合作。",
+        "en": "Hackers breached Google's cloud test environment and stole code from two Gemini 4 models. The FBI is reportedly investigating as Google works with law enforcement."
+      },
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-30T14:28:47Z"
+    },
+    {
+      "id": "ithome-2026-12-31-2",
+      "category": "models",
+      "title": {
+        "zh": "Telegram 釋出語音模型，支援 75 種語言且能在手機上離線轉文字",
+        "en": "Telegram open-sources speech model supporting 75 languages for offline mobile transcription"
+      },
+      "summary": {
+        "zh": "Telegram 將語音辨識模型 TinyASR 改採 Apache 2.0 授權釋出。使用者下載模型後，無須將錄音上傳雲端，即可在手機上進行離線轉錄。",
+        "en": "Telegram relicensed its TinyASR speech model under Apache 2.0. Users can download the model to transcribe speech locally on mobile devices without uploading audio to the cloud."
+      },
+      "url": "https://www.ithome.com.tw/news/181815",
+      "source": "ithome",
+      "published_at": "2026-12-30T07:12:51Z"
+    },
+    {
+      "id": "ithome-2026-12-31-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "美眾院將舉行 AI 聽證會，傳喚五大科技公司執行長作證",
+        "en": "US House schedules AI hearing and summons five tech CEOs to testify"
+      },
+      "summary": {
+        "zh": "美國眾議院委員會預計於 2 月 9 日舉行 AI 聽證會，民主黨已將制定具法律約束力的 AI 監管規範列為優先事項。OpenAI、Meta 等五家業者執行長將出席作證。",
+        "en": "The US House committee scheduled an AI hearing for February 9 as lawmakers prioritize legally binding regulations. CEOs from OpenAI, Meta, and three other firms will testify."
+      },
+      "url": "https://www.ithome.com.tw/news/181797",
+      "source": "ithome",
+      "published_at": "2026-12-30T12:12:56Z"
+    },
+    {
+      "id": "ithome-2026-12-31-4",
       "category": "use-cases",
       "title": {
-        "zh": "日本採購主權AI，要求模型完全不連外網",
-        "en": "Japan Procures Sovereign AI Models Operating Fully Offline"
-      },
-      "teaser": {
-        "zh": "模型須完全在政府雲獨立運作，不能把任何資料傳給第三方。",
-        "en": "Procured models must run on government cloud servers without outside data transmission."
+        "zh": "AI 代理在 Linux 系統中發現漏洞，可免密碼取得最高權限",
+        "en": "AI agent discovers Linux vulnerability that grants root access without password"
       },
       "summary": {
-        "zh": "日本數位廳啟動政府平臺「源內」的模型採購，落實主權AI政策。官方設計了300道行政實務題目，預計明年4月公布結果。",
-        "en": "Japan's Digital Agency launched procurement for its GENAI platform to ensure digital sovereignty. The agency designed 300 practical tests to evaluate models by April."
+        "zh": "資安新創 Wakefield 表示，旗下 AI 代理在 Linux 核心函式庫 glibc 中發現漏洞。攻擊者無須密碼即可取得最高權限，相關版本已釋出修補程式。",
+        "en": "Security startup Wakefield stated its AI agent found a flaw in the Linux glibc library. Attackers can gain root privileges without a password, and patches have been released."
       },
-      "url": "https://www.ithome.com.tw/news/181773",
+      "url": "https://www.ithome.com.tw/news/181796",
       "source": "ithome",
-      "published_at": "2026-12-29T04:12:13Z"
+      "published_at": "2026-12-30T11:12:10Z"
     },
     {
-      "id": "ithome-2026-12-30-5",
-      "category": "chips-compute",
-      "title": {
-        "zh": "新加坡起訴業者非法轉移輝達伺服器",
-        "en": "Singapore Charges Cloud Firm Over Diverting Nvidia Servers"
-      },
-      "teaser": {
-        "zh": "當地業者涉嫌非法轉移576台高階AI伺服器。",
-        "en": "A local firm allegedly conspired to transfer 576 AI servers illegally."
-      },
-      "summary": {
-        "zh": "新加坡警方起訴Megaspeed，指控其共謀轉移價值逾1.6億美元的伺服器。涉案設備搭載受管制晶片，罪名涉及轉移犯罪所得。",
-        "en": "Singapore authorities charged Megaspeed for conspiring to move servers worth over 160 million dollars. The devices carry restricted chips, with charges tied to handling illegal proceeds."
-      },
-      "url": "https://www.ithome.com.tw/news/181755",
-      "source": "ithome",
-      "published_at": "2026-12-29T12:12:39Z"
-    },
-    {
-      "id": "techcrunch-ai-2026-12-30-1",
+      "id": "the-verge-ai-2026-12-31-3",
       "category": "companies",
       "title": {
-        "zh": "小鵬汽車估人形機器人獲利幾年內超越汽車",
-        "en": "XPeng CEO Projects Robots to Out-Profit Cars"
-      },
-      "teaser": {
-        "zh": "執行長表示機器人與車輛共用架構，預計明年啟動量產。",
-        "en": "The founder expects robots to surpass car profits within four years."
+        "zh": "Meta AI 主管私下發言錄音外流，預言未來人類將不再工作",
+        "en": "Leaked recording reveals Meta AI chief predicted society where humans don't work"
       },
       "summary": {
-        "zh": "小鵬汽車執行長向外媒表示，機器人事業三到四年內獲利可超越汽車。公司規劃在2027年1月量產人形機器人IRON。",
-        "en": "XPeng's CEO told TechCrunch that humanoid robotics could become more profitable than cars within four years. The company plans to mass-produce its IRON robot in January 2027."
+        "zh": "外媒報導 Meta 人工智慧主管亞歷山大·王在閉門活動中表示，AI 將超越人類能力並取代工作。他事後發聲明致歉，並表示該言論是在特定情境下被斷章取義。",
+        "en": "A report revealed Meta's AI chief told startup founders that AI will outpace humans and replace jobs. Wang later apologized, stating his remarks made during a debate were taken out of context."
       },
-      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "source": "techcrunch-ai",
-      "published_at": "2026-12-29T20:15:00Z"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source": "the-verge-ai",
+      "published_at": "2026-12-29T22:44:41Z"
     }
   ]
 }
