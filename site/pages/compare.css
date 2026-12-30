@@ -32,10 +32,6 @@
   outline-offset: 2px;
 }
 
-.cmp-head {
-  min-width: 0;
-}
-
 .cmp-name {
   font-size: 16px;
   font-weight: 700;
@@ -43,11 +39,7 @@
 }
 
 .cmp-tw {
-  display: block;
-  font-size: 13px;
-  line-height: 1.45;
-  font-weight: 700;
-  color: var(--accent);
+  white-space: nowrap;
 }
 
 .cmp-text {
@@ -100,12 +92,6 @@
     grid-row: 1 / span 2;
     align-self: start;
     margin-top: 2px;
-  }
-
-  .cmp-tw {
-    display: inline-block;
-    margin-left: 10px;
-    white-space: nowrap;
   }
 
   .cmp-text {

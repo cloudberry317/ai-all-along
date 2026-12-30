@@ -56,8 +56,8 @@ export async function render(container, ctx) {
             return `
         <button type="button" class="cmp-row" data-app="${esc(app.id)}" aria-haspopup="dialog">
           ${logoSvg(appLogoKey(app.id, company.id), app.name)}
-          <span class="cmp-head"><span class="cmp-name">${esc(app.name)}</span>${taiwan ? `<b class="cmp-tw">${esc(taiwan)}</b>` : ""}</span>
-          <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}</span>
+          <span class="cmp-name">${esc(app.name)}</span>
+          <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}${taiwan ? `<span class="cmp-tw">${esc(lang === "zh" ? `（${taiwan}）` : ` (${taiwan})`)}</span>` : ""}</span>
         </button>`;
           })
           .join("")}
