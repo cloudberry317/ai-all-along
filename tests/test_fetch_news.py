@@ -230,3 +230,17 @@ def test_a_huge_page_is_given_up_and_a_normal_one_is_read(monkeypatch):
         fetch_news._get("https://example.com/huge")
     monkeypatch.setattr(fetch_news._session, "get", lambda *a, **k: FakeResponse([b"12345"] * 2))
     assert fetch_news._get("https://example.com/ok") == b"1234512345"
+
+
+def test_parse_html_takes_launches_outside_news_folder():
+    def card(href, extra="<time>Dec 21, 2026</time>"):
+        return f'<li><a href="{href}">{extra}<h3>Title {href}</h3></a></li>'
+    page = "<ul>" + "".join([
+        card("/claude-opus-5-6-and-sonnet-5-6"), card("/research/aligning-claude"), card("/news/a-post"),
+        card("/news/a-post/"),  # 同一篇
+        card("/news"), card("/"), card("https://other.example/post"),  # 列表頁、首頁、別的網站
+        card("/careers", extra=""),  # 沒有日期
+    ]) + "</ul>"
+    items = fetch_news.parse_html(page, {"id": "anthropic", "rss": "https://www.anthropic.com/news"})
+    assert [i["url"].split(".com", 1)[1] for i in items] == [
+        "/claude-opus-5-6-and-sonnet-5-6", "/research/aligning-claude", "/news/a-post"]

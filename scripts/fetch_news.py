@@ -24,7 +24,7 @@ import sys
 import threading
 import time
 import unicodedata
-from urllib.parse import urljoin, urldefrag
+from urllib.parse import urldefrag, urljoin, urlsplit
 
 import feedparser
 import requests
@@ -136,14 +136,18 @@ def _parse_date(text: str) -> dt.datetime | None:
 
 
 def parse_html(content: bytes | str, source: dict) -> list[dict]:
-    """讀新聞列表網頁：每個指向 /news/<slug> 的連結算一則，要有標題和日期。"""
+    """讀新聞列表網頁：同一個網站、有標題和日期的連結算一則。
+
+    不看網址開頭：Anthropic 的重要發表不一定放在 /news/ 底下（例如 /claude-opus-5-6-and-sonnet-5-6）。
+    """
     soup = BeautifulSoup(content, "lxml")
     base = source["rss"]
-    items, seen = [], set()
+    host = urlsplit(base).netloc
+    items, seen = [], {base.rstrip("/")}
     for a in soup.find_all("a", href=True):
         url = urldefrag(urljoin(base, a["href"]))[0]
-        path = url.split("://", 1)[-1].split("/", 1)[-1]
-        if not re.match(r"news/[^/]+/?$", path) or url in seen:
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != host or not parts.path.strip("/") or url.rstrip("/") in seen:
             continue
         time_tag = _find_date_tag(a)
         heading = a.find(re.compile(r"^h[1-6]$"))
@@ -153,7 +157,7 @@ def parse_html(content: bytes | str, source: dict) -> list[dict]:
         title = _clean_text(str(heading))
         if not published or not title:
             continue
-        seen.add(url)
+        seen.add(url.rstrip("/"))
         items.append({
             "title": title,
             "url": url,
