@@ -52,9 +52,9 @@ MAX_ITEMS = 10
 CATEGORIES = ["products", "models", "safety-policy", "use-cases",
               "companies", "chips-compute", "funding"]
 CATEGORY_CAP = {c: 3 for c in CATEGORIES} | {"products": 4}
-# 太長的上限（比提示詞要求的多留一點）：中文是全形字數（英數字算半個字），英文是單字數。
+# 太長的上限（亮點句和摘要比提示詞要求的多留一點；標題超過 16 個字，412px 寬的手機就放不進一行）：中文是全形字數（英數字算半個字），英文是單字數。
 # 超過時請 AI 縮短，但不會因此拿掉新聞。
-LENGTH_LIMITS = {"title": ("標題", 24, 12), "teaser": ("亮點句", 30, 18), "summary": ("摘要", 75, 42)}
+LENGTH_LIMITS = {"title": ("標題", 16, 12), "teaser": ("亮點句", 30, 18), "summary": ("摘要", 75, 42)}
 SUMMARY_CHARS = 600  # 每篇原文摘要最多送給 AI 的字數，省 token
 
 _TEXT = {
