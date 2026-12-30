@@ -455,7 +455,7 @@ html:has(.sheet[open]) {
 }
 
 .sheet-head > .logo {
-  font-size: 53px;
+  font-size: 52px;
 }
 
 .sheet-title {
@@ -505,7 +505,7 @@ html:has(.sheet[open]) {
 }
 
 .news-sheet .sheet-head > .logo {
-  font-size: 45px;
+  font-size: 44px;
 }
 
 .news-sheet .sheet-sub {
@@ -642,7 +642,7 @@ html:has(.sheet[open]) {
 }
 
 .logo-letter > span {
-  font-size: calc(0.6em + 0.4px);
+  font-size: 0.6em;
 }
 
 /* ---------- 封面圖案 ---------- */
@@ -658,7 +658,7 @@ html:has(.sheet[open]) {
   aspect-ratio: 1;
   border-radius: var(--r-md);
   background: var(--band);
-  font-size: 47px;
+  font-size: 46px;
 }
 
 .logo-category {

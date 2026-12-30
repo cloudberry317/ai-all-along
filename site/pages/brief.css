@@ -22,7 +22,7 @@
 }
 
 .news-item .thumb {
-  font-size: 35px;
+  font-size: 34px;
 }
 
 @media (hover: hover) {
@@ -52,7 +52,7 @@
   }
 
   .news-item .thumb {
-    font-size: 30px;
+    font-size: 29px;
   }
 
   .news-item .news-headline {

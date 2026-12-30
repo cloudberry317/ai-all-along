@@ -147,7 +147,7 @@
 }
 
 .app-icon .logo {
-  font-size: 39px;
+  font-size: 38px;
 }
 
 /* 名稱太長就換行，不碰到隔壁的名稱 */
@@ -338,7 +338,7 @@
 }
 
 .app-tile .logo {
-  font-size: 37px;
+  font-size: 36px;
 }
 
 .app-tile-text {
@@ -565,7 +565,7 @@ a.update-row::after {
   }
 
   .app-icon .logo {
-    font-size: 33px;
+    font-size: 32px;
   }
 
   .app-icon .new-mark {
