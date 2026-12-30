@@ -21,7 +21,7 @@
 }
 
 .rank-row .r-num {
-  font-size: 18px;
+  font-size: 19px;
   text-align: center;
   font-weight: 500;
   color: var(--ink-muted);
@@ -33,7 +33,7 @@
 }
 
 .rank-row > .logo {
-  font-size: 30px;
+  font-size: 31px;
 }
 
 .r-line {
@@ -44,7 +44,7 @@
 }
 
 .rank-row .r-model {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -55,7 +55,7 @@
   text-wrap: balance;
   word-break: keep-all; /* 只在詞之間換行，見 i18n.js 的 phraseHtml */
   overflow-wrap: anywhere;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -88,7 +88,7 @@
 .org-alibaba { --org: #E8651A; }
 
 .rank-row .r-score {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   text-align: right;
 }
@@ -122,7 +122,7 @@
   border-top: 1px solid var(--hairline);
   border-radius: 0;
   background: none;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--ink-muted);
 }
 
@@ -189,13 +189,13 @@
   overscroll-behavior: contain;
   box-sizing: border-box;
   padding: 14px 16px 12px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.45;
 }
 
 .how-title {
   margin-bottom: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -223,7 +223,7 @@
 
 .how-credit {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
@@ -234,6 +234,10 @@
 }
 
 /* 點旁邊就能關；這個鍵給鍵盤和螢幕閱讀器用，平常看不到 */
+.how-close {
+  font-size: 14.33px;
+}
+
 .how-close:not(:focus-visible) {
   position: absolute;
   width: 1px;
@@ -255,14 +259,14 @@
   }
 
   .rank-row > .logo {
-    font-size: 28px;
+    font-size: 29px;
   }
   .r-line {
     gap: 6px;
   }
 
   .rank-row .r-model {
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
 }
 
@@ -277,30 +281,30 @@
   }
 
   .rank-row .r-num {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .rank-row > .logo {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .rank-row .r-model {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .r-line .r-delta {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .rank-row .r-score {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
 /* 最窄的手機：思考程度一律放第二行，每一列才一樣高 */
 @media (max-width: 359px) {
   .rank-row .r-model {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .rank-row .r-level {

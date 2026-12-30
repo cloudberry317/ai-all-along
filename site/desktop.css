@@ -23,11 +23,11 @@
   }
 
   .brand {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .head-nav {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   /* 頁面標題和分頁 */
@@ -36,7 +36,7 @@
   }
 
   .page-title {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .board-tab {
@@ -47,11 +47,11 @@
 
   .board-tabs {
     margin-bottom: 12px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .block-title {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   /* 首頁 */
@@ -65,7 +65,7 @@
   }
 
   .cover-title {
-    font-size: 25px;
+    font-size: 26px;
   }
 
   .cover > .cover-art {
@@ -82,11 +82,11 @@
   }
 
   .home-row-title {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .home-row > .logo {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .home-rank {
@@ -98,15 +98,15 @@
   }
 
   .top-model > .logo {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .top-model-name {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .top-model .r-num {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   /* 模型排行 */
@@ -121,11 +121,11 @@
 
   .rank-row .r-model,
   .rank-row .r-score {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .rank-row > .logo {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .r-bar {
@@ -134,7 +134,7 @@
   }
 
   .rank-row .r-num {
-    font-size: 16.5px;
+    font-size: 17.5px;
   }
 
   .how-open {
@@ -148,7 +148,7 @@
   }
 
   .company-title {
-    font-size: 17px;
+    font-size: 18px;
     margin-bottom: 4px;
   }
 
@@ -157,15 +157,15 @@
   }
 
   .model-name {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .model-position {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .app-icon .logo {
-    font-size: 30px;
+    font-size: 31px;
   }
 
   .app-icon {
@@ -192,7 +192,7 @@
   }
 
   .company-cover h1 {
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .company-cover .cover-art {
@@ -214,7 +214,7 @@
   }
 
   .app-tile .logo {
-    font-size: 32px;
+    font-size: 33px;
   }
 
   .company-models {
@@ -243,7 +243,7 @@
   .set-row {
     min-height: 46px;
     padding: 6px 0;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .set-app {
@@ -258,7 +258,7 @@
 
   /* 每日精選 */
   .news-headline {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .news-item {

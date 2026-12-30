@@ -115,7 +115,7 @@ body {
   font-family: var(--font-sans);
   color: var(--ink);
   line-height: 1.7;
-  font-size: 15px;
+  font-size: 16px;
   text-autospace: normal;
   -webkit-font-smoothing: antialiased;
 }
@@ -179,7 +179,7 @@ a:focus-visible,
   background: var(--canvas);
   color: var(--ink);
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -203,7 +203,7 @@ a:focus-visible,
   gap: 9px;
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 27px;
+  font-size: 28px;
   line-height: 1.1;
   letter-spacing: -0.035em;
   white-space: nowrap;
@@ -251,7 +251,7 @@ a:focus-visible,
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   white-space: nowrap;
 }
 
@@ -272,7 +272,7 @@ a:focus-visible,
   border: none;
   border-radius: var(--r-full);
   background: transparent;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
@@ -316,7 +316,7 @@ a:focus-visible,
   border-radius: var(--r-full);
   background: var(--ink);
   color: var(--canvas);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   white-space: nowrap;
   opacity: 0;
@@ -385,14 +385,14 @@ a:focus-visible,
 .page-title {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 30px;
+  font-size: 31px;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .page-date,
 .sec-meta {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -455,19 +455,19 @@ html:has(.sheet[open]) {
 }
 
 .sheet-head > .logo {
-  font-size: 52px;
+  font-size: 53px;
 }
 
 .sheet-title {
   font-family: var(--font-head);
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 800;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .sheet-sub {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
 }
 
@@ -489,7 +489,7 @@ html:has(.sheet[open]) {
 
 .sheet-desc {
   margin: 18px 0 14px;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--ink-secondary);
 }
 
@@ -499,13 +499,13 @@ html:has(.sheet[open]) {
 }
 
 .news-sheet .sheet-title {
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.4;
   word-break: keep-all;
 }
 
 .news-sheet .sheet-head > .logo {
-  font-size: 44px;
+  font-size: 45px;
 }
 
 .news-sheet .sheet-sub {
@@ -532,7 +532,7 @@ html:has(.sheet[open]) {
   border: none;
   border-radius: var(--r-full);
   background: var(--band);
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 700;
 }
 
@@ -576,7 +576,7 @@ html:has(.sheet[open]) {
   padding: 10px 10px 10px 18px;
   border-radius: var(--r-lg);
   background: var(--block);
-  font-size: 14px;
+  font-size: 15px;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -602,14 +602,14 @@ html:has(.sheet[open]) {
   border: none;
   border-radius: var(--r-full);
   background: var(--band);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .sec-action {
   flex-shrink: 0;
   padding: 6px 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-secondary);
   text-decoration: underline;
   text-decoration-color: var(--ink-muted);
@@ -642,7 +642,7 @@ html:has(.sheet[open]) {
 }
 
 .logo-letter > span {
-  font-size: 0.6em;
+  font-size: calc(0.6em + 0.4px);
 }
 
 /* ---------- 封面圖案 ---------- */
@@ -658,7 +658,7 @@ html:has(.sheet[open]) {
   aspect-ratio: 1;
   border-radius: var(--r-md);
   background: var(--band);
-  font-size: 46px;
+  font-size: 47px;
 }
 
 .logo-category {
@@ -673,7 +673,7 @@ html:has(.sheet[open]) {
 
 .block-title {
   font-family: var(--font-head);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.35;
 }
@@ -686,7 +686,7 @@ html:has(.sheet[open]) {
   border-radius: var(--r-full);
   background: var(--ink);
   color: var(--canvas);
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 700;
 }
 
@@ -730,7 +730,7 @@ details[open] > summary .chevron {
 /* ---------- 新聞 ---------- */
 .news-headline {
   font-family: var(--font-head);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.45;
   text-wrap: pretty;
@@ -751,7 +751,7 @@ details[open] > summary .chevron {
   margin: 0 0 20px;
   border-radius: var(--r-full);
   background: var(--band);
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -870,13 +870,13 @@ details[open] > summary .chevron {
 /* 模型名稱旁的思考程度 */
 .r-level {
   font-family: var(--font-sans);
-  font-size: 0.82em;
+  font-size: calc(0.82em + 0.18px);
   font-weight: 500;
   color: var(--ink-muted);
 }
 
 .r-delta {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -890,7 +890,7 @@ details[open] > summary .chevron {
 
 .new-mark {
   color: var(--accent);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -927,7 +927,7 @@ details[open] > summary .chevron {
 
   .head-nav {
     gap: 0;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .head-nav a {
@@ -948,7 +948,7 @@ details[open] > summary .chevron {
   }
 
   .brand {
-    font-size: 22px;
+    font-size: 23px;
     padding: 8px 0;
   }
 
@@ -976,18 +976,18 @@ details[open] > summary .chevron {
   }
 
   .page-title {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .news-headline {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   /* 佔滿一排：五個排行類別在最窄的手機也不會藏在畫面外 */
   .board-tabs {
     width: 100%;
     margin-bottom: 14px;
-    font-size: clamp(12.5px, 3.6vw, 14.5px);
+    font-size: clamp(13.5px, 3.6vw + 1px, 15.5px);
   }
 
   .board-tab {
@@ -999,7 +999,7 @@ details[open] > summary .chevron {
 /* 最窄的手機也要放得下 5 個四個字的分頁 */
 @media (max-width: 359px) {
   .board-tabs {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .board-tab {
@@ -1047,7 +1047,7 @@ details[open] > summary .chevron {
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(max-content, 1fr)); /* 窄手機的「Daily Picks」不換行 */
     background: var(--canvas);
     border-top: 1px solid var(--hairline);
     padding: 4px 4px calc(6px + env(safe-area-inset-bottom));
@@ -1061,7 +1061,7 @@ details[open] > summary .chevron {
     gap: 2px;
     min-height: 50px;
     color: var(--ink-muted);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     text-align: center;
     line-height: 1.3;
