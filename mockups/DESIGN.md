@@ -28,7 +28,7 @@
 
 ## 2. 顏色
 
-預設跟隨系統，可手動切換深淺色。色碼在 [design-tokens.css](design-tokens.css)，和 `site/theme.css` 開頭同步，兩邊要一起改。
+預設深色，可手動切換成淺色或跟隨系統。色碼在 [design-tokens.css](design-tokens.css)，和 `site/theme.css` 開頭同步，兩邊要一起改。
 
 - 不用純白底黑字、純黑底白字。整頁是一層很淡的漸層：深色由墨綠到深藍綠，淺色由粉色、奶油色到淡綠。漸層只用在頁面底，不跟著捲。
 

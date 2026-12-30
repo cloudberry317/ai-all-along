@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://cloudberry317.github.io/ai-all-along/" />
   <meta property="og:image" content="https://cloudberry317.github.io/ai-all-along/icons/icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" id="theme-color-meta" content="#FBD5D8" />
+  <meta name="theme-color" id="theme-color-meta" content="#1B4429" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="AI All Along" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -22,8 +22,10 @@
   <script>
     try {
       var savedTheme = localStorage.getItem("ai-all-along:theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.setAttribute("data-theme", savedTheme);
+      if (savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      } else if (savedTheme === "auto") {
+        document.documentElement.removeAttribute("data-theme");
       }
       var savedLang = localStorage.getItem("ai-all-along:lang");
       if (savedLang === "en") {

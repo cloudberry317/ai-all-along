@@ -14,7 +14,7 @@ const SCROLL_SAVE_MS = 200;
 const THEME_COLORS = { light: "#FBD5D8", dark: "#1B4429" };
 
 let lang = readStoredValue(STORAGE_LANG_KEY, ["zh", "en"], "zh");
-let themeMode = readStoredValue(STORAGE_THEME_KEY, THEME_MODES, "auto");
+let themeMode = readStoredValue(STORAGE_THEME_KEY, THEME_MODES, "dark");
 let renderSeq = 0;
 let firstVisitModuleCache;
 let dataBasePrefix = "./data";
