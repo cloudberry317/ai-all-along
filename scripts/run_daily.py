@@ -40,12 +40,12 @@ log = logging.getLogger("run_daily")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas"
 GUIDANCE = (
-    "亮點句不可誇大或下結論；摘要只寫原文有的事實；類別要符合內容。"
-    "標題和亮點句要讓不懂技術的人看得懂：有一般人看不懂又沒有解釋的術語或縮寫"
+    "標題不可誇大或下結論；摘要只寫原文有的事實；類別要符合內容。"
+    "標題要讓不懂技術的人看得懂：有一般人看不懂又沒有解釋的術語或縮寫"
     "（例如「全雙工」「代理式作業系統」「LLM」）就不通過，並寫出是哪個詞；"
     "改寫時用它能做什麼來說，不可以因此加上原文沒有的事。"
     "公司名、產品名，以及 AI、App、AI 模型、AI 代理、開源、晶片、資料中心這種常見的詞不算術語，不要因此判不通過。"
-    "文字要短：標題 24–30 個中文字，事情簡單時 16 個字以內（英文字母、數字和空格算半個字），亮點句約 25 個字，摘要 2 句短句。長度不是不通過的理由，但重寫時太長的要縮短；縮短時「疑似」「計畫」這種拿掉意思就會變的字要留著。"
+    "文字要短：標題 24–30 個中文字，事情簡單時 16 個字以內（英文字母、數字和空格算半個字），摘要 2 句短句。長度不是不通過的理由，但重寫時太長的要縮短；縮短時「疑似」「計畫」這種拿掉意思就會變的字要留著。"
 )
 
 EXIT_OK, EXIT_ERROR, EXIT_NOTHING = 0, 2, 3
@@ -101,8 +101,8 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
 
 
 def _has_web_address(item: dict) -> bool:
-    """標題、亮點句或摘要出現網址就不刊登：讀者只該從「閱讀原文」連出去。"""
-    for key in ("title", "teaser", "summary"):
+    """標題或摘要出現網址就不刊登：讀者只該從「閱讀原文」連出去。"""
+    for key in ("title", "summary"):
         for text in item[key].values():
             if _WEB_ADDRESS.search(text):
                 log.warning("拿掉 %s：%s 裡有網址", item["id"], key)

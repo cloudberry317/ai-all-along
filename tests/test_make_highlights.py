@@ -24,7 +24,7 @@ def text(s):
 
 def news(item_id, category="products"):
     return {"id": item_id, "category": category, "title": text(item_id + " title"),
-            "teaser": text(item_id + " teaser"), "summary": text(item_id + " summary"),
+            "summary": text(item_id + " summary"),
             "url": f"https://example.com/{item_id}", "source": "ithome",
             "published_at": "2026-12-10T00:00:00Z"}
 
@@ -73,7 +73,7 @@ def test_week_uses_taiwan_time_and_reads_only_last_seven_days(fake_gemini, tmp_p
     first = data["items"][0]
     assert first["date"] == "2026-12-08" and first["url"] == "https://example.com/b-2"
     assert first["summary"] == text("b-2 summary") and "published_at" not in first
-    assert first["title"] == text("b-2 title") and first["teaser"] == text("b-2 teaser")  # 一字不改
+    assert first["title"] == text("b-2 title")  # 一字不改
     assert len(fake_gemini["calls"]) == 1  # 只有挑選，不再審查或重寫
 
 

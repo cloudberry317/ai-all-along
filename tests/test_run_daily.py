@@ -30,7 +30,7 @@ def articles(n=2):
 
 def pick(*refs):
     return {"items": [{"ref": r, "category": "models", "title": text("標題"),
-                       "teaser": text("亮點"), "summary": text("摘要")} for r in refs]}
+                       "summary": text("摘要")} for r in refs]}
 
 
 def verdict(*ids, ok=True):
@@ -160,7 +160,7 @@ def test_main_passes_args(env):
 def test_recent_briefs_are_passed_to_the_picker(env, monkeypatch):
     d, state = env
     old = {"date": "2026-12-11", "generated_at": "2026-12-10T23:05:00Z",
-           "items": [{"title": text("昨天報過"), "teaser": text("亮點"), "url": "https://example.com/old"}]}
+           "items": [{"title": text("昨天報過"), "url": "https://example.com/old"}]}
     (d / "brief" / "2026-12-11.json").write_text(json.dumps(old), encoding="utf-8")
     # 今天已經有的檔案會被取代，不算「前幾天報過」
     (d / "brief" / "2026-12-12.json").write_text(json.dumps(
@@ -178,7 +178,7 @@ def test_recent_briefs_are_passed_to_the_picker(env, monkeypatch):
 
 
 def brief_file(d, date, *ids):
-    items = [{"id": i, "category": "models", "title": text(i), "teaser": text(i), "summary": text(i),
+    items = [{"id": i, "category": "models", "title": text(i), "summary": text(i),
               "url": f"https://example.com/{i}", "source": "openai"} for i in ids]
     (d / "brief" / f"{date}.json").write_text(json.dumps(
         {"date": date, "generated_at": f"{date}T00:00:00Z", "items": items}), encoding="utf-8")
@@ -219,7 +219,7 @@ def test_long_titles_are_shortened_but_never_dropped(env):
     item_id = "openai-2026-12-12-1"
     long = pick("a1")
     long["items"][0]["title"] = {"zh": "很長的標題" * 8, "en": "Title"}
-    short = {"id": item_id, "title": text("短標題"), "teaser": text("亮點"), "summary": text("摘要")}
+    short = {"id": item_id, "title": text("短標題"), "summary": text("摘要")}
     state["replies"] = [long, verdict(item_id), {"items": [short]}, verdict(item_id)]
     assert run_daily.run_daily(d, NOW) == 0
     assert latest(d)["items"][0]["title"] == text("短標題")
@@ -229,7 +229,7 @@ def test_long_titles_are_shortened_but_never_dropped(env):
 
 
 def rewritten(item_id, s):
-    return {"id": item_id, "title": text(s), "teaser": text(s), "summary": text(s)}
+    return {"id": item_id, "title": text(s), "summary": text(s)}
 
 
 def test_picked_stories_are_rewritten_from_the_article(env, monkeypatch):
@@ -267,15 +267,14 @@ def test_rewrite_failure_keeps_the_first_version(env, monkeypatch, reply):
     "見 bit.ly/abc", "youtu.be/abc", "Example.dev/start",
 ])
 def test_web_address_in_text_is_found(words):
-    assert run_daily._has_web_address({"id": "x", "title": text("標題"), "teaser": text("亮點"),
-                                       "summary": {"zh": "摘要", "en": words}})
+    assert run_daily._has_web_address({"id": "x", "title": text("標題"), "summary": {"zh": "摘要", "en": words}})
 
 
 @pytest.mark.parametrize("words", [
     "GPT-5.6 上線", "Booking.com 加入 AI", "character.ai", "Node.js and llama.cpp", "E.Sun Bank", "24/7 support, v4.5/v5", "Node.js/React",
 ])
 def test_names_with_dots_are_not_web_addresses(words):
-    assert not run_daily._has_web_address({"id": "x", "title": text(words), "teaser": text("亮點"), "summary": text("摘要")})
+    assert not run_daily._has_web_address({"id": "x", "title": text(words), "summary": text("摘要")})
 
 
 def test_item_with_web_address_is_not_published(env):

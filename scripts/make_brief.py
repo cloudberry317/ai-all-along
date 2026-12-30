@@ -5,7 +5,7 @@
     python scripts/make_brief.py --articles articles.json [--data-dir data] [--now 2026-12-11T23:00:00Z] [-o brief.json]
 
 做的事：
-- 一次 Gemini 呼叫（prompts/brief.md「挑選」）挑出最多 10 則，照話題度排序，寫中英標題、亮點句、摘要和新聞類別。
+- 一次 Gemini 呼叫（prompts/brief.md「挑選」）挑出最多 10 則，照話題度排序，寫中英標題、摘要和新聞類別。
 - 再打開挑中的文章，一次 Gemini 呼叫（「撰寫」）照原文重寫文字；讀不到原文的維持照簡介寫的版本。
 - 程式再檢查一次 AI 的回覆：文章代號要存在、同一篇不重複、類別要對、雙語文字不可空白、
   網址要是 https；`products` 最多 4 則、其他類別最多 3 則、總共最多 10 則。不合格的那則跳過。
@@ -54,7 +54,7 @@ CATEGORIES = ["products", "models", "safety-policy", "use-cases",
 CATEGORY_CAP = {c: 3 for c in CATEGORIES} | {"products": 4}
 # 太長的上限（比提示詞要求的多留一點）：中文是全形字數（英數字算半個字），英文是單字數。
 # 超過時請 AI 縮短，但不會因此拿掉新聞。標題 32 個字是 412px 寬的手機兩行放得下的長度。
-LENGTH_LIMITS = {"title": ("標題", 32, 14), "teaser": ("亮點句", 30, 18), "summary": ("摘要", 75, 42)}
+LENGTH_LIMITS = {"title": ("標題", 32, 14), "summary": ("摘要", 75, 42)}
 # 中文標題在手機上一行放得下（16 個字以內），或明顯用到第二行（24 個字以上）；介於中間時第二行只剩幾個字，請 AI 改寫。
 TITLE_ONE_LINE, TITLE_TWO_LINES = 16, 24
 SUMMARY_CHARS = 600  # 每篇原文摘要最多送給 AI 的字數，省 token
@@ -78,10 +78,9 @@ RESPONSE_SCHEMA = {
                     "whats_new": {"type": "string"},  # 和那天比，新在哪裡；不會放到網站上
                     "category": {"type": "string", "enum": CATEGORIES},
                     "title": _TEXT,
-                    "teaser": _TEXT,
                     "summary": _TEXT,
                 },
-                "required": ["ref", "repeat_of", "whats_new", "category", "title", "teaser", "summary"],
+                "required": ["ref", "repeat_of", "whats_new", "category", "title", "summary"],
             },
         }
     },
@@ -96,8 +95,8 @@ WRITE_SCHEMA = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"id": {"type": "string"}, "title": _TEXT, "teaser": _TEXT, "summary": _TEXT},
-                "required": ["id", "title", "teaser", "summary"],
+                "properties": {"id": {"type": "string"}, "title": _TEXT, "summary": _TEXT},
+                "required": ["id", "title", "summary"],
             },
         }
     },
@@ -175,7 +174,7 @@ def make_brief(articles: list[dict], *, now: dt.datetime | None = None,
 
 
 def write_from_articles(result: BriefResult) -> None:
-    """打開挑中的文章，照原文重寫標題、亮點句和摘要（一次 Gemini 呼叫），並把原文交給內容審查對照。
+    """打開挑中的文章，照原文重寫標題和摘要（一次 Gemini 呼叫），並把原文交給內容審查對照。
 
     精選來源只給標題和一兩句簡介，只看簡介寫容易補出原文沒有的事。讀不到原文的那幾則維持照簡介寫的版本；
     這一步的 Gemini 呼叫失敗時也一樣，不影響發布。直接改 result。
@@ -187,7 +186,7 @@ def write_from_articles(result: BriefResult) -> None:
         return
     for item_id, text in texts.items():
         result.sources[item_id] = f"{result.sources.get(item_id, '')}\n\n（原文內容，太長時只有前面一段）\n{text}".strip()
-    rows = [{"id": item_id, "draft": {k: items[item_id][k] for k in ("title", "teaser", "summary")},
+    rows = [{"id": item_id, "draft": {k: items[item_id][k] for k in ("title", "summary")},
              "source": result.sources[item_id]} for item_id in texts]
     prompt = _fill(_prompt("撰寫"), {"rules": _writing_rules(), "drafts": json.dumps(rows, ensure_ascii=False, indent=1)})
     try:
@@ -200,7 +199,7 @@ def write_from_articles(result: BriefResult) -> None:
         item_id = row.get("id") if isinstance(row, dict) else None
         if not isinstance(item_id, str) or item_id not in texts:
             continue
-        new = {k: bilingual.clean(row.get(k)) for k in ("title", "teaser", "summary")}
+        new = {k: bilingual.clean(row.get(k)) for k in ("title", "summary")}
         if None not in new.values():
             items[item_id].update(new)
 
@@ -226,7 +225,7 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
             log.info("跳過 %s：前幾天報過了（%s），沒有新進展", row["ref"], row["repeat_of"])
             used.update([row["ref"], *related])  # 報導同一件舊聞的其他文章也不要
             continue
-        missing = next((k for k in ("title", "teaser", "summary") if bilingual.clean(row.get(k)) is None), None)
+        missing = next((k for k in ("title", "summary") if bilingual.clean(row.get(k)) is None), None)
         if missing:
             log.info("跳過一則：%s 的 %s 不是完整的中英文", row["ref"], missing)
             continue
@@ -245,7 +244,6 @@ def _build_items(rows: list, by_ref: dict[str, dict], date: str,
             "id": item_id,
             "category": category,
             "title": bilingual.clean(row["title"]),
-            "teaser": bilingual.clean(row["teaser"]),
             "summary": bilingual.clean(row["summary"]),
             "url": article["url"],
             "source": src,

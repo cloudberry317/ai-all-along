@@ -26,8 +26,7 @@ def text(s):
 def write_brief(data_dir, date, ids):
     folder = data_dir / "brief"
     folder.mkdir(parents=True, exist_ok=True)
-    items = [{"id": i, "category": "products", "title": text(i), "teaser": text(i + " t"),
-              "summary": text(i + " s"), "url": f"https://example.com/{i}", "source": "ithome",
+    items = [{"id": i, "category": "products", "title": text(i), "summary": text(i + " s"), "url": f"https://example.com/{i}", "source": "ithome",
               "published_at": "2026-12-12T00:00:00Z"} for i in ids]
     (folder / f"{date}.json").write_text(json.dumps(
         {"date": date, "generated_at": "2026-12-12T23:05:00Z", "items": items}), encoding="utf-8")
