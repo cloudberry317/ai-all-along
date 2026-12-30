@@ -13,6 +13,8 @@ function storyUrl(id) {
   return new URL(`#/brief/${encodeURIComponent(id)}`, window.location.href.split("#")[0]).href;
 }
 
+let shareTimer = 0;
+
 /** 手機打開系統的分享選單；沒有這個功能的瀏覽器（多半是電腦）改成複製連結，按鈕上寫結果。 */
 async function shareStory(button, title, url, copy) {
   if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
@@ -20,7 +22,8 @@ async function shareStory(button, title, url, copy) {
       await navigator.share({ title, url });
       return;
     } catch (error) {
-      if (error?.name === "AbortError") return; // 自己關掉分享選單
+      // 自己關掉分享選單，或選單還開著又按了一次
+      if (error?.name === "AbortError" || error?.name === "InvalidStateError") return;
     }
   }
   let result = copy.copied;
@@ -32,7 +35,8 @@ async function shareStory(button, title, url, copy) {
   const label = button.querySelector(".share-label");
   label.textContent = result;
   button.classList.add("is-done"); // 手機平常只有圖示，結果要看得到字
-  window.setTimeout(() => {
+  window.clearTimeout(shareTimer);
+  shareTimer = window.setTimeout(() => {
     label.textContent = copy.share;
     button.classList.remove("is-done");
   }, 2000);

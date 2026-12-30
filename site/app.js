@@ -116,9 +116,9 @@ export async function fetchData(kind) {
   return payload;
 }
 
-/** 某一天的每日精選，給分享出去的舊連結用。不放進快取，也不算讀取失敗；讀不到就是 null。 */
+/** 某一天的每日精選，給分享出去的舊連結用。不放進快取，也不算讀取失敗。回傳 { payload, offline }。 */
 async function fetchBriefOf(date) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? (await loadKind("brief", { name: date })).payload : null;
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? loadKind("brief", { name: date }) : { payload: null, offline: false };
 }
 
 function dataCacheKey(kind) {

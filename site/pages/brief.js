@@ -5,6 +5,11 @@ const EXPIRED = {
   en: "Couldn't find that story. Here are the newest picks.",
 };
 
+const UNREACHABLE = {
+  zh: "這則新聞暫時讀不到，請稍後再打開連結。以下是最新的每日精選。",
+  en: "Couldn't load that story. Try the link again later. Here are the newest picks.",
+};
+
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
   const { SHELL_I18N, t, phraseHtml, formatCoverDate, catName } = ctx.i18n;
@@ -22,6 +27,7 @@ export async function render(container, ctx) {
   // 從分享的連結打開某一則
   const wanted = (ctx.segments?.[0] ?? "").trim().replace(/^news-/, "");
   const stories = [...items];
+  let unreachable = false; // 連不上，不是真的沒有這則
   if (wanted && !items.some((item) => item.id === wanted)) {
     // 本週焦點和「本週提醒」的新聞可能是前幾天的：不列在清單裡，但連結要打得開，「下一則」接今天的
     const highlights = await ctx.fetchData("highlights");
@@ -33,8 +39,9 @@ export async function render(container, ctx) {
       const date = wanted.match(/-(\d{4}-\d{2}-\d{2})-\d+$/)?.[1];
       const past = date ? await ctx.fetchBriefOf(date) : null;
       if (ctx.isStale()) return;
-      const old = (Array.isArray(past?.items) ? past.items : []).find((item) => item?.id === wanted);
-      if (old) stories.unshift({ ...old, date: past.date });
+      const old = (Array.isArray(past?.payload?.items) ? past.payload.items : []).find((item) => item?.id === wanted);
+      if (old) stories.unshift({ ...old, date: past.payload.date });
+      unreachable = Boolean(past?.offline);
     }
   }
   const expired = wanted && !ctx.isRefresh && !ctx.loadFailed("highlights") && !stories.some((item) => item.id === wanted);
@@ -44,7 +51,7 @@ export async function render(container, ctx) {
       <h1 class="page-title">${esc(pageTitle)}</h1>
       <span class="page-date">${esc(formatCoverDate(brief.date, lang))}</span>
     </div>
-    ${expired ? `<p class="brief-expired" role="status">${esc(EXPIRED[lang])}</p>` : ""}
+    ${expired ? `<p class="brief-expired" role="status">${esc((unreachable ? UNREACHABLE : EXPIRED)[lang])}</p>` : ""}
     <div class="news-list">
       ${items
         .map(
