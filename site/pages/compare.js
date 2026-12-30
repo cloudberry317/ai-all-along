@@ -1,4 +1,4 @@
-import { appSheetHtml } from "../app-sheet.js";
+import { appCompanyText, appSheetHtml } from "../app-sheet.js";
 import { mountPager } from "../pager.js";
 import { mountSheet } from "../sheet.js";
 
@@ -78,7 +78,7 @@ export async function render(container, ctx) {
   const sheet = mountSheet(container, {
     html: (id) => {
       const item = found.get(id);
-      return item ? appSheetHtml(ctx, item.app, { companyId: item.company.id, sub: item.company.company }) : "";
+      return item ? appSheetHtml(ctx, item.app, { companyId: item.company.id, sub: appCompanyText(item.app, item.company, lang) }) : "";
     },
     opener: (id) => container.querySelector(`.cmp-row[data-app="${CSS.escape(id)}"]`),
     isRefresh: ctx.isRefresh,

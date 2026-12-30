@@ -141,12 +141,21 @@ export function mountSheet(container, { html, opener, isRefresh = false, linked 
     if (history.state?.sheet) history.back();
     if (listHash && window.location.hash.startsWith(`${listHash}/`)) history.replaceState(history.state, "", listHash);
   });
-  // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關
-  sheet.addEventListener("click", (event) => {
+  const isOutside = (event) => {
     const box = sheet.getBoundingClientRect();
-    const outside =
+    return (
       event.target === sheet &&
-      (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+      (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)
+    );
+  };
+  // 按關閉鍵或點視窗外面都能關掉；點到視窗裡的空白處不關。
+  // 按下和放開都在外面才算：在視窗裡選取文字、拖到外面才放開，不會關掉
+  let pressedOutside = false;
+  sheet.addEventListener("pointerdown", (event) => {
+    pressedOutside = isOutside(event);
+  });
+  sheet.addEventListener("click", (event) => {
+    const outside = pressedOutside && isOutside(event);
     if (outside || event.target.closest("[data-close-sheet]")) sheet.close();
   });
   if (swipe) closeOnSwipeDown(sheet);
