@@ -2,7 +2,7 @@
 
 這份只管外觀、排版和動畫。有哪些頁面、顯示哪些內容，以 [docs/spec.md](../docs/spec.md) 為準；名詞見 [GLOSSARY.md](../GLOSSARY.md)。不一致時以 spec 為準，並更新這份。
 
-實際畫面在 [screenshots/](screenshots/)。精確的尺寸和色碼以程式為準：`site/theme.css`（共用）、`site/desktop.css`（電腦版尺寸）、`site/pages/*.css`（各頁）、`site/brand.js`（公司代表色）。
+實際畫面直接看[網站](https://cloudberry317.github.io/ai-all-along/)。精確的尺寸和色碼以程式為準：`site/theme.css`（共用）、`site/desktop.css`（電腦版尺寸）、`site/pages/*.css`（各頁）、`site/brand.js`（公司代表色）。
 
 ## 1. 風格：區塊（Blocks）
 
