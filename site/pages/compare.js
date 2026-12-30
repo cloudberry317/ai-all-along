@@ -14,6 +14,18 @@ const COMPARE_COPY = {
 /** 目前看的產品類型。離開這一頁再回來時保留。 */
 let currentType = "";
 
+/**
+ * 那句話先在逗號換行，放不下才在頓號換，再放不下才在詞之間換。
+ * 部分 Android 瀏覽器不會中文斷詞（一個字算一個詞），只靠 phraseHtml 會把詞拆成兩行。
+ */
+function sentenceHtml(text, lang, phraseHtml) {
+  const part = (value, inner) => `<span class="cmp-part">${inner(value)}</span>`;
+  return String(text)
+    .split(/(?<=[，；。])/)
+    .map((clause) => part(clause, (c) => c.split(/(?<=、)/).map((item) => part(item, (v) => phraseHtml(v, lang))).join("")))
+    .join("");
+}
+
 /** 產品比較：一次看一種產品類型，產品由上往下排，數量不限；左右滑或按類型切換。 */
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
@@ -57,7 +69,7 @@ export async function render(container, ctx) {
         <button type="button" class="cmp-row" data-app="${esc(app.id)}" aria-haspopup="dialog">
           ${logoSvg(appLogoKey(app.id, company.id), app.name)}
           <span class="cmp-name">${esc(app.name)}</span>
-          <span class="cmp-text">${phraseHtml(t(app.compare.highlight, lang), lang)}${taiwan ? `<span class="cmp-tw">${esc(lang === "zh" ? `（${taiwan}）` : ` (${taiwan})`)}</span>` : ""}</span>
+          <span class="cmp-text">${sentenceHtml(t(app.compare.highlight, lang), lang, phraseHtml)}${taiwan ? `<span class="cmp-tw">${esc(lang === "zh" ? `（${taiwan}）` : ` (${taiwan})`)}</span>` : ""}</span>
         </button>`;
           })
           .join("")}

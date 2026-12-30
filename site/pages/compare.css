@@ -20,7 +20,7 @@
 }
 
 .cmp-row + .cmp-row {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
 }
 
 .cmp-row .logo {
@@ -33,7 +33,7 @@
 }
 
 .cmp-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -45,9 +45,16 @@
 .cmp-text {
   font-size: 15px;
   line-height: 1.5;
+  color: var(--ink-muted);
   word-break: keep-all;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
+}
+
+/* 一段一段換行；一段自己要換行時，兩行長度平均，不會只剩兩三個字 */
+.cmp-part {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 @media (hover: hover) {
@@ -68,7 +75,7 @@
   }
 
   .cmp-name {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .cmp-text {
@@ -84,8 +91,8 @@
   .cmp-row {
     grid-template-columns: 32px minmax(0, 1fr);
     column-gap: 12px;
-    row-gap: 2px;
-    padding: 14px 0;
+    row-gap: 4px;
+    padding: 16px 0;
   }
 
   .cmp-row .logo {
@@ -94,8 +101,12 @@
     margin-top: 2px;
   }
 
+  .cmp-name {
+    font-size: 18px;
+  }
+
   .cmp-text {
     grid-column: 2;
-    font-size: 16px;
+    font-size: 15px;
   }
 }
