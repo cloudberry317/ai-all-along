@@ -45,8 +45,12 @@ export function mountNewsSheet(container, ctx, stories, { linked = "", listHash 
     linked,
     listHash,
     settled: ctx.settled,
+    // 新聞才套新聞的排法；產品和公司頁、產品比較打開的一樣
+    onShow: () => {
+      const el = container.querySelector(":scope > .sheet");
+      el.classList.toggle("news-sheet", Boolean(el.querySelector(".news-sheet-actions")));
+    },
   });
-  sheet.element.classList.add("news-sheet");
   sheet.element.addEventListener("click", (event) => {
     const next = event.target.closest("[data-next]");
     if (!next) return;
