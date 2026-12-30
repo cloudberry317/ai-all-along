@@ -6,7 +6,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 26px 4px 12px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .home-row-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500; /* 一頁只有封面和區塊標題用粗體，才看得出先後 */
   line-height: 1.4;
   text-wrap: balance;
@@ -83,7 +83,7 @@
 }
 
 .home-row-date {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
@@ -118,7 +118,7 @@
 
 .cover-title {
   font-family: var(--font-head);
-  font-size: 32px;
+  font-size: 33px;
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.01em;
@@ -142,7 +142,7 @@
 .cover-source {
   display: block;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -165,7 +165,7 @@
 
 /* 看起來是說明文字，但整塊都是它的點擊範圍（下面的 ::after） */
 .home-rank-link {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
   text-align: right;
   text-decoration: none;
@@ -210,7 +210,7 @@
 }
 
 .top-model .r-num {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--ink-muted);
 }
@@ -222,13 +222,13 @@
 
 .top-model-name {
   overflow-wrap: anywhere;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.35;
 }
 
 .top-model .r-score {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-muted);
 }
 
@@ -244,7 +244,7 @@
   }
 
   .cover-title {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .cover-source {
@@ -261,7 +261,7 @@
 @media (max-width: 760px) {
   .home-date {
     padding: 4px 4px 8px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .cover {
@@ -279,7 +279,7 @@
   }
 
   .cover-title {
-    font-size: min(21px, 5.8vw);
+    font-size: min(22px, 5.8vw + 1px);
   }
 
   .home-list {
@@ -287,7 +287,7 @@
   }
 
   .home-list > .block-title {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .home-row {
@@ -306,7 +306,7 @@
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   /* 排緊一點，一打開就看得到前五名 */
@@ -319,11 +319,11 @@
   }
 
   .home-rank .block-title {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .home-rank-link {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .top-model {
@@ -333,14 +333,22 @@
   }
 
   .top-model .r-num {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .top-model-name {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .top-model > .logo {
     font-size: 23px;
+  }
+}
+
+/* 最窄的手機：封面標題和圖示靠近一點，標題少換行 */
+@media (max-width: 359px) {
+  .cover {
+    gap: 6px;
+    padding-right: 10px;
   }
 }

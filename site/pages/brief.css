@@ -35,7 +35,7 @@
 .news-cat {
   display: block;
   margin-top: 2px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--ink-muted);
 }
 
@@ -56,6 +56,6 @@
   }
 
   .news-item .news-headline {
-    font-size: 16px;
+    font-size: 17px;
   }
 }

@@ -27,7 +27,7 @@
 
 .set-app p {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--ink-secondary);
 }
@@ -48,7 +48,7 @@
   gap: 6px 16px;
   min-height: 60px;
   padding: 10px 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -87,7 +87,7 @@
   min-height: 40px;
   padding: 0 15px;
   border-radius: var(--r-full);
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--ink-secondary);
   white-space: nowrap;
 }
@@ -112,14 +112,14 @@
 }
 
 .set-about h3 {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
 }
 
 .set-about-body {
   max-width: 44em;
   padding: 0 0 16px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.75;
   color: var(--ink-secondary);
 }
