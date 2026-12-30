@@ -21,6 +21,7 @@ const ORGANIZATIONS = {
   skyreel: { name: "SkyReels", logo: "skyreel" },
   deepseek: { name: "DeepSeek", logo: "deepseek" },
   mistral: { name: "Mistral", logo: "mistral" },
+  moonshot: { name: "Moonshot AI", logo: "kimi" },
   amazon: { name: "Amazon", logo: "amazon" },
   nvidia: { name: "NVIDIA", logo: "nvidia" },
   perplexity: { name: "Perplexity", logo: "perplexity" },

@@ -1,4 +1,5 @@
-const CACHE_NAME = "ai-all-along-v3";
+const CACHE_PREFIX = "ai-all-along-";
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const SW_PATH = new URL("./sw.js", self.location.href).pathname;
 
 const CORE_ASSETS = [
@@ -56,7 +57,8 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            // 同一個網域（github.io）上的其他網站也看得到這裡的快取，只清自己的
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
             .map((key) => moveData(key).finally(() => caches.delete(key)))
         )
       )

@@ -1,5 +1,5 @@
 /** 產品的細節視窗：公司頁和產品比較都打開這一個，內容才會一樣。 */
-import { escapeHtml, sanitizeHttpUrl, taiwanNote } from "./i18n.js";
+import { appTypeName, escapeHtml, sanitizeHttpUrl, taiwanNote } from "./i18n.js";
 import { sheetHeadHtml } from "./sheet.js";
 
 const COPY = {
@@ -20,6 +20,11 @@ function siteLinkHtml(app, lang, className) {
   return url && url.startsWith("https://")
     ? `<a class="${className}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${OFFICIAL_SITE[lang]}<span class="sr-only"> ${escapeHtml(app.name)}</span></a>`
     : "";
+}
+
+/** 產品名稱下面的公司；公司和產品同名時（例如 Perplexity）改寫類型，不重複一次名稱。 */
+export function appCompanyText(app, company, lang) {
+  return company.company === app.name ? appTypeName(app.type, lang) : company.company;
 }
 
 /** 介紹、價格、支援平台、最近更新、官方網站。sub 是名稱下面的小字：公司頁寫類型，產品比較寫公司。 */
