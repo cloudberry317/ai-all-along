@@ -38,8 +38,8 @@ const SETTINGS_COPY = {
 function choiceHtml(esc, name, label, options, current) {
   const items = options
     .map(
-      ({ value, text, langAttr }) => `
-        <label class="set-option"${langAttr ? ` lang="${langAttr}"` : ""}>
+      ({ value, text }) => `
+        <label class="set-option">
           <input type="radio" id="${name}-${value}" name="${name}" value="${value}"${value === current ? " checked" : ""} />
           <span>${esc(text)}</span>
         </label>`
@@ -105,16 +105,6 @@ export async function render(container, ctx) {
         </div>
       </section>
       <section class="block set-group">
-        ${choiceHtml(
-          esc,
-          "site-lang",
-          t(controls.language, lang),
-          [
-            { value: "zh", text: "繁體中文", langAttr: "zh-Hant" },
-            { value: "en", text: "English", langAttr: "en" },
-          ],
-          lang
-        )}
         ${choiceHtml(
           esc,
           "site-theme",

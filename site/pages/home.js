@@ -1,18 +1,17 @@
+import { appCompanyText, appSheetHtml } from "../app-sheet.js";
 import { mountNewsSheet } from "./news-sheet.js";
 
 const HOME_COPY = {
   zh: {
     allPicks: (n) => `全部 ${n} 則`,
-    topBoard: "AI 代理排行",
-    allBoards: "，打開模型排行",
+    updates: "最近產品更新",
     watch: "本週提醒",
     until: (date) => `${date} 前`,
     highlights: "本週焦點",
   },
   en: {
     allPicks: (n) => `All ${n} picks`,
-    topBoard: "Top agent models",
-    allBoards: ", open Rankings",
+    updates: "Product updates",
     watch: "This week's reminders",
     until: (date) => `By ${date}`,
     highlights: "Highlights",
@@ -20,21 +19,23 @@ const HOME_COPY = {
 };
 
 const MORE_PICKS = 3;
-const TOP_MODELS = 5;
+const UPDATE_ITEMS = 3;
+const UPDATE_DAYS = 14; // 產品每 3 天檢查一次，只看 7 天常常會空著
+/** 產品視窗的 key 加上這個開頭，才不會和新聞的 id 混在一起。 */
+const APP_KEY = "app:";
 const WATCH_ITEMS = 2;
 const FOCUS_ITEMS = 5;
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, BOARD_NOTES, t, phraseHtml, formatCoverDate, formatShortDate, catName, splitModelName, thinkingLevel } =
-    ctx.i18n;
-  const { coverArt, coverStyle, logoSvg, organizationInfo } = ctx.brand;
+  const { SHELL_I18N, t, phraseHtml, formatCoverDate, formatShortDate, catName } = ctx.i18n;
+  const { coverArt, coverStyle, logoSvg, appLogoKey } = ctx.brand;
   const esc = ctx.escapeHtml;
   const title = (value) => phraseHtml(t(value, lang), lang);
   const copy = HOME_COPY[lang];
 
-  const [brief, highlights, ranking, notices] = await Promise.all(
-    ["brief", "highlights", "ranking", "notices"].map((kind) => ctx.fetchData(kind))
+  const [brief, highlights, tools, notices] = await Promise.all(
+    ["brief", "highlights", "tools", "notices"].map((kind) => ctx.fetchData(kind))
   );
   if (ctx.isStale()) return;
 
@@ -55,10 +56,16 @@ export async function render(container, ctx) {
     .filter((item) => !shownIds.has(item.id) && !watchIds.has(item.id))
     .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))
     .slice(0, FOCUS_ITEMS);
-  const mainBoard = list(ranking?.boards).find((b) => b.id === "agents");
-  const topModels = list(mainBoard?.models).slice(0, TOP_MODELS);
+  // 每個產品只放最新一則；程式開發的產品給工程師用，留在公司頁看。同一天的照公司順序
+  const since = new Date(Date.now() + 8 * 3600e3 - UPDATE_DAYS * 86400e3).toISOString().slice(0, 10);
+  const apps = list(tools?.companies).flatMap((company) => list(company.apps).map((app) => ({ company, app })));
+  const updates = apps
+    .map(({ company, app }) => ({ company, app, update: list(app.updates)[0] }))
+    .filter(({ app, update }) => app.type !== "coding" && t(update?.title, lang) && update.date >= since)
+    .sort((a, b) => b.update.date.localeCompare(a.update.date))
+    .slice(0, UPDATE_ITEMS);
 
-  if (picks.length + watch.length + focus.length + topModels.length === 0) {
+  if (picks.length + watch.length + focus.length + updates.length === 0) {
     ctx.renderComingSoon(container, t(SHELL_I18N.nav.home, lang));
     return;
   }
@@ -94,28 +101,21 @@ export async function render(container, ctx) {
   const others = picks.slice(1, 1 + MORE_PICKS);
   const othersHtml = others.length ? newsRowsHtml(others) : "";
 
-  const rankingHtml = topModels.length
+  /** 產品更新：標題下面一行小字是產品名稱和日期，點了打開產品視窗。 */
+  const updatesHtml = updates.length
     ? `
-      <section class="block home-rank">
-        <div class="home-rank-head">
-          <h2 class="block-title">${esc(copy.topBoard)}</h2>
-          <a class="home-rank-link" href="#/ranking">${esc(t(BOARD_NOTES.agents, lang))}<span class="sr-only">${esc(copy.allBoards)}</span></a>
-        </div>
-        <ol class="top-models">
-          ${topModels
-            .map((m) => {
-              const org = organizationInfo(m.organization);
-              const level = thinkingLevel(m.name, mainBoard.id);
-              return `
-                <li class="top-model">
-                  <span class="r-num">${esc(m.rank)}</span>
-                  ${logoSvg(org.logo, org.name)}
-                  <span class="top-model-name">${esc(splitModelName(m.name).base)}${level ? ` <span class="r-level">${esc(level)}</span>` : ""}</span>
-                  <span class="r-score">${esc(Number.isFinite(m.rating) ? m.rating.toFixed(2) : "")}</span>
-                </li>`;
-            })
-            .join("")}
-        </ol>
+      <section class="block home-list home-updates">
+        <h2 class="block-title">${esc(copy.updates)}</h2>
+        ${updates
+          .map(
+            ({ app, company, update }) => `
+              <button type="button" class="home-row" data-story="${esc(APP_KEY + app.id)}" aria-haspopup="dialog">
+                ${logoSvg(appLogoKey(app.id, company.id), app.name)}
+                <span class="home-row-title">${title(update.title)}</span>
+                <span class="home-row-date">${esc(app.name)} · <time datetime="${esc(update.date)}">${esc(formatShortDate(update.date, lang))}</time></span>
+              </button>`
+          )
+          .join("")}
       </section>`
     : "";
 
@@ -132,15 +132,21 @@ export async function render(container, ctx) {
     </div>
     <div class="home-grid">
       ${coverHtml || othersHtml ? `<div class="home-news">${coverHtml}${othersHtml}</div>` : ""}
-      ${rankingHtml}
+      ${updatesHtml}
       ${watchHtml}
       ${focusHtml}
     </div>
   `;
 
   // 「下一則」的順序：今天的看完，接著是本週提醒，再來是前幾天的本週焦點
-  mountNewsSheet(container, ctx, [
+  const stories = [
     ...picks.map((item) => ({ ...item, date: brief.date })),
     ...[...watch, ...focus].filter((item) => !pickIds.has(item.id)),
-  ]);
+  ];
+  mountNewsSheet(container, ctx, stories, {
+    otherHtml: (key) => {
+      const found = key.startsWith(APP_KEY) && apps.find(({ app }) => APP_KEY + app.id === key);
+      return found ? appSheetHtml(ctx, found.app, { companyId: found.company.id, sub: appCompanyText(found.app, found.company, lang) }) : "";
+    },
+  });
 }

@@ -998,6 +998,10 @@ details[open] > summary .chevron {
 
 /* 最窄的手機也要放得下 5 個四個字的分頁 */
 @media (max-width: 359px) {
+  .brand {
+    font-size: 17px; /* 右邊有三個按鈕，標誌縮小才排得進同一行 */
+  }
+
   .board-tabs {
     font-size: 13px;
   }
@@ -1205,7 +1209,6 @@ summary {
 a.block,
 button.block,
 .company-block,
-.home-rank,
 .home-row,
 .cmp-row,
 .how-open,
@@ -1218,8 +1221,7 @@ button.block,
 
 a.block:active,
 button.block:active,
-.company-block:has(.company-open:active, .icon-link:active),
-.home-rank:has(.home-rank-link:active) {
+.company-block:has(.company-open:active, .icon-link:active) {
   scale: 0.97;
   transition: scale 0.1s ease-out;
 }

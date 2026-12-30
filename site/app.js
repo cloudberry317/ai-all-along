@@ -325,6 +325,14 @@ function applyShellChrome(activePage) {
     .getElementById("settings-btn")
     ?.setAttribute("aria-label", t(SHELL_I18N.nav.settings, lang));
 
+  // 語言鍵寫的是按了會換成的語言，用那種語言寫
+  const langBtn = document.getElementById("lang-btn");
+  if (langBtn) {
+    langBtn.textContent = lang === "zh" ? "EN" : "中";
+    langBtn.lang = lang === "zh" ? "en" : "zh-Hant";
+    langBtn.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切換成中文");
+  }
+
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const parts = el.dataset.i18n.split(".");
     let node = SHELL_I18N;
@@ -690,10 +698,11 @@ function bindEvents() {
     });
   }
 
+  document.getElementById("lang-btn")?.addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
+
   // 設定頁的選項會重畫，所以在 document 上聽
   document.addEventListener("change", (e) => {
-    if (e.target.name === "site-lang") setLang(e.target.value);
-    else if (e.target.name === "site-theme") setTheme(e.target.value);
+    if (e.target.name === "site-theme") setTheme(e.target.value);
   });
 
   document.querySelectorAll("[data-refresh-btn]").forEach((btn) => {

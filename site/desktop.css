@@ -89,26 +89,6 @@
     font-size: 22px;
   }
 
-  .home-rank {
-    padding: 14px 20px 8px;
-  }
-
-  .top-model {
-    padding: 5px 0;
-  }
-
-  .top-model > .logo {
-    font-size: 23px;
-  }
-
-  .top-model-name {
-    font-size: 16px;
-  }
-
-  .top-model .r-num {
-    font-size: 18px;
-  }
-
   /* 模型排行 */
   .rank-list {
     padding: 6px 20px;

@@ -124,7 +124,7 @@ _Avoid_: 公司視窗、公司介紹
 _Avoid_: 工具清單、Tool List
 
 **最近更新 (Recent Updates)**:
-**公司頁** 裡，每個 **產品** 最新的 1–3 個新功能或重要變動，附日期和官方連結（`config/app-updates.yaml`）。
+**公司頁** 裡，每個 **產品** 最新的 1–3 個新功能或重要變動，附日期和官方連結（`config/app-updates.yaml`）。**首頁** 的「最近產品更新」從這裡挑最多 3 則。
 _Avoid_: 更新鍵（那是重新抓網站內容的按鈕）、更新紀錄、changelog
 
 **排行更新 (Rankings Update)**:
