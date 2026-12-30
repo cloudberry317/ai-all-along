@@ -42,7 +42,9 @@
   font-size: 15px;
   line-height: 1.5;
   color: var(--ink-muted);
+  word-break: keep-all;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 @media (hover: hover) {
