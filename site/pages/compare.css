@@ -1,4 +1,4 @@
-/* 產品比較：電腦和平板排成對齊的欄位，手機把那句話放在名稱下面 */
+/* 產品比較：電腦和平板排成對齊的欄位，手機把那句話放在圖示和名稱下面 */
 .cmp {
   padding: 6px 24px;
 }
@@ -36,10 +36,6 @@
   font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
-}
-
-.cmp-tw {
-  white-space: nowrap;
 }
 
 .cmp-text {
@@ -80,24 +76,25 @@
     padding: 4px 16px;
   }
 
+  /* 小圖示緊接名稱，下面一句話用滿整列，讀起來是一整塊 */
   .cmp-row {
-    grid-template-columns: 32px minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 4px;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 6px;
     padding: 16px 0;
   }
 
   .cmp-row .logo {
-    grid-row: 1 / span 2;
-    align-self: center;
+    font-size: 22px;
   }
 
   .cmp-name {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .cmp-text {
-    grid-column: 2;
+    grid-column: 1 / -1;
     font-size: 15px;
+    line-height: 1.6;
   }
 }

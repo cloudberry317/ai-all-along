@@ -25,8 +25,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "聊天、寫作、看圖、畫圖一次包辦",
-              "en": "Chat, write, read and draw in one"
+              "zh": "聊天、寫作、看懂照片，還能直接幫你畫圖",
+              "en": "Chats, writes, reads photos and draws"
             }
           }
         },
@@ -49,8 +49,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "在雲端寫程式，電腦關掉也繼續",
-              "en": "Codes in the cloud while you are away"
+              "zh": "寫程式的工作交給它在雲端做，關掉電腦也不停",
+              "en": "Codes in the cloud with your computer off"
             }
           }
         },
@@ -72,8 +72,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "買過的東西降價會提醒你",
-              "en": "Alerts you when your buys get cheaper"
+              "zh": "記著你答應別人的事，買過的東西降價也會提醒",
+              "en": "Tracks your promises and price drops"
             }
           }
         }
@@ -103,8 +103,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "查你的 Gmail 和雲端硬碟再回答",
-              "en": "Answers using your Gmail and Drive"
+              "zh": "查你的 Gmail、雲端硬碟再回答，也能寫作畫圖",
+              "en": "Uses your Gmail and Drive; writes, draws"
             }
           }
         },
@@ -125,8 +125,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "在 Google 搜尋直接問一整句話",
-              "en": "Ask Google Search a full question"
+              "zh": "在 Google 搜尋直接問一整句話，附上來源",
+              "en": "Ask Google a full question, with sources"
             }
           }
         },
@@ -147,8 +147,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "只根據你上傳的資料回答",
-              "en": "Answers only from your own files"
+              "zh": "只根據你上傳的資料回答，還能做成語音摘要",
+              "en": "Answers from your files; audio summaries"
             }
           }
         },
@@ -170,8 +170,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "一個畫面同時指揮多個 AI 寫程式",
-              "en": "Run many coding AIs on one screen"
+              "zh": "同時派出好幾個 AI 寫程式，在一個畫面掌握進度",
+              "en": "Runs many coding AIs on one screen"
             }
           }
         },
@@ -192,7 +192,7 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "做出人物會開口說話的影片",
+              "zh": "用文字或照片做出影片，人物還能開口對話",
               "en": "Makes videos with talking characters"
             }
           }
@@ -215,8 +215,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "幫你寫 Gmail 回信草稿",
-              "en": "Drafts your Gmail replies"
+              "zh": "幫你寫 Gmail 回信草稿，把信裡的活動加進日曆",
+              "en": "Drafts Gmail replies, fills your calendar"
             }
           }
         }
@@ -246,8 +246,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "擅長讀長文件、寫長文章",
-              "en": "Great with long documents and writing"
+              "zh": "擅長讀寫長文章，能畫圖表，但不能產生照片",
+              "en": "Long documents and charts, but no photos"
             }
           }
         },
@@ -270,8 +270,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "讀懂整個專案，直接動手改檔案",
-              "en": "Reads the whole project, edits files"
+              "zh": "說出想改什麼，它讀懂整個專案後直接改檔案",
+              "en": "Say the change; it reads and edits files"
             }
           }
         },
@@ -293,8 +293,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "開會前幫你準備資料",
-              "en": "Preps you before meetings"
+              "zh": "每天幫你整理信件和行程重點，開會前準備好資料",
+              "en": "Sums up email and plans, preps meetings"
             }
           }
         }
@@ -347,8 +347,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "查得到 X 上的最新貼文",
-              "en": "Searches the latest posts on X"
+              "zh": "查得到 X 上的最新貼文，告訴你大家正在討論什麼",
+              "en": "Finds new X posts and what people discuss"
             }
           }
         },
@@ -371,8 +371,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "付費可換用別家公司的 AI 寫程式",
-              "en": "Paid plans can use other firms’ AI"
+              "zh": "在程式編輯器裡請 AI 改程式，付費可換用別家 AI",
+              "en": "Edits your code; paid plans add other AI"
             }
           }
         },
@@ -394,8 +394,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "在背景登入常用網站幫你辦事",
-              "en": "Signs in to sites and runs your errands"
+              "zh": "登入你常用的網站和工具，在背景把事做完",
+              "en": "Signs in to your sites and finishes tasks"
             }
           }
         }
@@ -425,7 +425,7 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "在 WhatsApp、Instagram 直接問",
+              "zh": "在 WhatsApp、Instagram 裡直接問",
               "en": "Ask right inside WhatsApp or Instagram"
             }
           }
@@ -448,8 +448,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "和親友的 Muse 一起安排計畫",
-              "en": "Plan together with friends on Muse"
+              "zh": "和親友的 Muse 一起安排計畫、共用清單",
+              "en": "Plan and share lists with friends on Muse"
             }
           }
         }
@@ -479,8 +479,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "每個答案都附出處，方便查證",
-              "en": "Every answer links its sources"
+              "zh": "先上網查資料再回答，每個答案都附出處",
+              "en": "Searches first and links every answer"
             }
           }
         },
@@ -501,8 +501,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "本身是瀏覽器，邊看網頁邊請它幫忙",
-              "en": "A browser that helps as you read"
+              "zh": "本身是瀏覽器，幫你整理網頁重點、比較商品",
+              "en": "A browser that sums up pages and compares"
             }
           }
         }
@@ -580,8 +580,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "做圖和影片，還能做配樂",
-              "en": "Makes images, video and music"
+              "zh": "做圖片、影片和配樂，圖裡的文字和光線也能改",
+              "en": "Images, video and music, with editing"
             }
           }
         }
@@ -611,8 +611,8 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "說出需求就做好簡報和貼文",
-              "en": "Describe it, get slides and posts"
+              "zh": "說出需求就做好簡報、貼文，每個部分都能再改",
+              "en": "Makes slides and posts you can fine-tune"
             }
           }
         }
@@ -641,7 +641,7 @@
           "is_new": false,
           "compare": {
             "highlight": {
-              "zh": "記住你的喜好，畫出合口味的圖",
+              "zh": "從你喜歡的圖片學習偏好，做出合你口味的畫面",
               "en": "Learns your taste in pictures"
             }
           }
