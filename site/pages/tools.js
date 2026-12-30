@@ -93,7 +93,6 @@ export async function render(container, ctx) {
     SHELL_I18N,
     t,
     appTypeName,
-    taiwanNote,
   } = ctx.i18n;
   const esc = ctx.escapeHtml || ctx.i18n.escapeHtml;
   const { phraseHtml, sortByName } = ctx.i18n;
@@ -135,9 +134,9 @@ export async function render(container, ctx) {
   const appsOf = (c) => (Array.isArray(c.apps) ? c.apps.filter(Boolean) : []);
   const newMark = (a) => (a.is_new === true ? `<span class="new-mark">${esc(copy.newMark)}</span>` : "");
 
-  /** 產品圖示：圖示、名稱、台灣未開放和「新」。 */
+  /** 產品圖示：圖示、名稱和「新」。 */
   const appIconHtml = (c, a) =>
-    `${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name)}<span>${esc(a.name)}${taiwanNote(a, lang) ? `<small class="tw-note">${esc(taiwanNote(a, lang))}</small>` : ""}</span>${newMark(a)}`;
+    `${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name)}<span>${esc(a.name)}</span>${newMark(a)}`;
 
   const companyHref = (c) => `#/tools/company/${encodeURIComponent(c.id)}`;
 
@@ -180,7 +179,7 @@ export async function render(container, ctx) {
     const appsHtml = apps
       .map(
         (a) => `
-        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}${taiwanNote(a, lang) ? `<br>${esc(taiwanNote(a, lang))}` : ""}</span></span>${newMark(a)}</button></li>`
+        <li><button type="button" class="block app-tile" data-app="${esc(a.id)}" data-morph="apps:${esc(a.id)}" aria-haspopup="dialog">${logoSvg(appLogoKey(a.id, a.owner ?? c.id), a.name, { flushLeft: true })}<span class="app-tile-text"><span class="app-tile-name">${esc(a.name)}</span><span class="app-tile-type">${esc(appTypeName(a.type, lang))}</span></span>${newMark(a)}</button></li>`
       )
       .join("");
     return `
