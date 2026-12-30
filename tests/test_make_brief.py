@@ -203,6 +203,13 @@ def test_length_note_counts_latin_letters_as_half():
           "teaser": text("短"), "summary": text("短")}
     assert make_brief.zh_length("GPT-6 好") == 4
     assert make_brief.length_note(ok) == ""
-    long = {**ok, "title": {"zh": "字" * 17, "en": "ok"}, "summary": {"zh": "短", "en": "word " * 43}}
+    long = {**ok, "title": {"zh": "字" * 33, "en": "ok"}, "summary": {"zh": "短", "en": "word " * 43}}
     note = make_brief.length_note(long)
     assert "標題（title）的中文" in note and "摘要（summary）的英文" in note and "亮點句" not in note
+
+
+def test_length_note_flags_titles_barely_over_one_line():
+    def note(n):
+        return make_brief.length_note({"title": {"zh": "字" * n, "en": "ok"}, "teaser": text("短"), "summary": text("短")})
+    assert [n for n in range(1, 33) if note(n)] == list(range(17, 24))
+    assert "只比一行多一點" in note(20)
