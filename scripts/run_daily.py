@@ -11,7 +11,7 @@
 日期一律用台灣時間（Asia/Taipei）算，不用系統或 UTC 的日期。
 
 失敗或沒有可發布的內容時一個檔案都不寫（latest.json 維持上一次的內容和日期，網站照舊顯示）：
-- 沒有新聞、AI 沒挑出條目、或審查後一則都沒留下
+- 沒有新聞、AI 沒挑出條目、或審查和網址檢查後一則都沒留下
 - Gemini 失敗（含每日額度用完）、抓新聞或寫檔出錯
 結束碼：0 每日精選已寫檔；3 沒有可發布的內容（沒寫檔）；2 出錯（沒寫檔）。
 不用 1：Python 自己中斷時（例如套件讀不到）結束碼就是 1，不能和「今天沒有新聞」混在一起。
@@ -24,6 +24,7 @@ import json
 import logging
 import os
 import pathlib
+import re
 import sys
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -49,6 +50,15 @@ GUIDANCE = (
 
 EXIT_OK, EXIT_ERROR, EXIT_NOTHING = 0, 2, 3
 
+# 文字裡的網址：有 https:// 或 www. 開頭、網域後面接路徑、或單獨一個小寫網域。
+# 大寫開頭的當作公司名（例如 Booking.com），.ai 不接路徑時當作產品名（例如 character.ai），不算網址。
+_TLD = "com|net|org|io|app|xyz|top|site|online|shop|info|link|click|tw|cn"
+_WEB_ADDRESS = re.compile(
+    rf"(?i:https?://|(?<![a-z0-9.-])www\.)"
+    rf"|(?i:(?<![a-z0-9.-])[a-z0-9][a-z0-9.-]*\.(?:{_TLD}|ai)/[a-z0-9])"
+    rf"|(?<![A-Za-z0-9.-])[a-z0-9][A-Za-z0-9.-]*\.(?:{_TLD})(?![A-Za-z0-9-])"
+)
+
 
 def run_daily(data_dir, now: dt.datetime | None = None, *,
               sources_path: pathlib.Path = fetch_news.DEFAULT_SOURCES) -> int:
@@ -73,10 +83,11 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
         reviewed = review.review_items(
             result.data["items"], kind="每日精選", sources=result.sources, guidance=GUIDANCE,
             polish=make_brief.length_note)
-        if not reviewed.items:
+        items = [i for i in reviewed.items if not _has_web_address(i)]
+        if not items:
             log.warning("內容審查後沒有條目留下，保留上一次的內容")
             return EXIT_NOTHING
-        brief = {**result.data, "items": reviewed.items}
+        brief = {**result.data, "items": items}
         _save(data_dir, "brief", date, brief)
     except gemini.QuotaExhaustedError as e:
         log.error("Gemini 每日額度用完，保留上一次的內容：%s", e)
@@ -87,6 +98,16 @@ def run_daily(data_dir, now: dt.datetime | None = None, *,
     log.info("每日精選 %s 已寫入 %s（%d 則）", date, data_dir / "brief", len(brief["items"]))
     _refresh_highlights(data_dir, now)
     return EXIT_OK
+
+
+def _has_web_address(item: dict) -> bool:
+    """標題、亮點句或摘要出現網址就不刊登：讀者只該從「閱讀原文」連出去。"""
+    for key in ("title", "teaser", "summary"):
+        for text in item[key].values():
+            if _WEB_ADDRESS.search(text):
+                log.warning("拿掉 %s：%s 裡有網址", item["id"], key)
+                return True
+    return False
 
 
 def _refresh_highlights(data_dir: pathlib.Path, now: dt.datetime) -> None:
