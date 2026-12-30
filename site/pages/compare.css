@@ -10,7 +10,7 @@
 
 .cmp-row {
   display: grid;
-  grid-template-columns: 32px minmax(110px, 1fr) 72px minmax(0, 3.2fr);
+  grid-template-columns: 32px minmax(150px, 1fr) 72px minmax(0, 3.2fr);
   align-items: center;
   column-gap: 16px;
   width: 100%;
@@ -52,7 +52,7 @@
   padding: 2px 8px 2px 6px;
   border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
