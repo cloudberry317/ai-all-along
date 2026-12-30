@@ -199,10 +199,10 @@ def test_cli_reads_recent_from_data_dir(fake, tmp_path):
 
 
 def test_length_note_counts_latin_letters_as_half():
-    ok = {"title": {"zh": "ChatGPT 可以開著鏡頭，邊看邊跟你聊", "en": "ChatGPT can now see through your camera"},
+    ok = {"title": {"zh": "ChatGPT 可以開鏡頭，邊看邊聊", "en": "ChatGPT can now see through your camera"},
           "teaser": text("短"), "summary": text("短")}
     assert make_brief.zh_length("GPT-6 好") == 4
     assert make_brief.length_note(ok) == ""
-    long = {**ok, "title": {"zh": "字" * 25, "en": "ok"}, "summary": {"zh": "短", "en": "word " * 43}}
+    long = {**ok, "title": {"zh": "字" * 17, "en": "ok"}, "summary": {"zh": "短", "en": "word " * 43}}
     note = make_brief.length_note(long)
     assert "標題（title）的中文" in note and "摘要（summary）的英文" in note and "亮點句" not in note

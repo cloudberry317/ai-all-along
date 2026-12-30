@@ -28,3 +28,94 @@ corrections:
     summary:
       zh: Opus 5.6 和 Sonnet 5.6 都有這項安全限制，估計影響不到 0.1% 的對話。Anthropic 表示兩款都比前一代進步，價格不變。
       en: Both Opus 5.6 and Sonnet 5.6 have this safeguard, estimated to affect under 0.1% of sessions. Anthropic says both improve on the previous generation at the same price.
+  - id: ithome-2026-12-30-1
+    url: https://www.ithome.com.tw/news/181788
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）。
+    checked: https://www.ithome.com.tw/news/181788
+    title:
+      zh: MyData 近 46 萬戶資料疑外洩
+      en: Taiwan MyData Breach Exposes Nearly 460,000 Records
+    teaser:
+      zh: 舊檢測都沒發現，官方改用新AI工具才抓出高風險弱點。
+      en: Prior security audits failed, and only a new AI tool detected the flaw.
+    summary:
+      zh: 數發部研判駭客用AI繞過驗證，以少量多次讀取戶政資料。外洩內容不含銀行帳戶、手機與信箱，官方已開放民眾查詢。
+      en: Authorities suspect attackers bypassed verification to access civil records in small batches. Leaked data excludes bank accounts and phone numbers, and an inquiry system is now open.
+  - id: the-verge-ai-2026-12-30-1
+    url: https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）；「沒有退出選項」移到摘要。
+    checked: https://www.neowin.net/news/playstation-policy-change-lets-sony-train-ai-on-your-data-with-no-opt-out/
+    title:
+      zh: PlayStation 新條款可拿個資練 AI
+      en: PlayStation Trains AI on User Data Without Opt-Out
+    teaser:
+      zh: Sony新條款9月生效卻延遲通知，且未提供拒絕機制。
+      en: Sony quietly changed terms in September without offering users an opt-out choice.
+    summary:
+      zh: Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型，且未提供退出選項。外媒指出修改早在9月生效，且包含姓名與帳單等個資。
+      en: Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records.
+  - id: ithome-2026-12-30-2
+    url: https://www.ithome.com.tw/news/181760
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）。
+    checked: https://www.ithome.com.tw/news/181760
+    title:
+      zh: ChatGPT 可在 iPhone 開發 App
+      en: ChatGPT Now Builds and Previews Apps on iPhones
+    teaser:
+      zh: 免裝專用開發工具，透過雲端就能在手機改程式看結果。
+      en: Subscribers can build and preview apps directly on mobile without desktop tools.
+    summary:
+      zh: OpenAI開放付費會員用Codex Cloud在雲端開發iOS應用。使用者能用手機預覽，但若要打包安裝原生App仍需要Mac電腦。
+      en: OpenAI rolled out Codex Cloud for paid users to develop iOS apps remotely. Mobile previews are supported, but installing native apps still requires a Mac.
+  - id: the-verge-ai-2026-12-30-2
+    url: https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）。
+    checked: https://neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/
+    title:
+      zh: Claude 電腦版撤下偷查設備測試
+      en: Anthropic Removes Silent System Scanning from Claude
+    teaser:
+      zh: 官方稱是為了防範假帳號，已刪除程式並將銷毀收集的資料。
+      en: Anthropic called it an anti-fraud test and is deleting collected user data.
+    summary:
+      zh: 開發者發現Claude桌面版暗中執行上百項系統查詢。Anthropic表示測試涵蓋不到一成用戶且未讀取對話，目前已全面撤下。
+      en: A developer discovered Claude Desktop ran over a hundred silent system checks. Anthropic stated the test affected under 10 percent of users without reading chats and is now deleted.
+  - id: ithome-2026-12-30-3
+    url: https://www.ithome.com.tw/news/181759
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）。
+    checked: https://www.ithome.com.tw/news/181759
+    title:
+      zh: 白宮要求先用現行法規管 AI
+      en: White House Directs Agencies to Enforce Existing AI Rules
+    teaser:
+      zh: 川普政府發布指引，要求各機關先用既有法律積極執法。
+      en: A Trump administration task force urged agencies to use existing authorities first.
+    summary:
+      zh: 白宮備忘錄要求聯邦機關運用現行消費者保護法防範AI濫用。官方主張先不以過度繁複的法規阻礙產業，必要時再評估新規定。
+      en: The memo directs federal agencies to enforce existing laws against AI fraud. The administration aims to reduce regulatory burdens while evaluating future rules only when necessary.
+  - id: ithome-2026-12-30-4
+    url: https://www.ithome.com.tw/news/181773
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）。
+    checked: https://www.ithome.com.tw/news/181773
+    title:
+      zh: 日本採購政府用 AI，要求不連外網
+      en: Japan Procures Sovereign AI Models Operating Fully Offline
+    teaser:
+      zh: 模型須完全在政府雲獨立運作，不能把任何資料傳給第三方。
+      en: Procured models must run on government cloud servers without outside data transmission.
+    summary:
+      zh: 日本數位廳啟動政府平臺「源內」的模型採購，落實主權AI政策。官方設計了300道行政實務題目，預計明年4月公布結果。
+      en: Japan's Digital Agency launched procurement for its GENAI platform to ensure digital sovereignty. The agency designed 300 practical tests to evaluate models by April.
+  - id: techcrunch-ai-2026-12-30-1
+    url: https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/
+    reason: 標題縮短，手機上一行放得下（擁有者要求，只改這一天）。
+    checked: https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/
+    title:
+      zh: 小鵬汽車估機器人獲利將超越汽車
+      en: XPeng CEO Projects Robots to Out-Profit Cars
+    teaser:
+      zh: 執行長表示機器人與車輛共用架構，預計明年啟動量產。
+      en: The founder expects robots to surpass car profits within four years.
+    summary:
+      zh: 小鵬汽車執行長向外媒表示，機器人事業三到四年內獲利可超越汽車。公司規劃在2027年1月量產人形機器人IRON。
+      en: XPeng's CEO told TechCrunch that humanoid robotics could become more profitable than cars within four years. The company plans to mass-produce its IRON robot in January 2027.
