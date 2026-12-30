@@ -67,12 +67,17 @@ def test_no_job_fails_the_run_except_the_report(name):
     assert set(jobs["report"]["needs"]) == {"check", "update", "deploy"}
     assert "continue-on-error" not in jobs["report"]
     # 排隊時被後來的執行擠掉（取消）不可以用掉今天的通知
+    assert "needs.deploy.outputs.applied == 'false'" in jobs["report"]["if"]  # 更正沒套上也要通知
     assert all(f"needs.{j}.result != 'cancelled'" in jobs["report"]["if"] for j in ("update", "deploy"))
     # 時間上限要由步驟先到：整個 job 到時間會變成「取消」，不算失敗
     pipeline = next(s for s in jobs["update"]["steps"] if s.get("id") == "run")
     assert pipeline["timeout-minutes"] < jobs["update"]["timeout-minutes"]
 
     called = yaml.safe_load((WORKFLOWS / "deploy.yml").read_text(encoding="utf-8"))["jobs"]
+    notify = called.pop("applied")  # 只在平常的部署跑，而且就是要讓執行失敗
+    assert "inputs.quiet != true" in notify["if"] and "needs.build.outputs.applied == 'false'" in notify["if"]
+    steps = {s["id"]: s for s in called["build"]["steps"] if "id" in s}
+    assert all(steps[i]["continue-on-error"] is True for i in ("tools", "corrections", "notices"))
     for job in called.values():
         assert job["continue-on-error"] == "${{ inputs.quiet == true }}"  # 平常的部署失敗仍然會通知
         assert job["steps"][-1]["id"] == "done"

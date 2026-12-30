@@ -244,3 +244,15 @@ def test_parse_html_takes_launches_outside_news_folder():
     items = fetch_news.parse_html(page, {"id": "anthropic", "rss": "https://www.anthropic.com/news"})
     assert [i["url"].split(".com", 1)[1] for i in items] == [
         "/claude-opus-5-6-and-sonnet-5-6", "/research/aligning-claude", "/news/a-post"]
+
+
+def test_every_source_broken_is_an_error_not_a_quiet_day(monkeypatch, tmp_path):
+    sources = [{"id": "a", "rss": "https://a.example/rss"}, {"id": "b", "rss": "https://b.example/news", "format": "html"}]
+
+    def one_down_one_empty(url, *_):
+        if "a.example" in url:
+            raise RuntimeError("boom")
+        return b"<html></html>"  # 網頁改版：打得開，但一則都讀不到
+    monkeypatch.setattr(fetch_news, "_get", one_down_one_empty)
+    with pytest.raises(RuntimeError, match="全部讀不到"):
+        fetch_news.fetch_recent(tmp_path, now=NOW, sources=sources)
