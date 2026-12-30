@@ -14,14 +14,14 @@ corrections:
       en: About 80% of 360 test conversations ended in an unsafe answer. Google and OpenAI said the tests did not use their consumer chatbots.
   - id: the-verge-ai-2026-12-24-1
     url: https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now
-    reason: 「封鎖協助預先訓練新模型」寫得像兩款都有，其實只有 Opus 5.6；也沒寫到和數學有關的限制。標題寫清楚重點，手機上大約一行半。
+    reason: 「封鎖協助預先訓練新模型」寫得像兩款都有，其實只有 Opus 5.6；也沒寫到和數學有關的限制。0.1% 是官方對密碼分析這項限制的估計。
     checked: https://www.anthropic.com/news/claude-opus-5-6
     title:
       zh: Claude 5.6 遇到部分密碼學和高階數學研究，會改用舊版模型
-      en: Claude 5.6 hands some math research to older versions
+      en: Claude 5.6 hands some cryptography and math research to older versions
     summary:
-      zh: Opus 5.6 和 Sonnet 5.6 都有這項安全限制，估計影響不到 0.1% 的對話。Anthropic 表示兩款都比前一代進步，價格不變。
-      en: Both Opus 5.6 and Sonnet 5.6 have this safeguard, estimated to affect under 0.1% of sessions. Anthropic says both improve on the previous generation at the same price.
+      zh: 這類研究可能被拿去破解加密，Opus 5.6 和 Sonnet 5.6 會通知使用者，再交給舊版模型回答。Anthropic 估計影響不到 0.1% 的對話，價格不變。
+      en: Because such research could help break encryption, Opus 5.6 and Sonnet 5.6 notify the user and pass it to an older model. Anthropic estimates under 0.1% of sessions are affected. Prices are unchanged.
   - id: ithome-2026-12-24-1
     url: https://www.ithome.com.tw/news/181629
     reason: 標題寫清楚重點，手機上大約一行半（擁有者要求）；推出時間移到摘要。
@@ -77,7 +77,7 @@ corrections:
     reason: 標題寫清楚重點，手機上大約一行半（擁有者要求）。
     checked: https://www.ithome.com.tw/news/181759
     title:
-      zh: 白宮要求各機關先用現有法律管 AI，必要時再訂新規定
+      zh: 白宮要求各機關先用現有法律管 AI，必要時再考慮新規定
       en: White House Directs Agencies to Enforce Existing AI Rules
     summary:
       zh: 白宮備忘錄要求聯邦機關運用現行消費者保護法防範AI濫用。官方主張先不以過度繁複的法規阻礙產業，必要時再評估新規定。
