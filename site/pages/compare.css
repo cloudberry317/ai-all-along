@@ -10,7 +10,7 @@
 
 .cmp-row {
   display: grid;
-  grid-template-columns: 32px minmax(150px, 1fr) minmax(0, 3.2fr);
+  grid-template-columns: 32px minmax(150px, 1fr) 72px minmax(0, 3.2fr);
   align-items: center;
   column-gap: 16px;
   width: 100%;
@@ -43,7 +43,30 @@
   line-height: 1.35;
 }
 
+/* 「付費」標籤：不能按，所以用小圓角方框，不用膠囊形 */
+.cmp-paid {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.cmp-paid > .platform-icon {
+  width: 16px;
+  height: 16px;
+}
+
 .cmp-text {
+  grid-column: 4;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink-secondary);
@@ -84,7 +107,7 @@
 
   /* 小圖示緊接名稱，下面一句話用滿整列，讀起來是一整塊 */
   .cmp-row {
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: 24px minmax(0, 1fr) auto;
     column-gap: 8px;
     row-gap: 6px;
     padding: 16px 0;
