@@ -5,7 +5,7 @@
 import { motionAllowed } from "./motion.js";
 
 const START_PX = 8; // 左右移動超過這個距離才算滑，以內算點一下
-const SWIPE_PX = 24; // 滑超過這個距離，放開時才換到隔壁
+const SWIPE_PX = 16; // 滑超過這個距離，放開時才換到隔壁
 const STRETCH = 0.7; // 滑到兩格中間時拉長多少，和分頁一樣（pager.js）
 const GLIDE = { duration: 180, easing: "cubic-bezier(0.3, 0.7, 0.1, 1)" };
 
@@ -90,7 +90,10 @@ export function bindNavSlide(nav) {
   // 換頁動畫進行中，瀏覽器把手指算在整頁（html）上：看位置，連續滑好幾下才不會漏掉
   const onNav = (event) =>
     nav.contains(event.target) ||
-    (event.target === document.documentElement && "slide" in event.target.dataset && event.clientY >= nav.getBoundingClientRect().top);
+    (nav.offsetHeight > 0 && // 電腦版沒有底部導覽
+      event.target === document.documentElement &&
+      "slide" in event.target.dataset &&
+      event.clientY >= nav.getBoundingClientRect().top);
 
   window.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" || !event.isPrimary || !onNav(event)) return;
