@@ -163,9 +163,7 @@ export async function render(container, ctx) {
     .join("");
 
   container.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">${esc(pageTitle)}</h1>
-    </div>
+    <div class="page-top"><h1 class="sr-only">${esc(pageTitle)}</h1></div>
     <div class="board-tabs" role="tablist" data-keep-scroll="boards" aria-label="${esc(copy.boardTabsAria)}">
       ${tabsHtml}
     </div>

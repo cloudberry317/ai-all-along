@@ -63,9 +63,7 @@ export async function render(container, ctx) {
       </div>`;
 
   container.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">${esc(pageTitle)}</h1>
-    </div>
+    <div class="page-top"><h1 class="sr-only">${esc(pageTitle)}</h1></div>
     <div class="board-tabs cmp-tabs" role="tablist" data-keep-scroll="types" aria-label="${esc(copy.typeTabsAria)}">
       ${groups.map(({ type }, i) => `<button type="button" role="tab" id="type-tab-${type.id}" aria-selected="${i === start}" aria-controls="type-panel-${type.id}" class="board-tab">${esc(type[lang])}</button>`).join("")}
     </div>

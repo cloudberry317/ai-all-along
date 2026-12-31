@@ -253,9 +253,7 @@ export async function render(container, ctx) {
   }
   openedFromList = false;
   container.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">${esc(pageTitle)}</h1>
-    </div>
+    <div class="page-top"><h1 class="sr-only">${esc(pageTitle)}</h1></div>
     <div class="company-blocks">${blocks.map(companyBlockHtml).join("")}</div>
   `;
 

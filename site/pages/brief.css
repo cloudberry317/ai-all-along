@@ -1,5 +1,21 @@
 /* 每日精選：一則一塊，點下去開細節視窗 */
 
+.brief-date {
+  padding: 14px 4px 16px;
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.brief-weekday {
+  margin-left: 4px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
 .brief-expired {
   margin-bottom: 14px;
   padding: 12px 18px;
@@ -40,6 +56,11 @@
 }
 
 @media (max-width: 760px) {
+  .brief-date {
+    padding: 6px 4px 12px;
+    font-size: 21px;
+  }
+
   .news-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
