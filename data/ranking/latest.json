@@ -1,6 +1,6 @@
 {
   "week": "2026-W53",
-  "generated_at": "2026-12-30T07:26:56Z",
+  "generated_at": "2026-12-31T22:51:43Z",
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -287,14 +287,14 @@
         "zh": "圖像生成",
         "en": "Images"
       },
-      "published": "2026-12-16",
+      "published": "2026-12-29",
       "models": [
         {
           "rank": 1,
           "name": "GPT-Image-2.5 Sunburst",
           "raw_name": "GPT-Image-2.5 Sunburst",
           "organization": "openai",
-          "rating": 1428,
+          "rating": 1429,
           "previous_rank": 1
         },
         {
@@ -302,7 +302,7 @@
           "name": "GPT-Image-2.6 Sunburst (Medium)",
           "raw_name": "GPT-Image-2.6 Sunburst (Medium)",
           "organization": "openai",
-          "rating": 1415,
+          "rating": 1416,
           "previous_rank": 2
         },
         {
@@ -323,14 +323,6 @@
         },
         {
           "rank": 5,
-          "name": "MAI-Image-2.7",
-          "raw_name": "MAI-Image-2.7",
-          "organization": "microsoft-ai",
-          "rating": 1378,
-          "previous_rank": 5
-        },
-        {
-          "rank": 6,
           "name": "GPT-Image-2.6 Flare (Medium)",
           "raw_name": "GPT-Image-2.6 Flare (Medium)",
           "organization": "openai",
@@ -338,36 +330,44 @@
           "previous_rank": 6
         },
         {
+          "rank": 6,
+          "name": "MAI-Image-2.7",
+          "raw_name": "MAI-Image-2.7",
+          "organization": "microsoft-ai",
+          "rating": 1374,
+          "previous_rank": 5
+        },
+        {
           "rank": 7,
           "name": "Muse Image 2",
           "raw_name": "Muse Image 2",
           "organization": "meta",
-          "rating": 1368,
+          "rating": 1365,
           "previous_rank": null
         },
         {
           "rank": 8,
-          "name": "Gemini Nano Banana 3",
-          "raw_name": "Gemini Nano Banana 3",
-          "organization": "google",
-          "rating": 1341,
-          "previous_rank": 7
+          "name": "Qwen-Image-3.5",
+          "raw_name": "Qwen-Image-3.5",
+          "organization": "alibaba",
+          "rating": 1338,
+          "previous_rank": null
         },
         {
           "rank": 9,
+          "name": "Gemini Nano Banana 3",
+          "raw_name": "Gemini Nano Banana 3",
+          "organization": "google",
+          "rating": 1338,
+          "previous_rank": 7
+        },
+        {
+          "rank": 10,
           "name": "MAI-Image-2.6",
           "raw_name": "MAI-Image-2.6",
           "organization": "microsoft-ai",
           "rating": 1329,
           "previous_rank": 8
-        },
-        {
-          "rank": 10,
-          "name": "Grok Imagine Image 2.0",
-          "raw_name": "Grok Imagine Image 2.0",
-          "organization": "xai",
-          "rating": 1318,
-          "previous_rank": 9
         }
       ]
     },

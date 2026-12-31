@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:31:10Z",
+  "generated_at": "2026-12-31T22:51:43Z",
   "companies": [
     {
       "id": "openai",
@@ -100,7 +100,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 6
+              "rank": 5
             }
           ]
         },
@@ -392,7 +392,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 8
+              "rank": 9
             }
           ]
         },
@@ -403,7 +403,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 19
+              "rank": 20
             }
           ]
         },
@@ -466,7 +466,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 11
+              "rank": 12
             }
           ],
           "previous": true
@@ -909,7 +909,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 10
+              "rank": 11
             }
           ]
         },
@@ -1175,7 +1175,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 15
+              "rank": 16
             }
           ],
           "previous": true
@@ -1295,7 +1295,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 5
+              "rank": 6
             }
           ]
         },
@@ -1317,7 +1317,7 @@
           "ranks": [
             {
               "board": "images",
-              "rank": 9
+              "rank": 10
             }
           ],
           "previous": true
