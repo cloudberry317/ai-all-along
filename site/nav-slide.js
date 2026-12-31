@@ -47,6 +47,13 @@ export function bindNavSlide(nav) {
 
   const fingerX = (event) => event.clientX - nav.getBoundingClientRect().left;
 
+  const follow = (event) => {
+    const index = place(fingerX(event));
+    lightUp(index);
+    if (index !== start.pressed) start.moved = true;
+    return index;
+  };
+
   const begin = (event) => {
     sliding = true;
     nav.classList.add("is-sliding");
@@ -56,7 +63,7 @@ export function bindNavSlide(nav) {
     lit.style.top = `${icon.top - nav.getBoundingClientRect().top - nav.clientTop}px`;
     centers = links.map((link) => link.offsetLeft + link.offsetWidth / 2);
     const current = currentIndex();
-    lightUp(place(fingerX(event)));
+    follow(event);
     if (current >= 0) glideFrom(centers[current]); // 設定頁不在導覽列，沒有原本的位置
   };
 
@@ -79,12 +86,14 @@ export function bindNavSlide(nav) {
 
   nav.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" || !event.isPrimary) return;
-    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    endedAt = -Infinity; // 新的一下，不是上次滑完多送的「點」
+    const pressed = links.indexOf(event.target.closest("[data-page-btn]"));
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY, pressed, moved: false };
   });
   nav.addEventListener("pointermove", (event) => {
     if (event.pointerId !== start?.id) return;
     if (sliding) {
-      lightUp(place(fingerX(event)));
+      follow(event);
       return;
     }
     const dx = Math.abs(event.clientX - start.x);
@@ -96,10 +105,11 @@ export function bindNavSlide(nav) {
       start = null;
       return;
     }
-    const index = place(fingerX(event));
-    const changed = index !== currentIndex();
+    const index = follow(event);
+    // 滑出去又回到目前這一頁就是取消；一直在同一格裡，只是手指晃了一下，算點一下
+    const open = index !== currentIndex() || !start.moved;
     end(index);
-    if (changed) links[index].click(); // 滑回原本那一格就是取消，不捲回最上面
+    if (open) links[index].click();
   });
   // 手機自己的手勢（返回、切換 App、上下捲）接手了：留在原本那一頁
   nav.addEventListener("pointercancel", (event) => {
