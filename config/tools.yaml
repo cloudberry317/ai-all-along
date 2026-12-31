@@ -1,11 +1,14 @@
 # 公司與產品清單（Maker List）。欄位的意思、順序和其他規則見 docs/data-format.md「公司與產品清單」。
 # 公司頁照這個檔案由上往下顯示，順序固定，不要重排（「其他產品」裡面和產品比較由網站照英文字母排）。改動要擁有者同意。
+# featured 是公司區塊放的模型（主推、最新），選法見 docs/data-format.md「主推和最新」。
 # 「最近更新」在 config/app-updates.yaml，介紹文字在 data/seed/tools/latest.json。
 companies:
   - id: openai
     brand: ChatGPT
     company: OpenAI
     arena_org: [OpenAI]
+    featured:
+      main: {name: GPT-6.3 Astra, released: "2026-12-11", url: "https://developers.openai.com/api/docs/models"}
     apps:
       - {id: chatgpt, name: ChatGPT, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://chatgpt.com/", compare: true}
       - {id: codex, name: Codex, type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://openai.com/codex/", compare: true}
@@ -14,6 +17,9 @@ companies:
     brand: Gemini
     company: Google
     arena_org: [Google]
+    featured:
+      main: {name: Gemini 4 Neon, released: "2026-11-18", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"}
+      newest: {name: Gemini Helium, released: "2026-12-18", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"}
     apps:
       - {id: gemini, name: Gemini, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://gemini.google.com/", compare: true}
       - {id: ai-mode, name: Google AI Mode, type: research, pricing: free, platforms: [web, mobile], url: "https://google.com/ai", compare: true}
@@ -25,6 +31,8 @@ companies:
     brand: Claude
     company: Anthropic
     arena_org: [Anthropic]
+    featured:
+      main: {name: Claude Opus 5.6, released: "2026-12-21", url: "https://platform.claude.com/docs/en/models/overview"}
     apps:
       - {id: claude, name: Claude, type: chat, pricing: free, platforms: [web, mobile, desktop], url: "https://claude.ai/", compare: true}
       - {id: claude-code, name: Claude Code, type: coding, pricing: paid, platforms: [web, mobile, desktop, terminal], url: "https://claude.com/product/claude-code", compare: true}
@@ -33,12 +41,16 @@ companies:
     brand: DeepSeek
     company: DeepSeek
     arena_org: [DeepSeek]
+    featured:
+      main: {name: DeepSeek-V4.1-Flash, released: "2026-09-10", url: "https://api-docs.deepseek.com/updates"}
     apps:
       - {id: deepseek-chat, name: DeepSeek, type: chat, pricing: free, platforms: [web, mobile], url: "https://chat.deepseek.com/", compare: true}
   - id: xai
     brand: Grok
     company: SpaceXSI (xAI)
     arena_org: [xAI]
+    featured:
+      main: {name: Grok 4.7, released: "2026-09-21", url: "https://docs.grok.com/developers/models"}
     apps:
       - {id: grok-app, name: Grok, type: chat, pricing: free, platforms: [web, mobile], url: "https://grok.com/", compare: true}
       - {id: grok-build, name: Grok Build (Cursor), type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://grok.com/product/build", compare: true}
@@ -47,6 +59,9 @@ companies:
     brand: Meta AI
     company: Meta
     arena_org: [Meta]
+    featured:
+      main: {name: Muse Wonder, released: "2026-10-12", url: "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"}
+      newest: {name: Muse Glimmer 1.5, released: "2026-12-18", url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"}
     apps:
       - {id: meta-ai, name: Meta AI, type: chat, pricing: free, platforms: [web, mobile, in-app], url: "https://www.meta.ai/", compare: true}
       - {id: muse, name: Muse, type: assistant, pricing: free, platforms: [web, mobile, desktop], url: "https://muse.ai/", compare: true}
@@ -61,6 +76,8 @@ companies:
     brand: Copilot
     company: Microsoft
     arena_org: [Microsoft, microsoft-ai]  # Arena 實際寫 microsoft-ai
+    featured:
+      main: {name: MAI-Image-2.7, released: "2026-10-27", url: "https://microsoft.ai/news/mai-image-2-7-debut/"}
     apps:
       - {id: copilot, name: Copilot, type: work, pricing: free, platforms: [web, mobile, desktop], url: "https://copilot.com/"}
       - {id: github-copilot, name: GitHub Copilot, type: coding, pricing: free, platforms: [web, mobile, desktop, terminal], url: "https://github.com/features/copilot", compare: true}

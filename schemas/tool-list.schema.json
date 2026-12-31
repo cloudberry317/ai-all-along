@@ -103,7 +103,47 @@
                 }
               }
             }
+          },
+          "featured": {
+            "type": "object",
+            "required": [
+              "main"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "main": {
+                "$ref": "#/$defs/featured_model"
+              },
+              "newest": {
+                "$ref": "#/$defs/featured_model"
+              }
+            }
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "featured_model": {
+      "type": "object",
+      "required": [
+        "name",
+        "released",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "released": {
+          "type": "string",
+          "format": "date"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s/]+(/\\S*)?$"
         }
       }
     }
