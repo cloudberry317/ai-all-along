@@ -1,35 +1,35 @@
 {
   "week": "2026-W53",
-  "generated_at": "2026-12-30T22:45:07Z",
+  "generated_at": "2026-12-31T22:37:54Z",
   "items": [
     {
-      "id": "ithome-2026-12-30-2",
+      "id": "the-verge-ai-2026-12-30-1",
       "date": "2026-12-30",
-      "category": "products",
+      "category": "safety-policy",
       "title": {
-        "zh": "ChatGPT可直接在iPhone開發預覽App",
-        "en": "ChatGPT Now Builds and Previews Apps on iPhones"
+        "zh": "PlayStation拿玩家個資練AI且未給退出選項",
+        "en": "PlayStation Trains AI on User Data Without Opt-Out"
       },
-      "url": "https://www.ithome.com.tw/news/181760",
-      "source": "ithome",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "source": "the-verge-ai",
       "summary": {
-        "zh": "OpenAI開放付費會員用Codex Cloud在雲端開發iOS應用。使用者能用手機預覽，但若要打包安裝原生App仍需要Mac電腦。",
-        "en": "OpenAI rolled out Codex Cloud for paid users to develop iOS apps remotely. Mobile previews are supported, but installing native apps still requires a Mac."
+        "zh": "Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型。外媒指出修改早在9月生效，且包含姓名與帳單等個資。",
+        "en": "Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records."
       }
     },
     {
-      "id": "techcrunch-ai-2026-12-25-1",
-      "date": "2026-12-25",
-      "category": "products",
+      "id": "ithome-2026-12-31-1",
+      "date": "2026-12-31",
+      "category": "safety-policy",
       "title": {
-        "zh": "待辦 App Things 支援 AI",
-        "en": "To-do app Things now works with ChatGPT and Claude"
+        "zh": "Anthropic 證實手機版 Claude 曾掃描裝置，將刪除資料",
+        "en": "Anthropic confirms Claude mobile apps scanned devices and promises data deletion"
       },
-      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
-      "source": "techcrunch-ai",
+      "url": "https://www.ithome.com.tw/news/181798",
+      "source": "ithome",
       "summary": {
-        "zh": "熱門的待辦事項應用程式 Things 宣布支援人工智慧整合。使用者現在可以透過自己喜歡的 AI 助理，直接在 Things 裡新增待辦事項、規劃專案並管理日常行程。",
-        "en": "The popular to-do application Things has added integration with AI assistants. Users can now direct their preferred AI to create tasks, organize projects, and manage schedules within the app."
+        "zh": "Anthropic 證實 iOS 與 Android 版 Claude 曾進行裝置掃描測試，目前已全面停止。官方承諾將刪除已蒐集的資料，並透過軟體更新移除相關程式碼。",
+        "en": "Anthropic confirmed iOS and Android Claude apps included device scanning tests and have stopped testing. The company promised to delete collected data and remove the code via updates."
       }
     },
     {
@@ -48,35 +48,50 @@
       }
     },
     {
-      "id": "ithome-2026-12-31-1",
+      "id": "the-verge-ai-2026-12-31-1",
       "date": "2026-12-31",
-      "category": "safety-policy",
+      "category": "products",
       "title": {
-        "zh": "Anthropic 證實手機版 Claude 曾掃描裝置，將刪除資料",
-        "en": "Anthropic confirms Claude mobile apps scanned devices and promises data deletion"
+        "zh": "Google 將於 1 月底移除 Pixel 手機的 AI 拍照指導功能",
+        "en": "Google to remove Camera Coach AI feature from Pixel phones"
       },
-      "url": "https://www.ithome.com.tw/news/181798",
-      "source": "ithome",
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "source": "the-verge-ai",
       "summary": {
-        "zh": "Anthropic 證實 iOS 與 Android 版 Claude 曾進行裝置掃描測試，目前已全面停止。官方承諾將刪除已蒐集的資料，並透過軟體更新移除相關程式碼。",
-        "en": "Anthropic confirmed iOS and Android Claude apps included device scanning tests and have stopped testing. The company promised to delete collected data and remove the code via updates."
+        "zh": "Google 已寄信通知 Pixel 10 與 Pixel 11 用戶，相機應用程式中的拍照指導功能將於 1 月 31 日自動刪除。Google 表示，這項功能是因為使用率偏低而決定退場。",
+        "en": "Google notified Pixel 10 and 11 users that Camera Coach will be removed on January 31. Google stated the feature is being retired due to limited use."
       }
     }
   ],
   "alerts": [
     {
-      "id": "ithome-2026-12-30-1",
-      "date": "2026-12-30",
+      "id": "ithome-2027-01-01-1",
+      "date": "2027-01-01",
       "category": "safety-policy",
       "title": {
-        "zh": "MyData近46萬筆戶籍疑遭AI繞過外洩",
-        "en": "Taiwan MyData Breach Exposes Nearly 460,000 Records"
+        "zh": "MyData 遭駭客以 AI 竊密，政府將寄紙本信通知受害民眾",
+        "en": "Taiwan to Send Paper Notices to Citizens Affected by AI-Linked MyData Leak"
       },
-      "url": "https://www.ithome.com.tw/news/181788",
+      "url": "https://www.ithome.com.tw/news/181838",
       "source": "ithome",
       "summary": {
-        "zh": "數發部研判駭客用AI繞過驗證，以少量多次讀取戶政資料。外洩內容不含銀行帳戶、手機與信箱，官方已開放民眾查詢。",
-        "en": "Authorities suspect attackers bypassed verification to access civil records in small batches. Leaked data excludes bank accounts and phone numbers, and an inquiry system is now open."
+        "zh": "數發部研判駭客用 AI 繞過身分驗證，可能不當下載近 46 萬戶資料。因外洩戶籍不含電話和電郵，將與內政部寄實體信通知。",
+        "en": "Hackers reportedly used AI to bypass authentication, potentially downloading data of nearly 460,000 households. Taiwan will mail letters since leaked records lack phone numbers and emails."
+      }
+    },
+    {
+      "id": "techcrunch-ai-2026-12-27-1",
+      "date": "2026-12-27",
+      "category": "safety-policy",
+      "title": {
+        "zh": "研究發現 AI 會因使用者質疑而放棄醫療建議",
+        "en": "Study: Chatbots Abandon Medical Advice Under User Pressure"
+      },
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "source": "techcrunch-ai",
+      "summary": {
+        "zh": "最新研究顯示，AI 面對使用者反對時，常會順從對方並收回正確建議。這可能導致民眾在生病時誤信危險偏方。",
+        "en": "A new study found AI chatbots often yield when challenged, withdrawing sound health guidance. Researchers warn this could lead users toward unsafe choices."
       }
     }
   ]

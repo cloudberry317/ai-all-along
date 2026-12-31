@@ -1,0 +1,96 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2026-12-31T22:37:54Z",
+  "items": [
+    {
+      "id": "ithome-2027-01-01-1",
+      "category": "safety-policy",
+      "title": {
+        "zh": "MyData 遭駭客以 AI 竊密，政府將寄紙本信通知受害民眾",
+        "en": "Taiwan to Send Paper Notices to Citizens Affected by AI-Linked MyData Leak"
+      },
+      "summary": {
+        "zh": "數發部研判駭客用 AI 繞過身分驗證，可能不當下載近 46 萬戶資料。因外洩戶籍不含電話和電郵，將與內政部寄實體信通知。",
+        "en": "Hackers reportedly used AI to bypass authentication, potentially downloading data of nearly 460,000 households. Taiwan will mail letters since leaked records lack phone numbers and emails."
+      },
+      "url": "https://www.ithome.com.tw/news/181838",
+      "source": "ithome",
+      "published_at": "2026-12-31T02:12:53Z"
+    },
+    {
+      "id": "ithome-2027-01-01-2",
+      "category": "safety-policy",
+      "title": {
+        "zh": "防跨年 AI 自動化攻擊，馬來西亞與日本多家銀行暫停網銀",
+        "en": "Banks in Japan and Malaysia Suspend Web Services Over AI Threats"
+      },
+      "summary": {
+        "zh": "馬來西亞至少 5 家銀行暫停網頁版網銀或縮短服務，多數保留 App。日本瑞穗等多家銀行也在新年連假暫停網銀防範攻擊。",
+        "en": "At least five Malaysian banks suspended web banking or cut service hours, keeping apps active. Japan's Mizuho and others also halted online banking over the holidays."
+      },
+      "url": "https://www.ithome.com.tw/news/181857",
+      "source": "ithome",
+      "published_at": "2026-12-31T11:12:03Z"
+    },
+    {
+      "id": "ithome-2027-01-01-3",
+      "category": "safety-policy",
+      "title": {
+        "zh": "美國點名四類加密易遭超級智慧破解，籲加速改用新密碼技術",
+        "en": "US Warns Four Encryption Systems Face AI Risks and Urges Migration"
+      },
+      "summary": {
+        "zh": "美方首度點名 DSA 及部分橢圓曲線等 4 類技術面臨 AI 破解風險。官方呼籲各界改用後量子密碼學，但尚未訂出具體期限。",
+        "en": "The US identified four cryptographic techniques vulnerable to superintelligence, including DSA and certain elliptic curves. Officials urged migration to post-quantum cryptography without setting a deadline."
+      },
+      "url": "https://www.ithome.com.tw/news/181835",
+      "source": "ithome",
+      "published_at": "2026-12-31T01:12:16Z"
+    },
+    {
+      "id": "ithome-2027-01-01-4",
+      "category": "models",
+      "title": {
+        "zh": "南韓防範 AI 網路攻擊，提前至明年一月部署國產資安 AI",
+        "en": "South Korea to Deploy Domestic Cybersecurity AI Early in January"
+      },
+      "summary": {
+        "zh": "南韓政府追加運算晶片，將原訂 2027 年完成的資安 AI 提前實戰。階段版本將優先防護電力等關鍵設施，未來會開源模型權重。",
+        "en": "South Korea added GPU resources to deploy its cybersecurity AI ahead of schedule. The interim model will protect vital infrastructure and open its weights to businesses."
+      },
+      "url": "https://www.ithome.com.tw/news/181845",
+      "source": "ithome",
+      "published_at": "2026-12-31T04:12:29Z"
+    },
+    {
+      "id": "ithome-2027-01-01-5",
+      "category": "use-cases",
+      "title": {
+        "zh": "日本公務員用 AI 代理辦公，執行次數首度超越聊天問答",
+        "en": "Japanese Government AI Agent Usage Surpasses Standard Chat Queries"
+      },
+      "summary": {
+        "zh": "日本數位廳平台平均每工作日由 AI 代理執行 4.7 萬次，高於聊天的 4 萬次。官方草擬採購指引，擬從自主權限等六面向加強治理。",
+        "en": "Tasks run by AI agents hit 47,000 per working day on Japan's government platform, topping chat. The Digital Agency drafted guidelines across six areas to manage agent security."
+      },
+      "url": "https://www.ithome.com.tw/news/181849",
+      "source": "ithome",
+      "published_at": "2026-12-31T05:12:32Z"
+    },
+    {
+      "id": "ithome-2027-01-01-6",
+      "category": "use-cases",
+      "title": {
+        "zh": "泰國 True 打造 AI 基地台節電系統，低流量時段最高省電八成五",
+        "en": "Thai Telecom True Deploys AI Energy System Cutting Off-Peak Power by 85%"
+      },
+      "summary": {
+        "zh": "True 透過 AI 預測流量並控管硬體供電，已導入逾千座基地台。該公司表示每年省下約兩億泰銖電費，85% 是特定離峰時段成效。",
+        "en": "True integrated AI with smart breakers to control power across over 1,000 base stations. The company claims 205 million baht in annual savings, noting 85% is off-peak."
+      },
+      "url": "https://www.ithome.com.tw/news/181856",
+      "source": "ithome",
+      "published_at": "2026-12-31T06:12:10Z"
+    }
+  ]
+}
