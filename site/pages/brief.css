@@ -1,8 +1,8 @@
 /* 每日精選：一則一塊，點下去開細節視窗 */
 
-/* 字和首頁的日期（home.css 的 .home-date）一樣 */
+/* 字和首頁的日期（home.css 的 .home-date）一樣。下面的留白比新聞之間的間距少約 5px：行高在字的下面已經多出這麼多，看起來才一樣寬 */
 .brief-date {
-  padding: 14px 4px 16px;
+  padding: 14px 4px 9px;
   font-size: 16px;
   font-weight: 700;
   text-align: center;
@@ -49,7 +49,7 @@
 
 @media (max-width: 760px) {
   .brief-date {
-    padding: 6px 4px 12px;
+    padding: 6px 4px 4px;
     font-size: 15px;
   }
 
