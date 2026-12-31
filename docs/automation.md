@@ -27,7 +27,7 @@
 | 改了 `main` 的 | 怎麼上線 |
 | --- | --- |
 | `site/` | merge 後自動部署 |
-| `config/tools.yaml` 裡原有公司和產品的事實資料（包括 `grouped`、拿掉產品、拿掉 `compare`）、`config/app-updates.yaml`、`config/model-positioning.yaml`、`config/notices.yaml`、`config/news-corrections.yaml` | merge 後自動部署，部署時套上去，`content` 分支不動 |
+| `config/tools.yaml` 裡原有公司和產品的事實資料（包括 `grouped`、`featured`、拿掉產品、拿掉 `compare`）、`config/app-updates.yaml`、`config/model-positioning.yaml`、`config/notices.yaml`、`config/news-corrections.yaml` | merge 後自動部署，部署時套上去，`content` 分支不動 |
 | `config/tools.yaml` 新增產品、加上 `compare`、改順序或 `arena_org`，`config/model-series.yaml`、`data/seed/` | merge 後手動觸發一次 Rankings update（Actions → Rankings update → Run workflow），不然隔天早上才更新 |
 
 套用設定失敗時不擋部署，但那次執行會標成失敗、通知擁有者（每日更新和排行更新時，照「一天最多一次」）：產品資料先用 `content` 分支的（沒有 **最近更新** 和 **定位**，更正也還沒套上），新聞先維持原文，所以 merge 後要看一下部署紀錄。
@@ -43,6 +43,7 @@
 - 清單上每個產品的官方更新頁：新功能、改名、停止服務、價格、支援平台、官網、台灣能不能用，以及要在某天前做的事（放進 **本週提醒**）。
 - `site/model-apps.js`：圖像、影片排行上的模型能在哪個產品使用，新上榜的要補上。
 - 模型的 **定位** 和 `config/model-series.yaml` 要不要改。
+- 每家公司的 **主推** 和 **最新** 要不要換：打開各公司官方的模型頁和更新紀錄，照 [data-format.md](data-format.md)「主推和最新」的規則重新判斷，查出官方發表日期，附上依據的連結。
 - 值得加入的新產品，一起建議放在公司裡的第幾個，原有的不重排。
 - **產品比較** 的名單和產品介紹要不要改。
 

@@ -29,8 +29,8 @@ const TOOLS_COPY = {
 /** 剛才是不是從公司列表點進公司頁：是的話，「返回」就回到列表原本看到的地方。 */
 let openedFromList = false;
 
-/** 公司區塊放幾個語言模型；其他的和圖像、影片模型點開看。 */
-const MODELS_SHOWN = 3;
+/** 公司區塊最多放幾個模型；其他的點開看。 */
+const MODELS_SHOWN = 2;
 const MODEL_KINDS = ["language", "image", "video"];
 
 const MAIN_BOARD = BOARD_ORDER[0];
@@ -61,6 +61,13 @@ function modelKind(m) {
 /** 一家公司的現行模型，依種類分組。 */
 function currentModels(models, kind) {
   return models.filter((m) => m.previous !== true && modelKind(m) === kind);
+}
+
+/** 公司區塊放的模型：清單指定的主推和最新；資料裡沒有指定時，放排在最前面的語言模型。 */
+function blockModels(c) {
+  const models = c.models ?? [];
+  const featured = (c.featured ?? []).map((id) => models.find((m) => m.id === id)).filter(Boolean);
+  return (featured.length ? featured : currentModels(models, "language")).slice(0, MODELS_SHOWN);
 }
 
 /** 可以左右滑的產品圖示：兩端淡出、記住滑到哪裡。 */
@@ -158,9 +165,9 @@ export async function render(container, ctx) {
     return `<div class="app-row" data-company="${esc(c.id)}"><ul class="app-icons" tabindex="-1">${icons}</ul></div>`;
   };
 
-  /** 一家公司一塊：公司名、產品圖示、主要的語言模型。點哪裡都是打開公司頁。 */
+  /** 一家公司一塊：公司名、產品圖示、主推和最新的模型。點哪裡都是打開公司頁。 */
   const companyBlockHtml = (c) => {
-    const models = currentModels(c.models ?? [], "language").slice(0, MODELS_SHOWN).map(modelHtml).join("");
+    const models = blockModels(c).map(modelHtml).join("");
     return `
           <section class="block company-block">
             <h2 class="company-title"><a class="company-open" href="${companyHref(c)}">${esc(c.company)}<span class="sr-only"> ${esc(c.id === OTHERS_ID ? copy.seeProducts : copy.seeAll)}</span></a></h2>

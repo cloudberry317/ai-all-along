@@ -92,6 +92,10 @@ positioning:
     zh: "有效率、價格低，處理大量小任務"
     en: "Efficient, lower-priced model for high-volume small tasks"
     url: "https://dev.meta.ai/docs/models"
+  muse-glimmer-1-5:
+    zh: "開放下載，能在自己的電腦上執行"
+    en: "Open model you can download and run on your own computer"
+    url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
   muse-video-2:
     zh: "旗艦影片模型，有聲影片最長 30 秒"
     en: "Most capable video model: up to 30-second clips with sound"

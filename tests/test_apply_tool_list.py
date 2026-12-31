@@ -109,3 +109,24 @@ def test_grouped_follows_the_list():
                  {"id": "small", "brand": "S", "company": "Small", "grouped": True}]
     big, small = apply_tool_list.apply(data, companies, {}, {})["companies"]
     assert "grouped" not in big and small["grouped"] is True  # 從清單拿掉後，就恢復自己一塊
+
+
+def featured_of(models, featured, names=None):
+    data = {"generated_at": "x", "companies": [
+        {"id": "co", "brand": "B", "company": "C", "apps": [], "models": models, "featured": ["stale"]}]}
+    companies = [{"id": "co", "brand": "B", "company": "C", "featured": featured}]
+    return apply_tool_list.apply(data, companies, {}, {}, names)["companies"][0].get("featured")
+
+
+def test_featured_follows_the_series_to_its_current_version():
+    models = [{"id": "pro-3", "name": "Pro 3"}, {"id": "mini-2", "name": "Mini 2"},
+              {"id": "pro-2", "name": "Pro 2", "previous": True}]
+    listed = {"main": {"name": "Pro 2"}, "newest": {"name": "Mini 2"}}
+    assert featured_of(models, listed) == ["pro-3", "mini-2"]
+
+
+def test_featured_skips_missing_models_and_repeats():
+    models = [{"id": "pro-3", "name": "Pro 3"}, {"id": "old-1", "name": "Old 1", "previous": True}]
+    assert featured_of(models, {"main": {"name": "Pro 3"}, "newest": {"name": "Pro 2"}}) == ["pro-3"]
+    assert featured_of(models, {"main": {"name": "Old 1"}}) is None
+    assert featured_of(models, {}) is None
