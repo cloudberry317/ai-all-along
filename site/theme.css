@@ -1235,6 +1235,10 @@ html[data-slide] .mobile-bottom-nav {
   view-transition-name: tab-bar;
 }
 
+html[data-slide] {
+  touch-action: pan-y pinch-zoom; /* 動畫進行中也接得到底部導覽的下一次滑動（nav-slide.js） */
+}
+
 html {
   --slide-new: 56px;
   --slide-old: -56px;

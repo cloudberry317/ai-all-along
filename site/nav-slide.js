@@ -1,10 +1,11 @@
 /**
- * 底部導覽可以用手指左右滑：反白的那一格跟著手指走，放開時打開停在的那一頁。
+ * 底部導覽可以用手指左右滑：反白的那一格跟著手指走，滑一下換到隔壁一頁，從哪裡開始滑都一樣。
  * 直接點照樣是一般連結。樣式是 theme.css 的 .nav-lit。
  */
 import { motionAllowed } from "./motion.js";
 
 const START_PX = 8; // 左右移動超過這個距離才算滑，以內算點一下
+const SWIPE_PX = 24; // 滑超過這個距離，放開時才換到隔壁
 const STRETCH = 0.7; // 滑到兩格中間時拉長多少，和分頁一樣（pager.js）
 const GLIDE = { duration: 180, easing: "cubic-bezier(0.3, 0.7, 0.1, 1)" };
 
@@ -26,7 +27,7 @@ export function bindNavSlide(nav) {
   const currentIndex = () => links.findIndex((link) => link.hasAttribute("aria-current"));
   const lightUp = (index) => links.forEach((link, i) => link.classList.toggle("active", i === index));
 
-  /** 把反白放到 x；兩格中間時拉長。回傳最近的那一格。 */
+  /** 把反白的中心放到 x；兩格中間時拉長。 */
   const place = (x) => {
     const last = centers.length - 1;
     litX = Math.min(centers[last], Math.max(centers[0], x));
@@ -36,7 +37,6 @@ export function bindNavSlide(nav) {
     const width = iconWidth + (motionAllowed() ? 2 * STRETCH * gap * t * (1 - t) : 0);
     lit.style.width = `${width}px`;
     lit.style.transform = `translateX(${litX - width / 2}px)`;
-    return t < 0.5 ? from : from + 1;
   };
 
   /** 位置突然改變時，從原本的地方順順地移過去；同時手指還可以繼續拉。 */
@@ -45,12 +45,16 @@ export function bindNavSlide(nav) {
     glide = motionAllowed() ? lit.animate({ translate: [`${oldX - litX}px`, "0px"] }, GLIDE) : null;
   };
 
-  const fingerX = (event) => event.clientX - nav.getBoundingClientRect().left;
-
+  /** 反白從目前這一格跟著手指走，最多到隔壁。回傳現在放開會到哪一格。 */
   const follow = (event) => {
-    const index = place(fingerX(event));
+    const dx = event.clientX - start.x;
+    const next = Math.min(links.length - 1, Math.max(0, start.from + Math.sign(dx)));
+    const [low, high] = [centers[start.from], centers[next]].sort((a, b) => a - b);
+    place(Math.min(high, Math.max(low, centers[start.from] + dx)));
+    const swiped = Math.abs(dx) > SWIPE_PX;
+    if (swiped) start.moved = true;
+    const index = swiped ? next : start.from;
     lightUp(index);
-    if (index !== start.pressed) start.moved = true;
     return index;
   };
 
@@ -62,9 +66,8 @@ export function bindNavSlide(nav) {
     lit.style.height = `${icon.height}px`;
     lit.style.top = `${icon.top - nav.getBoundingClientRect().top - nav.clientTop}px`;
     centers = links.map((link) => link.offsetLeft + link.offsetWidth / 2);
-    const current = currentIndex();
     follow(event);
-    if (current >= 0) glideFrom(centers[current]); // 設定頁不在導覽列，沒有原本的位置
+    glideFrom(centers[start.from]);
   };
 
   /** 停到第 index 格（-1 是沒有），再把反白交還給那一格自己的底色。 */
@@ -84,35 +87,43 @@ export function bindNavSlide(nav) {
     own.onfinish = () => own === glide && !sliding && done();
   };
 
-  nav.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse" || !event.isPrimary) return;
+  // 換頁動畫進行中，瀏覽器把手指算在整頁（html）上：看位置，連續滑好幾下才不會漏掉
+  const onNav = (event) =>
+    nav.contains(event.target) ||
+    (event.target === document.documentElement && "slide" in event.target.dataset && event.clientY >= nav.getBoundingClientRect().top);
+
+  window.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" || !event.isPrimary || !onNav(event)) return;
     endedAt = -Infinity; // 新的一下，不是上次滑完多送的「點」
-    const pressed = links.indexOf(event.target.closest("[data-page-btn]"));
-    start = { id: event.pointerId, x: event.clientX, y: event.clientY, pressed, moved: false };
+    const pressed = links.indexOf(event.target.closest(".mob-tab-btn"));
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY, pressed, from: -1, moved: false };
   });
-  nav.addEventListener("pointermove", (event) => {
+  window.addEventListener("pointermove", (event) => {
     if (event.pointerId !== start?.id) return;
     if (sliding) {
       follow(event);
       return;
     }
     const dx = Math.abs(event.clientX - start.x);
-    if (dx > START_PX && dx > Math.abs(event.clientY - start.y)) begin(event);
+    if (dx > START_PX && dx > Math.abs(event.clientY - start.y)) {
+      start.from = currentIndex();
+      if (start.from >= 0) begin(event); // 設定頁不在導覽列，沒有隔壁可以換
+    }
   });
-  nav.addEventListener("pointerup", (event) => {
+  window.addEventListener("pointerup", (event) => {
     if (event.pointerId !== start?.id) return;
     if (!sliding) {
       start = null;
       return;
     }
-    const index = follow(event);
-    // 滑出去又回到目前這一頁就是取消；一直在同一格裡，只是手指晃了一下，算點一下
-    const open = index !== currentIndex() || !start.moved;
+    const { from, moved, pressed } = start;
+    // 沒滑多遠，只是手指晃了一下：算點一下。滑出去又滑回來是取消
+    const index = moved || pressed < 0 ? follow(event) : pressed;
     end(index);
-    if (open) links[index].click();
+    if (index !== from || (!moved && pressed >= 0)) links[index].click();
   });
   // 手機自己的手勢（返回、切換 App、上下捲）接手了：留在原本那一頁
-  nav.addEventListener("pointercancel", (event) => {
+  window.addEventListener("pointercancel", (event) => {
     if (event.pointerId === start?.id) end(currentIndex());
   });
 
