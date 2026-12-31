@@ -31,6 +31,15 @@
   }
 
   /* 頁面標題和分頁 */
+  .page-top {
+    padding-top: 8px;
+  }
+
+  .brief-date {
+    padding: 8px 4px 12px;
+    font-size: 21px;
+  }
+
   .page-head {
     padding: 12px 4px 8px;
   }

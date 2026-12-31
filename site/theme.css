@@ -374,6 +374,11 @@ a:focus-visible,
   from { opacity: 0; }
 }
 
+/* 不顯示標題的頁面：標題只給螢幕閱讀器，這裡只留頁首和內容之間的空隙 */
+.page-top {
+  padding-top: 14px;
+}
+
 .page-head {
   display: flex;
   align-items: baseline;
@@ -391,7 +396,6 @@ a:focus-visible,
   line-height: 1.2;
 }
 
-.page-date,
 .sec-meta {
   font-size: 15px;
   color: var(--ink-muted);
@@ -1017,6 +1021,10 @@ details[open] > summary .chevron {
   .gear-icon {
     width: 21px;
     height: 21px;
+  }
+
+  .page-top {
+    padding-top: 8px;
   }
 
   .page-head {

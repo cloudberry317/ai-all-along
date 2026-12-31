@@ -12,7 +12,7 @@ const UNREACHABLE = {
 
 export async function render(container, ctx) {
   const lang = ctx.lang === "en" ? "en" : "zh";
-  const { SHELL_I18N, t, phraseHtml, formatCoverDate, catName } = ctx.i18n;
+  const { SHELL_I18N, t, phraseHtml, formatMonthDay, formatWeekday, catName } = ctx.i18n;
   const esc = ctx.escapeHtml;
   const pageTitle = t(SHELL_I18N.nav.brief, lang);
 
@@ -47,10 +47,7 @@ export async function render(container, ctx) {
   const expired = wanted && !ctx.isRefresh && !ctx.loadFailed("highlights") && !stories.some((item) => item.id === wanted);
 
   container.innerHTML = `
-    <div class="page-head">
-      <h1 class="page-title">${esc(pageTitle)}</h1>
-      <span class="page-date">${esc(formatCoverDate(brief.date, lang))}</span>
-    </div>
+    <h1 class="brief-date"><span class="sr-only">${esc(pageTitle)} </span>${esc(formatMonthDay(brief.date, lang))} <span class="brief-weekday">${esc(formatWeekday(brief.date, lang))}</span></h1>
     ${expired ? `<p class="brief-expired" role="status">${esc((unreachable ? UNREACHABLE : EXPIRED)[lang])}</p>` : ""}
     <div class="news-list">
       ${items

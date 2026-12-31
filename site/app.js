@@ -369,7 +369,7 @@ function comingSoonHtml(title = "") {
   const safeTitle = title ? escapeHtml(title) : "";
   const message = failedKinds.size > 0 ? SHELL_I18N.loadFailed : SHELL_I18N.comingSoon;
   return `
-    ${safeTitle ? `<div class="page-head"><h1 class="page-title">${safeTitle}</h1></div>` : ""}
+    ${safeTitle ? `<div class="page-top"><h1 class="sr-only">${safeTitle}</h1></div>` : ""}
     <p class="coming-soon">${escapeHtml(t(message, lang))}</p>
   `;
 }
@@ -512,7 +512,7 @@ function showLoading(container, page) {
   const tip = document.getElementById("first-visit-slot");
   if (tip && page !== "home") tip.hidden = true; // 提示只屬於首頁
   container.innerHTML = `
-    <div class="page-head"><h1 class="page-title">${escapeHtml(getPageTitle(page))}</h1></div>
+    <div class="page-top"><h1 class="sr-only">${escapeHtml(getPageTitle(page))}</h1></div>
     <p class="sec-meta" role="status">${escapeHtml(t(SHELL_I18N.loading, lang))}</p>`;
   window.scrollTo({ top: 0, behavior: "instant" });
 }

@@ -134,15 +134,20 @@ export function formatShortDate(isoDate, lang = "zh") {
   return lang === "zh" ? String(isoDate ?? "").slice(5).split("-").map(Number).join("/") : formatMonthDay(isoDate, lang);
 }
 
-/** 封面用的日期：「12 月 25 日 星期五」/「Friday, Dec 25」。 */
-export function formatCoverDate(isoDate, lang = "zh") {
+/** 「星期五」/「Friday」。 */
+export function formatWeekday(isoDate, lang = "zh") {
   const m = typeof isoDate === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate) : null;
   if (!m) return "";
   const [y, mo, d] = m.slice(1).map(Number);
   const weekday = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
-  return lang === "zh"
-    ? `${mo} 月 ${d} 日 星期${WEEKDAYS.zh[weekday]}`
-    : `${WEEKDAYS.en[weekday]}, ${EN_MONTHS[mo - 1]} ${d}`;
+  return lang === "zh" ? `星期${WEEKDAYS.zh[weekday]}` : WEEKDAYS.en[weekday];
+}
+
+/** 封面用的日期：「12 月 25 日 星期五」/「Friday, Dec 25」。 */
+export function formatCoverDate(isoDate, lang = "zh") {
+  const parts = [formatMonthDay(isoDate, lang), formatWeekday(isoDate, lang)];
+  if (!parts[0]) return "";
+  return lang === "zh" ? parts.join(" ") : parts.reverse().join(", ");
 }
 
 /** 中文和英數字之間補一個空格（來源文字有時沒有），標題比較好讀。 */
