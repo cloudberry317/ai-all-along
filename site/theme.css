@@ -941,7 +941,8 @@ details[open] > summary .chevron {
 }
 
 /* ---------- 手機底部導覽 ---------- */
-.mobile-bottom-nav {
+.mobile-bottom-nav,
+.nav-lit {
   display: none;
 }
 
@@ -1144,6 +1145,27 @@ details[open] > summary .chevron {
     background: var(--tint);
     stroke-width: 2.3;
   }
+
+  /* 手指左右滑導覽時（nav-slide.js）：底色改由 .nav-lit 畫，跟著手指走 */
+  .mobile-bottom-nav {
+    touch-action: pan-y pinch-zoom; /* 左右滑交給程式，上下捲和放大照舊 */
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .mobile-bottom-nav.is-sliding .nav-lit {
+    display: block;
+    position: absolute;
+    left: 0;
+    z-index: -1; /* 在導覽的底色上面、圖示後面 */
+    border-radius: var(--r-full);
+    background: var(--tint);
+  }
+
+  .mobile-bottom-nav.is-sliding svg {
+    background: none;
+  }
 }
 
 /* 平板：五格集中在中間，不散到整個畫面寬 */
@@ -1291,6 +1313,11 @@ button.block:active,
 .mob-tab-btn:active {
   scale: 0.95;
   transition: scale 0.1s ease-out;
+}
+
+.mobile-bottom-nav.is-sliding .mob-tab-btn {
+  scale: none;
+  transition: none;
 }
 
 /* 細節視窗：手機從下面滑上來，電腦淡入 */

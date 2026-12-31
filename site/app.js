@@ -1,6 +1,7 @@
 import * as i18n from "./i18n.js";
 import * as brand from "./brand.js";
 import { changePage } from "./motion.js";
+import { bindNavSlide } from "./nav-slide.js";
 
 const { SHELL_I18N, t, escapeHtml } = i18n;
 
@@ -740,6 +741,8 @@ function bindEvents() {
       }
     });
   });
+
+  bindNavSlide(document.getElementById("mobile-bottom-nav"));
 
   document.getElementById("skip-to-content")?.addEventListener("click", () => {
     const main = document.getElementById("main-canvas");
