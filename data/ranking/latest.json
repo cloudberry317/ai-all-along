@@ -1,6 +1,6 @@
 {
   "week": "2026-W53",
-  "generated_at": "2026-12-31T22:51:43Z",
+  "generated_at": "2027-01-01T22:53:17Z",
   "source": {
     "name": "Arena (lmarena.ai)",
     "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -25,7 +25,7 @@
           "raw_name": "GPT-6.3 Astra (Max)",
           "organization": "openai",
           "rating": 1551,
-          "previous_rank": null
+          "previous_rank": 1
         },
         {
           "rank": 2,
@@ -33,7 +33,7 @@
           "raw_name": "Gemini 4 Carbon (High)",
           "organization": "google",
           "rating": 1531,
-          "previous_rank": 1
+          "previous_rank": 2
         },
         {
           "rank": 3,
@@ -41,7 +41,7 @@
           "raw_name": "Gemini 4 Argon (High)",
           "organization": "google",
           "rating": 1523,
-          "previous_rank": 2
+          "previous_rank": 3
         },
         {
           "rank": 4,
@@ -49,7 +49,7 @@
           "raw_name": "Gemini 4 Neon (xHigh)",
           "organization": "google",
           "rating": 1519,
-          "previous_rank": 3
+          "previous_rank": 4
         },
         {
           "rank": 5,
@@ -57,7 +57,7 @@
           "raw_name": "Muse Wonder (Max)",
           "organization": "meta",
           "rating": 1514,
-          "previous_rank": 4
+          "previous_rank": 5
         },
         {
           "rank": 6,
@@ -65,7 +65,7 @@
           "raw_name": "Claude Fable 5 (High)",
           "organization": "anthropic",
           "rating": 1504,
-          "previous_rank": 6
+          "previous_rank": 7
         },
         {
           "rank": 7,
@@ -73,7 +73,7 @@
           "raw_name": "Claude Fable 5.2 (Max)",
           "organization": "anthropic",
           "rating": 1504,
-          "previous_rank": 8
+          "previous_rank": 6
         },
         {
           "rank": 8,
@@ -81,7 +81,7 @@
           "raw_name": "Claude Opus 5.5 (High)",
           "organization": "anthropic",
           "rating": 1503,
-          "previous_rank": 5
+          "previous_rank": 9
         },
         {
           "rank": 9,
@@ -89,7 +89,7 @@
           "raw_name": "Claude Opus 4.6 (High)",
           "organization": "anthropic",
           "rating": 1503,
-          "previous_rank": 7
+          "previous_rank": 8
         },
         {
           "rank": 10,
@@ -97,7 +97,7 @@
           "raw_name": "Claude Opus 4.7 (High)",
           "organization": "anthropic",
           "rating": 1501,
-          "previous_rank": 10
+          "previous_rank": null
         }
       ]
     },
@@ -139,7 +139,7 @@
           "raw_name": "Claude Opus 5.6 (High)",
           "organization": "anthropic",
           "rating": 0.28,
-          "previous_rank": null
+          "previous_rank": 4
         },
         {
           "rank": 5,
@@ -147,7 +147,7 @@
           "raw_name": "Claude Sonnet 5.6 (Max)",
           "organization": "anthropic",
           "rating": 0.25,
-          "previous_rank": null
+          "previous_rank": 5
         },
         {
           "rank": 6,
@@ -155,7 +155,7 @@
           "raw_name": "Gemini 4 Neon (xHigh)",
           "organization": "google",
           "rating": 0.24,
-          "previous_rank": 4
+          "previous_rank": 6
         },
         {
           "rank": 7,
@@ -163,7 +163,7 @@
           "raw_name": "Gemini 4 Carbon (High)",
           "organization": "google",
           "rating": 0.21,
-          "previous_rank": 5
+          "previous_rank": 7
         },
         {
           "rank": 8,
@@ -171,7 +171,7 @@
           "raw_name": "Claude Sonnet 5.5 (Max)",
           "organization": "anthropic",
           "rating": 0.21,
-          "previous_rank": 7
+          "previous_rank": 8
         },
         {
           "rank": 9,
@@ -179,7 +179,7 @@
           "raw_name": "Gemini Helium (xHigh)",
           "organization": "google",
           "rating": 0.18,
-          "previous_rank": null
+          "previous_rank": 9
         },
         {
           "rank": 10,
@@ -187,7 +187,7 @@
           "raw_name": "Gemini 4 Hydrogen (xHigh)",
           "organization": "google",
           "rating": 0.17,
-          "previous_rank": 8
+          "previous_rank": 10
         }
       ]
     },
@@ -205,7 +205,7 @@
           "raw_name": "GPT-6.3 Astra (Max)",
           "organization": "openai",
           "rating": 1933,
-          "previous_rank": null
+          "previous_rank": 1
         },
         {
           "rank": 2,
@@ -213,7 +213,7 @@
           "raw_name": "Claude Opus 5.6 (Max)",
           "organization": "anthropic",
           "rating": 1914,
-          "previous_rank": null
+          "previous_rank": 2
         },
         {
           "rank": 3,
@@ -221,7 +221,7 @@
           "raw_name": "Claude Opus 5.5 (Max)",
           "organization": "anthropic",
           "rating": 1821,
-          "previous_rank": 1
+          "previous_rank": 3
         },
         {
           "rank": 4,
@@ -229,7 +229,7 @@
           "raw_name": "Claude Fable 5.2 (xHigh)",
           "organization": "anthropic",
           "rating": 1816,
-          "previous_rank": 2
+          "previous_rank": 4
         },
         {
           "rank": 5,
@@ -237,7 +237,7 @@
           "raw_name": "GPT-6.2 Astra (Max)",
           "organization": "openai",
           "rating": 1778,
-          "previous_rank": 3
+          "previous_rank": 6
         },
         {
           "rank": 6,
@@ -245,7 +245,7 @@
           "raw_name": "Kimi K3.2 Flash (Max)",
           "organization": "moonshot",
           "rating": 1772,
-          "previous_rank": null
+          "previous_rank": 5
         },
         {
           "rank": 7,
@@ -253,7 +253,7 @@
           "raw_name": "Claude Sonnet 5.5 (xHigh)",
           "organization": "anthropic",
           "rating": 1769,
-          "previous_rank": 4
+          "previous_rank": 7
         },
         {
           "rank": 8,
@@ -261,7 +261,7 @@
           "raw_name": "GPT-6 Astra (Max)",
           "organization": "openai",
           "rating": 1766,
-          "previous_rank": 5
+          "previous_rank": 8
         },
         {
           "rank": 9,
@@ -269,7 +269,7 @@
           "raw_name": "Gemini 4 Neon (xHigh)",
           "organization": "google",
           "rating": 1760,
-          "previous_rank": 6
+          "previous_rank": 9
         },
         {
           "rank": 10,
@@ -277,7 +277,7 @@
           "raw_name": "Gemini 4 Carbon (High)",
           "organization": "google",
           "rating": 1758,
-          "previous_rank": 7
+          "previous_rank": 10
         }
       ]
     },
@@ -343,7 +343,7 @@
           "raw_name": "Muse Image 2",
           "organization": "meta",
           "rating": 1365,
-          "previous_rank": null
+          "previous_rank": 7
         },
         {
           "rank": 8,
@@ -359,7 +359,7 @@
           "raw_name": "Gemini Nano Banana 3",
           "organization": "google",
           "rating": 1338,
-          "previous_rank": 7
+          "previous_rank": 8
         },
         {
           "rank": 10,
@@ -367,7 +367,7 @@
           "raw_name": "MAI-Image-2.6",
           "organization": "microsoft-ai",
           "rating": 1329,
-          "previous_rank": 8
+          "previous_rank": 9
         }
       ]
     },
@@ -385,7 +385,7 @@
           "raw_name": "Muse Video 2",
           "organization": "meta",
           "rating": 1612,
-          "previous_rank": null
+          "previous_rank": 1
         },
         {
           "rank": 2,
@@ -393,7 +393,7 @@
           "raw_name": "Dreamina Seedance 2.6 (720p)",
           "organization": "bytedance",
           "rating": 1583,
-          "previous_rank": null
+          "previous_rank": 2
         },
         {
           "rank": 3,
@@ -401,7 +401,7 @@
           "raw_name": "Gemini Omni 1.2 Flash",
           "organization": "google",
           "rating": 1539,
-          "previous_rank": 1
+          "previous_rank": 3
         },
         {
           "rank": 4,
@@ -409,7 +409,7 @@
           "raw_name": "Gemini Omni 1.1 Flash",
           "organization": "google",
           "rating": 1513,
-          "previous_rank": 2
+          "previous_rank": 4
         },
         {
           "rank": 5,
@@ -417,7 +417,7 @@
           "raw_name": "Gemini Omni Flash",
           "organization": "google",
           "rating": 1511,
-          "previous_rank": 3
+          "previous_rank": 5
         },
         {
           "rank": 6,
@@ -425,7 +425,7 @@
           "raw_name": "kling-4.0-20261103",
           "organization": "kling",
           "rating": 1507,
-          "previous_rank": 4
+          "previous_rank": 6
         },
         {
           "rank": 7,
@@ -433,7 +433,7 @@
           "raw_name": "Grok Imagine Video 1.5",
           "organization": "xai",
           "rating": 1487,
-          "previous_rank": 5
+          "previous_rank": 7
         },
         {
           "rank": 8,
@@ -441,7 +441,7 @@
           "raw_name": "Dreamina Seedance 2.5 (720p)",
           "organization": "bytedance",
           "rating": 1487,
-          "previous_rank": 6
+          "previous_rank": 8
         },
         {
           "rank": 9,
@@ -449,7 +449,7 @@
           "raw_name": "Dreamina Seedance 2.0 (720p)",
           "organization": "bytedance",
           "rating": 1479,
-          "previous_rank": 7
+          "previous_rank": 9
         },
         {
           "rank": 10,
@@ -457,7 +457,7 @@
           "raw_name": "Wan 3.0",
           "organization": "alibaba",
           "rating": 1476,
-          "previous_rank": 8
+          "previous_rank": 10
         }
       ]
     }
