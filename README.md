@@ -15,7 +15,7 @@
 
 - **每日精選**：每天早上由 AI（Gemini）挑選、撰寫，並經過 AI 審查。
 - **模型排行**：每天檢查，資料來自 [Arena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)（CC BY 4.0），名次經過重排。
-- **產品介紹**：每 3 天對照官方網頁，人工確認後更新。
+- **產品介紹**：每天由 AI（Claude）對照官方網頁更新，並經過 AI 審查；要加入哪些產品由人決定。
 
 新聞未經人工逐則確認，重要的事請以原文為準。
 

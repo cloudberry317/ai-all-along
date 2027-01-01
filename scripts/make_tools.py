@@ -6,7 +6,7 @@
 
 做的事：
 - 讀取公司與產品清單（config/tools.yaml）和最新的模型排行（make_ranking.py 的輸出）。
-- **產品文字**（介紹、比較）一律讀 `data/seed/tools/latest.json`：由 Claude 寫、擁有者同意後才進 `main`，
+- **產品文字**（介紹、比較）一律讀 `data/seed/tools/latest.json`：由 Claude 寫、審查後才進 `main`，
   這裡不呼叫 AI、不改寫。清單上有但還沒有介紹文字的產品先不放。
 - 讀取上一次的公司與產品檔（--prev），用來判斷哪些產品是新的；第一次執行時沒有這個檔，都不算新。
 - **模型**：從 5 張排行的完整名單依 `arena_org` 挑，每個系列（Claude Opus、GPT Sol…）只把最新版當現行模型，
@@ -76,7 +76,7 @@ def _read_json(path: pathlib.Path | str | None):
 
 
 def load_texts(seed_path: pathlib.Path | str = DEFAULT_SEED) -> dict[str, dict]:
-    """擁有者同意過的產品文字：{產品 id: {"blurb": …, "compare": …}}。"""
+    """審查過的產品文字：{產品 id: {"blurb": …, "compare": …}}。"""
     texts = {a["id"]: a for a in _apps(_read_json(seed_path)) if a.get("id")}
     if not texts:  # 寧可這一步失敗、保留上次的內容，也不要發布沒有產品的頁面
         raise ValueError(f"讀不到產品文字：{seed_path}")

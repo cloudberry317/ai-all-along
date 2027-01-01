@@ -59,13 +59,13 @@ jobs:
           cp -r site/. _site/
           mkdir -p _site/data
           cp -r _content/data/. _site/data/
-      # 擁有者確認過的產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等排行更新。
+      # 產品資料和「最近更新」在 main 的 config/，部署時才套上去，不用等排行更新。
       # 失敗時不擋部署（最後會通知擁有者）：網站照常發布每日內容，產品資料先用 content 分支的（沒有「最近更新」，更正也還沒套上）。
       - uses: actions/setup-python@v5
         continue-on-error: true
         with:
           python-version: "3.12"
-      - name: Apply the confirmed app facts and recent updates
+      - name: Apply the app facts and recent updates
         id: tools
         if: ${{ hashFiles('_site/data/tools/latest.json') != '' }}
         continue-on-error: true
@@ -80,7 +80,7 @@ jobs:
         run: |
           pip install -q PyYAML==6.0.2 jsonschema==4.23.0
           python scripts/apply_news_corrections.py _site/data
-      - name: Add the confirmed notices with a deadline
+      - name: Add the notices with a deadline
         id: notices
         if: ${{ !cancelled() }}
         continue-on-error: true

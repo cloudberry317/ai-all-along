@@ -1,5 +1,5 @@
 # 公司與產品清單（Maker List）。欄位的意思、順序和其他規則見 docs/data-format.md「公司與產品清單」。
-# 公司頁照這個檔案由上往下顯示，順序固定，不要重排（「其他產品」裡面和產品比較由網站照英文字母排）。改動要擁有者同意。
+# 公司頁照這個檔案由上往下顯示，順序固定，不要重排（「其他產品」裡面和產品比較由網站照英文字母排）。加入或拿掉產品、換主推要擁有者同意。
 # featured 是公司區塊放的模型（主推、最新），選法見 docs/data-format.md「主推和最新」。
 # 「最近更新」在 config/app-updates.yaml，介紹文字在 data/seed/tools/latest.json。
 companies:

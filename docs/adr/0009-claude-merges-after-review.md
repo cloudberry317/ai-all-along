@@ -11,6 +11,6 @@ ADR 0006 的 `Auto merge` 流程要求審查者和作者是不同的工具。只
 
 ## Consequences
 
-- 作者和審查者是同一家的模型，可能有相同的盲點。改到方向、產品文字、或放寬規則時，仍要擁有者明確同意。
+- 作者和審查者是同一家的模型，可能有相同的盲點。改到方向、產品文字、或放寬規則時，仍要擁有者明確同意；2027-01-01 起，現有產品的文字除外（ADR 0010）。
 - GitHub 不會擋住檢查還沒跑完的 PR，merge 前要自己確認。
 - 想再用 Antigravity 時，舊設定都還在 commit `aac0170`：`.agents`、`.github/workflows/auto-merge.yml`、`.github/workflows/skills-sync.yml`、`scripts/ci/auto_merge.sh`，當時的分工在 `docs/workflow.md`。恢復時另寫 ADR 取代本文。

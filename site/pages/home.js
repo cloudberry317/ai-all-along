@@ -20,7 +20,7 @@ const HOME_COPY = {
 
 const MORE_PICKS = 3;
 const UPDATE_ITEMS = 3;
-const UPDATE_DAYS = 14; // 產品每 3 天檢查一次，只看 7 天常常會空著
+const UPDATE_DAYS = 14; // 只看 7 天，更新少的時候會空著
 /** 產品視窗的 key 加上這個開頭，才不會和新聞的 id 混在一起。 */
 const APP_KEY = "app:";
 const WATCH_ITEMS = 2;
@@ -56,12 +56,12 @@ export async function render(container, ctx) {
     .filter((item) => !shownIds.has(item.id) && !watchIds.has(item.id))
     .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))
     .slice(0, FOCUS_ITEMS);
-  // 每個產品只放最新一則；程式開發的產品給工程師用，留在公司頁看。同一天的照公司順序
+  // 每個產品只放最新一則，同一天的照公司順序
   const since = new Date(Date.now() + 8 * 3600e3 - UPDATE_DAYS * 86400e3).toISOString().slice(0, 10);
   const apps = list(tools?.companies).flatMap((company) => list(company.apps).map((app) => ({ company, app })));
   const updates = apps
     .map(({ company, app }) => ({ company, app, update: list(app.updates)[0] }))
-    .filter(({ app, update }) => app.type !== "coding" && t(update?.title, lang) && update.date >= since)
+    .filter(({ update }) => t(update?.title, lang) && update.date >= since)
     .sort((a, b) => b.update.date.localeCompare(a.update.date))
     .slice(0, UPDATE_ITEMS);
 
