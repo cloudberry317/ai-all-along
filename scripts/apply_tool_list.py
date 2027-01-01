@@ -1,4 +1,4 @@
-"""部署時把擁有者確認過的產品資料套到 data/tools/latest.json（只改要發布的那一份，不寫回 content 分支）。
+"""部署時把config/ 裡的產品資料套到 data/tools/latest.json（只改要發布的那一份，不寫回 content 分支）。
 
 用法：
     python scripts/apply_tool_list.py <要發布的 data 資料夾>/tools/latest.json
