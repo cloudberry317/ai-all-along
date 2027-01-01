@@ -186,8 +186,8 @@ updates:
   copilot:
     - date: "2026-08-18"
       title:
-        zh: "改用新版 App，停用 Podcast 和 Deep Research；個人帳號要在 2026 年 12 月 31 日前登入新版，舊聊天才會保留"
-        en: "Moving to a new app, with Podcasts and Deep Research retired; sign in with your personal account by December 31, 2026 to keep old chats"
+        zh: "改用新版 App，停用 Podcast 和 Deep Research"
+        en: "Moving to a new app, with Podcasts and Deep Research retired"
       url: "https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app"
   github-copilot:
     - date: "2026-12-21"
@@ -222,6 +222,11 @@ updates:
         en: "Updated Chrome extension lets it work on web pages in your own browser"
       url: "https://www.perplexity.ai/changelog/multiagent-teammates-on-mobile-and-chrome-extension"
   grok-build:
+    - date: "2026-12-23"
+      title:
+        zh: "電腦版可以選繁體中文介面；Windows 上也能讓 AI 操作電腦裡的程式"
+        en: "The desktop app adds Traditional Chinese, and AI can now use apps on Windows PCs"
+      url: "https://grok.com/product/build/changelog"
     - date: "2026-12-16"
       title:
         zh: "推出 Android 版（測試版，付費方案），用手機也能請 AI 改程式"
@@ -262,6 +267,11 @@ updates:
         en: "Temporary threads: not saved, and deleted once you close them (in browsers)"
       url: "https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/"
   canva:
+    - date: "2026-12-15"
+      title:
+        zh: "Dream Lab 改版，圖片、影片和音訊都能用 AI 做，免費方案也能用"
+        en: "The rebuilt Dream Lab makes images, video and audio with AI, on the Free plan too"
+      url: "https://www.canva.com/newsroom/news/dream-lab-video-generation/"
     - date: "2026-12-08"
       title:
         zh: "推出新的 AI 助理 Cora，取代 Canva AI，免費方案也能用"
