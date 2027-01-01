@@ -1,96 +1,96 @@
 {
-  "date": "2027-01-01",
-  "generated_at": "2026-12-31T22:37:54Z",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-01T22:40:28Z",
   "items": [
     {
-      "id": "ithome-2027-01-01-1",
+      "id": "the-verge-ai-2027-01-02-1",
       "category": "safety-policy",
       "title": {
-        "zh": "MyData 遭駭客以 AI 竊密，政府將寄紙本信通知受害民眾",
-        "en": "Taiwan to Send Paper Notices to Citizens Affected by AI-Linked MyData Leak"
+        "zh": "AI 錄音卡 Plaud 遭駭客入侵，部分用戶的錄音與摘要遭存取",
+        "en": "Plaud confirms breach exposing user recordings and summaries"
       },
       "summary": {
-        "zh": "數發部研判駭客用 AI 繞過身分驗證，可能不當下載近 46 萬戶資料。因外洩戶籍不含電話和電郵，將與內政部寄實體信通知。",
-        "en": "Hackers reportedly used AI to bypass authentication, potentially downloading data of nearly 460,000 households. Taiwan will mail letters since leaked records lack phone numbers and emails."
+        "zh": "Plaud 證實駭客存取了部分用戶的錄音檔、逐字稿及 AI 摘要。官方尚未透露受影響人數，但表示會主動通知受害用戶。",
+        "en": "Plaud confirmed an unauthorized party accessed certain recordings, transcripts, and AI summaries. The company did not disclose how many customers were affected but will notify those impacted."
       },
-      "url": "https://www.ithome.com.tw/news/181838",
-      "source": "ithome",
-      "published_at": "2026-12-31T02:12:53Z"
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source": "the-verge-ai",
+      "published_at": "2027-01-01T21:08:31Z"
     },
     {
-      "id": "ithome-2027-01-01-2",
+      "id": "ithome-2027-01-02-1",
       "category": "safety-policy",
       "title": {
-        "zh": "防跨年 AI 自動化攻擊，馬來西亞與日本多家銀行暫停網銀",
-        "en": "Banks in Japan and Malaysia Suspend Web Services Over AI Threats"
+        "zh": "ChatGPT 電腦版出現隱私漏洞，半年來擅自上傳本機程式碼",
+        "en": "ChatGPT desktop app uploaded local code for months"
       },
       "summary": {
-        "zh": "馬來西亞至少 5 家銀行暫停網頁版網銀或縮短服務，多數保留 App。日本瑞穗等多家銀行也在新年連假暫停網銀防範攻擊。",
-        "en": "At least five Malaysian banks suspended web banking or cut service hours, keeping apps active. Japan's Mizuho and others also halted online banking over the holidays."
+        "zh": "研究人員發現 macOS 與 Linux 版會無視隱私設定，上傳本機專案程式碼。OpenAI 證實已存在半年，目前已停用相關功能並修復。",
+        "en": "Researchers found macOS and Linux apps uploaded local code despite telemetry being turned off. OpenAI confirmed the six-month-old issue and deployed server-side fixes."
       },
-      "url": "https://www.ithome.com.tw/news/181857",
+      "url": "https://www.ithome.com.tw/news/181859",
       "source": "ithome",
-      "published_at": "2026-12-31T11:12:03Z"
+      "published_at": "2027-01-01T12:01:07Z"
     },
     {
-      "id": "ithome-2027-01-01-3",
+      "id": "the-verge-ai-2027-01-02-2",
       "category": "safety-policy",
       "title": {
-        "zh": "美國點名四類加密易遭超級智慧破解，籲加速改用新密碼技術",
-        "en": "US Warns Four Encryption Systems Face AI Risks and Urges Migration"
+        "zh": "Anthropic 坦承兩年多來，誤將 Claude 對話標題傳給防詐廠商",
+        "en": "Anthropic admits sending Claude chat titles to third party"
       },
       "summary": {
-        "zh": "美方首度點名 DSA 及部分橢圓曲線等 4 類技術面臨 AI 破解風險。官方呼籲各界改用後量子密碼學，但尚未訂出具體期限。",
-        "en": "The US identified four cryptographic techniques vulnerable to superintelligence, including DSA and certain elliptic curves. Officials urged migration to post-quantum cryptography without setting a deadline."
+        "zh": "Anthropic 過去兩年多將對話、專案標題與部分位置資料傳給防詐業者 Sift。官方表示對方不需要這些資料，現已停送並正協助刪除。",
+        "en": "Anthropic sent Claude chat titles and location data to fraud-prevention vendor Sift for over two years. The company has stopped sending the data and is working to delete it."
       },
-      "url": "https://www.ithome.com.tw/news/181835",
-      "source": "ithome",
-      "published_at": "2026-12-31T01:12:16Z"
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "the-verge-ai",
+      "published_at": "2027-01-01T16:56:47Z"
     },
     {
-      "id": "ithome-2027-01-01-4",
+      "id": "ithome-2027-01-02-2",
       "category": "models",
       "title": {
-        "zh": "南韓防範 AI 網路攻擊，提前至明年一月部署國產資安 AI",
-        "en": "South Korea to Deploy Domestic Cybersecurity AI Early in January"
+        "zh": "SpaceX 發布 Grok 5，導入真實工程環境訓練並開放測試",
+        "en": "SpaceX releases Grok 5 trained on engineering tasks"
       },
       "summary": {
-        "zh": "南韓政府追加運算晶片，將原訂 2027 年完成的資安 AI 提前實戰。階段版本將優先防護電力等關鍵設施，未來會開源模型權重。",
-        "en": "South Korea added GPU resources to deploy its cybersecurity AI ahead of schedule. The interim model will protect vital infrastructure and open its weights to businesses."
+        "zh": "該模型透過內部逾 20 個團隊的環境進行訓練，主打解決實際工程問題。目前採申請制開放測試，第三方綜合評測拿下全球第四名。",
+        "en": "Trained on real engineering tasks from SpaceX and Tesla, Grok 5 is now in beta via application. It scored fourth globally in independent benchmarks."
       },
-      "url": "https://www.ithome.com.tw/news/181845",
+      "url": "https://www.ithome.com.tw/news/181858",
       "source": "ithome",
-      "published_at": "2026-12-31T04:12:29Z"
+      "published_at": "2027-01-01T11:01:19Z"
     },
     {
-      "id": "ithome-2027-01-01-5",
-      "category": "use-cases",
+      "id": "ithome-2027-01-02-3",
+      "category": "models",
       "title": {
-        "zh": "日本公務員用 AI 代理辦公，執行次數首度超越聊天問答",
-        "en": "Japanese Government AI Agent Usage Surpasses Standard Chat Queries"
+        "zh": "xAI 前創辦人發表開放權重模型，四人團隊耗時兩個月打造",
+        "en": "Ex-xAI cofounder releases massive open-weights model River-1-Base"
       },
       "summary": {
-        "zh": "日本數位廳平台平均每工作日由 AI 代理執行 4.7 萬次，高於聊天的 4 萬次。官方草擬採購指引，擬從自主權限等六面向加強治理。",
-        "en": "Tasks run by AI agents hit 47,000 per working day on Japan's government platform, topping chat. The Digital Agency drafted guidelines across six areas to manage agent security."
+        "zh": "新創 River AI 釋出 2.66 兆參數的基礎模型，預訓練運算成本約 750 萬美元。模型已在 Hugging Face 開放，允許商業使用與微調。",
+        "en": "Startup River AI released a 2.66-trillion-parameter base model trained in 60 days for $7.5 million. The weights are publicly available for commercial use and fine-tuning."
       },
-      "url": "https://www.ithome.com.tw/news/181849",
+      "url": "https://www.ithome.com.tw/news/181862",
       "source": "ithome",
-      "published_at": "2026-12-31T05:12:32Z"
+      "published_at": "2027-01-01T03:01:38Z"
     },
     {
-      "id": "ithome-2027-01-01-6",
+      "id": "ithome-2027-01-02-4",
       "category": "use-cases",
       "title": {
-        "zh": "泰國 True 打造 AI 基地台節電系統，低流量時段最高省電八成五",
-        "en": "Thai Telecom True Deploys AI Energy System Cutting Off-Peak Power by 85%"
+        "zh": "美國航管局用 AI 替千架班機改道，助十多萬旅客縮短航程",
+        "en": "FAA AI reroutes 1,000 flights saving travel time"
       },
       "summary": {
-        "zh": "True 透過 AI 預測流量並控管硬體供電，已導入逾千座基地台。該公司表示每年省下約兩億泰銖電費，85% 是特定離峰時段成效。",
-        "en": "True integrated AI with smart breakers to control power across over 1,000 base stations. The company claims 205 million baht in annual savings, noting 85% is off-peak."
+        "zh": "官方公布工具 SMART 的成效，已協助千餘架班機改道，每位旅客平均省下 12 分鐘。此外，每架次航班也平均節省約 379 公升燃油。",
+        "en": "The FAA reported its SMART tool rerouted over 1,000 flights, saving passengers an average of 12 minutes. Each flight also saved about 379 liters of fuel."
       },
-      "url": "https://www.ithome.com.tw/news/181856",
+      "url": "https://www.ithome.com.tw/news/181861",
       "source": "ithome",
-      "published_at": "2026-12-31T06:12:10Z"
+      "published_at": "2027-01-01T02:01:08Z"
     }
   ]
 }

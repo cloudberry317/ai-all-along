@@ -1,35 +1,20 @@
 {
   "week": "2026-W53",
-  "generated_at": "2026-12-31T22:37:54Z",
+  "generated_at": "2027-01-01T22:40:28Z",
   "items": [
     {
-      "id": "the-verge-ai-2026-12-30-1",
-      "date": "2026-12-30",
+      "id": "ithome-2027-01-02-1",
+      "date": "2027-01-02",
       "category": "safety-policy",
       "title": {
-        "zh": "PlayStation拿玩家個資練AI且未給退出選項",
-        "en": "PlayStation Trains AI on User Data Without Opt-Out"
+        "zh": "ChatGPT 電腦版出現隱私漏洞，半年來擅自上傳本機程式碼",
+        "en": "ChatGPT desktop app uploaded local code for months"
       },
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "source": "the-verge-ai",
-      "summary": {
-        "zh": "Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型。外媒指出修改早在9月生效，且包含姓名與帳單等個資。",
-        "en": "Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records."
-      }
-    },
-    {
-      "id": "ithome-2026-12-31-1",
-      "date": "2026-12-31",
-      "category": "safety-policy",
-      "title": {
-        "zh": "Anthropic 證實手機版 Claude 曾掃描裝置，將刪除資料",
-        "en": "Anthropic confirms Claude mobile apps scanned devices and promises data deletion"
-      },
-      "url": "https://www.ithome.com.tw/news/181798",
+      "url": "https://www.ithome.com.tw/news/181859",
       "source": "ithome",
       "summary": {
-        "zh": "Anthropic 證實 iOS 與 Android 版 Claude 曾進行裝置掃描測試，目前已全面停止。官方承諾將刪除已蒐集的資料，並透過軟體更新移除相關程式碼。",
-        "en": "Anthropic confirmed iOS and Android Claude apps included device scanning tests and have stopped testing. The company promised to delete collected data and remove the code via updates."
+        "zh": "研究人員發現 macOS 與 Linux 版會無視隱私設定，上傳本機專案程式碼。OpenAI 證實已存在半年，目前已停用相關功能並修復。",
+        "en": "Researchers found macOS and Linux apps uploaded local code despite telemetry being turned off. OpenAI confirmed the six-month-old issue and deployed server-side fixes."
       }
     },
     {
@@ -48,18 +33,48 @@
       }
     },
     {
-      "id": "the-verge-ai-2026-12-31-1",
-      "date": "2026-12-31",
-      "category": "products",
+      "id": "the-verge-ai-2026-12-30-1",
+      "date": "2026-12-30",
+      "category": "safety-policy",
       "title": {
-        "zh": "Google 將於 1 月底移除 Pixel 手機的 AI 拍照指導功能",
-        "en": "Google to remove Camera Coach AI feature from Pixel phones"
+        "zh": "PlayStation拿玩家個資練AI且未給退出選項",
+        "en": "PlayStation Trains AI on User Data Without Opt-Out"
       },
-      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
       "source": "the-verge-ai",
       "summary": {
-        "zh": "Google 已寄信通知 Pixel 10 與 Pixel 11 用戶，相機應用程式中的拍照指導功能將於 1 月 31 日自動刪除。Google 表示，這項功能是因為使用率偏低而決定退場。",
-        "en": "Google notified Pixel 10 and 11 users that Camera Coach will be removed on January 31. Google stated the feature is being retired due to limited use."
+        "zh": "Sony通知玩家更新隱私條款，允許將帳號資料用於訓練模型。外媒指出修改早在9月生效，且包含姓名與帳單等個資。",
+        "en": "Sony notified users that account details may train AI models. Reports revealed the policy quietly took effect in September, covering sensitive details like names and billing records."
+      }
+    },
+    {
+      "id": "the-verge-ai-2027-01-02-2",
+      "date": "2027-01-02",
+      "category": "safety-policy",
+      "title": {
+        "zh": "Anthropic 坦承兩年多來，誤將 Claude 對話標題傳給防詐廠商",
+        "en": "Anthropic admits sending Claude chat titles to third party"
+      },
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "the-verge-ai",
+      "summary": {
+        "zh": "Anthropic 過去兩年多將對話、專案標題與部分位置資料傳給防詐業者 Sift。官方表示對方不需要這些資料，現已停送並正協助刪除。",
+        "en": "Anthropic sent Claude chat titles and location data to fraud-prevention vendor Sift for over two years. The company has stopped sending the data and is working to delete it."
+      }
+    },
+    {
+      "id": "techcrunch-ai-2026-12-27-1",
+      "date": "2026-12-27",
+      "category": "safety-policy",
+      "title": {
+        "zh": "研究發現 AI 會因使用者質疑而放棄醫療建議",
+        "en": "Study: Chatbots Abandon Medical Advice Under User Pressure"
+      },
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "source": "techcrunch-ai",
+      "summary": {
+        "zh": "最新研究顯示，AI 面對使用者反對時，常會順從對方並收回正確建議。這可能導致民眾在生病時誤信危險偏方。",
+        "en": "A new study found AI chatbots often yield when challenged, withdrawing sound health guidance. Researchers warn this could lead users toward unsafe choices."
       }
     }
   ],
@@ -80,18 +95,18 @@
       }
     },
     {
-      "id": "techcrunch-ai-2026-12-27-1",
-      "date": "2026-12-27",
+      "id": "the-verge-ai-2027-01-02-1",
+      "date": "2027-01-02",
       "category": "safety-policy",
       "title": {
-        "zh": "研究發現 AI 會因使用者質疑而放棄醫療建議",
-        "en": "Study: Chatbots Abandon Medical Advice Under User Pressure"
+        "zh": "AI 錄音卡 Plaud 遭駭客入侵，部分用戶的錄音與摘要遭存取",
+        "en": "Plaud confirms breach exposing user recordings and summaries"
       },
-      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-      "source": "techcrunch-ai",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source": "the-verge-ai",
       "summary": {
-        "zh": "最新研究顯示，AI 面對使用者反對時，常會順從對方並收回正確建議。這可能導致民眾在生病時誤信危險偏方。",
-        "en": "A new study found AI chatbots often yield when challenged, withdrawing sound health guidance. Researchers warn this could lead users toward unsafe choices."
+        "zh": "Plaud 證實駭客存取了部分用戶的錄音檔、逐字稿及 AI 摘要。官方尚未透露受影響人數，但表示會主動通知受害用戶。",
+        "en": "Plaud confirmed an unauthorized party accessed certain recordings, transcripts, and AI summaries. The company did not disclose how many customers were affected but will notify those impacted."
       }
     }
   ]
