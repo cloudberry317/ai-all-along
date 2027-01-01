@@ -3,7 +3,7 @@
 用法：
     python scripts/apply_tool_list.py <要發布的 data 資料夾>/tools/latest.json
 
-公司與產品每天才產生一次；擁有者同意的更正和「最近更新」不必等到隔天，merge 到 main 後重新部署就上線，
+公司與產品每天才產生一次；產品資料的更正和「最近更新」不必等到隔天，merge 到 main 後重新部署就上線，
 也不用再呼叫 Gemini。套用的內容：
 - config/tools.yaml：品牌、公司名，以及產品的名稱、類型、價格、支援平台、官網連結、是否還沒開放台灣使用；
   以及哪些公司合在「其他產品」（grouped）、公司區塊放哪些模型（featured）。

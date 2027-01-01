@@ -2,7 +2,7 @@ name: Rankings update
 
 # 排行更新：模型排行 → 公司與產品，結果 commit 到 content 分支，再部署。
 # 檔名沿用舊名，現在每天跑，Arena 一有新排行，隔天就會跟上。
-# 不呼叫 AI：產品的文字在 main 的 data/seed/，擁有者同意後才改；想馬上上線就手動觸發一次，不然隔天早上會更新。
+# 不呼叫 AI：產品的文字在 main 的 data/seed/，走 PR 修改；想馬上上線就手動觸發一次，不然隔天早上會更新。
 # 和每日更新一樣，因為 GitHub 的排程會遲到或漏掉，所以排很多次；真正會跑的是「05:00 以後、今天還沒更新成功」的
 # 第一次，其他的自動跳過（scripts/ci/already_done.sh）。讀不到 Arena 而失敗時，後面的排程會再試，
 # 失敗通知一天最多一次，和每日更新合起來算（scripts/ci/report_failure.sh）。

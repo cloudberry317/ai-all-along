@@ -1,4 +1,4 @@
-"""部署時把 config/notices.yaml（擁有者同意的期限提醒）寫成網站讀的 data/notices/latest.json。
+"""部署時把 config/notices.yaml（有期限的提醒）寫成網站讀的 data/notices/latest.json。
 
 用法：
     python scripts/apply_notices.py <要發布的 data 資料夾>
